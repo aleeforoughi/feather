@@ -19,7 +19,7 @@ export const TARGET = 44
 
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".woff2": "font/woff2", ".woff": "font/woff", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".avif": "image/avif", ".svg": "image/svg+xml", ".gif": "image/gif", ".mp4": "video/mp4", ".webm": "video/webm", ".glb": "model/gltf-binary" }
 
-async function browserModule() {
+export async function browserModule() {
   const names = [process.env.FEATHER_PLAYWRIGHT, "playwright", "playwright-core", "@playwright/test"].filter(Boolean)
   for (const name of names) {
     try {
@@ -170,7 +170,7 @@ async function inPage({ TARGET, MOTION_BUDGET }) {
       if (el.scrollWidth > el.clientWidth + 1 && cs.overflowX !== "visible") add(el, "overflow", "the words are cut by their box")
       if (r.right > vw + 1 || r.left < -1) add(el, "overflow", `outside the screen (${Math.round(r.left)} to ${Math.round(r.right)} of ${vw})`)
       // Words wider than their box overflow it visibly: a word that does not fit its column.
-      if (el.scrollWidth > el.clientWidth + 2 && cs.overflowX === "visible" && el.clientWidth > 0) add(el, "overflow", `a word is wider than its column (${el.scrollWidth} in ${el.clientWidth})`)
+      if (!cs.writingMode.startsWith("vertical") && el.scrollWidth > el.clientWidth + 2 && cs.overflowX === "visible" && el.clientWidth > 0) add(el, "overflow", `a word is wider than its column (${el.scrollWidth} in ${el.clientWidth})`)
     }
     // Body line length.
     if (role === "body" || role === "lede") {
@@ -209,6 +209,19 @@ async function inPage({ TARGET, MOTION_BUDGET }) {
         break
       }
     }
+  }
+  // Every control is reachable: brought into view, what is under its centre is the control itself.
+  for (const el of document.querySelectorAll("main a[href], main button, main input, main summary, main [role=tab]")) {
+    if (!visible(el) || scrollable(el) || el.closest(".cx-nav, [data-slot=marquee-copy]")) continue
+    el.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" })
+    document.documentElement.removeAttribute("data-cx-motion")
+    await frame()
+    const r = el.getBoundingClientRect()
+    const x = r.left + r.width / 2
+    const y = r.top + r.height / 2
+    if (x < 0 || x >= vw || y < 0 || y >= vh) continue
+    const hit = document.elementFromPoint(x, y)
+    if (hit && hit !== el && !el.contains(hit)) add(el, "covered", `the control is under ${hit.closest("[data-cx]")?.getAttribute("data-cx") ?? hit.closest("[data-slot]")?.getAttribute("data-slot") ?? hit.tagName.toLowerCase()}`)
   }
   scrollTo({ top: y0, behavior: "instant" })
   await frame()

@@ -1,0 +1,649 @@
+{
+  "schema": "feather.page/1",
+  "brand": {
+    "schema": "feather-tokens/4",
+    "name": "Kiln & Co",
+    "colors": {
+      "background": "#F4EEE6",
+      "surface": "#EAE1D4",
+      "text": "#2A1F1A",
+      "primary": "#8C3B1E",
+      "primaryText": "#FFFFFF",
+      "accent": "#C8662F",
+      "mutedForeground": "#6A5B52",
+      "destructive": "#9B2A16"
+    },
+    "loudness": 3,
+    "typography": {
+      "fontFamily": {
+        "display": "Bodoni Moda",
+        "body": "Bricolage Grotesque"
+      },
+      "headingWeight": 500
+    },
+    "shape": "soft",
+    "density": "comfortable",
+    "pace": "cinematic",
+    "surface": "paper"
+  },
+  "title": "Kiln & Co: stoneware fired slowly",
+  "description": "A two-person pottery in Lisbon. Stoneware fired for fourteen hours, glazed by hand, made to be used every day.",
+  "lang": "en",
+  "loudness": 3,
+  "speaker": {
+    "kind": "company",
+    "name": "Kiln & Co"
+  },
+  "assets": {
+    "hero_video": {
+      "src": "../assets/kiln-film-poster.jpg",
+      "film": "../assets/kiln-film.mp4",
+      "alt": "Glaze dripping from a pipette over a small bottle on a workbench"
+    }
+  },
+  "components": {
+    "Piece": {
+      "about": "a piece on the shelf: its glaze as a pebble of colour, its name and what it holds",
+      "slots": [
+        "name",
+        "holds"
+      ],
+      "tree": {
+        "kind": "frame",
+        "pad": "m",
+        "surface": "surface",
+        "radius": "m",
+        "children": [
+          {
+            "kind": "layout",
+            "gap": "s",
+            "children": [
+              {
+                "kind": "place",
+                "col": "1/5",
+                "phone": "1/2",
+                "children": [
+                  {
+                    "kind": "shape",
+                    "form": "blob",
+                    "size": "m",
+                    "fill": "accent",
+                    "seed": 7
+                  }
+                ]
+              },
+              {
+                "kind": "place",
+                "col": "5/13",
+                "phone": "2/-1",
+                "align": "center",
+                "children": [
+                  {
+                    "kind": "stack",
+                    "gap": "2xs",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "role": "title",
+                        "text": "{name}"
+                      },
+                      {
+                        "kind": "text",
+                        "role": "caption",
+                        "text": "{holds}",
+                        "tone": "muted"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Answer": {
+      "about": "a question asked at the counter, and the answer we give",
+      "slots": [
+        "q",
+        "a"
+      ],
+      "tree": {
+        "kind": "disclosure",
+        "children": [
+          {
+            "kind": "text",
+            "role": "title",
+            "text": "{q}"
+          },
+          {
+            "kind": "text",
+            "role": "body",
+            "text": "{a}",
+            "tone": "muted",
+            "measure": "text"
+          }
+        ]
+      }
+    }
+  },
+  "sections": [
+    {
+      "block": "composed",
+      "purpose": "nav",
+      "tree": {
+        "kind": "nav",
+        "position": "top",
+        "style": "numbers",
+        "label": "Sections",
+        "children": [
+          {
+            "kind": "mark",
+            "text": "Kiln & Co",
+            "href": "#top"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "label": "Fire",
+            "href": "#fire"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "label": "Glaze",
+            "href": "#glaze"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "label": "Pieces",
+            "href": "#pieces"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "label": "Ask",
+            "href": "#ask"
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "hero",
+      "id": "top",
+      "loudness": 3,
+      "tree": {
+        "kind": "layers",
+        "children": [
+          {
+            "kind": "scene",
+            "type": "shader",
+            "preset": "aurora",
+            "label": "A slow field of kiln light"
+          },
+          {
+            "kind": "layout",
+            "height": "screen",
+            "rows": 4,
+            "gap": "m",
+            "align": "end",
+            "children": [
+              {
+                "kind": "place",
+                "col": "1/9",
+                "row": "1/2",
+                "phone": "1/-1",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "eyebrow",
+                    "text": "Stoneware from Lisbon",
+                    "case": "upper"
+                  }
+                ]
+              },
+              {
+                "kind": "place",
+                "col": "1/12",
+                "row": "2/4",
+                "phone": "1/-1",
+                "motion": "rise",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "display",
+                    "text": "Fired slowly.",
+                    "scale": "poster",
+                    "effect": "words"
+                  }
+                ]
+              },
+              {
+                "kind": "place",
+                "col": "1/7",
+                "row": "4/5",
+                "phone": "1/-1",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "lede",
+                    "text": "Fourteen hours in the kiln, glazed by hand, made to be used every day.",
+                    "measure": "text"
+                  }
+                ]
+              },
+              {
+                "kind": "place",
+                "col": "8/13",
+                "row": "4/5",
+                "phone": "1/-1",
+                "align": "end",
+                "children": [
+                  {
+                    "kind": "stack",
+                    "gap": "s",
+                    "children": [
+                      {
+                        "kind": "control",
+                        "type": "composer",
+                        "label": "Ask about a piece or an order"
+                      },
+                      {
+                        "kind": "cluster",
+                        "gap": "xs",
+                        "children": [
+                          {
+                            "kind": "control",
+                            "type": "ask",
+                            "label": "How long does it take?"
+                          },
+                          {
+                            "kind": "control",
+                            "type": "ask",
+                            "label": "Can I visit?"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "story",
+      "id": "fire",
+      "tree": {
+        "kind": "layout",
+        "rows": 3,
+        "gap": "l",
+        "align": "start",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/8",
+            "row": "1/4",
+            "phone": "1/-1",
+            "motion": "fade",
+            "children": [
+              {
+                "kind": "film",
+                "src": "{hero_video}",
+                "alt": "Glaze dripping from a pipette over a small bottle on a workbench",
+                "ratio": "4:5",
+                "frame": "arch"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "8/13",
+            "row": "1/3",
+            "phone": "1/-1",
+            "motion": "sticky",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "m",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "eyebrow",
+                    "text": "The firing",
+                    "case": "upper",
+                    "tone": "accent"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "title",
+                    "text": "Fourteen hours, one slow curve."
+                  },
+                  {
+                    "kind": "list",
+                    "marker": "number",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "role": "body",
+                        "text": "Bisque at 950°C to make it porous."
+                      },
+                      {
+                        "kind": "text",
+                        "role": "body",
+                        "text": "Glaze by hand, one dip at a time."
+                      },
+                      {
+                        "kind": "text",
+                        "role": "body",
+                        "text": "Glaze firing to 1280°C, cooled overnight."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "12/13",
+            "row": "3/4",
+            "phone": "1/-1",
+            "rotate": 90,
+            "justify": "end",
+            "children": [
+              {
+                "kind": "text",
+                "role": "figure",
+                "text": "1280°C",
+                "tone": "accent"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "glaze",
+      "id": "glaze",
+      "tree": {
+        "kind": "layout",
+        "gap": "l",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/5",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "s",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "title",
+                    "text": "Three glazes, one clay."
+                  },
+                  {
+                    "kind": "text",
+                    "role": "body",
+                    "text": "Every piece is the same stoneware. The glaze decides how it feels in the hand.",
+                    "tone": "muted"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "5/13",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "tabs",
+                "style": "pill",
+                "label": "Glazes",
+                "children": [
+                  {
+                    "kind": "pane",
+                    "label": "Ember",
+                    "children": [
+                      {
+                        "kind": "split",
+                        "ratio": "1:1",
+                        "valign": "center",
+                        "children": [
+                          {
+                            "kind": "art",
+                            "svg": "<svg viewBox='0 0 400 300' xmlns='http://www.w3.org/2000/svg'><ellipse cx='200' cy='96' rx='150' ry='34' fill='var(--surface)' stroke='var(--ink)' stroke-width='4'/><path d='M50 96 C60 210 120 262 200 262 C280 262 340 210 350 96' fill='var(--accent)' stroke='var(--ink)' stroke-width='4'/><path d='M80 140 C130 170 270 170 320 140' fill='none' stroke='var(--bg)' stroke-width='6' stroke-linecap='round'/><ellipse cx='200' cy='280' rx='70' ry='10' fill='var(--muted)' opacity='0.4'/></svg>",
+                            "alt": "A deep bowl in a warm ember glaze",
+                            "ratio": "3:2"
+                          },
+                          {
+                            "kind": "text",
+                            "role": "body",
+                            "text": "A warm iron glaze that breaks to brown on every edge."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "pane",
+                    "label": "Salt",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "role": "body",
+                        "text": "A pale, satin glaze. It shows every mark of the throwing."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "pane",
+                    "label": "Ink",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "role": "body",
+                        "text": "A deep blue-black that pools in the foot ring."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "pieces",
+      "id": "pieces",
+      "tree": {
+        "kind": "stack",
+        "gap": "l",
+        "children": [
+          {
+            "kind": "text",
+            "role": "title",
+            "text": "On the shelf this month"
+          },
+          {
+            "kind": "scroller",
+            "peek": "s",
+            "label": "Pieces on the shelf, scroll sideways",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Piece",
+                "with": {
+                  "name": "Breakfast bowl",
+                  "holds": "Holds 450 ml"
+                }
+              },
+              {
+                "kind": "use",
+                "component": "Piece",
+                "with": {
+                  "name": "Tall cup",
+                  "holds": "Holds 300 ml"
+                }
+              },
+              {
+                "kind": "use",
+                "component": "Piece",
+                "with": {
+                  "name": "Serving plate",
+                  "holds": "28 cm across"
+                }
+              },
+              {
+                "kind": "use",
+                "component": "Piece",
+                "with": {
+                  "name": "Little jug",
+                  "holds": "Holds 200 ml"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "marquee",
+            "speed": "slow",
+            "children": [
+              {
+                "kind": "text",
+                "role": "label",
+                "text": "Thrown by hand",
+                "case": "upper"
+              },
+              {
+                "kind": "shape",
+                "form": "star",
+                "size": "s"
+              },
+              {
+                "kind": "text",
+                "role": "label",
+                "text": "Fired for fourteen hours",
+                "case": "upper"
+              },
+              {
+                "kind": "shape",
+                "form": "star",
+                "size": "s"
+              },
+              {
+                "kind": "text",
+                "role": "label",
+                "text": "Made in Lisbon",
+                "case": "upper"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "act",
+      "id": "ask",
+      "tree": {
+        "kind": "layout",
+        "gap": "xl",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/6",
+            "phone": "1/-1",
+            "align": "stretch",
+            "children": [
+              {
+                "kind": "pin",
+                "children": [
+                  {
+                    "kind": "stack",
+                    "gap": "m",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "role": "title",
+                        "text": "Before you order"
+                      },
+                      {
+                        "kind": "control",
+                        "type": "action",
+                        "emphasis": "primary",
+                        "label": "Order a piece",
+                        "href": "mailto:hello@example.com"
+                      },
+                      {
+                        "kind": "control",
+                        "type": "action",
+                        "emphasis": "text",
+                        "label": "Visit the studio",
+                        "href": "#top"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "6/13",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "none",
+                "children": [
+                  {
+                    "kind": "use",
+                    "component": "Answer",
+                    "with": {
+                      "q": "Is it safe in the dishwasher?",
+                      "a": "Yes. Stoneware fired to 1280°C is dense enough for the dishwasher and the oven."
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "Answer",
+                    "with": {
+                      "q": "How long does an order take?",
+                      "a": "Four to six weeks: a piece is thrown, dried, fired twice and cooled slowly."
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "Answer",
+                    "with": {
+                      "q": "Can I visit?",
+                      "a": "On Saturday mornings. Write first so the kiln is not mid-firing."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "foundation",
+      "id": "foundation"
+    }
+  ],
+  "living": {
+    "disclosure": "An AI agent speaking for Kiln & Co. We read every message."
+  }
+}

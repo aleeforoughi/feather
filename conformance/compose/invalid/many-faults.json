@@ -1,0 +1,71 @@
+{
+  "description": "Several faults at once: each is reported at its own pointer.",
+  "expect": [
+    {
+      "code": "bad-href",
+      "path": "/sections/0/tree/children/1/children/0/href"
+    },
+    {
+      "code": "raw-value",
+      "path": "/sections/0/tree/children/0/children/0/gap"
+    },
+    {
+      "code": "missing",
+      "path": "/sections/0/tree/children/1/children/1/alt"
+    }
+  ],
+  "page": {
+    "schema": "feather.page/1",
+    "brand": {
+      "colors": {
+        "primary": "#2f5d46",
+        "background": "#f3f0e8",
+        "surface": "#e9e5da",
+        "text": "#1d2420"
+      }
+    },
+    "sections": [
+      {
+        "block": "composed",
+        "tree": {
+          "kind": "layout",
+          "children": [
+            {
+              "kind": "place",
+              "col": "1/7",
+              "children": [
+                {
+                  "kind": "stack",
+                  "gap": "2rem",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "role": "body",
+                      "text": "a"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "place",
+              "col": "7/13",
+              "children": [
+                {
+                  "kind": "control",
+                  "type": "action",
+                  "label": "Go",
+                  "href": "//evil.example"
+                },
+                {
+                  "kind": "media",
+                  "src": "/a.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

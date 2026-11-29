@@ -107,6 +107,8 @@ function navFirst(sections: PageBlock[]): PageBlock[] {
 
 /** A page whose composed sections bring their own navigation: Feather's overlay menu steps aside. */
 const ownNav = (page: PageDocument) => page.sections.some((b) => b.block === "composed" && fixedNavOf(b.tree) !== null)
+/** Where a composed section's fixed nav sits (top, side, floating): main keeps its space (compose.css). */
+const navSpace = (page: PageDocument) => page.sections.map((b) => (b.block === "composed" ? navSectionOf(b) : null)).find((x) => x !== null) ?? undefined
 
 /** The brand's open-font faces (theme.fonts): its @font-face rules, without the `@import` lines, which are bundler paths
  * for the foundation families (a product's stylesheet already carries those faces). Null when the brand has none. */
@@ -175,7 +177,7 @@ function PageFrame({ page, head, children }: { page: PageDocument; head: React.R
         />
       ) : null}
       {/* The page's loudness is a ceiling every block and expression component under main reads (data-loudness). */}
-      <main data-page="" data-loudness={page.loudness} className={reveal ? "relative z-10 bg-surface-base" : undefined}>
+      <main data-page="" data-loudness={page.loudness} data-cx-nav={navSpace(page)} className={reveal ? "relative z-10 bg-surface-base" : undefined}>
         {page.cursor === "follower" ? <CursorLabels.Provider value>{children}</CursorLabels.Provider> : children}
       </main>
       {page.footer ? <Footer footer={page.footer} name={name} /> : null}

@@ -60,13 +60,13 @@
   white-space: nowrap;
 }
 
-/* A fixed nav keeps its own space: the page leaves it at the top, and anchors land below it. */
-main:has(.cx-section[data-nav="top"]),
-main:has(.cx-section[data-nav="floating"]) {
+/* A fixed nav keeps its own space: the page leaves it at the top, and anchors land below it (FeatherPage writes data-cx-nav on main: no :has(), which costs style passes on every page). */
+main[data-cx-nav="top"],
+main[data-cx-nav="floating"] {
   --cx-nav-space: calc(var(--spacing) * 16);
 }
 @media (max-width: 1099.98px) {
-  main:has(.cx-section[data-nav="side"]) {
+  main[data-cx-nav="side"] {
     --cx-nav-space: calc(var(--spacing) * 16);
   }
 }
@@ -528,8 +528,22 @@ main:has(.cx-section[data-nav="floating"]) {
   height: 100%;
   object-fit: cover;
 }
-.cx-layers:not(:has(> .cx-layer[data-words])) {
+.cx-layers[data-bare] {
   min-height: 18rem;
+}
+/* The layer of words passes the pointer through its empty space, so what sits behind (a scene's pause control) stays
+   reachable; the words, pictures and controls in it take the pointer as usual. */
+.cx-layer[data-words] {
+  pointer-events: none;
+}
+.cx-layer[data-words] :is(a, button, input, textarea, select, summary, label, [tabindex], .cx-text, .cx-media, .cx-art, .cx-film, .cx-frame:not([data-surface="none"])) {
+  pointer-events: auto;
+}
+/* A scene behind words keeps its controls in the top corner, clear of the words and acts set at the bottom. */
+.cx-layer[data-back] .cx-scene [data-slot="scene-controls"] {
+  top: var(--cx-s-s);
+  bottom: auto;
+  right: var(--cx-s-s);
 }
 .cx-scrim {
   grid-area: 1 / 1;
@@ -877,6 +891,11 @@ main:has(.cx-section[data-nav="floating"]) {
 .cx-summary-text {
   min-width: 0;
 }
+/* A summary is a control: its heading reads at the heading-3 step, never as a section headline. */
+.cx-summary .cx-text:is([data-role="display"], [data-role="title"]) {
+  font-size: min(1.75rem, max(1.25rem, 100cqi / (var(--cx-chars, 10) * var(--cx-advance))));
+  line-height: 1.2;
+}
 .cx-chevron {
   flex: none;
   width: 0.625rem;
@@ -1083,7 +1102,7 @@ main:has(.cx-section[data-nav="floating"]) {
   .cx-section[data-nav="side"] {
     height: 0;
   }
-  main:has(.cx-section[data-nav="side"]) {
+  main[data-cx-nav="side"] {
     padding-inline-start: clamp(9rem, 11vw, 12.5rem);
   }
 }

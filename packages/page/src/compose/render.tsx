@@ -521,14 +521,14 @@ function mark(n: ComposeNode, ptr: string, w: Walk): Out {
 function control(n: ComposeNode, ptr: string, w: Walk): Out {
   const type = pick(n.type, ["action", "ask", "composer", "sound", "language"], "action")
   const label = str(n.label).trim()
-  let emphasis = pick(n.emphasis, ["primary", "secondary", "text"], type === "ask" ? "secondary" : "secondary")
+  if (deadAnchor(str(n.href), w)) return null // a link to a section that is not there is not drawn
+  let emphasis = pick(n.emphasis, ["primary", "secondary", "text"], "secondary")
   if (emphasis === "primary" && (type === "action" || type === "ask")) {
     // One primary action a section: a later one is drawn secondary.
     if (w.primaries > 0) emphasis = "secondary"
     w.primaries += 1
   }
   const extra = at(w, ptr, "control")
-  if (deadAnchor(str(n.href), w)) return null // a link to a section that is not there is not drawn
   switch (type) {
     case "action":
       return (
@@ -756,7 +756,7 @@ function layers(n: ComposeNode, ptr: string, w: Walk): Out {
   const scrim = behind || n.scrim === true
   const inner: Walk = { ...w, ground: scrim ? "media" : w.ground }
   const out = (
-    <div className="cx-layers" data-scrim={scrim ? "" : undefined} {...at(w, ptr, "layers")}>
+    <div className="cx-layers" data-scrim={scrim ? "" : undefined} data-bare={list.some((c) => hasWords(c, w.ctx.components)) ? undefined : ""} {...at(w, ptr, "layers")}>
       {list.map((c, i) => {
         const words = hasWords(c, w.ctx.components)
         return (
@@ -783,7 +783,9 @@ function nav(n: ComposeNode, ptr: string, w: Walk): Out {
       k += 1
       return { href, label: str(c.label), num: k, ptr: `${ptr}/children/${i}` }
     }
-    return { node: node(c, `${ptr}/children/${i}`, w) }
+    // The brand's mark in its own nav links to the top of the page unless it says otherwise.
+    const item = isObject(c) && c.kind === "mark" && c.href === undefined ? ({ ...c, href: "#top" } as ComposeNode) : c
+    return { node: node(item, `${ptr}/children/${i}`, w) }
   })
   return <ComposedNav label={str(n.label, "Sections")} position={position} styleName={style} items={items.filter((x): x is NavItem => x !== null)} extra={at(w, ptr, "nav")} />
 }
@@ -840,14 +842,16 @@ function tabs(n: ComposeNode, ptr: string, w: Walk): Out {
   )
 }
 
+const noSubscribe = () => () => {}
+
 /** A real ARIA tabs pattern (automatic activation): arrow keys, Home and End. Without script every pane shows, each
  * under its own label, and the tab list is hidden (compose.css, scripting: none). */
 function ComposedTabs({ label, styleName, panes, extra }: { label?: string; styleName: string; panes: { label: string; body: React.ReactNode }[]; extra: Record<string, string> }) {
   const base = React.useId()
   const [selected, setSelected] = React.useState(0)
-  const [ready, setReady] = React.useState(false)
+  // False on the server and while hydrating (every pane shows), true once the browser has taken over.
+  const ready = React.useSyncExternalStore(noSubscribe, () => true, () => false)
   const refs = React.useRef<(HTMLButtonElement | null)[]>([])
-  React.useEffect(() => setReady(true), [])
   const go = (i: number) => {
     const next = (i + panes.length) % panes.length
     setSelected(next)

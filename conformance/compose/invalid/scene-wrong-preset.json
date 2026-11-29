@@ -1,0 +1,30 @@
+{
+  "description": "A particles scene given a shader preset.",
+  "expect": [
+    {
+      "code": "unsupported",
+      "path": "/sections/0/tree/preset"
+    }
+  ],
+  "page": {
+    "schema": "feather.page/1",
+    "brand": {
+      "colors": {
+        "primary": "#2f5d46",
+        "background": "#f3f0e8",
+        "surface": "#e9e5da",
+        "text": "#1d2420"
+      }
+    },
+    "sections": [
+      {
+        "block": "composed",
+        "tree": {
+          "kind": "scene",
+          "type": "particles",
+          "preset": "aurora"
+        }
+      }
+    ]
+  }
+}

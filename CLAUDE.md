@@ -37,6 +37,10 @@ section 12.
   must match the TypeScript ones case for case: `conformance/parity` is written from TypeScript by
   `packages/intent/scripts/parity.ts`, and `_spec.json`/`nodes.py` by the intent `generate` script. Never edit those
   by hand. Its version (`feather_sdk/_version.py`) moves with the others.
+- `packages/page` (`@aleeforoughi/feather-page`): websites from a schema (`docs/page.md`) and the composition grammar
+  `feather.compose/0` (`src/compose/`, `css/compose.css`, `docs/compose.md`): composed sections, brand components, the
+  foundation block, `feather-page measure` and `feather-page manifest`. `conformance/compose` holds real pilot pages
+  (valid) and invalid ones with the exact errors each must produce.
 - `packages/embed` (`@aleeforoughi/feather-embed`): Feather in any page with one import, `mount(el, experience,
   options)`. Its CSS is scoped to `.feather-root` at build time; it must never change the host page (its e2e proves it
   on Godpip's stylesheet). The wheel ships it (`pnpm build:wheel`). Callers start at `docs/callers.md`;

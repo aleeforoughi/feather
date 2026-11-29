@@ -50,7 +50,7 @@ export const SLOT = /\{\{?\s*([A-Za-z_][\w-]*)\s*\}?\}/g
 const SLOT_ONLY = /^\s*\{\{?\s*([A-Za-z_][\w-]*)\s*\}?\}\s*$/
 /** Words a writer left unfilled: {name}, or [Client Name]. */
 const PLACEHOLDER = /\{\{?\s*[A-Za-z_][\w-]*\s*\}?\}|\[[A-Z][A-Za-z .'-]{1,30}\]/
-const RAW = /\d+(?:px|rem|em|vh|vw|%)\b|#[0-9a-fA-F]{3,8}\b|\brgba?\(/
+const RAW = /\d+(?:px|rem|em|vh|vw)\b|\d+%|#[0-9a-fA-F]{3,8}\b|\brgba?\(/
 /** The names a component may carry: PascalCase. */
 const COMPONENT_NAME = /^[A-Z][A-Za-z0-9]{0,39}$/
 
@@ -62,7 +62,9 @@ export function safeHref(v: string): boolean {
 /** A media source: a path, an https URL, or a {slot}. */
 export function safeMedia(v: string): boolean {
   if (SLOT_ONLY.test(v)) return true
-  return !/^\s*(javascript|vbscript|data):/i.test(v) && /^(https:\/\/|\/(?!\/)|\.{1,2}\/|[A-Za-z0-9_-])/.test(v)
+  // A scheme other than https (http:, ftp:, blob:, file:, data:, javascript:…) is never a page's media.
+  if (/^\s*[A-Za-z][A-Za-z0-9+.-]*:/.test(v) && !/^https:\/\//i.test(v)) return false
+  return /^(https:\/\/|\/(?!\/)|\.{1,2}\/|[A-Za-z0-9_-])/.test(v)
 }
 /** The slot or asset a value names, when it is only that: "{hero_image}" → "hero_image". */
 export function slotOf(v: unknown): string | null {

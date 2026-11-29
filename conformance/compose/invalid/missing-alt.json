@@ -1,0 +1,29 @@
+{
+  "description": "A picture with neither alt text nor decorative.",
+  "expect": [
+    {
+      "code": "missing",
+      "path": "/sections/0/tree/alt"
+    }
+  ],
+  "page": {
+    "schema": "feather.page/1",
+    "brand": {
+      "colors": {
+        "primary": "#2f5d46",
+        "background": "#f3f0e8",
+        "surface": "#e9e5da",
+        "text": "#1d2420"
+      }
+    },
+    "sections": [
+      {
+        "block": "composed",
+        "tree": {
+          "kind": "media",
+          "src": "/harbour.jpg"
+        }
+      }
+    ]
+  }
+}

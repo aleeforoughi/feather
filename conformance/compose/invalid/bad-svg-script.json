@@ -1,0 +1,30 @@
+{
+  "description": "A drawing that carries a script.",
+  "expect": [
+    {
+      "code": "bad-svg",
+      "path": "/sections/0/tree/svg"
+    }
+  ],
+  "page": {
+    "schema": "feather.page/1",
+    "brand": {
+      "colors": {
+        "primary": "#2f5d46",
+        "background": "#f3f0e8",
+        "surface": "#e9e5da",
+        "text": "#1d2420"
+      }
+    },
+    "sections": [
+      {
+        "block": "composed",
+        "tree": {
+          "kind": "art",
+          "decorative": true,
+          "svg": "<svg viewBox=\"0 0 10 10\"><script>alert(1)</script><circle r=\"4\"/></svg>"
+        }
+      }
+    ]
+  }
+}

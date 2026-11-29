@@ -76,7 +76,7 @@ const fieldType = (f: FieldSpec & { required?: boolean }): Record<string, unknow
 const propType = (p: PropSpec): Record<string, unknown> => {
   switch (p.kind) {
     case "enum":
-      return { type: "enum", values: p.values, ...(p.use && Object.keys(p.use).length ? { use: p.use } : {}) }
+      return { type: "enum", values: p.values, ...(p.use && Object.keys(p.use).length ? { valueUse: p.use } : {}) }
     case "text":
       return { type: "text", ...(p.max ? { max: p.max } : {}) }
     case "int":
@@ -174,9 +174,12 @@ export function manifestText(m: Manifest = manifest()): string {
     if (b.variants && typeof b.variants === "object") for (const [v, u] of Object.entries(b.variants as Record<string, string>)) lines.push(`    variant ${v}: ${u}`)
   }
   lines.push("", "COMPOSE KINDS")
-  for (const [name, k] of Object.entries((m.compose as { kinds: Record<string, { tier: string; use: string; props: Record<string, { type: string; values?: unknown[]; use: string }> }> }).kinds)) {
+  for (const [name, k] of Object.entries((m.compose as { kinds: Record<string, { tier: string; use: string; props: Record<string, { type: string; values?: unknown[]; use: string; valueUse?: Record<string, string> }> }> }).kinds)) {
     lines.push(`  ${name} (${k.tier}): ${k.use}`)
-    for (const [p, s] of Object.entries(k.props)) lines.push(`    ${p}${s.values ? ` = ${s.values.join(" | ")}` : ` (${s.type})`}: ${s.use}`)
+    for (const [p, s] of Object.entries(k.props)) {
+      lines.push(`    ${p}${s.values ? ` = ${s.values.join(" | ")}` : ` (${s.type})`}: ${s.use}`)
+      for (const [v, u] of Object.entries(s.valueUse ?? {})) if (u) lines.push(`      ${v}: ${u}`)
+    }
   }
   lines.push("", "FONTS")
   for (const [name, f] of Object.entries(m.fonts) as [string, { category: string; use: string }][]) lines.push(`  ${name} (${f.category}): ${f.use}`)
