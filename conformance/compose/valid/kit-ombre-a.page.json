@@ -1,0 +1,886 @@
+{
+  "schema": "feather.page/1",
+  "brand": {
+    "schema": "feather-tokens/4",
+    "name": "Maison Ombre",
+    "colors": {
+      "background": "#1F1A1D",
+      "surface": "#2A2327",
+      "text": "#EDE4DA",
+      "primary": "#A25A6C",
+      "primaryText": "#FFFFFF",
+      "accent": "#C49A6C",
+      "mutedForeground": "#BCB3B6",
+      "destructive": "#FF8A7A"
+    },
+    "loudness": 3,
+    "typography": {
+      "fontFamily": {
+        "display": "Fraunces",
+        "body": "Figtree"
+      },
+      "display": {
+        "xl": {
+          "size": {
+            "min": 3.2,
+            "max": 8.5
+          },
+          "leading": 0.96,
+          "tracking": {
+            "min": -0.005,
+            "max": -0.02
+          }
+        },
+        "l": {
+          "tracking": {
+            "min": -0.005,
+            "max": -0.014
+          },
+          "leading": 1.0
+        },
+        "m": {
+          "tracking": {
+            "min": 0.0,
+            "max": -0.008
+          },
+          "leading": 1.04
+        }
+      },
+      "headingWeight": 400,
+      "features": {
+        "balanceTitles": true,
+        "prettyBody": true,
+        "tabularNums": true
+      }
+    },
+    "shape": "sharp",
+    "density": "compact",
+    "elevation": "dramatic",
+    "pace": "cinematic",
+    "signature": "sheet",
+    "contrast": "quiet",
+    "surface": "paper",
+    "focus": "accent"
+  },
+  "title": "Maison Ombre: perfume grown in shade",
+  "description": "A Paris perfume house making dark evening fragrances in small batches, treated like a slow harvest from shade.",
+  "lang": "en",
+  "loudness": 3,
+  "speaker": {
+    "kind": "company",
+    "name": "Maison Ombre",
+    "voice": "Hushed, warm, patient"
+  },
+  "components": {
+    "HourMark": {
+      "about": "a single hour cut into the flower clock's rim, a huge figure with a hairline stem and the line of scent that opens at that hour",
+      "slots": [
+        "hour",
+        "line"
+      ],
+      "tree": {
+        "kind": "layout",
+        "rows": 1,
+        "gap": "xs",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/3",
+            "row": "1/2",
+            "phone": "1/2",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "text",
+                "role": "figure",
+                "text": "{hour}",
+                "tone": "accent",
+                "weight": "regular"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "3/4",
+            "row": "1/2",
+            "phone": "2/3",
+            "align": "center",
+            "children": [
+              {
+                "kind": "rule",
+                "orientation": "horizontal",
+                "weight": "hairline"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "4/12",
+            "row": "1/2",
+            "phone": "1/-1",
+            "align": "center",
+            "children": [
+              {
+                "kind": "text",
+                "role": "body",
+                "text": "{line}",
+                "measure": "narrow",
+                "tone": "ink"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "BatchLabel": {
+      "about": "the small paper label tied to a bottle's neck, with a turned edge, a hand-ruled line and the batch's few words",
+      "slots": [
+        "mark",
+        "words"
+      ],
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "s",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "1/2",
+            "phone": "1/-1",
+            "motion": "fade",
+            "children": [
+              {
+                "kind": "text",
+                "role": "eyebrow",
+                "text": "{mark}",
+                "case": "upper",
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "2/3",
+            "phone": "1/-1",
+            "motion": "fade",
+            "children": [
+              {
+                "kind": "frame",
+                "pad": "l",
+                "surface": "surface",
+                "radius": "none",
+                "border": "hairline",
+                "children": [
+                  {
+                    "kind": "stack",
+                    "gap": "s",
+                    "align": "start",
+                    "children": [
+                      {
+                        "kind": "rule",
+                        "orientation": "horizontal",
+                        "weight": "hairline"
+                      },
+                      {
+                        "kind": "text",
+                        "role": "body",
+                        "text": "{words}",
+                        "measure": "narrow",
+                        "tone": "ink"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Petal": {
+      "about": "one answer folded shut like a night bloom, opening when touched",
+      "slots": [
+        "ask",
+        "answer"
+      ],
+      "tree": {
+        "kind": "disclosure",
+        "children": [
+          {
+            "kind": "text",
+            "role": "title",
+            "text": "{ask}",
+            "tone": "ink",
+            "weight": "regular"
+          },
+          {
+            "kind": "text",
+            "role": "body",
+            "text": "{answer}",
+            "measure": "text",
+            "tone": "muted"
+          }
+        ]
+      }
+    }
+  },
+  "sections": [
+    {
+      "block": "composed",
+      "id": "top",
+      "purpose": "hero",
+      "tree": {
+        "kind": "layout",
+        "height": "screen",
+        "rows": 4,
+        "gap": "m",
+        "align": "stretch",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/7",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "mark",
+                "text": "Maison Ombre"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/7",
+            "row": "2/3",
+            "phone": "1/-1",
+            "motion": "mask",
+            "children": [
+              {
+                "kind": "text",
+                "role": "display",
+                "text": "Opens after dusk.",
+                "scale": "huge",
+                "effect": "words",
+                "weight": "regular",
+                "tone": "ink"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/6",
+            "row": "3/4",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "l",
+                "align": "start",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "lede",
+                    "text": "Dark, sensual evening fragrances, made in small batches in Paris. Each one closes by day and opens with the night, close to your skin.",
+                    "measure": "text",
+                    "tone": "muted"
+                  },
+                  {
+                    "kind": "control",
+                    "type": "composer",
+                    "label": "Tell us your evening, we'll find its scent"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "7/13",
+            "row": "1/5",
+            "phone": "1/-1",
+            "align": "center",
+            "motion": "scale",
+            "children": [
+              {
+                "kind": "art",
+                "ratio": "1:1",
+                "alt": "A flower clock of the evening: a ring of hours from six at dusk to midnight, with a night bloom whose petals widen as the hours darken",
+                "svg": "<svg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'><circle cx='200' cy='200' r='180' fill='none' stroke='var(--muted)' stroke-width='1'/><circle cx='200' cy='200' r='150' fill='none' stroke='var(--muted)' stroke-width='0.5' stroke-dasharray='2 6'/><path d='M200 20 A180 180 0 0 1 380 200' fill='none' stroke='var(--accent)' stroke-width='3'/><g fill='var(--ink)' font-family='Fraunces' font-size='22' text-anchor='middle'><text x='200' y='366'>00</text></g><g fill='none' stroke='var(--accent)' stroke-width='1.5'><path d='M200 200 C170 150 175 105 200 90 C225 105 230 150 200 200Z'/><path d='M200 200 C250 170 295 175 310 200 C295 225 250 230 200 200Z'/><path d='M200 200 C230 250 225 295 200 310 C175 295 170 250 200 200Z'/><path d='M200 200 C150 230 105 225 90 200 C105 175 150 170 200 200Z'/></g><path d='M200 200 C160 165 150 130 165 115 C185 130 195 165 200 200Z' fill='var(--primary)' opacity='0.6'/><circle cx='200' cy='200' r='9' fill='var(--accent)'/><line x1='200' y1='200' x2='330' y2='75' stroke='var(--ink)' stroke-width='1'/></svg>"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "nav",
+      "tree": {
+        "kind": "nav",
+        "position": "floating",
+        "style": "numbers",
+        "label": "The evening",
+        "children": [
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Scents",
+            "href": "#scents"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Batches",
+            "href": "#batch"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Hours",
+            "href": "#hours"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Questions",
+            "href": "#doubts"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Begin",
+            "href": "#begin"
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "scents",
+      "purpose": "offer",
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "xl",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/6",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "s",
+                "align": "start",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "eyebrow",
+                    "text": "What you receive",
+                    "case": "upper",
+                    "tone": "accent"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "title",
+                    "text": "A fragrance for the hours after dark.",
+                    "weight": "regular",
+                    "tone": "ink"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "7/12",
+            "row": "1/3",
+            "phone": "1/-1",
+            "nudge": "down-m",
+            "children": [
+              {
+                "kind": "text",
+                "role": "body",
+                "text": "Our perfumes are composed for the evening, when scent sits closest and travels least. They are deep and warm, meant to be noticed by someone near you rather than by a whole room.",
+                "measure": "text",
+                "tone": "muted"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/5",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "BatchLabel",
+                "with": {
+                  "mark": "Paris",
+                  "words": "Composed and bottled in our house in Paris."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "batch",
+      "purpose": "batch",
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "l",
+        "children": [
+          {
+            "kind": "place",
+            "col": "2/7",
+            "row": "1/2",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "Grown slowly, like a season.",
+                "weight": "regular",
+                "tone": "ink"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "2/7",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "body",
+                "text": "We make each fragrance in small batches, so every bottle comes from a short, attended run. When a batch is gone, the next one is made with the same care.",
+                "measure": "text",
+                "tone": "muted"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "8/12",
+            "row": "1/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "BatchLabel",
+                "with": {
+                  "mark": "Small batch",
+                  "words": "A short run, made by hand and never in bulk."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "hours",
+      "purpose": "hours",
+      "tree": {
+        "kind": "layout",
+        "rows": 4,
+        "gap": "l",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/5",
+            "row": "1/5",
+            "phone": "1/-1",
+            "motion": "sticky",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "How it opens on you",
+                "weight": "regular",
+                "tone": "ink"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "6/13",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "HourMark",
+                "with": {
+                  "hour": "",
+                  "line": "At dusk, a first breath, quiet as it settles on skin."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "6/13",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "HourMark",
+                "with": {
+                  "hour": "",
+                  "line": "Through dinner it warms and deepens, held close."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "6/13",
+            "row": "3/4",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "HourMark",
+                "with": {
+                  "hour": "00",
+                  "line": "By midnight, only what someone near you will remember."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "doubts",
+      "purpose": "doubts",
+      "tree": {
+        "kind": "layout",
+        "rows": 3,
+        "gap": "m",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/5",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "eyebrow",
+                "text": "Before you choose",
+                "case": "upper",
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "5/12",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Petal",
+                "with": {
+                  "ask": "Is it only for the evening?",
+                  "answer": "It is made for the evening, with depth and warmth that come alive after dark. Wear it whenever you want that feeling."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "5/12",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Petal",
+                "with": {
+                  "ask": "Why small batches?",
+                  "answer": "So each run stays attended and exact. It also means a batch can run out, so ask us when the next one is due."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "5/12",
+            "row": "3/4",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Petal",
+                "with": {
+                  "ask": "Will it be loud?",
+                  "answer": "No. It sits close to your skin, meant for the people near you."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "begin",
+      "purpose": "act",
+      "tree": {
+        "kind": "layout",
+        "height": "three-quarter",
+        "rows": 3,
+        "gap": "l",
+        "align": "end",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/9",
+            "row": "2/3",
+            "phone": "1/-1",
+            "motion": "mask",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "Tell us your evening.",
+                "scale": "huge",
+                "weight": "regular",
+                "tone": "ink"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/7",
+            "row": "3/4",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "m",
+                "align": "start",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "body",
+                    "text": "Describe the night ahead and we will point you to the fragrance made for it.",
+                    "measure": "text",
+                    "tone": "muted"
+                  },
+                  {
+                    "kind": "control",
+                    "type": "action",
+                    "emphasis": "primary",
+                    "label": "Find my scent",
+                    "href": "#top"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "foundation",
+      "id": "foundation"
+    }
+  ],
+  "scenes": {
+    "how-made": {
+      "ask": "How are the batches made?",
+      "line": "We grow each fragrance slowly, in shade, and pour it only when it is ready.",
+      "blocks": [
+        {
+          "block": "process",
+          "variant": "rows",
+          "title": "The slow harvest",
+          "steps": [
+            {
+              "title": "Gather",
+              "body": "Resins, roots and flowers chosen for depth."
+            },
+            {
+              "title": "Steep",
+              "body": "Left in the dark to deepen."
+            },
+            {
+              "title": "Compose",
+              "body": "Blended by hand."
+            },
+            {
+              "title": "Bottle small",
+              "body": "Poured in limited lots."
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "Where can I try one?",
+        "Why small batches?"
+      ]
+    },
+    "what-offered": {
+      "ask": "What can I buy?",
+      "line": "Each season we offer a small lot of one dark evening fragrance, and a first encounter to learn it on your skin.",
+      "blocks": [
+        {
+          "block": "offer",
+          "variant": "table",
+          "title": "This season's lots",
+          "items": [
+            {
+              "name": "The evening fragrance",
+              "price": "On request",
+              "body": "From the current small lot.",
+              "href": "#contact"
+            },
+            {
+              "name": "A first encounter",
+              "price": "On request",
+              "body": "A little of the house to try at home.",
+              "href": "#contact"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "How do I choose?",
+        "Where is the house?"
+      ]
+    },
+    "why-small": {
+      "ask": "Why small batches?",
+      "line": "Because a slow harvest cannot be hurried, and rare things stay worth wearing.",
+      "blocks": [
+        {
+          "block": "faq",
+          "variant": "list",
+          "title": "On keeping it small",
+          "items": [
+            {
+              "q": "Why small batches?",
+              "a": "Small lots let each fragrance ripen properly and keep it rare."
+            },
+            {
+              "q": "Will it always be available?",
+              "a": "Lots are limited by the season. Write to the house to ask what is ripe."
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "What can I buy?",
+        "How do I choose?"
+      ]
+    },
+    "reach-house": {
+      "ask": "How do I reach you?",
+      "line": "Write to us and a real person will answer, in Paris, after dark if need be.",
+      "blocks": [
+        {
+          "block": "contact",
+          "variant": "plain",
+          "title": "Come in out of the light",
+          "body": "Tell the house what kind of evening you are dressing for.",
+          "actions": [
+            {
+              "label": "Write to the house",
+              "href": "#contact"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "What can I buy?",
+        "How are the batches made?"
+      ]
+    }
+  },
+  "living": {
+    "anchor": "reader",
+    "fold": true,
+    "prepared": [
+      "how-made",
+      "what-offered",
+      "why-small",
+      "reach-house"
+    ],
+    "disclosure": "An AI agent speaking for Maison Ombre."
+  },
+  "nav": {
+    "brand": "Maison Ombre",
+    "items": [
+      {
+        "label": "Lots",
+        "href": "#offer"
+      },
+      {
+        "label": "Process",
+        "href": "#process"
+      },
+      {
+        "label": "Questions",
+        "href": "#faq"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ]
+  },
+  "footer": {
+    "wordmark": "Maison Ombre",
+    "body": "Dark evening fragrances, grown in shade and made in small batches in Paris.",
+    "links": [
+      {
+        "label": "Lots",
+        "href": "#offer"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ],
+    "note": "Paris",
+    "variant": "reveal"
+  },
+  "notFound": {
+    "title": "Lost in the undergrowth",
+    "body": "This path has gone to seed. Return to the house.",
+    "variant": "minimal"
+  },
+  "loader": {
+    "label": "Ripening",
+    "variant": "dock"
+  },
+  "transition": "columns",
+  "cursor": "follower",
+  "defaults": {
+    "space": "s",
+    "align": "center"
+  }
+}

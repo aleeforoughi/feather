@@ -1,0 +1,30 @@
+{
+  "description": "A picture that names an asset the page does not hold.",
+  "expect": [
+    {
+      "code": "unknown-asset",
+      "path": "/sections/0/tree/src"
+    }
+  ],
+  "page": {
+    "schema": "feather.page/1",
+    "brand": {
+      "colors": {
+        "primary": "#2f5d46",
+        "background": "#f3f0e8",
+        "surface": "#e9e5da",
+        "text": "#1d2420"
+      }
+    },
+    "sections": [
+      {
+        "block": "composed",
+        "tree": {
+          "kind": "media",
+          "src": "{hero_image}",
+          "alt": "A harbour at dawn"
+        }
+      }
+    ]
+  }
+}

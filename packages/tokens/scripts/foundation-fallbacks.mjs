@@ -9,7 +9,7 @@ import { FONTS, STATIC_FONT_WEIGHTS } from "../src/engine.mjs"
 import { fallbackFor, fontMetrics } from "../src/fontmetrics.mjs"
 
 const require = createRequire(import.meta.url)
-const SERIF = new Set(["Fraunces", "Playfair Display"])
+const SERIF = new Set(["Fraunces", "Playfair Display", "Bodoni Moda", "Newsreader", "Instrument Serif"])
 const out = {}
 for (const [family, pkg] of Object.entries(FONTS)) {
   const dir = path.join(path.dirname(require.resolve(`${pkg}/package.json`)), "files")

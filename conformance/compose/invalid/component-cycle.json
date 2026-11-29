@@ -1,0 +1,66 @@
+{
+  "description": "A component that uses itself.",
+  "expect": [
+    {
+      "code": "cycle",
+      "path": "/components/Loop/tree"
+    }
+  ],
+  "page": {
+    "schema": "feather.page/1",
+    "brand": {
+      "colors": {
+        "primary": "#2f5d46",
+        "background": "#f3f0e8",
+        "surface": "#e9e5da",
+        "text": "#1d2420"
+      }
+    },
+    "sections": [
+      {
+        "block": "composed",
+        "tree": {
+          "kind": "layout",
+          "children": [
+            {
+              "kind": "place",
+              "col": "1/7",
+              "children": [
+                {
+                  "kind": "text",
+                  "role": "body",
+                  "text": "Fernbank"
+                }
+              ]
+            },
+            {
+              "kind": "place",
+              "col": "7/13",
+              "children": [
+                {
+                  "kind": "text",
+                  "role": "body",
+                  "text": "Open daily"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "components": {
+      "Loop": {
+        "tree": {
+          "kind": "stack",
+          "children": [
+            {
+              "kind": "use",
+              "component": "Loop",
+              "with": {}
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -232,7 +232,7 @@ describe("type", () => {
     const t = built(v3({ typography: { fontFamily: { display: "Inter", body: "Inter", mono: "Geist Mono" }, voiceFace: "Fraunces" } }))
     const v = vars(t.css)
     expect(v["--brand-font-mono"]).toBe('"Geist Mono Variable", monospace')
-    expect(v["--brand-font-voice"]).toBe('"Fraunces Variable", sans-serif')
+    expect(v["--brand-font-voice"]).toBe('"Fraunces Variable", serif')
     expect(t.fonts).toContain("fonts/fraunces.css")
     expect(t.fonts).toContain("fonts/geist-mono.css")
     expect(problems(v3({ typography: { fontFamily: { display: "Inter", body: "Inter" }, voiceFace: "Comic" } })).join()).toMatch(/voice "Comic" is not in the foundation font set/)

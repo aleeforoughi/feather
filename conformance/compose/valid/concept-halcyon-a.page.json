@@ -1,0 +1,612 @@
+{
+  "schema": "feather.page/1",
+  "brand": {
+    "schema": "feather-tokens/4",
+    "name": "The Score",
+    "colors": {
+      "background": "#0B0D10",
+      "surface": "#14171D",
+      "text": "#E2E6EC",
+      "primary": "#4EE3A1",
+      "primaryText": "#0B0B0F",
+      "accent": "#6CB4F8",
+      "mutedForeground": "#B3BCB8",
+      "destructive": "#FF8A7A"
+    },
+    "loudness": 2,
+    "typography": {
+      "fontFamily": {
+        "display": "Geist",
+        "body": "Geist"
+      },
+      "display": {
+        "xl": {
+          "size": {
+            "min": 3.2,
+            "max": 8.5
+          },
+          "leading": 0.98,
+          "tracking": {
+            "min": -0.01,
+            "max": -0.03
+          }
+        },
+        "l": {
+          "tracking": {
+            "min": -0.01,
+            "max": -0.021
+          },
+          "leading": 1.02
+        },
+        "m": {
+          "tracking": {
+            "min": 0.0,
+            "max": -0.012
+          },
+          "leading": 1.06
+        }
+      },
+      "headingWeight": 500,
+      "features": {
+        "balanceTitles": true,
+        "prettyBody": true,
+        "tabularNums": true
+      }
+    },
+    "shape": "rounded",
+    "density": "spacious",
+    "elevation": "soft",
+    "pace": "cinematic",
+    "signature": "scout",
+    "contrast": "quiet",
+    "surface": "film",
+    "focus": "accent",
+    "grain": 0.04
+  },
+  "title": "Halcyon — The score for production agents",
+  "description": "Halcyon provides runtime orchestration, deterministic tracing, evals, and instant rollbacks for startup engineering teams running AI agents in production.",
+  "lang": "en",
+  "loudness": 2,
+  "speaker": {
+    "kind": "product",
+    "name": "Halcyon",
+    "voice": "Disciplined, sparse, technical, calm"
+  },
+  "assets": {
+    "hero_image": {
+      "src": "../assets/concept-halcyon-a-hero.jpg"
+    }
+  },
+  "components": {
+    "StaffMeasure": {
+      "slots": [
+        "bar",
+        "tempo",
+        "voice",
+        "status"
+      ],
+      "tree": {
+        "kind": "frame",
+        "surface": "glass",
+        "radius": "m",
+        "border": "hairline",
+        "pad": "s",
+        "children": [
+          {
+            "kind": "stack",
+            "gap": "xs",
+            "align": "stretch",
+            "children": [
+              {
+                "kind": "cluster",
+                "justify": "between",
+                "gap": "s",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "label",
+                    "text": "{bar}",
+                    "tone": "accent",
+                    "case": "upper"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "caption",
+                    "text": "{tempo}",
+                    "tone": "muted"
+                  }
+                ]
+              },
+              {
+                "kind": "rule",
+                "orientation": "horizontal",
+                "weight": "hairline"
+              },
+              {
+                "kind": "text",
+                "role": "body",
+                "text": "{voice}",
+                "tone": "ink",
+                "weight": "medium"
+              },
+              {
+                "kind": "cluster",
+                "justify": "between",
+                "gap": "xs",
+                "children": [
+                  {
+                    "kind": "shape",
+                    "form": "line",
+                    "size": "s",
+                    "fill": "accent"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "caption",
+                    "text": "{status}",
+                    "tone": "muted"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "PolyphonicMovement": {
+      "slots": [
+        "movement",
+        "title",
+        "cadence"
+      ],
+      "tree": {
+        "kind": "frame",
+        "surface": "surface",
+        "radius": "l",
+        "border": "hairline",
+        "pad": "m",
+        "children": [
+          {
+            "kind": "stack",
+            "gap": "s",
+            "align": "start",
+            "children": [
+              {
+                "kind": "text",
+                "role": "eyebrow",
+                "text": "{movement}",
+                "tone": "accent",
+                "case": "upper"
+              },
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "{title}",
+                "tone": "ink",
+                "weight": "medium"
+              },
+              {
+                "kind": "text",
+                "role": "body",
+                "text": "{cadence}",
+                "tone": "muted"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sections": [
+    {
+      "block": "composed",
+      "purpose": "hero",
+      "tree": {
+        "kind": "frame",
+        "surface": "surface",
+        "radius": "none",
+        "pad": "xl",
+        "children": [
+          {
+            "kind": "split",
+            "ratio": "3:2",
+            "valign": "center",
+            "phone": "stack",
+            "gap": "xl",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "m",
+                "align": "start",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "eyebrow",
+                    "text": "Tempo Primo / Polyphonic Agents",
+                    "tone": "accent",
+                    "case": "upper"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "display",
+                    "text": "Conducted like a silent score.",
+                    "tone": "ink",
+                    "measure": "narrow"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "lede",
+                    "text": "Production AI agents orchestrated in unison. Every deviation is metered, recorded, and replayed.",
+                    "tone": "muted",
+                    "measure": "text"
+                  },
+                  {
+                    "kind": "control",
+                    "type": "composer",
+                    "emphasis": "primary",
+                    "label": "Direct the orchestra..."
+                  },
+                  {
+                    "kind": "cluster",
+                    "justify": "start",
+                    "gap": "xs",
+                    "children": [
+                      {
+                        "kind": "control",
+                        "type": "ask",
+                        "emphasis": "secondary",
+                        "label": "Meter agent drift"
+                      },
+                      {
+                        "kind": "control",
+                        "type": "ask",
+                        "emphasis": "secondary",
+                        "label": "Audit polyphony"
+                      },
+                      {
+                        "kind": "control",
+                        "type": "ask",
+                        "emphasis": "secondary",
+                        "label": "Replay deviation"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "frame",
+                "surface": "glass",
+                "radius": "l",
+                "border": "hairline",
+                "pad": "m",
+                "children": [
+                  {
+                    "kind": "stack",
+                    "gap": "s",
+                    "align": "stretch",
+                    "children": [
+                      {
+                        "kind": "media",
+                        "src": "{hero_image}",
+                        "ratio": "4:5",
+                        "fit": "cover",
+                        "frame": "rounded",
+                        "alt": "Visual score of orchestrated polyphonic agents"
+                      },
+                      {
+                        "kind": "use",
+                        "component": "StaffMeasure",
+                        "with": {
+                          "bar": "",
+                          "tempo": "",
+                          "voice": "Agent A: Strict Polyphony",
+                          "status": "In Key"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "process",
+      "tree": {
+        "kind": "frame",
+        "surface": "ink",
+        "radius": "none",
+        "pad": "xl",
+        "children": [
+          {
+            "kind": "stack",
+            "gap": "l",
+            "align": "stretch",
+            "children": [
+              {
+                "kind": "split",
+                "ratio": "1:1",
+                "valign": "end",
+                "phone": "stack",
+                "gap": "m",
+                "children": [
+                  {
+                    "kind": "stack",
+                    "gap": "xs",
+                    "align": "start",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "role": "eyebrow",
+                        "text": "The Notation",
+                        "tone": "accent",
+                        "case": "upper"
+                      },
+                      {
+                        "kind": "text",
+                        "role": "title",
+                        "text": "A rigorous rhythmic architecture.",
+                        "tone": "ink"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "role": "body",
+                    "text": "When agents deviate, the score catches the interval. We calibrate production execution into metered bars.",
+                    "tone": "muted",
+                    "measure": "narrow"
+                  }
+                ]
+              },
+              {
+                "kind": "grid",
+                "columns": {
+                  "phone": 1,
+                  "desktop": 3
+                },
+                "gap": "m",
+                "children": [
+                  {
+                    "kind": "use",
+                    "component": "PolyphonicMovement",
+                    "with": {
+                      "movement": "Movement I",
+                      "title": "The Rhythm",
+                      "cadence": "Continuous synchronization across concurrent agent instances."
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "PolyphonicMovement",
+                    "with": {
+                      "movement": "Movement II",
+                      "title": "The Score",
+                      "cadence": "Deterministic constraint envelopes enforcing silent, structured execution."
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "PolyphonicMovement",
+                    "with": {
+                      "movement": "Movement III",
+                      "title": "The Encore",
+                      "cadence": "Instantaneous replay of edge conditions and harmonic drift."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "proof",
+      "tree": {
+        "kind": "frame",
+        "surface": "ink",
+        "radius": "none",
+        "pad": "xl",
+        "children": [
+          {
+            "kind": "stack",
+            "gap": "m",
+            "align": "stretch",
+            "children": [
+              {
+                "kind": "text",
+                "role": "eyebrow",
+                "text": "Live Staves",
+                "tone": "accent",
+                "case": "upper"
+              },
+              {
+                "kind": "grid",
+                "columns": {
+                  "phone": 1,
+                  "desktop": 2
+                },
+                "gap": "s",
+                "children": [
+                  {
+                    "kind": "use",
+                    "component": "StaffMeasure",
+                    "with": {
+                      "bar": "",
+                      "tempo": "Con Moto",
+                      "voice": "Agent C: Output Validation",
+                      "status": ""
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "StaffMeasure",
+                    "with": {
+                      "bar": "",
+                      "tempo": "Rallentando",
+                      "voice": "Agent D: State Reconciliation",
+                      "status": "Replayed"
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "frame",
+                "surface": "surface",
+                "radius": "pill",
+                "border": "hairline",
+                "pad": "s",
+                "children": [
+                  {
+                    "kind": "cluster",
+                    "justify": "between",
+                    "gap": "m",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "role": "label",
+                        "text": "All sections reporting cadence.",
+                        "tone": "ink"
+                      },
+                      {
+                        "kind": "control",
+                        "type": "action",
+                        "emphasis": "secondary",
+                        "label": "Observe live stage",
+                        "href": "#stage"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "foundation",
+      "id": "foundation"
+    }
+  ],
+  "scenes": {
+    "instant-rollbacks": {
+      "ask": "How do instant rollbacks trigger?",
+      "line": "We snapshot intermediate memory frames so you can rewind agent state to the prior clean measure instantly.",
+      "blocks": [
+        {
+          "block": "case",
+          "title": "State Rewind",
+          "body": "Rollbacks operate at the session layer: when an eval fails or an invariant is breached, Halcyon rolls the agent back to its prior valid checkpoint before the downstream call resolves.",
+          "variant": "editorial",
+          "align": "start",
+          "facts": [
+            {
+              "label": "Mechanism",
+              "value": "Frame-level snapshotting"
+            },
+            {
+              "label": "Resolution",
+              "value": "Zero-downtime rollback"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "What does tracing look like under load?",
+        "How are evals wired into production?"
+      ]
+    },
+    "tracing-under-load": {
+      "ask": "What does tracing look like under load?",
+      "line": "Every branch, tool invocation, and token step renders into an unbroken, low-overhead visual trace.",
+      "blocks": [
+        {
+          "block": "work",
+          "title": "Continuous Telemetry",
+          "variant": "grid",
+          "align": "start",
+          "items": [
+            {
+              "id": "tool-call-trees-view-nested-arguments-and-latency-for-every-",
+              "title": "Tool Call Trees: View nested arguments and latency for every external request."
+            },
+            {
+              "id": "token-timings-monitor-token-cadence-and-prompt-to-response-v",
+              "title": "Token Timings: Monitor token cadence and prompt-to-response velocity."
+            },
+            {
+              "id": "context-windows-inspect-memory-allocation-and-prompt-injecti",
+              "title": "Context Windows: Inspect memory allocation and prompt injection points in-flight."
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "How are evals wired into production?",
+        "How do instant rollbacks trigger?"
+      ]
+    }
+  },
+  "living": {
+    "anchor": "reader",
+    "fold": true,
+    "prepared": [
+      "instant-rollbacks",
+      "tracing-under-load"
+    ],
+    "disclosure": "An AI agent speaking for Halcyon."
+  },
+  "nav": {
+    "brand": "Halcyon",
+    "items": [
+      {
+        "label": "Movements",
+        "href": "#work"
+      },
+      {
+        "label": "Runtime",
+        "href": "#case"
+      },
+      {
+        "label": "Access",
+        "href": "#contact"
+      }
+    ]
+  },
+  "footer": {
+    "wordmark": "Halcyon",
+    "body": "Precision developer platform for AI agents in production. Trace, evaluate, roll back.",
+    "links": [
+      {
+        "label": "Docs",
+        "href": "#"
+      },
+      {
+        "label": "Runtime Status",
+        "href": "#"
+      },
+      {
+        "label": "Console",
+        "href": "#contact"
+      }
+    ],
+    "note": "Calm under load.",
+    "variant": "reveal"
+  },
+  "notFound": {
+    "title": "Off Tempo",
+    "body": "This measure does not exist in the current score. Revert to head.",
+    "variant": "type"
+  },
+  "transition": "push",
+  "defaults": {
+    "space": "l",
+    "align": "start"
+  }
+}

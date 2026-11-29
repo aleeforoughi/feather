@@ -1,6 +1,6 @@
 {
   "name": "@aleeforoughi/feather-page",
-  "version": "1.22.2",
+  "version": "1.24.0",
   "description": "feather.page/0: websites from a schema. The validator, the JSON Schema, the default block library built on feather-expression, the renderer (with the Living Page), and the feather-page CLI.",
   "license": "UNLICENSED",
   "type": "module",
@@ -15,10 +15,12 @@
       "default": "./dist/index.js"
     },
     "./schema/*": "./schema/*",
+    "./compose.css": "./css/compose.css",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "css",
     "src",
     "schema",
     "bin",
@@ -27,7 +29,9 @@
     "!src/**/*.test.tsx",
     "!src/test"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },

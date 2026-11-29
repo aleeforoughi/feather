@@ -1,0 +1,35 @@
+{
+  "description": "A kind that is not in the grammar.",
+  "expect": [
+    {
+      "code": "unknown-kind",
+      "path": "/sections/0/tree/kind"
+    }
+  ],
+  "page": {
+    "schema": "feather.page/1",
+    "brand": {
+      "colors": {
+        "primary": "#2f5d46",
+        "background": "#f3f0e8",
+        "surface": "#e9e5da",
+        "text": "#1d2420"
+      }
+    },
+    "sections": [
+      {
+        "block": "composed",
+        "tree": {
+          "kind": "carousel",
+          "children": [
+            {
+              "kind": "text",
+              "role": "body",
+              "text": "a"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

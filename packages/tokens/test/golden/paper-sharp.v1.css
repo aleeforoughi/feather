@@ -12,6 +12,7 @@
   --muted: color-mix(in oklab, #1b1a17 8%, #faf7f2);
   --muted-foreground: var(--text-secondary);
   --accent: color-mix(in oklab, #c2410c 18%, #faf7f2);
+  --accent-strong: #c2410c;
   --accent-foreground: var(--text-primary);
   --destructive: #b42318;
   --destructive-muted: color-mix(in oklab, var(--destructive) 12%, var(--card));
@@ -70,7 +71,7 @@
   --sidebar-border: color-mix(in oklab, #1b1a17 16%, #ffffff);
   --sidebar-ring: #c2410c;
   --brand-font-body: "DM Sans Variable", sans-serif;
-  --brand-font-display: "Fraunces Variable", sans-serif;
+  --brand-font-display: "Fraunces Variable", serif;
   --spacing: 0.25rem;
   --control-height: 2.75rem;
   --control-px: 1rem;

@@ -4,7 +4,7 @@
 
 Theme axes: shape (sharp, soft, rounded, pill); density (compact, comfortable, spacious); elevation (flat, soft, dramatic); motion (calm, snappy).
 
-Fonts: DM Sans, Figtree, Fraunces, Geist, Inter, JetBrains Mono, Manrope, Nunito, Outfit, Playfair Display, Plus Jakarta Sans, Poppins, Sora, Space Grotesk.
+Fonts: Archivo, Big Shoulders Display, Bodoni Moda, Bricolage Grotesque, DM Sans, Figtree, Fraunces, Fredoka, Geist, Geist Mono, Instrument Serif, Inter, JetBrains Mono, Manrope, Martian Mono, Newsreader, Nunito, Outfit, Playfair Display, Plus Jakarta Sans, Poppins, Sora, Space Grotesk, Syne, Unbounded.
 
 | Component | Level | Exports | Slots | Stories |
 |---|---|---|---|---|

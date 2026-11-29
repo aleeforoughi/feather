@@ -21,6 +21,10 @@ three brands (Studio, Portrait and Seed).
 
 The reference document is `packages/page/examples/studio-of-one.page.json`.
 
+A section can also be **composed** from Feather's atoms and molecules instead of chosen from the library (feather.page/1,
+`{ "block": "composed", "tree": … }`), with the brand's own `components` and named `assets`, and a pilot sheet can end
+with a `foundation` block. The grammar, its floors and the `measure` and `manifest` commands are in `docs/compose.md`.
+
 ## The parts
 
 - `src/core/spec.ts` is the single table of blocks and their fields. `validate.ts` reads it, and

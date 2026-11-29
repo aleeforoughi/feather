@@ -56,7 +56,7 @@ export function Composer({ speaker, disclosure, onSend, onStop, streaming = fals
       {starters && starters.length > 0 ? (
         <div data-slot="composer-starters" className="flex flex-wrap gap-2">
           {starters.map((s) => (
-            <button key={s} type="button" data-slot="composer-starter" onClick={() => send(s)} className={cn("type-label rounded-control h-control focus-ring border border-line-secondary bg-surface-base px-4 text-fg-primary motion-state", still)}>
+            <button key={s} type="button" data-slot="composer-starter" onClick={() => send(s)} className={cn("type-label rounded-control h-control hit-area focus-ring border border-line-secondary bg-surface-base px-4 text-fg-primary motion-state", still)}>
               {s}
             </button>
           ))}

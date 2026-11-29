@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "@aleeforoughi/feather-react/styles.css";
+/* The composed sections of feather.compose/0 (plain CSS, scoped to .cx-*). */
+@import "../../../packages/page/css/compose.css";
 
 /* The stories' own layout classes. */
 @source "../../../packages/react/src/**/*.stories.tsx";

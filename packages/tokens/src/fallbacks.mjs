@@ -106,5 +106,75 @@ export const FOUNDATION_FALLBACKS = {
     "ascentOverride": 92.32,
     "descentOverride": 30.77,
     "lineGapOverride": 8.79
+  },
+  "Bodoni Moda": {
+    "family": "Times New Roman",
+    "sizeAdjust": 115.13,
+    "ascentOverride": 97.71,
+    "descentOverride": 34.74,
+    "lineGapOverride": 0
+  },
+  "Newsreader": {
+    "family": "Times New Roman",
+    "sizeAdjust": 105.43,
+    "ascentOverride": 69.71,
+    "descentOverride": 25.13,
+    "lineGapOverride": 0
+  },
+  "Instrument Serif": {
+    "family": "Times New Roman",
+    "sizeAdjust": 84.31,
+    "ascentOverride": 117.43,
+    "descentOverride": 36.77,
+    "lineGapOverride": 0
+  },
+  "Bricolage Grotesque": {
+    "family": "Arial",
+    "sizeAdjust": 112.06,
+    "ascentOverride": 82.99,
+    "descentOverride": 24.09,
+    "lineGapOverride": 0
+  },
+  "Archivo": {
+    "family": "Arial",
+    "sizeAdjust": 101.88,
+    "ascentOverride": 86.18,
+    "descentOverride": 20.61,
+    "lineGapOverride": 0
+  },
+  "Martian Mono": {
+    "family": "Courier New",
+    "sizeAdjust": 116.65,
+    "ascentOverride": 85.73,
+    "descentOverride": 17.15,
+    "lineGapOverride": 0
+  },
+  "Syne": {
+    "family": "Arial",
+    "sizeAdjust": 99.04,
+    "ascentOverride": 93.39,
+    "descentOverride": 27.77,
+    "lineGapOverride": 0
+  },
+  "Unbounded": {
+    "family": "Arial",
+    "sizeAdjust": 135.57,
+    "ascentOverride": 73.39,
+    "descentOverride": 18.07,
+    "lineGapOverride": 0
+  },
+  "Big Shoulders Display": {
+    "family": "Arial",
+    "sizeAdjust": 54.93,
+    "ascentOverride": 150,
+    "descentOverride": 38.78,
+    "lineGapOverride": 0
+  },
+  "Fredoka": {
+    "family": "Arial",
+    "sizeAdjust": 102.01,
+    "ascentOverride": 95.48,
+    "descentOverride": 23.13,
+    "lineGapOverride": 0
   }
 }

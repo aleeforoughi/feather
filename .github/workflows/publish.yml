@@ -74,5 +74,11 @@ jobs:
           cp apps/release/dist/feather-page.mjs feather-page-$version.mjs
           pnpm --filter @feather-apps/release zip "$GITHUB_WORKSPACE/feather-page-web-$version.zip"
           gh release upload "v$version" feather-page-$version.mjs feather-page-web-$version.zip
+          # A thumbnail per composition-grammar kind and variant and per library block variant (feather.compose/0,
+          # wave 8), with index.json saying what each is and when to use it: rendered by Feather in Chromium.
+          pnpm --filter @feather-apps/storybook exec playwright install --with-deps chromium
+          FEATHER_PLAYWRIGHT="$GITHUB_WORKSPACE/apps/storybook/node_modules/@playwright/test/index.mjs" node apps/release/scripts/thumbnails.mjs
+          node apps/release/scripts/thumbnails.mjs zip "$GITHUB_WORKSPACE/feather-thumbnails-$version.zip"
+          gh release upload "v$version" feather-thumbnails-$version.zip
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

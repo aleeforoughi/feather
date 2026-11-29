@@ -1,0 +1,770 @@
+{
+  "schema": "feather.page/1",
+  "brand": {
+    "schema": "feather-tokens/4",
+    "name": "Halcyon Observatory",
+    "colors": {
+      "background": "#0F2420",
+      "surface": "#16322D",
+      "text": "#FFFFFF",
+      "primary": "#5FD1B0",
+      "primaryText": "#0B0B0F",
+      "accent": "#E9C46A",
+      "mutedForeground": "#B3BCB9",
+      "destructive": "#FFB6AC"
+    },
+    "loudness": 3,
+    "typography": {
+      "fontFamily": {
+        "display": "Playfair Display",
+        "body": "Geist"
+      },
+      "display": {
+        "xl": {
+          "size": {
+            "min": 3.6,
+            "max": 12
+          },
+          "leading": 0.84,
+          "tracking": {
+            "min": -0.005,
+            "max": -0.02
+          }
+        },
+        "l": {
+          "tracking": {
+            "min": -0.005,
+            "max": -0.014
+          },
+          "leading": 1.0
+        },
+        "m": {
+          "tracking": {
+            "min": 0.0,
+            "max": -0.008
+          },
+          "leading": 1.04
+        }
+      },
+      "headingWeight": 400,
+      "features": {
+        "balanceTitles": true,
+        "prettyBody": true,
+        "tabularNums": true
+      }
+    },
+    "shape": "sharp",
+    "density": "comfortable",
+    "elevation": "soft",
+    "pace": "snappy",
+    "signature": "expo-out",
+    "contrast": "quiet",
+    "surface": "flat",
+    "focus": "primary"
+  },
+  "title": "Halcyon: specimens of agents in production",
+  "description": "Halcyon traces, evaluates and rolls back AI agents in production, for engineering teams at startups.",
+  "lang": "en",
+  "loudness": 3,
+  "speaker": {
+    "kind": "product",
+    "name": "Halcyon",
+    "voice": "Precise, calm, observational"
+  },
+  "components": {
+    "Specimen": {
+      "about": "a numbered specimen label pinned to the margin of the sheet, a large plate index, a hairline, the name of what is observed and one line of what was seen",
+      "slots": [
+        "index",
+        "name",
+        "observation"
+      ],
+      "tree": {
+        "kind": "layout",
+        "rows": 1,
+        "gap": "s",
+        "align": "start",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/3",
+            "row": "1/2",
+            "phone": "1/2",
+            "children": [
+              {
+                "kind": "text",
+                "role": "figure",
+                "text": "{index}",
+                "tone": "accent",
+                "weight": "regular",
+                "scale": "huge"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "3/13",
+            "row": "1/2",
+            "phone": "2/-1",
+            "align": "end",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "xs",
+                "children": [
+                  {
+                    "kind": "rule",
+                    "orientation": "horizontal",
+                    "weight": "hairline"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "eyebrow",
+                    "text": "{name}",
+                    "case": "upper",
+                    "tone": "muted"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "body",
+                    "text": "{observation}",
+                    "measure": "text",
+                    "tone": "ink"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Reading": {
+      "about": "one ruled line of a lab logbook, the measured quantity set as a figure on the left and the observer's note running to the right",
+      "slots": [
+        "quantity",
+        "note"
+      ],
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "m",
+        "align": "center",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "rule",
+                "orientation": "horizontal",
+                "weight": "hairline"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/5",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "{quantity}",
+                "tone": "ink",
+                "weight": "regular"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "6/13",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "body",
+                "text": "{note}",
+                "tone": "muted",
+                "measure": "text"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sections": [
+    {
+      "block": "composed",
+      "id": "top",
+      "purpose": "hero",
+      "tree": {
+        "kind": "layout",
+        "height": "auto",
+        "rows": 4,
+        "gap": "l",
+        "align": "start",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/2",
+            "row": "1/5",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "rule",
+                "orientation": "vertical",
+                "weight": "hairline"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "2/9",
+            "row": "1/2",
+            "phone": "1/-1",
+            "motion": "mask",
+            "children": [
+              {
+                "kind": "text",
+                "role": "display",
+                "text": "Watch it think.",
+                "weight": "regular",
+                "effect": "words",
+                "tone": "ink"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "2/7",
+            "row": "2/3",
+            "phone": "1/-1",
+            "motion": "fade",
+            "children": [
+              {
+                "kind": "text",
+                "role": "lede",
+                "text": "Halcyon runs your AI agents in production and lets you observe every step: traced, evaluated, and rolled back the moment a run goes wrong.",
+                "measure": "text",
+                "tone": "muted"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "2/13",
+            "row": "3/4",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "art",
+                "ratio": "21:9",
+                "alt": "A plotter trace of one agent run: a calm line crossing a calibrated grid, spans marked as tool call, model and eval, a spike flagged in accent and a dashed line returning to the last good version, labelled rollback.",
+                "svg": "<svg viewBox='0 0 840 360' xmlns='http://www.w3.org/2000/svg' fill='none'><g stroke='var(--muted)' stroke-width='1' opacity='0.35'><line x1='40' y1='60' x2='800' y2='60'/><line x1='40' y1='140' x2='800' y2='140'/><line x1='40' y1='220' x2='800' y2='220'/><line x1='40' y1='300' x2='800' y2='300'/></g><g stroke='var(--muted)' stroke-width='1'><line x1='40' y1='300' x2='40' y2='312'/><line x1='230' y1='300' x2='230' y2='312'/><line x1='420' y1='300' x2='420' y2='312'/><line x1='610' y1='300' x2='610' y2='312'/><line x1='800' y1='300' x2='800' y2='312'/></g><path d='M40 220 C120 220 140 180 230 180 S340 200 420 170 S500 150 540 160' stroke='currentColor' stroke-width='3'/><path d='M540 160 L570 70 L600 230 L630 190' stroke='var(--accent)' stroke-width='3'/><path d='M630 190 C690 170 740 175 800 172' stroke='currentColor' stroke-width='3' stroke-dasharray='8 8'/><circle cx='570' cy='70' r='9' stroke='var(--accent)' stroke-width='2'/><g fill='var(--muted)' font-family='Geist, sans-serif' font-size='22'><text x='60' y='262'>tool call</text><text x='250' y='222'>model</text><text x='440' y='212'>eval</text></g><text x='590' y='52' fill='var(--accent)' font-family='Geist, sans-serif' font-size='22'>regression</text><text x='660' y='150' fill='currentColor' font-family='Geist, sans-serif' font-size='22'>rollback</text><text x='40' y='345' fill='var(--muted)' font-family='Geist, sans-serif' font-size='20'>one run, observed</text></svg>"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "2/9",
+            "row": "4/5",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "control",
+                "type": "composer",
+                "label": "Ask what Halcyon can show you"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "nav",
+      "tree": {
+        "kind": "nav",
+        "position": "side",
+        "label": "Sheet index",
+        "children": [
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Trace",
+            "href": "#trace"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Evals",
+            "href": "#evals"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Rollback",
+            "href": "#rollback"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Begin",
+            "href": "#begin"
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "trace",
+      "purpose": "observe",
+      "tree": {
+        "kind": "layout",
+        "rows": 3,
+        "gap": "xl",
+        "align": "start",
+        "children": [
+          {
+            "kind": "place",
+            "col": "2/6",
+            "row": "1/4",
+            "phone": "1/-1",
+            "motion": "sticky",
+            "children": [
+              {
+                "kind": "pin",
+                "side": "start",
+                "until": "section",
+                "children": [
+                  {
+                    "kind": "stack",
+                    "gap": "s",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "role": "eyebrow",
+                        "text": "Observed first",
+                        "case": "upper",
+                        "tone": "accent"
+                      },
+                      {
+                        "kind": "text",
+                        "role": "title",
+                        "text": "Every step of a run, on the record.",
+                        "weight": "regular"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "7/13",
+            "row": "1/2",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Specimen",
+                "with": {
+                  "index": "01",
+                  "name": "The tool call",
+                  "observation": "What your agent reached for, with what it sent and what came back."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "7/13",
+            "row": "2/3",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Specimen",
+                "with": {
+                  "index": "02",
+                  "name": "The model turn",
+                  "observation": "Each prompt and reply in order, so you read the reasoning as it happened."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "7/13",
+            "row": "3/4",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Specimen",
+                "with": {
+                  "index": "03",
+                  "name": "The outcome",
+                  "observation": "Where the run ended and why, kept beside everything that led there."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "evals",
+      "purpose": "measure",
+      "tree": {
+        "kind": "layout",
+        "rows": 4,
+        "gap": "l",
+        "align": "start",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/9",
+            "row": "1/2",
+            "phone": "1/-1",
+            "motion": "mask",
+            "children": [
+              {
+                "kind": "text",
+                "role": "display",
+                "text": "Measured",
+                "scale": "poster",
+                "effect": "outline",
+                "tone": "ink",
+                "weight": "regular"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "8/13",
+            "row": "1/2",
+            "phone": "1/-1",
+            "nudge": "down-l",
+            "z": 2,
+            "children": [
+              {
+                "kind": "text",
+                "role": "lede",
+                "text": "Evals check each version against the work you care about, so a change ships only when it holds up.",
+                "tone": "muted",
+                "measure": "narrow"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "2/13",
+            "row": "2/3",
+            "phone": "1/-1",
+            "motion": "fade",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Reading",
+                "with": {
+                  "quantity": "Before",
+                  "note": "Run your evals on a new prompt or model before it meets your users."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "2/13",
+            "row": "3/4",
+            "phone": "1/-1",
+            "motion": "fade",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Reading",
+                "with": {
+                  "quantity": "During",
+                  "note": "Keep scoring live runs in production, so drift shows as a reading, not a complaint."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "2/13",
+            "row": "4/5",
+            "phone": "1/-1",
+            "motion": "fade",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Reading",
+                "with": {
+                  "quantity": "After",
+                  "note": "Compare versions side by side and keep the one the evidence favours."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "rollback",
+      "purpose": "revert",
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "xl",
+        "align": "start",
+        "children": [
+          {
+            "kind": "place",
+            "col": "2/8",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "s",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "eyebrow",
+                    "text": "Calm under load",
+                    "case": "upper",
+                    "tone": "accent"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "title",
+                    "text": "When a run goes wrong, step back to the last good one.",
+                    "weight": "regular"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "8/13",
+            "row": "2/3",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Specimen",
+                "with": {
+                  "index": "04",
+                  "name": "The rollback",
+                  "observation": "Return your agent to a known version, with the trace that tells you why."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "2/7",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "body",
+                "text": "Built for engineering teams at startups who ship fast and cannot afford to guess.",
+                "tone": "muted",
+                "measure": "text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "begin",
+      "purpose": "act",
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "l",
+        "align": "start",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "rule",
+                "orientation": "horizontal",
+                "weight": "strong"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "2/9",
+            "row": "2/3",
+            "phone": "1/-1",
+            "motion": "mask",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "Put your first agent under observation.",
+                "weight": "regular"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "10/13",
+            "row": "2/3",
+            "phone": "1/-1",
+            "align": "end",
+            "children": [
+              {
+                "kind": "control",
+                "type": "action",
+                "emphasis": "primary",
+                "label": "Start tracing",
+                "href": "#top"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "foundation",
+      "id": "foundation"
+    }
+  ],
+  "scenes": {
+    "trace": {
+      "ask": "What do I see in a trace?",
+      "line": "You see the whole run in order: the prompt, each tool call, each result, kept as one record you can read end to end.",
+      "blocks": [
+        {
+          "block": "work",
+          "variant": "stack",
+          "title": "Anatomy of a trace",
+          "items": [
+            {
+              "id": "the-prompt-the-agent-received",
+              "title": "The prompt the agent received."
+            },
+            {
+              "id": "each-tool-call-it-made-in-sequence",
+              "title": "Each tool call it made, in sequence."
+            },
+            {
+              "id": "each-result-it-got-back",
+              "title": "Each result it got back."
+            },
+            {
+              "id": "the-final-answer-it-gave",
+              "title": "The final answer it gave."
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "How do evals work here?",
+        "Can I roll back an agent?"
+      ]
+    },
+    "rollback": {
+      "ask": "Can I roll back an agent?",
+      "line": "Yes. When a reading drops, you put the agent back to its last good version, and the record of what happened stays.",
+      "blocks": [
+        {
+          "block": "contact",
+          "variant": "plain",
+          "title": "Put it back the way it was.",
+          "body": "Tell us how your agents ship today and we will show you where a rollback fits.",
+          "actions": [
+            {
+              "label": "Talk to the team",
+              "href": "mailto:hello@halcyon.dev"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "What do I see in a trace?",
+        "Who is Halcyon for?"
+      ]
+    }
+  },
+  "living": {
+    "anchor": "reader",
+    "fold": true,
+    "prepared": [
+      "trace",
+      "rollback"
+    ],
+    "disclosure": "An AI agent speaking for Halcyon."
+  },
+  "nav": {
+    "brand": "Halcyon",
+    "items": [
+      {
+        "label": "Method",
+        "href": "#work"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ]
+  },
+  "footer": {
+    "wordmark": "Halcyon",
+    "body": "Tracing, evals and rollbacks for AI agents in production.",
+    "links": [
+      {
+        "label": "Method",
+        "href": "#work"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ],
+    "note": "Observe. Measure. Restore.",
+    "variant": "wordmark"
+  },
+  "notFound": {
+    "title": "No specimen here.",
+    "body": "This page was not collected. Return to the laboratory.",
+    "variant": "minimal"
+  },
+  "transition": "push",
+  "cursor": "follower",
+  "defaults": {
+    "space": "m",
+    "align": "start"
+  }
+}

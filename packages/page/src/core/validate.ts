@@ -2,6 +2,8 @@
 // block table in spec.ts, so a block is described once.
 import { ALIGNS, ANCHORS, BLOCK_RANGE, BLOCKS, EDGES, KINETIC_ENTERS, PAGE_KNOBS, PAGE_SCHEMAS, PINNED_PATTERNS, ROUTE_VARIANTS, SCENE_KINDS, SCENE_PRESETS, SCROLL_PATTERNS, SPEAKER_KINDS, blockFields, type FieldSpec, type Fields } from "./spec"
 import type { PageDocument, PageIssue, PageResult } from "./types"
+import { checkAssets, checkComponents, checkTree, type ComposeContext } from "../compose/validate"
+import { COMPOSE_BLOCKS } from "../compose/blocks"
 
 const isObject = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === "object" && !Array.isArray(v)
 const esc = (k: string | number) => String(k).replace(/~/g, "~0").replace(/\//g, "~1")
@@ -18,14 +20,16 @@ export function isSafeMedia(v: string): boolean {
 
 export function validatePage(input: unknown): PageResult {
   const issues: PageIssue[] = []
+  const notes: PageIssue[] = []
   const add = (path: string, code: PageIssue["code"], message: string) => issues.push({ path, code, message })
+  const note = (path: string, code: PageIssue["code"], message: string) => notes.push({ path, code, message })
   if (!isObject(input)) return { ok: false, issues: [{ path: "", code: "not-object", message: "a page is a JSON object" }] }
   const doc = input
   if (!(PAGE_SCHEMAS as readonly unknown[]).includes(doc.schema)) add("/schema", "wrong-schema", `schema must be one of ${PAGE_SCHEMAS.map((s) => `"${s}"`).join(", ")}`)
   if (typeof doc.brand !== "string" && !isObject(doc.brand)) add("/brand", "missing", "brand is a path to the brand's tokens, or the tokens inline")
   for (const k of ["title", "description", "lang"]) if (doc[k] !== undefined && typeof doc[k] !== "string") add(`/${k}`, "type", `${k} must be text`)
   const known = new Set(["schema", "brand", "title", "description", "lang", "speaker", "library", "sections", "scenes", "living"])
-  const edges = new Set([...Object.keys(EDGES), "transition", ...Object.keys(PAGE_KNOBS)])
+  const edges = new Set([...Object.keys(EDGES), "transition", ...Object.keys(PAGE_KNOBS), "components", "assets"])
   for (const k of Object.keys(doc)) {
     if (known.has(k)) continue
     if (!edges.has(k)) add(`/${esc(k)}`, "unknown-field", `${k} is not a page field`)
@@ -34,7 +38,13 @@ export function validatePage(input: unknown): PageResult {
   for (const [k, { fields }] of Object.entries(EDGES)) if (doc[k] !== undefined) checkFields(`/${k}`, doc[k], fields, {}, add)
   if (doc.transition !== undefined) checkField("/transition", doc.transition, { kind: "enum", values: ROUTE_VARIANTS }, {}, add)
   for (const [k, spec] of Object.entries(PAGE_KNOBS)) if (doc[k] !== undefined) checkField(`/${k}`, doc[k], spec, {}, add)
-  const ctx: BlockContext = { v1: doc.schema !== "feather.page/0", pageLoudness: typeof doc.loudness === "number" ? doc.loudness : undefined }
+  // feather.compose/0 (wave 8): the page's assets and brand components, checked once; composed blocks read them.
+  const compose: ComposeContext = { components: isObject(doc.components) ? doc.components : {}, assets: isObject(doc.assets) ? doc.assets : {}, anchors: [], note }
+  if (doc.schema !== "feather.page/0") {
+    if (doc.assets !== undefined) checkAssets("/assets", doc.assets, add)
+    if (doc.components !== undefined) checkComponents("/components", doc.components, compose, add)
+  }
+  const ctx: BlockContext = { v1: doc.schema !== "feather.page/0", pageLoudness: typeof doc.loudness === "number" ? doc.loudness : undefined, compose }
 
   if (doc.speaker !== undefined) {
     const s = doc.speaker
@@ -59,6 +69,7 @@ export function validatePage(input: unknown): PageResult {
     blocks.forEach((b, i) => checkBlock(`${path}/${i}`, b, library, ids, add, ctx))
   }
   checkBlocks("/sections", doc.sections, 1, 40)
+  if (Array.isArray(doc.sections) && doc.sections.filter((b) => isObject(b) && b.block === "foundation").length > 1) add("/sections", "too-many", "one foundation block a page")
 
   const scenes = isObject(doc.scenes) ? doc.scenes : {}
   if (doc.scenes !== undefined && !isObject(doc.scenes)) add("/scenes", "type", "scenes is an object keyed by intent")
@@ -73,6 +84,9 @@ export function validatePage(input: unknown): PageResult {
     checkBlocks(`${at}/blocks`, scene.blocks, 1, 3)
     if (scene.asks !== undefined) checkField(`${at}/asks`, scene.asks, { kind: "texts", max: 3 }, library, add)
   }
+
+  // Every in-page link a composed tree carries goes to a block that is there.
+  for (const a of compose.anchors) if (a.id !== "top" && !ids.has(a.id)) note(a.path, "unknown-anchor", `#${a.id} goes nowhere (no block has the id "${a.id}"): the link is not drawn`)
 
   if (doc.living !== undefined) {
     const l = doc.living
@@ -89,7 +103,8 @@ export function validatePage(input: unknown): PageResult {
       if (!isObject(doc.speaker)) add("/speaker", "no-speaker", "a page with a living layer names its speaker (who says I or we)")
     }
   }
-  return issues.length ? { ok: false, issues } : { ok: true, page: doc as unknown as PageDocument }
+  const extra = notes.length ? { notes } : {}
+  return issues.length ? { ok: false, issues, ...extra } : { ok: true, page: doc as unknown as PageDocument, ...extra }
 }
 
 type Add = (path: string, code: PageIssue["code"], message: string) => void
@@ -106,13 +121,16 @@ interface BlockContext {
   v1: boolean
   /** The page's own loudness, when it sets one. */
   pageLoudness?: number
+  /** The page's assets and brand components (feather.compose/0). */
+  compose: ComposeContext
 }
 
 function checkBlock(path: string, b: unknown, library: Record<string, unknown>, ids: Set<string>, add: Add, ctx: BlockContext) {
   if (!isObject(b)) return add(path, "type", "a block is an object with a `block` kind")
   const kind = b.block
+  if (typeof kind === "string" && kind in COMPOSE_BLOCKS) return checkComposeBlock(path, b, kind, ids, add, ctx)
   const spec = typeof kind === "string" ? BLOCKS[kind] : undefined
-  if (!spec) return add(`${path}/block`, "unknown-block", `"${String(kind)}" is not a block of the library (${Object.keys(BLOCKS).join(", ")})`)
+  if (!spec) return add(`${path}/block`, "unknown-block", `"${String(kind)}" is not a block of the library (${[...Object.keys(BLOCKS), ...Object.keys(COMPOSE_BLOCKS)].join(", ")})`)
   if (b.id !== undefined) {
     if (typeof b.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(b.id)) add(`${path}/id`, "type", "a block id is a slug (it is its anchor)")
     else if (ids.has(b.id)) add(`${path}/id`, "duplicate-id", `the id "${b.id}" is used twice`)
@@ -130,6 +148,25 @@ function checkBlock(path: string, b: unknown, library: Record<string, unknown>, 
   }
   checkFields(path, b, blockFields(kind as string, 1), library, add, ["block", "id"])
   checkKnobs(path, kind as string, b, ctx, add)
+}
+
+/** A composed or foundation block (feather.compose/0): a /1 page's, its tree checked by the grammar. */
+function checkComposeBlock(path: string, b: Record<string, unknown>, kind: string, ids: Set<string>, add: Add, ctx: BlockContext) {
+  if (!ctx.v1) return add(`${path}/block`, "needs-schema-1", `a ${kind} block is feather.page/1's; set "schema": "feather.page/1"`)
+  checkId(path, b, ids, add)
+  const fields = COMPOSE_BLOCKS[kind].fields
+  checkFields(path, b, fields, {}, add, ["block", "id", "tree"])
+  if (kind === "composed") {
+    if (!isObject(b.tree)) add(`${path}/tree`, "missing", "a composed block needs its tree (a node: { kind, ...props, children })")
+    else checkTree(`${path}/tree`, b.tree, ctx.compose, add)
+  }
+}
+
+function checkId(path: string, b: Record<string, unknown>, ids: Set<string>, add: Add) {
+  if (b.id === undefined) return
+  if (typeof b.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(b.id)) add(`${path}/id`, "type", "a block id is a slug (it is its anchor)")
+  else if (ids.has(b.id)) add(`${path}/id`, "duplicate-id", `the id "${b.id}" is used twice`)
+  else ids.add(b.id)
 }
 
 const has = <T extends string>(list: readonly T[] | undefined, v: unknown): v is T => !!list && (list as readonly unknown[]).includes(v)

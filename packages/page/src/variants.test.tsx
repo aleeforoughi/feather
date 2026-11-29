@@ -8,12 +8,12 @@ import { BLOCK_RANGE } from "./core/spec"
 import { validatePage } from "./core/validate"
 import { FeatherPage } from "./render"
 import { BLOCKS, VARIANT_EXTRAS } from "./blocks/fixtures"
-import type { BlockName, PageDocument } from "./core/types"
+import type { LibraryBlockName, PageDocument } from "./core/types"
 
 const themes = path.join(import.meta.dirname, "../../tokens/themes")
 const studio = JSON.parse(fs.readFileSync(path.join(themes, "studio.json"), "utf8")).tokens
 
-const CASES = Object.entries(BLOCK_RANGE).flatMap(([kind, range]) => (range.variants ?? []).map((variant) => [kind as BlockName, variant] as const))
+const CASES = Object.entries(BLOCK_RANGE).flatMap(([kind, range]) => (range.variants ?? []).map((variant) => [kind as LibraryBlockName, variant] as const))
 
 function page(sections: unknown[], extra: Record<string, unknown> = {}): PageDocument {
   const r = validatePage({ schema: "feather.page/1", brand: "brand.json", title: "Variants", sections, ...extra })

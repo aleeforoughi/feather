@@ -1,13 +1,13 @@
 import { fireEvent, render, screen, within } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
-import type { BlockName } from "../core/types"
+import type { LibraryBlockName } from "../core/types"
 import { defaultBlocks } from "./index"
 import { BLOCKS } from "./fixtures"
 
-const NAMES = Object.keys(defaultBlocks) as BlockName[]
+const NAMES = Object.keys(BLOCKS) as LibraryBlockName[]
 
 // Renders one block of any kind (the union of props is checked by tsc where each component is used).
-function renderBlock(kind: BlockName, extra: { onAsk?: (s: string) => void } = {}) {
+function renderBlock(kind: LibraryBlockName, extra: { onAsk?: (s: string) => void } = {}) {
   const Block = defaultBlocks[kind] as React.ComponentType<{ block: unknown; onAsk?: (s: string) => void }>
   return render(<Block block={BLOCKS[kind]} {...extra} />)
 }

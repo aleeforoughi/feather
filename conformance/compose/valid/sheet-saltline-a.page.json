@@ -1,0 +1,664 @@
+{
+  "schema": "feather.page/1",
+  "brand": {
+    "schema": "feather-tokens/4",
+    "name": "Saltline Tag",
+    "colors": {
+      "background": "#F4F1EA",
+      "surface": "#EAE6DC",
+      "text": "#14212B",
+      "primary": "#14212B",
+      "primaryText": "#FFFFFF",
+      "accent": "#E35329",
+      "mutedForeground": "#545D63",
+      "destructive": "#972112"
+    },
+    "loudness": 0,
+    "typography": {
+      "fontFamily": {
+        "display": "Geist",
+        "body": "Geist"
+      },
+      "display": {
+        "xl": {
+          "size": {
+            "min": 2.6,
+            "max": 6
+          },
+          "leading": 0.98,
+          "tracking": {
+            "min": -0.01,
+            "max": -0.02
+          }
+        },
+        "l": {
+          "tracking": {
+            "min": -0.01,
+            "max": -0.014
+          },
+          "leading": 1.02
+        },
+        "m": {
+          "tracking": {
+            "min": 0.0,
+            "max": -0.008
+          },
+          "leading": 1.06
+        }
+      },
+      "headingWeight": 500,
+      "features": {
+        "balanceTitles": true,
+        "prettyBody": true,
+        "tabularNums": true
+      }
+    },
+    "shape": "rounded",
+    "density": "compact",
+    "elevation": "flat",
+    "pace": "snappy",
+    "signature": "standard",
+    "contrast": "bold",
+    "surface": "flat",
+    "focus": "accent",
+    "overshoot": true,
+    "spring": {
+      "bounce": 0.2
+    }
+  },
+  "title": "Saltline: dawn sea swimming in Brighton",
+  "description": "A volunteer-run sea-swimming club that meets at dawn by the West Pier, all year round, and welcomes anyone to a first swim.",
+  "lang": "en",
+  "loudness": 0,
+  "speaker": {
+    "kind": "company",
+    "name": "Saltline",
+    "voice": "warm, cheeky, calm, like a friend holding your towel"
+  },
+  "assets": {
+    "hero_image": {
+      "src": "../assets/sheet-saltline-a-hero.jpg"
+    }
+  },
+  "components": {
+    "MinuteMark": {
+      "about": "a moment of the dawn swim set like a mark scratched on a tide post, its stage huge, its feeling in a calm line beside a hairline",
+      "slots": [
+        "stage",
+        "feel"
+      ],
+      "tree": {
+        "kind": "layout",
+        "rows": 1,
+        "gap": "s",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/4",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "text",
+                "role": "figure",
+                "text": "{stage}",
+                "scale": "huge",
+                "weight": "regular",
+                "tone": "ink"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "5/11",
+            "phone": "1/-1",
+            "align": "end",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "s",
+                "children": [
+                  {
+                    "kind": "rule",
+                    "orientation": "horizontal",
+                    "weight": "hairline"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "body",
+                    "text": "{feel}",
+                    "measure": "text",
+                    "tone": "muted"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "PebbleAnswer": {
+      "about": "a smooth pebble you turn over in your hand; a nervous beginner's worry on one side, the club's plain answer underneath",
+      "slots": [
+        "worry",
+        "answer"
+      ],
+      "tree": {
+        "kind": "frame",
+        "pad": "m",
+        "surface": "surface",
+        "radius": "pill",
+        "border": "hairline",
+        "children": [
+          {
+            "kind": "disclosure",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "{worry}",
+                "weight": "medium"
+              },
+              {
+                "kind": "text",
+                "role": "body",
+                "text": "{answer}",
+                "measure": "text",
+                "tone": "muted"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sections": [
+    {
+      "block": "composed",
+      "id": "top",
+      "purpose": "hero",
+      "tree": {
+        "kind": "layers",
+        "scrim": true,
+        "children": [
+          {
+            "kind": "media",
+            "src": "{{hero_image}}",
+            "alt": "Swimmers wading into a grey winter sea at first light beside the ruined West Pier in Brighton",
+            "ratio": "free",
+            "fit": "cover",
+            "focal": "center",
+            "frame": "none",
+            "motion": "drift"
+          },
+          {
+            "kind": "layout",
+            "height": "screen",
+            "rows": 4,
+            "gap": "m",
+            "align": "end",
+            "children": [
+              {
+                "kind": "place",
+                "col": "1/9",
+                "row": "2/3",
+                "phone": "1/-1",
+                "motion": "mask",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "display",
+                    "text": "Cold for a minute. Then you laugh.",
+                    "weight": "regular",
+                    "effect": "words"
+                  }
+                ]
+              },
+              {
+                "kind": "place",
+                "col": "1/6",
+                "row": "3/4",
+                "phone": "1/-1",
+                "motion": "fade",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "lede",
+                    "text": "Saltline swims at dawn from the beach by the West Pier, all year, in all weathers. Your first swim is with us, and anyone can come.",
+                    "measure": "narrow"
+                  }
+                ]
+              },
+              {
+                "kind": "place",
+                "col": "1/7",
+                "row": "4/5",
+                "phone": "1/-1",
+                "motion": "rise",
+                "children": [
+                  {
+                    "kind": "control",
+                    "type": "composer",
+                    "label": "Ask us anything before your first swim"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "nav",
+      "tree": {
+        "kind": "nav",
+        "position": "floating",
+        "style": "pill",
+        "label": "Saltline",
+        "children": [
+          {
+            "kind": "mark",
+            "text": "Saltline"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Dawn",
+            "href": "#top"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Feel",
+            "href": "#dawn"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Worries",
+            "href": "#worries"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Join",
+            "href": "#first"
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "dawn",
+      "purpose": "story",
+      "tree": {
+        "kind": "layout",
+        "rows": 5,
+        "gap": "xl",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/7",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "eyebrow",
+                "text": "A winter dawn, in order",
+                "case": "upper",
+                "tone": "muted"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "MinuteMark",
+                "with": {
+                  "stage": "Dark",
+                  "feel": "You crunch down the shingle by the West Pier. Torches, hellos, someone already in a towel robe. Nobody minds that you're new."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "2/-1",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "MinuteMark",
+                "with": {
+                  "stage": "Gasp",
+                  "feel": "Knees, then waist. The cold grabs your breath. Breathe out slowly, the person beside you is doing the same."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "3/-1",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "MinuteMark",
+                "with": {
+                  "stage": "Glow",
+                  "feel": "Your skin fizzes. The sky turns pink over the pier. You stay as long as feels good, and not a second more."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "4/-1",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "MinuteMark",
+                "with": {
+                  "stage": "Tea",
+                  "feel": "Out, dressed, hands round something hot. The whole day feels like it started properly."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "worries",
+      "purpose": "reassure",
+      "tree": {
+        "kind": "layout",
+        "rows": 1,
+        "gap": "m",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/6",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "Turn over a worry.",
+                "weight": "medium"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "6/-1",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "reveal",
+                "enter": "rise",
+                "stagger": "s",
+                "children": [
+                  {
+                    "kind": "stack",
+                    "gap": "s",
+                    "children": [
+                      {
+                        "kind": "use",
+                        "component": "PebbleAnswer",
+                        "with": {
+                          "worry": "I'm not a strong swimmer.",
+                          "answer": "You don't need to be. Many of us just dip and bob near the shore. You choose how far."
+                        }
+                      },
+                      {
+                        "kind": "use",
+                        "component": "PebbleAnswer",
+                        "with": {
+                          "worry": "What if the weather's bad?",
+                          "answer": "We swim in all weathers, but the sea decides. Volunteers check it and keep everyone close."
+                        }
+                      },
+                      {
+                        "kind": "use",
+                        "component": "PebbleAnswer",
+                        "with": {
+                          "worry": "I won't know anyone.",
+                          "answer": "You will by the tea. We're about forty regulars, and everyone had a first swim once."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "first",
+      "purpose": "start",
+      "tree": {
+        "kind": "layout",
+        "rows": 1,
+        "gap": "m",
+        "children": [
+          {
+            "kind": "place",
+            "col": "2/9",
+            "phone": "1/-1",
+            "rotate": -3,
+            "motion": "scale",
+            "children": [
+              {
+                "kind": "frame",
+                "pad": "xl",
+                "surface": "surface",
+                "radius": "l",
+                "border": "hairline",
+                "children": [
+                  {
+                    "kind": "stack",
+                    "gap": "m",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "role": "eyebrow",
+                        "text": "Your first swim",
+                        "case": "upper",
+                        "tone": "muted"
+                      },
+                      {
+                        "kind": "text",
+                        "role": "title",
+                        "text": "Dawn, the beach by the West Pier.",
+                        "weight": "medium"
+                      },
+                      {
+                        "kind": "rule",
+                        "orientation": "horizontal",
+                        "weight": "hairline"
+                      },
+                      {
+                        "kind": "text",
+                        "role": "body",
+                        "text": "Bring a swimsuit, a towel and something warm for after. We'll meet you on the shingle and walk in together.",
+                        "measure": "text",
+                        "tone": "muted"
+                      },
+                      {
+                        "kind": "control",
+                        "type": "action",
+                        "emphasis": "primary",
+                        "label": "Book my first swim",
+                        "href": "#first"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "foundation",
+      "id": "foundation"
+    }
+  ],
+  "scenes": {
+    "first-swim": {
+      "ask": "What happens on a first swim?",
+      "line": "We meet you on the beach, wade in together, and you take it at your own pace.",
+      "blocks": [
+        {
+          "block": "timeline",
+          "variant": "list",
+          "title": "Your first round",
+          "items": [
+            {
+              "when": "Arrive",
+              "what": "Find us on the beach by the West Pier at dawn. Someone will look after you."
+            },
+            {
+              "when": "Wade",
+              "what": "In together, no rush, no heroics."
+            },
+            {
+              "when": "Dip",
+              "what": "Stay as long as feels right. Even a short one counts."
+            },
+            {
+              "when": "Warm up",
+              "what": "Towel, layers, a hot drink and good company."
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "When do we meet?",
+        "Is it too cold for me?"
+      ]
+    },
+    "when-where": {
+      "ask": "When and where do we meet?",
+      "line": "Dawn, on the beach by the West Pier, all year round and in all weathers.",
+      "blocks": [
+        {
+          "block": "case",
+          "variant": "editorial",
+          "title": "The meeting spot",
+          "body": "The beach by the West Pier in Brighton, at first light. Message us and we'll tell you exactly where to find us.",
+          "facts": [
+            {
+              "label": "Where",
+              "value": "Beach by the West Pier"
+            },
+            {
+              "label": "When",
+              "value": "Dawn, all year"
+            },
+            {
+              "label": "Weather",
+              "value": "All weathers"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "How do I book a first swim?",
+        "What happens on a first swim?"
+      ]
+    },
+    "book": {
+      "ask": "How do I book a first swim?",
+      "line": "Send us a message and a real person from the club will write back.",
+      "blocks": [
+        {
+          "block": "contact",
+          "variant": "plain",
+          "title": "Say hello",
+          "body": "Anyone can come to a first swim. Tell us you're nervous and we'll look after the rest.",
+          "actions": [
+            {
+              "label": "Book a first swim",
+              "href": "mailto:hello@saltline.example"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "Is it too cold for me?",
+        "When do we meet?"
+      ]
+    }
+  },
+  "living": {
+    "anchor": "reader",
+    "fold": true,
+    "prepared": [
+      "first-swim",
+      "when-where",
+      "book"
+    ],
+    "disclosure": "An AI agent speaking for Saltline."
+  },
+  "nav": {
+    "brand": "Saltline",
+    "items": [
+      {
+        "label": "The game",
+        "href": "#statement"
+      },
+      {
+        "label": "A swim",
+        "href": "#timeline"
+      },
+      {
+        "label": "Winter dawn",
+        "href": "#case"
+      },
+      {
+        "label": "Book",
+        "href": "#contact"
+      }
+    ]
+  },
+  "footer": {
+    "wordmark": "Saltline",
+    "body": "A volunteer-run sea-swimming club. West Pier beach, Brighton. Dawn, all year round.",
+    "links": [
+      {
+        "label": "Book a first swim",
+        "href": "#contact"
+      }
+    ],
+    "note": "Swim within your limits and ask us anything first.",
+    "variant": "wordmark"
+  },
+  "notFound": {
+    "title": "Out of bounds",
+    "body": "This page has drifted off with the tide. Head back to the beach and start again.",
+    "variant": "type"
+  },
+  "transition": "fade",
+  "defaults": {
+    "space": "s",
+    "align": "center"
+  }
+}

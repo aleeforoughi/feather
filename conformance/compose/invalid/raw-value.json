@@ -1,0 +1,36 @@
+{
+  "description": "A raw measurement where a space token is written.",
+  "expect": [
+    {
+      "code": "raw-value",
+      "path": "/sections/0/tree/gap"
+    }
+  ],
+  "page": {
+    "schema": "feather.page/1",
+    "brand": {
+      "colors": {
+        "primary": "#2f5d46",
+        "background": "#f3f0e8",
+        "surface": "#e9e5da",
+        "text": "#1d2420"
+      }
+    },
+    "sections": [
+      {
+        "block": "composed",
+        "tree": {
+          "kind": "stack",
+          "gap": "12px",
+          "children": [
+            {
+              "kind": "text",
+              "role": "body",
+              "text": "a"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

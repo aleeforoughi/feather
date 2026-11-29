@@ -12,6 +12,7 @@
   --muted: color-mix(in oklab, #ffedd7 8%, #100904);
   --muted-foreground: var(--text-secondary);
   --accent: color-mix(in oklab, #ff8539 18%, #100904);
+  --accent-strong: #ff8539;
   --accent-foreground: var(--text-primary);
   --destructive: #ff6b62;
   --destructive-muted: color-mix(in oklab, var(--destructive) 12%, var(--card));

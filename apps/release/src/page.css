@@ -4,14 +4,23 @@
    brand uses it). */
 @import "tailwindcss";
 @import "@aleeforoughi/feather-react/styles.css";
+@import "@aleeforoughi/feather-page/compose.css";
+@import "@aleeforoughi/feather-tokens/fonts/archivo.css";
+@import "@aleeforoughi/feather-tokens/fonts/big-shoulders-display.css";
+@import "@aleeforoughi/feather-tokens/fonts/bodoni-moda.css";
+@import "@aleeforoughi/feather-tokens/fonts/bricolage-grotesque.css";
 @import "@aleeforoughi/feather-tokens/fonts/dm-sans.css";
 @import "@aleeforoughi/feather-tokens/fonts/figtree.css";
 @import "@aleeforoughi/feather-tokens/fonts/fraunces.css";
-@import "@aleeforoughi/feather-tokens/fonts/geist-mono.css";
+@import "@aleeforoughi/feather-tokens/fonts/fredoka.css";
 @import "@aleeforoughi/feather-tokens/fonts/geist.css";
+@import "@aleeforoughi/feather-tokens/fonts/geist-mono.css";
+@import "@aleeforoughi/feather-tokens/fonts/instrument-serif.css";
 @import "@aleeforoughi/feather-tokens/fonts/inter.css";
 @import "@aleeforoughi/feather-tokens/fonts/jetbrains-mono.css";
 @import "@aleeforoughi/feather-tokens/fonts/manrope.css";
+@import "@aleeforoughi/feather-tokens/fonts/martian-mono.css";
+@import "@aleeforoughi/feather-tokens/fonts/newsreader.css";
 @import "@aleeforoughi/feather-tokens/fonts/nunito.css";
 @import "@aleeforoughi/feather-tokens/fonts/outfit.css";
 @import "@aleeforoughi/feather-tokens/fonts/playfair-display.css";
@@ -19,6 +28,8 @@
 @import "@aleeforoughi/feather-tokens/fonts/poppins.css";
 @import "@aleeforoughi/feather-tokens/fonts/sora.css";
 @import "@aleeforoughi/feather-tokens/fonts/space-grotesk.css";
+@import "@aleeforoughi/feather-tokens/fonts/syne.css";
+@import "@aleeforoughi/feather-tokens/fonts/unbounded.css";
 
 @source "../node_modules/@aleeforoughi/feather-expression/dist";
 @source "../node_modules/@aleeforoughi/feather-living/dist";

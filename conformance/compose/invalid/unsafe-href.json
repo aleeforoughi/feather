@@ -1,0 +1,31 @@
+{
+  "description": "A control whose link runs script.",
+  "expect": [
+    {
+      "code": "bad-href",
+      "path": "/sections/0/tree/href"
+    }
+  ],
+  "page": {
+    "schema": "feather.page/1",
+    "brand": {
+      "colors": {
+        "primary": "#2f5d46",
+        "background": "#f3f0e8",
+        "surface": "#e9e5da",
+        "text": "#1d2420"
+      }
+    },
+    "sections": [
+      {
+        "block": "composed",
+        "tree": {
+          "kind": "control",
+          "type": "action",
+          "label": "Go",
+          "href": "javascript:alert(1)"
+        }
+      }
+    ]
+  }
+}

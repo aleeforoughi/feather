@@ -72,7 +72,8 @@ Optional colours you may name: `accent` (default: `primary`), `primaryText`, `bo
 
 Fonts: `typography.fontFamily.display` and `.body` (and `.mono` from `/3`) name a foundation family: Geist, Inter, Sora,
 Space Grotesk, DM Sans, Plus Jakarta Sans, Outfit, Fraunces, Manrope, Nunito, Playfair Display, JetBrains Mono,
-Geist Mono, Figtree, Poppins. From `/3` a slot may instead be an **open font**: self-hosted WOFF2 files with a
+Geist Mono, Figtree, Poppins, Bodoni Moda, Newsreader, Instrument Serif, Bricolage Grotesque, Archivo, Martian Mono,
+Syne, Unbounded, Big Shoulders Display, Fredoka (what each is for: `FONT_FACES`; licences: `packages/tokens/fonts/LICENSES.md`). From `/3` a slot may instead be an **open font**: self-hosted WOFF2 files with a
 metric-matched local fallback, so the swap shifts nothing:
 
 ```json

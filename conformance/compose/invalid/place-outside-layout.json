@@ -1,0 +1,41 @@
+{
+  "description": "A place that is not directly in a layout.",
+  "expect": [
+    {
+      "code": "misplaced",
+      "path": "/sections/0/tree/children/0"
+    }
+  ],
+  "page": {
+    "schema": "feather.page/1",
+    "brand": {
+      "colors": {
+        "primary": "#2f5d46",
+        "background": "#f3f0e8",
+        "surface": "#e9e5da",
+        "text": "#1d2420"
+      }
+    },
+    "sections": [
+      {
+        "block": "composed",
+        "tree": {
+          "kind": "stack",
+          "children": [
+            {
+              "kind": "place",
+              "col": "1/7",
+              "children": [
+                {
+                  "kind": "text",
+                  "role": "body",
+                  "text": "Fernbank"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

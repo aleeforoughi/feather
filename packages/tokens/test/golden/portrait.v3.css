@@ -12,6 +12,7 @@
   --muted: color-mix(in oklab, #241f21 8%, #ebe7df);
   --muted-foreground: var(--text-secondary);
   --accent: color-mix(in oklab, #7a4e1d 18%, #ebe7df);
+  --accent-strong: #7a4e1d;
   --accent-foreground: var(--text-primary);
   --destructive: #9a1f17;
   --destructive-muted: color-mix(in oklab, var(--destructive) 12%, var(--card));
@@ -70,7 +71,7 @@
   --sidebar-border: color-mix(in oklab, #241f21 16%, #f4f1ea);
   --sidebar-ring: #241f21;
   --brand-font-body: "Inter Variable", sans-serif;
-  --brand-font-display: "Fraunces Variable", sans-serif;
+  --brand-font-display: "Fraunces Variable", serif;
   --spacing: 0.25rem;
   --control-height: 3.25rem;
   --control-px: 1.25rem;
@@ -112,7 +113,7 @@
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --motion-duration: var(--duration-base);
   --motion-ease: var(--ease-standard);
-  --brand-font-voice: "Fraunces Variable", sans-serif;
+  --brand-font-voice: "Fraunces Variable", serif;
   --display-weight: 500;
   --display-xl-size: clamp(3rem, 1rem + 8.8889vw, 9rem);
   --display-xl-tracking: clamp(-0.45rem, 0.07rem - 0.5778vw, -0.06rem);

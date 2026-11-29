@@ -1,6 +1,6 @@
 {
   "name": "@aleeforoughi/feather-react",
-  "version": "1.22.2",
+  "version": "1.24.0",
   "tokenSchema": "feather-tokens/3",
   "themeAxes": {
     "shape": [
@@ -25,21 +25,31 @@
     ]
   },
   "fonts": [
+    "Archivo",
+    "Big Shoulders Display",
+    "Bodoni Moda",
+    "Bricolage Grotesque",
     "DM Sans",
     "Figtree",
     "Fraunces",
+    "Fredoka",
     "Geist",
     "Geist Mono",
+    "Instrument Serif",
     "Inter",
     "JetBrains Mono",
     "Manrope",
+    "Martian Mono",
+    "Newsreader",
     "Nunito",
     "Outfit",
     "Playfair Display",
     "Plus Jakarta Sans",
     "Poppins",
     "Sora",
-    "Space Grotesk"
+    "Space Grotesk",
+    "Syne",
+    "Unbounded"
   ],
   "components": [
     {

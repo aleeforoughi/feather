@@ -78,6 +78,7 @@
     --color-info-foreground: var(--info-foreground);
     --color-accent-foreground: var(--accent-foreground);
     --color-accent: var(--accent);
+    --color-accent-strong: var(--accent-strong);
     --color-muted-foreground: var(--muted-foreground);
     --color-muted: var(--muted);
     --color-secondary-foreground: var(--secondary-foreground);
@@ -172,6 +173,7 @@
     --muted: color-mix(in oklab, #18181b 8%, #f7f7f5);
     --muted-foreground: var(--text-secondary);
     --accent: color-mix(in oklab, #18181b 18%, #f7f7f5);
+    --accent-strong: #18181b;
     --accent-foreground: var(--text-primary);
     --destructive: #b42318;
     --destructive-muted: color-mix(in oklab, var(--destructive) 12%, var(--card));
@@ -242,6 +244,7 @@
     --muted: color-mix(in oklab, #ededef 8%, #0c0c0e);
     --muted-foreground: var(--text-secondary);
     --accent: color-mix(in oklab, #ededef 18%, #0c0c0e);
+    --accent-strong: #ededef;
     --accent-foreground: var(--text-primary);
     --destructive: #ff6b62;
     --destructive-muted: color-mix(in oklab, var(--destructive) 12%, var(--card));

@@ -1,0 +1,30 @@
+{
+  "description": "A use of a component the page does not define.",
+  "expect": [
+    {
+      "code": "unknown-component",
+      "path": "/sections/0/tree/component"
+    }
+  ],
+  "page": {
+    "schema": "feather.page/1",
+    "brand": {
+      "colors": {
+        "primary": "#2f5d46",
+        "background": "#f3f0e8",
+        "surface": "#e9e5da",
+        "text": "#1d2420"
+      }
+    },
+    "sections": [
+      {
+        "block": "composed",
+        "tree": {
+          "kind": "use",
+          "component": "Nope",
+          "with": {}
+        }
+      }
+    ]
+  }
+}

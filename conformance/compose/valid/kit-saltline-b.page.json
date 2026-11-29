@@ -1,0 +1,936 @@
+{
+  "schema": "feather.page/1",
+  "brand": {
+    "schema": "feather-tokens/4",
+    "name": "Saltline Field Notes",
+    "colors": {
+      "background": "#0A1114",
+      "surface": "#121C20",
+      "text": "#E6EEEE",
+      "primary": "#5FE0D0",
+      "primaryText": "#111111",
+      "accent": "#F2B47A",
+      "mutedForeground": "#B3BCBB",
+      "destructive": "#FF8A7A"
+    },
+    "loudness": 2,
+    "typography": {
+      "fontFamily": {
+        "display": "Poppins",
+        "body": "Nunito"
+      },
+      "display": {
+        "xl": {
+          "size": {
+            "min": 2.6,
+            "max": 6
+          },
+          "leading": 0.98,
+          "tracking": {
+            "min": -0.01,
+            "max": -0.02
+          }
+        },
+        "l": {
+          "tracking": {
+            "min": -0.01,
+            "max": -0.014
+          },
+          "leading": 1.02
+        },
+        "m": {
+          "tracking": {
+            "min": 0.0,
+            "max": -0.008
+          },
+          "leading": 1.06
+        }
+      },
+      "headingWeight": 600,
+      "features": {
+        "balanceTitles": true,
+        "prettyBody": true,
+        "tabularNums": true
+      }
+    },
+    "shape": "pill",
+    "density": "compact",
+    "elevation": "dramatic",
+    "pace": "calm",
+    "signature": "scout",
+    "contrast": "quiet",
+    "surface": "glass",
+    "focus": "accent",
+    "blur": 16
+  },
+  "title": "Saltline: dawn sea-swimming, Brighton",
+  "description": "A volunteer-run sea-swimming club at Brighton's West Pier, swimming at dawn all year round, with a first swim open to anyone.",
+  "lang": "en",
+  "loudness": 2,
+  "speaker": {
+    "kind": "company",
+    "name": "Saltline",
+    "voice": "calm, warm, quietly curious, like a volunteer on the beach"
+  },
+  "assets": {
+    "hero_image": {
+      "src": "../assets/kit-saltline-b-hero.jpg"
+    }
+  },
+  "components": {
+    "LogEntry": {
+      "about": "a line in the swimmer's field notebook, a stage number set huge, what is observed, what the body does",
+      "slots": [
+        "stage",
+        "observed",
+        "body"
+      ],
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "s",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/3",
+            "row": "1/2",
+            "phone": "1/2",
+            "children": [
+              {
+                "kind": "text",
+                "role": "figure",
+                "text": "{stage}",
+                "tone": "accent",
+                "weight": "regular"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "3/9",
+            "row": "1/2",
+            "phone": "2/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "xs",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "title",
+                    "text": "{observed}",
+                    "weight": "medium"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "body",
+                    "text": "{body}",
+                    "tone": "muted",
+                    "measure": "text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "rule",
+                "orientation": "horizontal",
+                "weight": "hairline"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Reading": {
+      "about": "an instrument reading off the sea, one measured word set as a figure with its hairline scale beneath",
+      "slots": [
+        "value",
+        "label"
+      ],
+      "tree": {
+        "kind": "layout",
+        "rows": 3,
+        "gap": "2xs",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "eyebrow",
+                "text": "{label}",
+                "case": "upper",
+                "tone": "muted"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "2/3",
+            "phone": "1/-1",
+            "motion": "mask",
+            "children": [
+              {
+                "kind": "text",
+                "role": "figure",
+                "text": "{value}",
+                "scale": "huge",
+                "weight": "regular"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "3/4",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "shape",
+                "form": "dots",
+                "size": "s",
+                "fill": "ink",
+                "seed": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "FirstSwimSlip": {
+      "about": "the tear-off slip from the club's log you hand in at your first swim, perforated by a dotted line",
+      "slots": [
+        "field",
+        "entry"
+      ],
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "xs",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/4",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "label",
+                "text": "{field}",
+                "case": "upper",
+                "tone": "muted"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "4/-1",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "lede",
+                "text": "{entry}"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "shape",
+                "form": "line",
+                "size": "xl",
+                "fill": "ink",
+                "seed": 7
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sections": [
+    {
+      "block": "composed",
+      "id": "top",
+      "purpose": "hero",
+      "tree": {
+        "kind": "layout",
+        "height": "screen",
+        "rows": 4,
+        "gap": "m",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "1/-1",
+            "phone": "1/-1",
+            "z": 0,
+            "children": [
+              {
+                "kind": "layers",
+                "scrim": true,
+                "children": [
+                  {
+                    "kind": "media",
+                    "src": "{{hero_image}}",
+                    "alt": "Swimmers wading into a grey winter sea at first light beside the ruined West Pier, Brighton",
+                    "ratio": "free",
+                    "fit": "cover",
+                    "focal": "center",
+                    "frame": "none",
+                    "motion": "drift"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/9",
+            "row": "1/-1",
+            "phone": "1/-1",
+            "z": 1,
+            "align": "start",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "m",
+                "children": [
+                  {
+                    "kind": "mark",
+                    "text": "Saltline"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "display",
+                    "text": "Cold first. Then light.",
+                    "weight": "regular",
+                    "effect": "words"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "lede",
+                    "text": "We swim at dawn from the beach by the West Pier, every day of the year, in any weather. Your first swim is with us, and nobody goes in alone.",
+                    "measure": "text"
+                  },
+                  {
+                    "kind": "stack",
+                    "gap": "s",
+                    "children": [
+                      {
+                        "kind": "control",
+                        "type": "composer",
+                        "label": "Ask us anything about a first swim"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "nav",
+      "tree": {
+        "kind": "nav",
+        "style": "pill",
+        "label": "The log",
+        "children": [
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Shingle",
+            "href": "#shingle"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Water",
+            "href": "#water"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "After",
+            "href": "#after"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Club",
+            "href": "#club"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "primary",
+            "label": "First swim",
+            "href": "#book"
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "shingle",
+      "purpose": "arrival",
+      "tree": {
+        "kind": "layout",
+        "rows": 3,
+        "gap": "l",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/5",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "eyebrow",
+                "text": "Before light",
+                "case": "upper",
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/8",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "It starts on the stones, in the dark.",
+                "weight": "medium",
+                "measure": "narrow"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "5/-1",
+            "row": "3/4",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "reveal",
+                "enter": "rise",
+                "stagger": "m",
+                "children": [
+                  {
+                    "kind": "use",
+                    "component": "LogEntry",
+                    "with": {
+                      "stage": "01",
+                      "observed": "Torches on the shingle",
+                      "body": "People arrive in coats and hats. Someone says your name. Bags go down in a line above the waterline."
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "LogEntry",
+                    "with": {
+                      "stage": "02",
+                      "observed": "Layers come off",
+                      "body": "Quickly, chatting the whole time. The air feels colder than the sea will. Everyone is a little nervous, even after years."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "water",
+      "purpose": "immersion",
+      "tree": {
+        "kind": "layout",
+        "rows": 3,
+        "gap": "xl",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/5",
+            "row": "1/4",
+            "phone": "1/-1",
+            "motion": "sticky",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "m",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "eyebrow",
+                    "text": "In the water",
+                    "case": "upper",
+                    "tone": "accent"
+                  },
+                  {
+                    "kind": "use",
+                    "component": "Reading",
+                    "with": {
+                      "value": "Gasp",
+                      "label": "First reading"
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "Reading",
+                    "with": {
+                      "value": "Calm",
+                      "label": "A little later"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "6/-1",
+            "row": "1/2",
+            "phone": "1/-1",
+            "rotate": -3,
+            "nudge": "down-m",
+            "children": [
+              {
+                "kind": "text",
+                "role": "quote",
+                "text": "The cold arrives all at once. Then, if you breathe slowly, it goes quiet.",
+                "weight": "regular",
+                "measure": "text"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "6/-1",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "LogEntry",
+                "with": {
+                  "stage": "03",
+                  "observed": "Walking in",
+                  "body": "Knees, waist, shoulders. We go in together and breathe out loudly. You choose how deep and how long."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "6/-1",
+            "row": "3/4",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "LogEntry",
+                "with": {
+                  "stage": "04",
+                  "observed": "The sky changes",
+                  "body": "Lying back, you watch the light come up over the West Pier. Short is fine. Many first swims are a dip and a grin."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "after",
+      "purpose": "after",
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "l",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/7",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "Out, wrapped, laughing.",
+                "weight": "medium"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "7/-1",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "LogEntry",
+                "with": {
+                  "stage": "05",
+                  "observed": "Warm clothes, warm drink",
+                  "body": "Hands are clumsy, so we help each other dress. Then the glow: awake, bright, ready for the day."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/6",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Reading",
+                "with": {
+                  "value": "Glow",
+                  "label": "After"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "club",
+      "purpose": "club",
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "m",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/6",
+            "row": "1/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Reading",
+                "with": {
+                  "value": "Forty",
+                  "label": "Regulars on the shingle"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "7/-1",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "lede",
+                "text": "Saltline is a small club run by volunteers. All year, all weathers, and anyone can come to a first swim.",
+                "measure": "text"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "7/-1",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "disclosure",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "label",
+                    "text": "Do I need to be a strong swimmer?"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "body",
+                    "text": "No. Tell us on the morning and we will stay close. Going in to your waist counts.",
+                    "tone": "muted"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "book",
+      "purpose": "act",
+      "tree": {
+        "kind": "layout",
+        "rows": 4,
+        "gap": "m",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/8",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "Your first entry in the log.",
+                "weight": "medium"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "3/-1",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "FirstSwimSlip",
+                "with": {
+                  "field": "Where",
+                  "entry": "The beach by the West Pier, Brighton"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "3/-1",
+            "row": "3/4",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "FirstSwimSlip",
+                "with": {
+                  "field": "When",
+                  "entry": "Dawn, any day you choose"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "3/9",
+            "row": "4/5",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "control",
+                "type": "action",
+                "emphasis": "primary",
+                "label": "Book my first swim",
+                "href": "#book"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "foundation",
+      "id": "foundation"
+    }
+  ],
+  "scenes": {
+    "first-swim": {
+      "ask": "What happens at a first swim?",
+      "line": "We meet you on the beach, talk you through it, and go in together, slowly and close to the shore.",
+      "blocks": [
+        {
+          "block": "timeline",
+          "variant": "list",
+          "title": "Your first swim, step by step",
+          "items": [
+            {
+              "when": "Meet",
+              "what": "Find us on the beach by the West Pier at dawn."
+            },
+            {
+              "when": "Brief",
+              "what": "A volunteer explains how we swim and stay together."
+            },
+            {
+              "when": "Enter",
+              "what": "Walk in at your own pace, with company."
+            },
+            {
+              "when": "Exit",
+              "what": "Out when you are ready, then something warm."
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "Is it too cold for me?",
+        "How do I book?"
+      ]
+    },
+    "too-cold": {
+      "ask": "Is it too cold for me?",
+      "line": "It is cold, and that is honest; it also settles, and you decide when you are done.",
+      "blocks": [
+        {
+          "block": "statement",
+          "variant": "plain",
+          "title": "You set the pace, the sea does the rest.",
+          "body": "Go in as far as feels right and get out when you want. Someone will be next to you either way."
+        }
+      ],
+      "asks": [
+        "What happens at a first swim?",
+        "Who runs the club?"
+      ]
+    },
+    "who": {
+      "ask": "Who runs the club?",
+      "line": "We are about forty regulars, run by volunteers, and we all remember our own first swim.",
+      "blocks": [
+        {
+          "block": "case",
+          "variant": "editorial",
+          "title": "A small club, kept by volunteers",
+          "body": "Saltline is not a company or a gym. It is people who like the sea at dawn and like sharing it.",
+          "facts": [
+            {
+              "label": "Regulars",
+              "value": "About forty"
+            },
+            {
+              "label": "Run by",
+              "value": "Volunteers"
+            },
+            {
+              "label": "Where",
+              "value": "West Pier beach, Brighton"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "How do I book?",
+        "What happens at a first swim?"
+      ]
+    },
+    "book": {
+      "ask": "How do I book a first swim?",
+      "line": "Write to us, say it is your first time, and we will meet you on the sand.",
+      "blocks": [
+        {
+          "block": "contact",
+          "variant": "plain",
+          "title": "Book your first swim",
+          "body": "Anyone can come. Tell us you are new and we will take it from there.",
+          "actions": [
+            {
+              "label": "Book a first swim",
+              "href": "mailto:hello@saltline.example"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "What happens at a first swim?",
+        "Is it too cold for me?"
+      ]
+    }
+  },
+  "living": {
+    "anchor": "reader",
+    "fold": true,
+    "prepared": [
+      "first-swim",
+      "too-cold",
+      "who",
+      "book"
+    ],
+    "disclosure": "An AI agent speaking for Saltline."
+  },
+  "nav": {
+    "brand": "Saltline",
+    "items": [
+      {
+        "label": "Method",
+        "href": "#method"
+      },
+      {
+        "label": "Procedure",
+        "href": "#procedure"
+      },
+      {
+        "label": "Specimen",
+        "href": "#specimen"
+      },
+      {
+        "label": "Book",
+        "href": "#contact"
+      }
+    ]
+  },
+  "footer": {
+    "wordmark": "Saltline",
+    "body": "A volunteer-run sea-swimming club. Dawn, West Pier beach, Brighton, all year round.",
+    "links": [
+      {
+        "label": "Book a first swim",
+        "href": "#contact"
+      }
+    ],
+    "note": "Swim within your limits. Cold water demands respect.",
+    "variant": "wordmark"
+  },
+  "notFound": {
+    "title": "Nothing observed here",
+    "body": "This page has drifted out with the tide. Head back to the shore.",
+    "variant": "minimal"
+  },
+  "transition": "push",
+  "defaults": {
+    "space": "s",
+    "align": "center"
+  }
+}

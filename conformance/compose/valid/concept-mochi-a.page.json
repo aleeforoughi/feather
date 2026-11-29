@@ -1,0 +1,623 @@
+{
+  "schema": "feather.page/1",
+  "brand": {
+    "schema": "feather-tokens/4",
+    "name": "Cosmic Squish",
+    "colors": {
+      "background": "#0D0F14",
+      "surface": "#161A22",
+      "text": "#F3F4F6",
+      "primary": "#FF7E95",
+      "primaryText": "#111111",
+      "accent": "#6BE5DB",
+      "mutedForeground": "#BCB3B5",
+      "destructive": "#FF8A7A"
+    },
+    "loudness": 2,
+    "typography": {
+      "fontFamily": {
+        "display": "Outfit",
+        "body": "Outfit"
+      },
+      "display": {
+        "xl": {
+          "size": {
+            "min": 3.6,
+            "max": 12
+          },
+          "leading": 0.84,
+          "tracking": {
+            "min": -0.01,
+            "max": -0.03
+          }
+        },
+        "l": {
+          "tracking": {
+            "min": -0.01,
+            "max": -0.021
+          },
+          "leading": 0.99
+        },
+        "m": {
+          "tracking": {
+            "min": 0.0,
+            "max": -0.012
+          },
+          "leading": 1.03
+        }
+      },
+      "headingWeight": 600,
+      "features": {
+        "balanceTitles": true,
+        "prettyBody": true,
+        "tabularNums": true
+      }
+    },
+    "shape": "pill",
+    "density": "spacious",
+    "elevation": "flat",
+    "pace": "snappy",
+    "signature": "expo-out",
+    "contrast": "bold",
+    "surface": "paper",
+    "focus": "accent",
+    "overshoot": true,
+    "spring": {
+      "bounce": 0.2
+    }
+  },
+  "title": "Mochi Mochi — Gentle Orbital Plush from Tokyo",
+  "description": "Squishy, joyful plush companions crafted in Tokyo for explorers aged 3 to 8.",
+  "lang": "en",
+  "loudness": 2,
+  "speaker": {
+    "kind": "company",
+    "name": "Mochi Mochi",
+    "voice": "Tender, whimsical, gentle, and celestial."
+  },
+  "assets": {
+    "hero_image": {
+      "src": "../assets/concept-mochi-a-hero.jpg"
+    }
+  },
+  "components": {
+    "PlushSpecimen": {
+      "slots": [
+        "name",
+        "orbitZone",
+        "feel",
+        "status"
+      ],
+      "tree": {
+        "kind": "frame",
+        "pad": "m",
+        "surface": "glass",
+        "radius": "pill",
+        "border": "hairline",
+        "children": [
+          {
+            "kind": "split",
+            "ratio": "1:2",
+            "valign": "center",
+            "phone": "stack",
+            "gap": "s",
+            "children": [
+              {
+                "kind": "cluster",
+                "justify": "start",
+                "gap": "xs",
+                "children": [
+                  {
+                    "kind": "shape",
+                    "form": "pill",
+                    "size": "s",
+                    "fill": "accent"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "label",
+                    "text": "{orbitZone}",
+                    "tone": "accent",
+                    "weight": "bold",
+                    "case": "upper"
+                  }
+                ]
+              },
+              {
+                "kind": "split",
+                "ratio": "1:1",
+                "valign": "center",
+                "phone": "stack",
+                "gap": "s",
+                "children": [
+                  {
+                    "kind": "stack",
+                    "gap": "2xs",
+                    "align": "start",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "role": "title",
+                        "text": "{name}",
+                        "tone": "ink",
+                        "weight": "medium"
+                      },
+                      {
+                        "kind": "text",
+                        "role": "caption",
+                        "text": "{feel}",
+                        "tone": "muted"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "role": "label",
+                    "text": "{status}",
+                    "tone": "muted",
+                    "align": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "CosmicPillBadge": {
+      "slots": [
+        "sector",
+        "note"
+      ],
+      "tree": {
+        "kind": "frame",
+        "pad": "xs",
+        "surface": "surface",
+        "radius": "pill",
+        "border": "hairline",
+        "children": [
+          {
+            "kind": "cluster",
+            "justify": "between",
+            "gap": "s",
+            "children": [
+              {
+                "kind": "text",
+                "role": "label",
+                "text": "{sector}",
+                "tone": "accent",
+                "weight": "bold",
+                "case": "upper"
+              },
+              {
+                "kind": "text",
+                "role": "caption",
+                "text": "{note}",
+                "tone": "muted"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sections": [
+    {
+      "block": "composed",
+      "purpose": "hero",
+      "tree": {
+        "kind": "layers",
+        "children": [
+          {
+            "kind": "bleed",
+            "children": [
+              {
+                "kind": "media",
+                "src": "{hero_image}",
+                "alt": "Soft plush life forms floating gently in the cosmic expanse",
+                "ratio": "16:9",
+                "fit": "cover",
+                "motion": "drift"
+              }
+            ]
+          },
+          {
+            "kind": "frame",
+            "pad": "2xl",
+            "surface": "none",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "xl",
+                "align": "center",
+                "children": [
+                  {
+                    "kind": "use",
+                    "component": "CosmicPillBadge",
+                    "with": {
+                      "sector": "Sector Tokyo",
+                      "note": "Cosmic Squish Field"
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "role": "display",
+                    "text": "Soft plush life forms drifting into little hands from the Tokyo cosmos.",
+                    "measure": "narrow",
+                    "tone": "ink",
+                    "align": "center",
+                    "weight": "bold"
+                  },
+                  {
+                    "kind": "frame",
+                    "pad": "s",
+                    "surface": "glass",
+                    "radius": "pill",
+                    "border": "hairline",
+                    "children": [
+                      {
+                        "kind": "stack",
+                        "gap": "s",
+                        "align": "center",
+                        "children": [
+                          {
+                            "kind": "control",
+                            "type": "composer",
+                            "emphasis": "primary",
+                            "label": "Call down a drifting creature"
+                          },
+                          {
+                            "kind": "cluster",
+                            "justify": "center",
+                            "gap": "xs",
+                            "children": [
+                              {
+                                "kind": "control",
+                                "type": "ask",
+                                "emphasis": "secondary",
+                                "label": "Which forms are drifting nearest?"
+                              },
+                              {
+                                "kind": "control",
+                                "type": "ask",
+                                "emphasis": "secondary",
+                                "label": "Scale for small hands"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "offer",
+      "tree": {
+        "kind": "frame",
+        "pad": "xl",
+        "surface": "surface",
+        "children": [
+          {
+            "kind": "stack",
+            "gap": "l",
+            "align": "stretch",
+            "children": [
+              {
+                "kind": "split",
+                "ratio": "1:1",
+                "valign": "end",
+                "phone": "stack",
+                "gap": "m",
+                "children": [
+                  {
+                    "kind": "stack",
+                    "gap": "2xs",
+                    "align": "start",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "role": "eyebrow",
+                        "text": "Specimens in Orbit",
+                        "tone": "accent",
+                        "case": "upper"
+                      },
+                      {
+                        "kind": "text",
+                        "role": "title",
+                        "text": "Small softness in the wide dark.",
+                        "tone": "ink",
+                        "weight": "medium"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "use",
+                    "component": "CosmicPillBadge",
+                    "with": {
+                      "sector": "Tracking",
+                      "note": "Low Tokyo Orbit"
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "stack",
+                "gap": "xs",
+                "align": "stretch",
+                "children": [
+                  {
+                    "kind": "use",
+                    "component": "PlushSpecimen",
+                    "with": {
+                      "name": "Nebula Mochi",
+                      "orbitZone": "Zone 01",
+                      "feel": "Ultra-light memory squish",
+                      "status": "In reach"
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "PlushSpecimen",
+                    "with": {
+                      "name": "Orbital Spore",
+                      "orbitZone": "Zone 02",
+                      "feel": "Dense velvet cluster",
+                      "status": "Descending"
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "PlushSpecimen",
+                    "with": {
+                      "name": "Starlight Puff",
+                      "orbitZone": "Zone 03",
+                      "feel": "Micro-bead cloud core",
+                      "status": "Hovering"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "process",
+      "tree": {
+        "kind": "frame",
+        "pad": "xl",
+        "surface": "none",
+        "children": [
+          {
+            "kind": "grid",
+            "columns": "1:3",
+            "gap": "m",
+            "children": [
+              {
+                "kind": "frame",
+                "pad": "l",
+                "surface": "glass",
+                "radius": "pill",
+                "border": "hairline",
+                "children": [
+                  {
+                    "kind": "stack",
+                    "gap": "s",
+                    "align": "center",
+                    "children": [
+                      {
+                        "kind": "shape",
+                        "form": "circle",
+                        "size": "m",
+                        "fill": "accent"
+                      },
+                      {
+                        "kind": "text",
+                        "role": "label",
+                        "text": "01 // Scale",
+                        "tone": "accent",
+                        "weight": "bold"
+                      },
+                      {
+                        "kind": "text",
+                        "role": "body",
+                        "text": "Sized precisely for little palms to hold and squeeze.",
+                        "tone": "muted",
+                        "align": "center"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "frame",
+                "pad": "l",
+                "surface": "glass",
+                "radius": "pill",
+                "border": "hairline",
+                "children": [
+                  {
+                    "kind": "stack",
+                    "gap": "s",
+                    "align": "center",
+                    "children": [
+                      {
+                        "kind": "shape",
+                        "form": "ring",
+                        "size": "m",
+                        "fill": "accent"
+                      },
+                      {
+                        "kind": "text",
+                        "role": "label",
+                        "text": "02 // Orbit",
+                        "tone": "accent",
+                        "weight": "bold"
+                      },
+                      {
+                        "kind": "text",
+                        "role": "body",
+                        "text": "Drifting continuously out of Tokyo's quiet cosmos.",
+                        "tone": "muted",
+                        "align": "center"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "frame",
+                "pad": "l",
+                "surface": "glass",
+                "radius": "pill",
+                "border": "hairline",
+                "children": [
+                  {
+                    "kind": "stack",
+                    "gap": "s",
+                    "align": "center",
+                    "children": [
+                      {
+                        "kind": "shape",
+                        "form": "star",
+                        "size": "m",
+                        "fill": "accent"
+                      },
+                      {
+                        "kind": "text",
+                        "role": "label",
+                        "text": "03 // Squish",
+                        "tone": "accent",
+                        "weight": "bold"
+                      },
+                      {
+                        "kind": "text",
+                        "role": "body",
+                        "text": "Soft bodies returning gently to shape every time.",
+                        "tone": "muted",
+                        "align": "center"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "foundation",
+      "id": "foundation"
+    }
+  ],
+  "scenes": {
+    "safety-standards": {
+      "ask": "Are they safe for age 3?",
+      "line": "Every character is built without sharp edges or loose parts, designed specifically for gentle paws aged 3 to 8.",
+      "blocks": [
+        {
+          "block": "work",
+          "variant": "stack",
+          "loudness": 1,
+          "title": "Built for peace of mind",
+          "items": [
+            {
+              "id": "seamless-squeeze-tested-stitching",
+              "title": "Seamless squeeze-tested stitching"
+            },
+            {
+              "id": "non-toxic-squishable-fillings",
+              "title": "Non-toxic squishable fillings"
+            },
+            {
+              "id": "tested-for-tiny-dreamers-aged-3-to-8",
+              "title": "Tested for tiny dreamers aged 3 to 8"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "What makes them so squishy?",
+        "Where are they made?"
+      ]
+    },
+    "squish-secret": {
+      "ask": "What makes them so squishy?",
+      "line": "We balance slow-rebound core materials with ultra-dense Japanese velour to mimic the soft resistance of warm mochi.",
+      "blocks": [
+        {
+          "block": "contact",
+          "variant": "plain",
+          "loudness": 1,
+          "align": "center",
+          "title": "Touch the atmosphere",
+          "body": "Our tactile recipe was refined in Tokyo to offer deep comfort during calm bedtime orbits.",
+          "actions": [
+            {
+              "label": "Ask about materials",
+              "href": "mailto:hello@mochimochi.jp"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "Are they safe for age 3?",
+        "Where are they made?"
+      ]
+    }
+  },
+  "living": {
+    "anchor": "reader",
+    "fold": true,
+    "prepared": [
+      "safety-standards",
+      "squish-secret"
+    ],
+    "disclosure": "An AI agent speaking for Mochi Mochi."
+  },
+  "nav": {
+    "brand": "Mochi Mochi",
+    "items": [
+      {
+        "label": "Characters",
+        "href": "#work"
+      },
+      {
+        "label": "Signal",
+        "href": "#contact"
+      }
+    ]
+  },
+  "footer": {
+    "wordmark": "Mochi Mochi",
+    "body": "Joyful, playful, and gently squishy companions crafted in Tokyo.",
+    "links": [
+      {
+        "label": "Tokyo Studio",
+        "href": "#contact"
+      }
+    ],
+    "note": "For curious humans aged 3 to 8 and their co-pilots.",
+    "variant": "reveal"
+  },
+  "notFound": {
+    "title": "Lost in deep space",
+    "body": "That coordinate has drifted beyond our constellation. Let us guide you back to the mothership.",
+    "variant": "minimal"
+  },
+  "transition": "view",
+  "defaults": {
+    "space": "l",
+    "align": "center"
+  }
+}

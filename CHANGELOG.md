@@ -1,5 +1,81 @@
 # Feather — changelog
 
+## 1.24.0 — 2026-11-29
+
+**Wave 8: the composition grammar, `feather.compose/0`.** A section can now be composed instead of chosen. The writer
+(a person, or a program such as Qooler) writes a small tree of Feather's atoms and molecules, its own layout and its own
+components, and Feather renders it on the brand's tokens with the floors kept. The renderer, validator, measure tool,
+manifest and thumbnails are new; so are ten display faces. Docs: `docs/compose.md`.
+
+### `@aleeforoughi/feather-page`
+- **The `composed` block** (feather.page/1): `{ block: "composed", id, purpose, tree, loudness? }`, in sections and in
+  living scenes.
+- **Brand components and assets.**
+  - `page.components` holds up to 12 components with slots, used as `{ kind: "use", component, with }`.
+  - `page.assets` holds named pictures and films, referenced from trees as `{hero_image}`.
+- **Atoms:**
+  - text by role, with `scale` (huge and poster are fitted to their longest word) and `effect` (words, highlight, outline);
+  - media with art direction and motion;
+  - film (a poster, a pause button, no autoplay under reduced motion);
+  - shape (nine forms, drawn as SVG);
+  - rule, mark, icon;
+  - control (action, ask, composer, sound, language);
+  - art (sanitised inline SVG);
+  - scene (feather-scene shader, particles or model, at loudness 3, over a poster).
+- **Molecules:**
+  - `layout` and `place`: the writer's own 12 columns (4 on a phone), recomposed by their own width;
+  - stack, cluster, split, grid, offset, frame, layers (automatic scrim), bleed, pin, scroller, marquee, list;
+  - disclosure (a real `<details>`) and reveal;
+  - `nav`: four positions and five styles; it replaces the overlay menu and keeps its own space;
+  - `tabs` of `pane`s: ARIA tabs with arrow keys, every pane shown without script.
+- **The floors, in the renderer:**
+  - tokens only; one h1, derived heading levels;
+  - every ground sets its own inks, small accent and muted words are mixed toward them, and words over a picture take the measured media scrim;
+  - 44px targets; one primary action a section;
+  - words above pictures, at least 3 of 12 columns (3 of 4 on a phone);
+  - phones stack in reading order; turned pieces never widen the page; a nudge down takes its own space;
+  - links to missing sections and unfilled slots are left out;
+  - scroll-driven entrances that finish within their entry and attach only after the first scroll, so a capture or a page without script shows everything.
+- **The `foundation` block:** a pilot sheet's palette with roles, the type pair speaking the page's own headline, the brand's components with their real words, and its motion and navigation.
+- **Validation:**
+  - `validatePage` checks composed trees, components and assets, with errors by JSON pointer;
+  - it now also returns `notes`: what the renderer resolves as a floor (an unfilled slot, a dead anchor, a role over its length), which never make a page invalid.
+- **JSON Schema:** `schema/feather.page-1.json` gains the composed and foundation blocks, `components`, `assets` and a recursive `node` definition, generated from `src/compose/spec.ts`.
+- **CLI:**
+  - `feather-page manifest [--json]`: every block, variant, knob, edge, atom, molecule, prop, enum, token and face, with a "use when" line.
+  - `feather-page measure page.json`: a headless render at 390 and 1440 (contrast, overflow, covered words, the fold, the type ratio, line length, targets, filled actions, motion budget), by JSON pointer, with `--shots` for screenshots.
+- New exports:
+  - `ComposedSection`, `FoundationSection`, `ComposeContext`;
+  - `checkTree`, `checkComponents`, `checkAssets`, `cleanSvg`;
+  - `manifest`, `manifestText`;
+  - `COMPOSE_KINDS`, `COMPOSE_BLOCKS`;
+  - the compose types.
+- New stylesheet export: `@aleeforoughi/feather-page/compose.css`, which the release's `feather-page.css` includes.
+
+### `@aleeforoughi/feather-tokens`
+- **Ten display faces,** self-hosted under the SIL OFL with their variable axes:
+  - serif: Bodoni Moda (opsz), Newsreader (opsz) and Instrument Serif;
+  - grotesk: Bricolage Grotesque (opsz, wdth) and Archivo (wdth);
+  - mono: Martian Mono (wdth);
+  - display: Syne, Unbounded and Big Shoulders Display;
+  - rounded: Fredoka (wdth).
+- **`FONT_FACES`:** each family's category, axes, licence, designer and use. `fonts/LICENSES.md` records every licence.
+- **Serif fallbacks:** serif faces now fall back to `serif`, not `sans-serif`. Fraunces' line in two golden themes changes accordingly.
+- **New semantic token `--accent-strong`:** the brand's accent at full strength, mapped to Tailwind as `accent-strong`. The accent tint `--accent` stays the surface fill.
+
+### `@aleeforoughi/feather-living`
+- `composed` joins the block kinds, so living scenes and answers may hold composed sections.
+- The composer's starters keep a 44px target (`hit-area`) at every density. The /0 reference snapshot changes by that one class.
+
+### Release
+- New asset `feather-thumbnails-<version>.zip`: 118 thumbnails, one per compose kind and per variant that changes how it looks, and one per library block variant, with `index.json` (`apps/release/scripts/thumbnails.mjs`).
+
+### Gates
+- **`conformance/compose`:**
+  - the thirteen Qooler pilot sheets, kits and concepts, and a cinematic fixture using every kind, validate with no error and render one h1 with no placeholder;
+  - each invalid fixture produces exactly the errors it lists.
+- **Measured:** every fixture is clean under `feather-page measure` at 390 and 1440. No covered or cut words, no page wider than the screen, every text at its contrast floor, every target 44px.
+
 ## 1.22.2 — 2026-11-25
 
 **Type fits its box on every screen.** Qooler's device check found three layout bugs in 1.22 blocks at phone width on composed pages.
