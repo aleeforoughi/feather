@@ -9,7 +9,8 @@ import ombre from "../../../../conformance/compose/valid/sheet-ombre-a.page.json
 
 // Composed pages (feather.compose/0): real pilot sheets written by a design studio's writer, and a cinematic page that
 // uses every kind once. The assets are the fixtures' own; a scene keeps its poster in a story (deterministic).
-const asset = (file: string) => new URL(`../../../../conformance/compose/assets/${file}`, import.meta.url).href
+// A root path (media is a path or an https URL): the bundler's URL for the file, without its origin.
+const asset = (file: string) => new URL(`../../../../conformance/compose/assets/${file}`, import.meta.url).pathname
 
 /** A fixture with its asset paths resolved for the browser, its scenes on their poster. */
 function prepare(doc: unknown): Record<string, unknown> {
