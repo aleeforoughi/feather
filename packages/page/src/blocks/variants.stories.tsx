@@ -4,7 +4,7 @@ import studio from "@aleeforoughi/feather-tokens/themes/studio.json"
 import portrait from "@aleeforoughi/feather-tokens/themes/portrait.json"
 import seed from "@aleeforoughi/feather-tokens/themes/seed.json"
 import { validatePage } from "../core/validate"
-import type { BlockName, PageBlock, PageDocument } from "../core/types"
+import type { LibraryBlockName, PageBlock, PageDocument } from "../core/types"
 import { FeatherPage } from "../render"
 import { BLOCKS, PLACEHOLDER, VARIANT_EXTRAS } from "./fixtures"
 
@@ -22,7 +22,7 @@ function page(sections: unknown[]): PageDocument {
 }
 
 /** One variant of one block, as a page in a brand. */
-function Variant({ kind, variant, brand, extra = {} }: { kind: BlockName; variant: string; brand: BrandName; extra?: Record<string, unknown> }) {
+function Variant({ kind, variant, brand, extra = {} }: { kind: LibraryBlockName; variant: string; brand: BrandName; extra?: Record<string, unknown> }) {
   const block = { ...BLOCKS[kind], ...VARIANT_EXTRAS[kind]?.[variant], ...extra, variant } as PageBlock
   const sections = kind === "hero" ? [block, BLOCKS.work, BLOCKS.process, BLOCKS.contact] : [block]
   return <FeatherPage page={page(sections)} tokens={BRANDS[brand].tokens as unknown as BrandTokens} />

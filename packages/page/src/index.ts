@@ -9,3 +9,13 @@ export { Footer, NotFound, type FooterProps, type NotFoundProps } from "./blocks
 export { defaultBlocks, type BlockProps } from "./blocks/index"
 export { mountPage, type MountedPage } from "./mount"
 export { SceneLayer, type SceneLayerProps } from "./blocks/scene"
+
+// feather.compose/0 (wave 8): composed sections, brand components and the pilot sheet's foundation (docs/compose.md).
+export { COMPOSE_SCHEMA, KINDS as COMPOSE_KINDS, ATOMS, MOLECULES, LIMITS as COMPOSE_LIMITS, ROLE_MAX, PURPOSES, SPACE as COMPOSE_SPACE, type KindSpec, type Prop, type PropSpec, type TextRole } from "./compose/spec"
+export { checkTree, checkComponents, checkAssets, slotsOf, type ComposeIssue, type ComposeIssueCode } from "./compose/validate"
+export { cleanSvg } from "./compose/svg"
+export { ComposedSection, ComposeContext, fill as fillSlots, h1Owner, type ComposeRuntime, type ComposedSectionProps } from "./compose/render"
+export { FoundationSection } from "./compose/foundation"
+export { COMPOSE_BLOCKS } from "./compose/blocks"
+export { manifest, manifestText, type Manifest } from "./compose/manifest"
+export type { ComposeNode, ComposedBlock, FoundationBlock, PageComponent, PageAsset } from "./compose/types"

@@ -21,8 +21,8 @@ describe("validatePage", () => {
     expect(issues(example())).toEqual([])
   })
 
-  it("has exactly the Living Page library as its blocks", () => {
-    expect(BLOCK_NAMES).toEqual([...BLOCK_KINDS])
+  it("has exactly the Living Page library as its blocks (and composed, which living scenes may hold too)", () => {
+    expect([...BLOCK_NAMES, "composed"]).toEqual([...BLOCK_KINDS])
   })
 
   it.each([
@@ -107,6 +107,8 @@ describe("schema/feather.page-0.json and feather.page-1.json", () => {
   })
   it("offers one schema per block", () => {
     const blocks = (pageJsonSchema().$defs as { block: { oneOf: { properties: { block: { const: string } } }[] } }).block.oneOf
-    expect(blocks.map((b) => b.properties.block.const)).toEqual(BLOCK_NAMES)
+    expect(blocks.map((b) => b.properties.block.const)).toEqual([...BLOCK_NAMES, "composed", "foundation"])
+    const zero = (pageJsonSchema(0).$defs as { block: { oneOf: { properties: { block: { const: string } } }[] } }).block.oneOf
+    expect(zero.map((b) => b.properties.block.const)).toEqual(BLOCK_NAMES)
   })
 })

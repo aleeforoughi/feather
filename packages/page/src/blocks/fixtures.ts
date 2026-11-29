@@ -1,6 +1,6 @@
 // The reference content (examples/studio-of-one.page.json) as typed blocks, shared by the stories and the tests.
 // The placeholder media is an inline SVG: no network, no file.
-import type { PageBlock, WorkItem } from "../core/types"
+import type { LibraryBlockName, PageBlock, WorkItem } from "../core/types"
 
 const svg = (a: string, b: string) =>
   `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="${a}"/><circle cx="1100" cy="450" r="280" fill="${b}"/></svg>`)}`
@@ -13,7 +13,7 @@ export const WORK: WorkItem[] = [
   { id: "evercover", title: "Evercover", summary: "Insurance that explains itself in one sentence before it asks for anything.", year: "2023", role: "Design and front end", href: "/work/evercover", media: { src: svg("#e6e8e3", "#c4cabb"), decorative: true } },
 ]
 
-export const BLOCKS: { [K in PageBlock["block"]]: Extract<PageBlock, { block: K }> } = {
+export const BLOCKS: { [K in LibraryBlockName]: Extract<PageBlock, { block: K }> } = {
   hero: { block: "hero", id: "top", eyebrow: "Design engineer", title: "I design interfaces that compose themselves.", lede: "Products that show the next necessary thing, and websites that answer back.", media: PLACEHOLDER, starters: ["Show me the work", "Can I hire you?", "What are you on now?"] },
   statement: { block: "statement", id: "now", title: "Semantics in, the right experience out.", body: "A design system that composes itself from intent…" },
   work: { block: "work", id: "work", title: "Selected work", items: WORK },

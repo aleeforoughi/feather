@@ -1,4 +1,6 @@
 // The feather.page/0 document, as TypeScript. Mirrors spec.ts by hand (the validator is the authority).
+import type { ComposeIssueCode } from "../compose/validate"
+import type { ComposedBlock, FoundationBlock, PageAsset, PageComponent } from "../compose/types"
 
 export type Media = string | { src: string; alt?: string; poster?: string; sources?: { src: string; type: string }[]; decorative?: boolean }
 
@@ -110,8 +112,12 @@ export type PageBlock =
   | (Base & { block: "faq"; variant?: "list"; items: { q: string; a: string }[] })
   | (Base & { block: "contact"; variant?: "plain"; body?: string; actions?: { label: string; href: string }[] })
   | (Base & { block: "signature"; body?: string; media?: Media; variant?: string; scene?: BlockScene })
+  | (ComposedBlock & { loudness?: Loudness })
+  | FoundationBlock
 
 export type BlockName = PageBlock["block"]
+/** The library's blocks (the Living Page's set), without the composition grammar's two. */
+export type LibraryBlockName = Exclude<BlockName, "composed" | "foundation">
 
 export interface Scene {
   /** The starter label, in the visitor's words. */
@@ -181,6 +187,10 @@ export interface PageDocument {
   loudness?: Loudness
   /** Defaults a block takes when it sets none (an align or crop a block does not take is ignored for it). */
   defaults?: PageDefaults
+  /** The brand's own components (feather.compose/0): defined once with slots, used in composed trees. */
+  components?: Record<string, PageComponent>
+  /** The page's named pictures and films, referenced from composed trees as {name}. */
+  assets?: Record<string, PageAsset>
 }
 
 export interface PageDefaults {
@@ -193,8 +203,10 @@ export interface PageDefaults {
 export interface PageIssue {
   /** A JSON pointer into the document. */
   path: string
-  code: "wrong-schema" | "needs-schema-1" | "unknown-variant" | "out-of-range" | "unsupported" | "contradiction" | "not-object" | "missing" | "type" | "too-long" | "unknown-block" | "unknown-field" | "too-few" | "too-many" | "bad-href" | "bad-media" | "unknown-ref" | "unknown-scene" | "duplicate-id" | "no-speaker"
+  code: ComposeIssueCode | "wrong-schema" | "needs-schema-1" | "unknown-variant" | "out-of-range" | "unsupported" | "contradiction" | "not-object" | "missing" | "type" | "too-long" | "unknown-block" | "unknown-field" | "too-few" | "too-many" | "bad-href" | "bad-media" | "unknown-ref" | "unknown-scene" | "duplicate-id" | "no-speaker"
   message: string
 }
 
-export type PageResult = { ok: true; page: PageDocument } | { ok: false; issues: PageIssue[] }
+/** notes: what the renderer resolves as a floor (feather.compose/0: a part left out, a link not drawn), by pointer.
+ * They never make a page invalid. */
+export type PageResult = { ok: true; page: PageDocument; notes?: PageIssue[] } | { ok: false; issues: PageIssue[]; notes?: PageIssue[] }

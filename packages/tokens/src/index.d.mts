@@ -130,6 +130,20 @@ export function fontFamilyName(name: string): string
 export function fontSlug(name: string): string
 export function fontSources(name: string): string[]
 export function fontImports(name: string): string[]
+export type FontCategory = "serif" | "grotesk" | "sans" | "mono" | "display" | "rounded"
+/** What a foundation family is and when a brand should pick it. */
+export interface FontFace {
+  category: FontCategory
+  /** The variable axes it has (empty for a static family). */
+  axes: string[]
+  /** SPDX identifier. */
+  license: string
+  designer: string
+  /** One plain line: when a brand should pick it. */
+  use: string
+}
+/** Every foundation family (the keys of FONTS), described. */
+export const FONT_FACES: Record<string, FontFace>
 
 export type RadiusTier = "xs" | "control" | "card" | "dialog"
 export type SemanticDensity = "tight" | "default" | "spacious"

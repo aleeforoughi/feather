@@ -15,10 +15,12 @@
       "default": "./dist/index.js"
     },
     "./schema/*": "./schema/*",
+    "./compose.css": "./css/compose.css",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "css",
     "src",
     "schema",
     "bin",
@@ -27,7 +29,9 @@
     "!src/**/*.test.tsx",
     "!src/test"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },

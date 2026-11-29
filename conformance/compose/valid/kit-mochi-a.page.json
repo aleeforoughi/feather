@@ -1,0 +1,898 @@
+{
+  "schema": "feather.page/1",
+  "brand": {
+    "schema": "feather-tokens/4",
+    "name": "Mochi Mochi Pat",
+    "colors": {
+      "background": "#FCEEF0",
+      "surface": "#FFF8F9",
+      "text": "#3A2328",
+      "primary": "#E2566F",
+      "primaryText": "#111111",
+      "accent": "#C1780D",
+      "mutedForeground": "#635457",
+      "destructive": "#A12314"
+    },
+    "loudness": 3,
+    "typography": {
+      "fontFamily": {
+        "display": "Geist Mono",
+        "body": "Geist"
+      },
+      "display": {
+        "xl": {
+          "size": {
+            "min": 2.6,
+            "max": 6
+          },
+          "leading": 1.0,
+          "tracking": {
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "l": {
+          "tracking": {
+            "min": 0.0,
+            "max": 0.0
+          },
+          "leading": 1.04
+        },
+        "m": {
+          "tracking": {
+            "min": 0.0,
+            "max": 0.0
+          },
+          "leading": 1.08
+        }
+      },
+      "headingWeight": 400,
+      "features": {
+        "balanceTitles": true,
+        "prettyBody": true,
+        "tabularNums": true
+      }
+    },
+    "shape": "rounded",
+    "density": "compact",
+    "elevation": "soft",
+    "pace": "snappy",
+    "signature": "quint-out",
+    "contrast": "quiet",
+    "surface": "glass",
+    "focus": "accent",
+    "blur": 16,
+    "overshoot": true,
+    "spring": {
+      "bounce": 0.2
+    }
+  },
+  "title": "Mochi Mochi: a small ceremony of squish",
+  "description": "Soft, squishy plush characters from Tokyo for ages 3 to 8, and the little rituals that go with them.",
+  "lang": "en",
+  "loudness": 3,
+  "speaker": {
+    "kind": "company",
+    "name": "Mochi Mochi",
+    "voice": "gentle, playful, a little silly"
+  },
+  "components": {
+    "RitualBeat": {
+      "about": "a beat on the ceremony scroll, with a huge brush-like numeral, a hairline, one verb and the gesture it asks of small hands",
+      "slots": [
+        "numeral",
+        "verb",
+        "gesture"
+      ],
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "s",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/4",
+            "row": "1/3",
+            "phone": "1/2",
+            "children": [
+              {
+                "kind": "text",
+                "role": "figure",
+                "text": "{numeral}",
+                "scale": "huge",
+                "tone": "accent",
+                "weight": "regular"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "4/13",
+            "row": "1/2",
+            "phone": "2/-1",
+            "align": "end",
+            "children": [
+              {
+                "kind": "rule",
+                "orientation": "horizontal",
+                "weight": "hairline"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "4/13",
+            "row": "2/3",
+            "phone": "2/-1",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "2xs",
+                "align": "start",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "title",
+                    "text": "{verb}",
+                    "weight": "medium"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "body",
+                    "text": "{gesture}",
+                    "measure": "narrow",
+                    "tone": "muted"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Hanko": {
+      "about": "the round red seal a Tokyo shop stamps on a gift, here holding one short promise",
+      "slots": [
+        "seal",
+        "line"
+      ],
+      "tree": {
+        "kind": "layout",
+        "rows": 1,
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "1/2",
+            "phone": "1/-1",
+            "z": 1,
+            "align": "center",
+            "justify": "center",
+            "children": [
+              {
+                "kind": "shape",
+                "form": "ring",
+                "size": "l",
+                "fill": "accent"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "1/2",
+            "phone": "1/-1",
+            "z": 2,
+            "align": "center",
+            "justify": "center",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "2xs",
+                "align": "center",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "eyebrow",
+                    "text": "{seal}",
+                    "case": "upper",
+                    "tone": "accent",
+                    "align": "center"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "label",
+                    "text": "{line}",
+                    "tone": "ink",
+                    "align": "center",
+                    "measure": "narrow"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "AgeMark": {
+      "about": "a soft ruler mark on the scroll's edge, the way a parent marks a child's height on a door frame",
+      "slots": [
+        "age",
+        "moment"
+      ],
+      "tree": {
+        "kind": "layout",
+        "rows": 1,
+        "gap": "xs",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/3",
+            "row": "1/2",
+            "phone": "1/2",
+            "align": "center",
+            "children": [
+              {
+                "kind": "shape",
+                "form": "line",
+                "size": "s",
+                "fill": "ink"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "3/6",
+            "row": "1/2",
+            "phone": "2/3",
+            "align": "center",
+            "children": [
+              {
+                "kind": "text",
+                "role": "figure",
+                "text": "{age}",
+                "tone": "accent",
+                "weight": "medium"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "6/13",
+            "row": "1/2",
+            "phone": "3/-1",
+            "align": "center",
+            "children": [
+              {
+                "kind": "text",
+                "role": "body",
+                "text": "{moment}",
+                "tone": "muted",
+                "measure": "narrow"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sections": [
+    {
+      "block": "composed",
+      "id": "top",
+      "purpose": "hero",
+      "tree": {
+        "kind": "layout",
+        "height": "screen",
+        "rows": 4,
+        "gap": "l",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/7",
+            "row": "1/2",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "text",
+                "role": "display",
+                "text": "Squish. Puff!",
+                "effect": "words",
+                "weight": "regular"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/6",
+            "row": "2/3",
+            "phone": "1/-1",
+            "motion": "fade",
+            "children": [
+              {
+                "kind": "text",
+                "role": "lede",
+                "text": "Soft, squishy friends from Tokyo for children from 3 to 8, and for the grown-ups who hug them goodnight.",
+                "measure": "text"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/6",
+            "row": "3/4",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "s",
+                "align": "start",
+                "children": [
+                  {
+                    "kind": "control",
+                    "type": "composer",
+                    "label": "Ask about a Mochi Mochi friend"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "7/13",
+            "row": "1/5",
+            "phone": "1/-1",
+            "motion": "scale",
+            "align": "center",
+            "children": [
+              {
+                "kind": "art",
+                "ratio": "1:1",
+                "alt": "A round mochi plush with a sleepy smiling face drawn three times: pressed flat under a small hand, held, then puffed back to round, linked by a soft arc.",
+                "svg": "<svg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'><rect width='400' height='400' rx='32' fill='var(--surface)'/><path d='M60 300 Q200 120 340 230' fill='none' stroke='var(--muted)' stroke-width='3' stroke-dasharray='6 10'/><ellipse cx='80' cy='320' rx='52' ry='22' fill='var(--bg)' stroke='var(--ink)' stroke-width='4'/><path d='M60 318 q6 -5 12 0 M88 318 q6 -5 12 0' fill='none' stroke='var(--ink)' stroke-width='3' stroke-linecap='round'/><path d='M50 292 q30 -26 60 0' fill='none' stroke='var(--accent)' stroke-width='5' stroke-linecap='round'/><ellipse cx='200' cy='300' rx='44' ry='34' fill='var(--bg)' stroke='var(--ink)' stroke-width='4'/><circle cx='186' cy='296' r='4' fill='var(--ink)'/><circle cx='214' cy='296' r='4' fill='var(--ink)'/><circle cx='305' cy='255' r='62' fill='var(--bg)' stroke='var(--ink)' stroke-width='4'/><path d='M282 250 q8 -7 16 0 M314 250 q8 -7 16 0' fill='none' stroke='var(--ink)' stroke-width='3' stroke-linecap='round'/><path d='M296 272 q9 8 18 0' fill='none' stroke='var(--ink)' stroke-width='3' stroke-linecap='round'/><ellipse cx='276' cy='268' rx='9' ry='5' fill='var(--accent)'/><ellipse cx='334' cy='268' rx='9' ry='5' fill='var(--accent)'/><text x='80' y='370' text-anchor='middle' font-size='18' fill='var(--ink)'>press</text><text x='200' y='370' text-anchor='middle' font-size='18' fill='var(--ink)'>hold</text><text x='305' y='350' text-anchor='middle' font-size='18' fill='var(--accent)'>puff!</text></svg>"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "nav",
+      "tree": {
+        "kind": "layout",
+        "rows": 1,
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "nav",
+                "position": "floating",
+                "style": "pill",
+                "label": "The ritual",
+                "children": [
+                  {
+                    "kind": "control",
+                    "type": "action",
+                    "emphasis": "text",
+                    "label": "Idea",
+                    "href": "#idea"
+                  },
+                  {
+                    "kind": "control",
+                    "type": "action",
+                    "emphasis": "text",
+                    "label": "Ritual",
+                    "href": "#ritual"
+                  },
+                  {
+                    "kind": "control",
+                    "type": "action",
+                    "emphasis": "text",
+                    "label": "Ages",
+                    "href": "#ages"
+                  },
+                  {
+                    "kind": "control",
+                    "type": "action",
+                    "emphasis": "text",
+                    "label": "Care",
+                    "href": "#care"
+                  },
+                  {
+                    "kind": "control",
+                    "type": "action",
+                    "emphasis": "text",
+                    "label": "Home",
+                    "href": "#home"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "idea",
+      "purpose": "idea",
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "xl",
+        "children": [
+          {
+            "kind": "place",
+            "col": "2/10",
+            "row": "1/2",
+            "phone": "1/-1",
+            "motion": "mask",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "In Tokyo, mochi is patted round with care. Our friends keep that gesture.",
+                "effect": "highlight",
+                "measure": "wide"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "8/12",
+            "row": "2/3",
+            "phone": "1/-1",
+            "rotate": -12,
+            "z": 2,
+            "nudge": "none",
+            "motion": "scale",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Hanko",
+                "with": {
+                  "seal": "Mochi Mochi",
+                  "line": "Soft enough to squeeze, made to bounce back"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "2/7",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "body",
+                "text": "Every friend is made to be squeezed, squashed and hugged hard, then rise back round in your child's hands. A little silly. Always gentle.",
+                "measure": "text",
+                "tone": "muted"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "ritual",
+      "purpose": "ritual",
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "2xl",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/5",
+            "row": "1/3",
+            "phone": "1/-1",
+            "motion": "sticky",
+            "children": [
+              {
+                "kind": "text",
+                "role": "eyebrow",
+                "text": "The squish ceremony",
+                "case": "upper",
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "5/13",
+            "row": "1/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "reveal",
+                "enter": "rise",
+                "stagger": "m",
+                "children": [
+                  {
+                    "kind": "list",
+                    "marker": "none",
+                    "children": [
+                      {
+                        "kind": "use",
+                        "component": "RitualBeat",
+                        "with": {
+                          "numeral": "一",
+                          "verb": "Press",
+                          "gesture": "Two small palms, one big squeeze. Let it go flat."
+                        }
+                      },
+                      {
+                        "kind": "use",
+                        "component": "RitualBeat",
+                        "with": {
+                          "numeral": "二",
+                          "verb": "Hold",
+                          "gesture": "Count together, slowly, as quietly as you can."
+                        }
+                      },
+                      {
+                        "kind": "use",
+                        "component": "RitualBeat",
+                        "with": {
+                          "numeral": "三",
+                          "verb": "Let go",
+                          "gesture": "Open your hands and watch your friend puff back round."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "ages",
+      "purpose": "ages",
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "l",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/7",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "A friend for every height on the door frame.",
+                "weight": "medium"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "3/13",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "m",
+                "children": [
+                  {
+                    "kind": "use",
+                    "component": "AgeMark",
+                    "with": {
+                      "age": "3",
+                      "moment": "First squeezes, two-handed hugs, naps side by side."
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "AgeMark",
+                    "with": {
+                      "age": "5",
+                      "moment": "Names, voices and silly stories at the table."
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "AgeMark",
+                    "with": {
+                      "age": "8",
+                      "moment": "Still the one that comes along to sleepovers."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "care",
+      "purpose": "care",
+      "tree": {
+        "kind": "layout",
+        "rows": 1,
+        "gap": "xl",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/5",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "Hanko",
+                "with": {
+                  "seal": "For parents",
+                  "line": "Made safe for small hands"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "6/12",
+            "row": "1/2",
+            "phone": "1/-1",
+            "align": "center",
+            "children": [
+              {
+                "kind": "disclosure",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "title",
+                    "text": "What should I ask before choosing one?"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "body",
+                    "text": "Ask the friend below about age, size, care and safety. You will get a plain answer, the way a shopkeeper in Tokyo would tell you.",
+                    "measure": "text",
+                    "tone": "muted"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "home",
+      "purpose": "act",
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "l",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/9",
+            "row": "1/2",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "Bring one home. Start the ritual tonight.",
+                "weight": "regular"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/6",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "s",
+                "align": "start",
+                "children": [
+                  {
+                    "kind": "control",
+                    "type": "action",
+                    "emphasis": "primary",
+                    "label": "Meet the friends",
+                    "href": "#top"
+                  },
+                  {
+                    "kind": "control",
+                    "type": "composer",
+                    "label": "Ask which friend fits your child"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "foundation",
+      "id": "foundation"
+    }
+  ],
+  "scenes": {
+    "gestures": {
+      "ask": "What do the plush do?",
+      "line": "We are made for four small gestures: a pat, a squish, a hum and a rest.",
+      "blocks": [
+        {
+          "block": "work",
+          "variant": "grid",
+          "title": "Our four gestures",
+          "items": [
+            {
+              "id": "pat-a-gentle-hello",
+              "title": "Pat: a gentle hello"
+            },
+            {
+              "id": "squish-slow-two-hands",
+              "title": "Squish: slow, two hands"
+            },
+            {
+              "id": "hum-a-quiet-tune",
+              "title": "Hum: a quiet tune"
+            },
+            {
+              "id": "rest-tucked-in-lights-low",
+              "title": "Rest: tucked in, lights low"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "How does a hug unfold?",
+        "How do I say hello?"
+      ]
+    },
+    "hug-steps": {
+      "ask": "How does a hug unfold?",
+      "line": "Slowly, in four steps, and nobody is rushed.",
+      "blocks": [
+        {
+          "block": "process",
+          "variant": "list",
+          "title": "A hug, in order",
+          "steps": [
+            {
+              "title": "Hello",
+              "body": "Pat the head softly."
+            },
+            {
+              "title": "Squeeze",
+              "body": "One slow squish, then let go."
+            },
+            {
+              "title": "Hum",
+              "body": "Breathe out a tiny tune."
+            },
+            {
+              "title": "Goodnight",
+              "body": "Tuck in close and rest."
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "What do the plush do?",
+        "How do I say hello?"
+      ]
+    },
+    "safe": {
+      "ask": "Is it safe for little ones?",
+      "line": "We make plush for ages 3 to 8, soft and squishy, and for the grown-ups who hold them too. Write to us and we will gladly answer any detail.",
+      "blocks": [
+        {
+          "block": "statement",
+          "variant": "centred",
+          "title": "Made soft, for ages 3 to 8.",
+          "body": "Questions about materials or care? Ask us directly and a real person will reply."
+        }
+      ],
+      "asks": [
+        "How do I say hello?",
+        "What do the plush do?"
+      ]
+    },
+    "hello": {
+      "ask": "How do I say hello?",
+      "line": "Write to us. We love hearing about your little rituals.",
+      "blocks": [
+        {
+          "block": "contact",
+          "variant": "plain",
+          "title": "Say hello to Mochi Mochi.",
+          "body": "Tell us about your plush, your questions or your bedtime ritual.",
+          "actions": [
+            {
+              "label": "Write to us",
+              "href": "mailto:hello@mochimochi.example"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "What do the plush do?",
+        "Is it safe for little ones?"
+      ]
+    }
+  },
+  "living": {
+    "anchor": "reader",
+    "fold": true,
+    "prepared": [
+      "gestures",
+      "hug-steps",
+      "safe",
+      "hello"
+    ],
+    "disclosure": "An AI agent speaking for Mochi Mochi."
+  },
+  "nav": {
+    "brand": "Mochi Mochi",
+    "items": [
+      {
+        "label": "Idea",
+        "href": "#statement"
+      },
+      {
+        "label": "Gestures",
+        "href": "#work"
+      },
+      {
+        "label": "Ritual",
+        "href": "#process"
+      },
+      {
+        "label": "Hello",
+        "href": "#contact"
+      }
+    ]
+  },
+  "footer": {
+    "wordmark": "Mochi Mochi",
+    "body": "Soft, squishy plush from Tokyo, for ages 3 to 8 and the grown-ups who hold them.",
+    "links": [
+      {
+        "label": "Say hello",
+        "href": "#contact"
+      }
+    ],
+    "note": "Pat gently.",
+    "variant": "plain"
+  },
+  "notFound": {
+    "title": "404: nothing here to squish",
+    "body": "This page wandered off for a nap. Take a breath and go back home.",
+    "variant": "type"
+  },
+  "transition": "view",
+  "cursor": "follower",
+  "defaults": {
+    "space": "s",
+    "align": "offset"
+  }
+}

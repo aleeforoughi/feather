@@ -10,6 +10,7 @@ import { CursorLabels } from "./blocks/shared"
 import { PageContext, type PageContextValue } from "./blocks/knobs"
 import { resolveRefs } from "./core/validate"
 import type { BlockName, PageBlock, PageDocument } from "./core/types"
+import { ComposeContext, fixedNavOf, h1Owner, navSectionOf, type ComposeRuntime } from "./compose/render"
 
 export type BlockLibrary = { [K in BlockName]: React.ComponentType<BlockProps<K>> }
 
@@ -45,9 +46,10 @@ export function FeatherPage({ page, tokens, blocks, onAsk }: FeatherPageProps) {
   const brand = tokens ?? (typeof page.brand === "object" ? (page.brand as unknown as BrandTokens) : undefined)
   const theme = React.useMemo(() => (brand ? buildTheme(brand) : null), [brand])
   const context = usePageContext(resolved)
+  const compose = useComposeRuntime(resolved, brand)
   if (theme && !theme.ok) throw new Error(`FeatherPage: the brand does not compile:\n- ${theme.problems.join("\n- ")}`)
 
-  const base = resolved.sections.map((block, i) => (
+  const base = navFirst(resolved.sections).map((block, i) => (
     <div key={block.id ?? i} data-living-section={block.id ?? `section-${i + 1}`}>
       <PageBlockView block={block} library={library} priority={i === 0} />
     </div>
@@ -62,12 +64,49 @@ export function FeatherPage({ page, tokens, blocks, onAsk }: FeatherPageProps) {
   )
   return (
     <PageContext.Provider value={context}>
-      <PageFrame page={resolved} head={head}>
-        {content}
-      </PageFrame>
+      <ComposeContext.Provider value={compose}>
+        <PageFrame page={resolved} head={head}>
+          {content}
+        </PageFrame>
+      </ComposeContext.Provider>
     </PageContext.Provider>
   )
 }
+
+/** What the composed sections share (feather.compose/0): the page's components and assets, which section owns the
+ * page's one h1, the sound bed, the brand (for the foundation sheet) and the sections. */
+function useComposeRuntime(page: PageDocument, brand: BrandTokens | undefined): ComposeRuntime {
+  return React.useMemo(
+    () => ({
+      components: page.components ?? {},
+      assets: page.assets ?? {},
+      h1: h1Owner(page.sections as never, page.components ?? {}),
+      sound: srcOf(page.sound?.bed),
+      tokens: brand,
+      sections: page.sections,
+      ids: pageIds(page),
+    }),
+    [page, brand]
+  )
+}
+
+/** Every block id on the page (and its scenes): what an in-page link may point at. */
+function pageIds(page: PageDocument): Set<string> {
+  const ids = new Set<string>(["top"])
+  for (const b of page.sections) if (typeof b.id === "string") ids.add(b.id)
+  for (const s of Object.values(page.scenes ?? {})) for (const b of s.blocks) if (typeof b.id === "string") ids.add(b.id)
+  return ids
+}
+
+/** A composed section that holds a fixed nav (top, side or floating) comes first, wherever it was written: the nav is
+ * the first thing a keyboard reaches, and its section keeps the nav's space above the hero, so it never covers it. */
+function navFirst(sections: PageBlock[]): PageBlock[] {
+  const isNav = (b: PageBlock) => b.block === "composed" && navSectionOf(b) !== null
+  return [...sections.filter(isNav), ...sections.filter((b) => !isNav(b))]
+}
+
+/** A page whose composed sections bring their own navigation: Feather's overlay menu steps aside. */
+const ownNav = (page: PageDocument) => page.sections.some((b) => b.block === "composed" && fixedNavOf(b.tree) !== null)
 
 /** The brand's open-font faces (theme.fonts): its @font-face rules, without the `@import` lines, which are bundler paths
  * for the foundation families (a product's stylesheet already carries those faces). Null when the brand has none. */
@@ -120,7 +159,7 @@ function PageFrame({ page, head, children }: { page: PageDocument; head: React.R
     <LocaleProvider locale={page.lang}>
       {head}
       {page.loader ? <Loader variant={page.loader.variant ?? "counter"} label={page.loader.label ?? `Loading ${page.title ?? "the page"}`} sound={page.loader.sound === true && !!bed} /> : null}
-      {page.nav ? (
+      {page.nav && !ownNav(page) ? (
         <OverlayMenu
           className="page-inset"
           label={page.nav.label}
@@ -203,6 +242,7 @@ export function PreparedPage({ page, intent, tokens, blocks, href }: PreparedPag
   const library = React.useMemo(() => ({ ...defaultBlocks, ...blocks }) as BlockLibrary, [blocks])
   const registry = React.useMemo(() => livingRegistry(library), [library])
   const context = usePageContext(resolved)
+  const compose = React.useMemo<ComposeRuntime>(() => ({ components: resolved.components ?? {}, assets: resolved.assets ?? {}, h1: null, sound: srcOf(resolved.sound?.bed) }), [resolved])
   const scenes = pageScenes(resolved)
   const scene = scenes.find((s) => s.intent === intent)
   if (!scene) throw new Error(`PreparedPage: "${intent}" is not a prepared scene of this page`)
@@ -213,7 +253,9 @@ export function PreparedPage({ page, intent, tokens, blocks, href }: PreparedPag
       <ThemeHead theme={theme} />
       <main data-page="" data-intent={intent} data-loudness={page.loudness}>
         <PageContext.Provider value={context}>
-          <PreparedSceneView scene={scene} speaker={resolved.speaker as Speaker} registry={registry} scenes={scenes} href={href} headingLevel={1} />
+          <ComposeContext.Provider value={compose}>
+            <PreparedSceneView scene={scene} speaker={resolved.speaker as Speaker} registry={registry} scenes={scenes} href={href} headingLevel={1} />
+          </ComposeContext.Provider>
         </PageContext.Provider>
       </main>
     </>

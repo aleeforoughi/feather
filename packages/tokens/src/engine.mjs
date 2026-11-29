@@ -29,17 +29,29 @@ export const FONTS = {
   "Geist Mono": "@fontsource-variable/geist-mono",
   Figtree: "@fontsource-variable/figtree",
   Poppins: "@fontsource/poppins",
+  "Bodoni Moda": "@fontsource-variable/bodoni-moda",
+  Newsreader: "@fontsource-variable/newsreader",
+  "Instrument Serif": "@fontsource/instrument-serif",
+  "Bricolage Grotesque": "@fontsource-variable/bricolage-grotesque",
+  Archivo: "@fontsource-variable/archivo",
+  "Martian Mono": "@fontsource-variable/martian-mono",
+  Syne: "@fontsource-variable/syne",
+  Unbounded: "@fontsource-variable/unbounded",
+  "Big Shoulders Display": "@fontsource-variable/big-shoulders-display",
+  Fredoka: "@fontsource-variable/fredoka",
 }
 
 /** Fonts without a variable cut: the weights loaded (enough for body, UI and display). */
-export const STATIC_FONT_WEIGHTS = { Poppins: [400, 500, 600, 700, 800] }
+export const STATIC_FONT_WEIGHTS = { Poppins: [400, 500, 600, 700, 800], "Instrument Serif": [400] }
 
 /** The CSS family name a font is registered under. */
 export const fontFamilyName = (name) => (STATIC_FONT_WEIGHTS[name] ? name : `${name} Variable`)
 
 /** The URL-safe file name of a font family: "Plus Jakarta Sans" → "plus-jakarta-sans". */
-/** The generic family a font falls back to: monospace for the mono families, sans-serif otherwise. */
-const fallback = (name) => (/\bMono\b/.test(name) ? "monospace" : "sans-serif")
+/** The foundation families drawn with serifs: their generic fallback is serif. */
+const SERIF_FAMILIES = new Set(["Fraunces", "Playfair Display", "Bodoni Moda", "Newsreader", "Instrument Serif"])
+/** The generic family a font falls back to: monospace for the mono families, serif for the serif ones, sans-serif otherwise. */
+const fallback = (name) => (/\bMono\b/.test(name) ? "monospace" : SERIF_FAMILIES.has(name) ? "serif" : "sans-serif")
 
 export const fontSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-")
 
@@ -468,6 +480,9 @@ export function buildTheme(input) {
     "--muted": mix(text, bg, 8),
     "--muted-foreground": "var(--text-secondary)",
     "--accent": mix(accent, bg, 18),
+    // The brand's accent hue at full strength: what a composed section paints shapes, rules and large accent words
+    // with (small accent words are mixed toward the ink). The accent tint above stays the surface fill.
+    "--accent-strong": accent,
     "--accent-foreground": "var(--text-primary)",
     "--destructive": destructive,
     "--destructive-muted": mix("var(--destructive)", "var(--card)", rest),

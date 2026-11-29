@@ -14,6 +14,17 @@ import { SignatureBlock } from "./signature"
 import { StatementBlock } from "./statement"
 import { TimelineBlock } from "./timeline"
 import { WorkBlock } from "./work"
+import { ComposedSection } from "../compose/render"
+import { FoundationSection } from "../compose/foundation"
+
+/** A composed section (feather.compose/0) as a library block. */
+function ComposedBlockView({ block, priority }: BlockProps<"composed">) {
+  return <ComposedSection block={block} priority={priority} />
+}
+/** The brand foundation of a pilot sheet. */
+function FoundationBlockView({ block }: BlockProps<"foundation">) {
+  return <FoundationSection block={block} />
+}
 
 export type { BlockProps, BlockOf } from "./shared"
 export { mediaProps, mediaSrc, type FrameMedia } from "./media"
@@ -34,4 +45,6 @@ export const defaultBlocks: { [K in BlockName]: React.ComponentType<BlockProps<K
   faq: FaqBlock,
   contact: ContactBlock,
   signature: SignatureBlock,
+  composed: ComposedBlockView,
+  foundation: FoundationBlockView,
 }

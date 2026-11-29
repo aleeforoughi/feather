@@ -1,0 +1,799 @@
+{
+  "schema": "feather.page/1",
+  "brand": {
+    "schema": "feather-tokens/4",
+    "name": "Maison Ombre",
+    "colors": {
+      "background": "#0D0B0C",
+      "surface": "#171315",
+      "text": "#EDE6DF",
+      "primary": "#C8553D",
+      "primaryText": "#0B0B0F",
+      "accent": "#B89B72",
+      "mutedForeground": "#BCB5B3",
+      "destructive": "#FF8A7A"
+    },
+    "loudness": 3,
+    "typography": {
+      "fontFamily": {
+        "display": "Space Grotesk",
+        "body": "Space Grotesk"
+      },
+      "display": {
+        "xl": {
+          "size": {
+            "min": 2.6,
+            "max": 6
+          },
+          "leading": 0.98,
+          "tracking": {
+            "min": -0.01,
+            "max": -0.02
+          }
+        },
+        "l": {
+          "tracking": {
+            "min": -0.01,
+            "max": -0.014
+          },
+          "leading": 1.02
+        },
+        "m": {
+          "tracking": {
+            "min": 0.0,
+            "max": -0.008
+          },
+          "leading": 1.06
+        }
+      },
+      "headingWeight": 500,
+      "features": {
+        "balanceTitles": true,
+        "prettyBody": true,
+        "tabularNums": true
+      }
+    },
+    "shape": "rounded",
+    "density": "spacious",
+    "elevation": "soft",
+    "pace": "snappy",
+    "signature": "sheet",
+    "contrast": "bold",
+    "surface": "flat",
+    "focus": "accent",
+    "overshoot": true,
+    "spring": {
+      "bounce": 0.2
+    }
+  },
+  "title": "Maison Ombre: specimens for the evening",
+  "description": "A Paris perfume house making dark, sensual evening fragrances in small batches, studied in shadow and worn close.",
+  "lang": "en",
+  "loudness": 3,
+  "speaker": {
+    "kind": "company",
+    "name": "Maison Ombre",
+    "voice": "Quiet, exact, intimate"
+  },
+  "assets": {
+    "hero_image": {
+      "src": "../assets/sheet-ombre-a-hero.jpg"
+    }
+  },
+  "components": {
+    "ObservationEntry": {
+      "about": "a timed line in the perfumer's notebook, with a hairline, an hour set as a figure and what was observed on skin",
+      "slots": [
+        "hour",
+        "phase",
+        "observation"
+      ],
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "s",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "rule",
+                "orientation": "horizontal",
+                "weight": "hairline"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/4",
+            "row": "2/3",
+            "phone": "1/3",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "text",
+                "role": "figure",
+                "text": "{hour}",
+                "tone": "accent",
+                "weight": "regular"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "4/7",
+            "row": "2/3",
+            "phone": "3/-1",
+            "align": "end",
+            "children": [
+              {
+                "kind": "text",
+                "role": "eyebrow",
+                "text": "{phase}",
+                "case": "upper",
+                "tone": "muted"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "7/-1",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "body",
+                "text": "{observation}",
+                "measure": "text",
+                "tone": "ink"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "SpecimenLabel": {
+      "about": "the small-batch label tied to a Maison Ombre bottle, with a sample word set huge, a ring for the seal and the note written by hand-measure",
+      "slots": [
+        "specimen",
+        "note"
+      ],
+      "tree": {
+        "kind": "frame",
+        "pad": "l",
+        "surface": "none",
+        "radius": "s",
+        "border": "hairline",
+        "children": [
+          {
+            "kind": "layout",
+            "rows": 3,
+            "gap": "s",
+            "children": [
+              {
+                "kind": "place",
+                "col": "1/9",
+                "row": "1/2",
+                "phone": "1/4",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "eyebrow",
+                    "text": "Specimen",
+                    "case": "upper",
+                    "tone": "muted"
+                  }
+                ]
+              },
+              {
+                "kind": "place",
+                "col": "10/-1",
+                "row": "1/3",
+                "phone": "4/-1",
+                "justify": "end",
+                "children": [
+                  {
+                    "kind": "shape",
+                    "form": "ring",
+                    "size": "m",
+                    "fill": "accent"
+                  }
+                ]
+              },
+              {
+                "kind": "place",
+                "col": "1/-1",
+                "row": "2/3",
+                "phone": "1/-1",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "title",
+                    "text": "{specimen}",
+                    "weight": "medium",
+                    "tone": "ink"
+                  }
+                ]
+              },
+              {
+                "kind": "place",
+                "col": "1/-1",
+                "row": "3/4",
+                "phone": "1/-1",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "caption",
+                    "text": "{note}",
+                    "measure": "narrow",
+                    "tone": "muted"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ProbeAsk": {
+      "about": "the observer's input at the bench, a hairline field where you ask the house about a scent",
+      "slots": [
+        "prompt",
+        "first",
+        "second"
+      ],
+      "tree": {
+        "kind": "stack",
+        "gap": "s",
+        "align": "start",
+        "children": [
+          {
+            "kind": "control",
+            "type": "composer",
+            "label": "{prompt}"
+          },
+          {
+            "kind": "cluster",
+            "gap": "xs",
+            "justify": "start",
+            "children": [
+              {
+                "kind": "control",
+                "type": "ask",
+                "emphasis": "secondary",
+                "label": "{first}"
+              },
+              {
+                "kind": "control",
+                "type": "ask",
+                "emphasis": "secondary",
+                "label": "{second}"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sections": [
+    {
+      "block": "composed",
+      "id": "top",
+      "purpose": "hero",
+      "tree": {
+        "kind": "layers",
+        "scrim": true,
+        "children": [
+          {
+            "kind": "media",
+            "src": "{{hero_image}}",
+            "alt": "A dark Maison Ombre bottle under a single lamp, its scent rising like a sample observed in low light",
+            "ratio": "free",
+            "fit": "cover",
+            "focal": "center",
+            "frame": "none",
+            "motion": "drift"
+          },
+          {
+            "kind": "layout",
+            "height": "screen",
+            "rows": 4,
+            "gap": "m",
+            "align": "end",
+            "children": [
+              {
+                "kind": "place",
+                "col": "1/8",
+                "row": "2/3",
+                "phone": "1/-1",
+                "motion": "mask",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "display",
+                    "text": "Observed after dark.",
+                    "scale": "huge",
+                    "weight": "regular",
+                    "tone": "ink",
+                    "effect": "words"
+                  }
+                ]
+              },
+              {
+                "kind": "place",
+                "col": "1/6",
+                "row": "3/4",
+                "phone": "1/-1",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "lede",
+                    "text": "Small batches of dark, sensual evening fragrance, made in Paris to be noticed only close to you.",
+                    "measure": "narrow",
+                    "tone": "ink"
+                  }
+                ]
+              },
+              {
+                "kind": "place",
+                "col": "1/7",
+                "row": "4/5",
+                "phone": "1/-1",
+                "motion": "fade",
+                "children": [
+                  {
+                    "kind": "use",
+                    "component": "ProbeAsk",
+                    "with": {
+                      "prompt": "Ask Maison Ombre about your evening",
+                      "first": "Which scent for tonight?",
+                      "second": "How small is a batch?"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "nav",
+      "tree": {
+        "kind": "nav",
+        "position": "side",
+        "style": "numbers",
+        "label": "Maison Ombre",
+        "children": [
+          {
+            "kind": "mark",
+            "text": "Maison Ombre"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Dusk",
+            "href": "#top"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Evening",
+            "href": "#evening"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Batch",
+            "href": "#batch"
+          },
+          {
+            "kind": "control",
+            "type": "action",
+            "emphasis": "text",
+            "label": "Ask",
+            "href": "#ask"
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "evening",
+      "purpose": "sequence",
+      "tree": {
+        "kind": "layout",
+        "rows": 4,
+        "gap": "xl",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/6",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "One evening, in the order you wear it.",
+                "weight": "medium",
+                "measure": "narrow",
+                "tone": "ink"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "3/-1",
+            "row": "2/3",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "use",
+                "component": "ObservationEntry",
+                "with": {
+                  "hour": "Dusk",
+                  "phase": "Applied",
+                  "observation": "On warm skin, the first light notes open quickly and step back, leaving room for the dark."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "3/-1",
+            "row": "3/4",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "use",
+                "component": "ObservationEntry",
+                "with": {
+                  "hour": "Night",
+                  "phase": "Closer",
+                  "observation": "The heart settles and stays near you. It is meant for the person beside you, not the room."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "3/-1",
+            "row": "4/5",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "use",
+                "component": "ObservationEntry",
+                "with": {
+                  "hour": "Late",
+                  "phase": "Trace",
+                  "observation": "What remains is quiet and sensual, a shadow on the collar long after the evening ends."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "batch",
+      "purpose": "batch",
+      "tree": {
+        "kind": "layout",
+        "rows": 2,
+        "gap": "l",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/7",
+            "row": "1/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "media",
+                "src": "{{hero_image}}",
+                "alt": "The Maison Ombre bottle seen close, its glass catching the lamp",
+                "ratio": "4:5",
+                "fit": "cover",
+                "focal": "center",
+                "frame": "rounded",
+                "motion": "reveal"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "8/-1",
+            "row": "1/2",
+            "phone": "1/-1",
+            "align": "end",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "Made in small batches, in Paris.",
+                "weight": "medium",
+                "measure": "narrow",
+                "tone": "ink"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "6/12",
+            "row": "2/3",
+            "phone": "1/-1",
+            "z": 2,
+            "rotate": -3,
+            "nudge": "up-m",
+            "motion": "scale",
+            "children": [
+              {
+                "kind": "use",
+                "component": "SpecimenLabel",
+                "with": {
+                  "specimen": "Ombre",
+                  "note": "Each batch is small, so every bottle is watched from the first blend to the last seal."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "ask",
+      "purpose": "begin",
+      "tree": {
+        "kind": "layout",
+        "rows": 3,
+        "gap": "m",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "row": "1/2",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "rule",
+                "orientation": "horizontal",
+                "weight": "hairline"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/8",
+            "row": "2/3",
+            "phone": "1/-1",
+            "motion": "mask",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "Tell us your evening. We'll find its scent.",
+                "weight": "medium",
+                "measure": "narrow",
+                "tone": "ink"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/7",
+            "row": "3/4",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "use",
+                "component": "ProbeAsk",
+                "with": {
+                  "prompt": "Describe where you're going tonight",
+                  "first": "A dinner for two",
+                  "second": "Something only I notice"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "9/-1",
+            "row": "3/4",
+            "phone": "1/-1",
+            "align": "end",
+            "children": [
+              {
+                "kind": "use",
+                "component": "SpecimenLabel",
+                "with": {
+                  "specimen": "Paris",
+                  "note": "Dark, sensual fragrances for the evening, from a small house."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "foundation",
+      "id": "foundation"
+    }
+  ],
+  "scenes": {
+    "what-you-make": {
+      "ask": "What do you make?",
+      "line": "We make dark, sensual evening fragrances, each one a specimen studied in low light.",
+      "blocks": [
+        {
+          "block": "case",
+          "title": "Evening specimens",
+          "body": "Dark, sensual perfumes made for after sunset, composed in Paris and kept deliberately few.",
+          "facts": [
+            {
+              "label": "Hour",
+              "value": "Evening"
+            },
+            {
+              "label": "Mood",
+              "value": "Dark, sensual"
+            },
+            {
+              "label": "Made in",
+              "value": "Paris"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "Why small batches?",
+        "How does a scent unfold?",
+        "Where can I find you?"
+      ]
+    },
+    "why-small-batches": {
+      "ask": "Why small batches?",
+      "line": "Small batches let us watch every one closely, and release it only when it is right.",
+      "blocks": [
+        {
+          "block": "statement",
+          "variant": "centred",
+          "title": "Few, so each can be watched.",
+          "body": "A small batch is a closer observation. Nothing leaves the house unexamined."
+        }
+      ],
+      "asks": [
+        "What do you make?",
+        "How does a scent unfold?"
+      ]
+    },
+    "how-it-unfolds": {
+      "ask": "How does a scent unfold?",
+      "line": "Slowly: bright at dusk, warm by midnight, a quiet residue by morning.",
+      "blocks": [
+        {
+          "block": "timeline",
+          "variant": "horizontal",
+          "title": "The dry-down",
+          "items": [
+            {
+              "when": "Dusk",
+              "what": "The opening, bright and brief."
+            },
+            {
+              "when": "Midnight",
+              "what": "The heart, warm against skin."
+            },
+            {
+              "when": "Morning",
+              "what": "The residue that stays."
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "What do you make?",
+        "Where can I find you?"
+      ]
+    },
+    "reach-you": {
+      "ask": "Where can I find you?",
+      "line": "In Paris, and by letter. Write and a person answers.",
+      "blocks": [
+        {
+          "block": "contact",
+          "variant": "plain",
+          "title": "Write to the house",
+          "body": "For a fragrance, a batch or a visit, send a note. We reply in person.",
+          "actions": [
+            {
+              "label": "Write to the house",
+              "href": "mailto:hello@maisonombre.com"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "What do you make?",
+        "Why small batches?"
+      ]
+    }
+  },
+  "living": {
+    "anchor": "reader",
+    "fold": true,
+    "prepared": [
+      "what-you-make",
+      "why-small-batches",
+      "how-it-unfolds",
+      "reach-you"
+    ],
+    "disclosure": "An AI agent speaking for Maison Ombre."
+  },
+  "nav": {
+    "brand": "Maison Ombre",
+    "items": [
+      {
+        "label": "Idea",
+        "href": "#statement"
+      },
+      {
+        "label": "Dry-down",
+        "href": "#timeline"
+      },
+      {
+        "label": "Specimens",
+        "href": "#case"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ]
+  },
+  "footer": {
+    "wordmark": "Maison Ombre",
+    "body": "Dark evening fragrances, made in small batches in Paris.",
+    "links": [
+      {
+        "label": "Specimens",
+        "href": "#case"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ],
+    "note": "Observed after dark.",
+    "variant": "reveal"
+  },
+  "notFound": {
+    "title": "Nothing observed here",
+    "body": "This page left no trace. Return to the house.",
+    "variant": "minimal"
+  },
+  "loader": {
+    "label": "Calibrating",
+    "variant": "counter"
+  },
+  "transition": "fade",
+  "defaults": {
+    "space": "l",
+    "align": "start"
+  }
+}

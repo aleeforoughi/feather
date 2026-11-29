@@ -1,0 +1,600 @@
+{
+  "schema": "feather.page/1",
+  "brand": {
+    "schema": "feather-tokens/4",
+    "name": "Plan Obscur",
+    "colors": {
+      "background": "#F3F1EC",
+      "surface": "#EEEBE4",
+      "text": "#000000",
+      "primary": "#9F8421",
+      "primaryText": "#0B0B0F",
+      "accent": "#A68136",
+      "mutedForeground": "#636054",
+      "destructive": "#831D0E"
+    },
+    "loudness": 1,
+    "typography": {
+      "fontFamily": {
+        "display": "Playfair Display",
+        "body": "Manrope"
+      },
+      "display": {
+        "xl": {
+          "size": {
+            "min": 2.6,
+            "max": 6
+          },
+          "leading": 0.96,
+          "tracking": {
+            "min": -0.005,
+            "max": -0.02
+          }
+        },
+        "l": {
+          "tracking": {
+            "min": -0.005,
+            "max": -0.014
+          },
+          "leading": 1.0
+        },
+        "m": {
+          "tracking": {
+            "min": 0.0,
+            "max": -0.008
+          },
+          "leading": 1.04
+        }
+      },
+      "headingWeight": 400,
+      "features": {
+        "balanceTitles": true,
+        "prettyBody": true,
+        "tabularNums": true
+      }
+    },
+    "shape": "pill",
+    "density": "spacious",
+    "elevation": "soft",
+    "pace": "cinematic",
+    "signature": "standard",
+    "contrast": "quiet",
+    "surface": "film",
+    "focus": "primary",
+    "grain": 0.04
+  },
+  "title": "Maison Ombre — Nocturnal Architecture in Extract",
+  "description": "Niche perfume house in Paris handcrafting dark, sensual evening extracts in disciplined small batches.",
+  "lang": "en",
+  "loudness": 1,
+  "speaker": {
+    "kind": "company",
+    "name": "Maison Ombre",
+    "voice": "Austere, architectural, hushed luxury. Absolute precision."
+  },
+  "assets": {
+    "hero_image": {
+      "src": "../assets/concept-ombre-a-hero.jpg"
+    }
+  },
+  "components": {
+    "ArchitecturalElevation": {
+      "slots": [
+        "sheet",
+        "coordinate",
+        "title",
+        "notes"
+      ],
+      "tree": {
+        "kind": "frame",
+        "surface": "surface",
+        "radius": "none",
+        "border": "hairline",
+        "pad": "m",
+        "children": [
+          {
+            "kind": "stack",
+            "gap": "s",
+            "align": "stretch",
+            "children": [
+              {
+                "kind": "cluster",
+                "justify": "between",
+                "gap": "s",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "label",
+                    "text": "{sheet}",
+                    "tone": "muted",
+                    "case": "upper"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "caption",
+                    "text": "{coordinate}",
+                    "tone": "muted",
+                    "case": "upper"
+                  }
+                ]
+              },
+              {
+                "kind": "rule",
+                "orientation": "horizontal",
+                "weight": "hairline"
+              },
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "{title}",
+                "tone": "ink",
+                "measure": "narrow"
+              },
+              {
+                "kind": "text",
+                "role": "body",
+                "text": "{notes}",
+                "tone": "muted",
+                "measure": "narrow"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ShadowProjection": {
+      "slots": [
+        "cadence",
+        "geometry"
+      ],
+      "tree": {
+        "kind": "frame",
+        "surface": "none",
+        "radius": "pill",
+        "border": "hairline",
+        "pad": "s",
+        "children": [
+          {
+            "kind": "cluster",
+            "justify": "between",
+            "gap": "m",
+            "children": [
+              {
+                "kind": "text",
+                "role": "caption",
+                "text": "{cadence}",
+                "tone": "ink",
+                "case": "upper"
+              },
+              {
+                "kind": "shape",
+                "form": "pill",
+                "size": "s",
+                "fill": "ink"
+              },
+              {
+                "kind": "text",
+                "role": "caption",
+                "text": "{geometry}",
+                "tone": "muted",
+                "case": "upper"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sections": [
+    {
+      "block": "composed",
+      "purpose": "hero",
+      "tree": {
+        "kind": "frame",
+        "surface": "surface",
+        "radius": "none",
+        "border": "none",
+        "pad": "xl",
+        "children": [
+          {
+            "kind": "split",
+            "ratio": "1:1",
+            "valign": "center",
+            "phone": "stack",
+            "gap": "xl",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "l",
+                "align": "start",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "eyebrow",
+                    "text": "Plan Obscur / Evening Extract",
+                    "tone": "muted",
+                    "case": "upper"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "display",
+                    "text": "Nocturnal architecture cast across skin.",
+                    "tone": "ink",
+                    "measure": "narrow"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "lede",
+                    "text": "Evening extract formulated as plans, sections, and the precise projection of shadow.",
+                    "tone": "muted",
+                    "measure": "narrow"
+                  },
+                  {
+                    "kind": "control",
+                    "type": "action",
+                    "emphasis": "primary",
+                    "label": "Study the Elevation",
+                    "href": "#sections"
+                  },
+                  {
+                    "kind": "stack",
+                    "gap": "xs",
+                    "align": "stretch",
+                    "children": [
+                      {
+                        "kind": "control",
+                        "type": "composer",
+                        "emphasis": "secondary",
+                        "label": "Inquire on nocturnal formulations"
+                      },
+                      {
+                        "kind": "cluster",
+                        "justify": "start",
+                        "gap": "xs",
+                        "children": [
+                          {
+                            "kind": "control",
+                            "type": "ask",
+                            "emphasis": "text",
+                            "label": "How does shadow cast on skin?"
+                          },
+                          {
+                            "kind": "control",
+                            "type": "ask",
+                            "emphasis": "text",
+                            "label": "Explain the architectural section"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "frame",
+                "surface": "none",
+                "radius": "pill",
+                "border": "hairline",
+                "pad": "none",
+                "children": [
+                  {
+                    "kind": "media",
+                    "src": "{hero_image}",
+                    "alt": "Plan Obscur formulation and shadow projection",
+                    "ratio": "4:5",
+                    "frame": "pill",
+                    "fit": "cover"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "process",
+      "tree": {
+        "kind": "frame",
+        "surface": "none",
+        "radius": "none",
+        "border": "none",
+        "pad": "xl",
+        "children": [
+          {
+            "kind": "stack",
+            "gap": "l",
+            "align": "stretch",
+            "children": [
+              {
+                "kind": "split",
+                "ratio": "1:2",
+                "valign": "start",
+                "phone": "stack",
+                "gap": "m",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "eyebrow",
+                    "text": "Sections & Surfaces",
+                    "tone": "muted",
+                    "case": "upper"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "lede",
+                    "text": "Light falling on surfaces. A nocturnal discipline measured in structural planes.",
+                    "tone": "ink",
+                    "measure": "wide"
+                  }
+                ]
+              },
+              {
+                "kind": "grid",
+                "columns": "3",
+                "gap": "m",
+                "children": [
+                  {
+                    "kind": "use",
+                    "component": "ArchitecturalElevation",
+                    "with": {
+                      "sheet": "Pl. I",
+                      "coordinate": "01 // Cut",
+                      "title": "Ground Plan",
+                      "notes": "Evening extract set in stillness, establishing spatial depth before nocturnal projection."
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "ArchitecturalElevation",
+                    "with": {
+                      "sheet": "Pl. II",
+                      "coordinate": "02 // Profile",
+                      "title": "Transverse Section",
+                      "notes": "The volume of air and formulation meeting surface light in balanced containment."
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "ArchitecturalElevation",
+                    "with": {
+                      "sheet": "Pl. III",
+                      "coordinate": "03 // Shadow",
+                      "title": "Projected Shade",
+                      "notes": "Obscure dimensions mapped onto the contours of the wearer through twilight."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "offer",
+      "tree": {
+        "kind": "frame",
+        "surface": "surface",
+        "radius": "none",
+        "border": "hairline",
+        "pad": "xl",
+        "children": [
+          {
+            "kind": "split",
+            "ratio": "1:1",
+            "valign": "center",
+            "phone": "stack",
+            "gap": "xl",
+            "children": [
+              {
+                "kind": "stack",
+                "gap": "m",
+                "align": "start",
+                "children": [
+                  {
+                    "kind": "text",
+                    "role": "eyebrow",
+                    "text": "The Register",
+                    "tone": "muted",
+                    "case": "upper"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "title",
+                    "text": "Plan Obscur Extract",
+                    "tone": "ink",
+                    "measure": "narrow"
+                  },
+                  {
+                    "kind": "text",
+                    "role": "body",
+                    "text": "Architectural precision in an evening formulation. Formed as space, governed by shadows.",
+                    "tone": "muted",
+                    "measure": "narrow"
+                  },
+                  {
+                    "kind": "control",
+                    "type": "action",
+                    "emphasis": "secondary",
+                    "label": "Acquire Extract",
+                    "href": "#acquire"
+                  }
+                ]
+              },
+              {
+                "kind": "stack",
+                "gap": "s",
+                "align": "stretch",
+                "children": [
+                  {
+                    "kind": "use",
+                    "component": "ShadowProjection",
+                    "with": {
+                      "cadence": "Dusk / S01",
+                      "geometry": "Perpendicular Plan"
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "ShadowProjection",
+                    "with": {
+                      "cadence": "Nocturne / S02",
+                      "geometry": "Oblique Shadow"
+                    }
+                  },
+                  {
+                    "kind": "use",
+                    "component": "ShadowProjection",
+                    "with": {
+                      "cadence": "Threshold / S03",
+                      "geometry": "Continuous Section"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "foundation",
+      "id": "foundation"
+    }
+  ],
+  "scenes": {
+    "small-batch-rationale": {
+      "ask": "How are batches formulated?",
+      "line": "We compound strictly in restricted runs to control the weight and maceration of our darkest absolutes.",
+      "blocks": [
+        {
+          "block": "statement",
+          "variant": "plain",
+          "align": "start",
+          "loudness": 1,
+          "title": "Formulated by hand, volume by volume.",
+          "body": "Industrial compounding forces dilution and flattening. Our Paris laboratory maintains small-scale vessels so deep woods and heavy balsams retain their tactile density."
+        }
+      ],
+      "asks": [
+        "What defines an evening extract?",
+        "Where are they prepared?"
+      ]
+    },
+    "evening-definition": {
+      "ask": "What defines an evening extract?",
+      "line": "We omit ephemeral top notes to construct architecture that holds its warmth in the dark.",
+      "blocks": [
+        {
+          "block": "work",
+          "variant": "rail",
+          "align": "start",
+          "loudness": 1,
+          "title": "Evening Structural Balance",
+          "items": [
+            {
+              "id": "low-volatility-base-foundations-designed-for-proximity",
+              "title": "Low volatility base foundations designed for proximity"
+            },
+            {
+              "id": "slow-resinous-evaporation-over-intimate-hours",
+              "title": "Slow resinous evaporation over intimate hours"
+            },
+            {
+              "id": "no-daylight-effervescence-or-daytime-citrus-lift",
+              "title": "No daylight effervescence or daytime citrus lift"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "How are batches formulated?",
+        "Where are they prepared?"
+      ]
+    },
+    "paris-atelier": {
+      "ask": "Where are they prepared?",
+      "line": "Our entire process remains anchored in Paris, from formula architecture to hand-filling.",
+      "blocks": [
+        {
+          "block": "faq",
+          "variant": "list",
+          "align": "start",
+          "loudness": 1,
+          "title": "Atelier Origin",
+          "items": [
+            {
+              "q": "Where does maceration take place?",
+              "a": "All concentrates mature within our Paris premises under controlled temperature before bottling."
+            },
+            {
+              "q": "Can the flacons be acquired in retail stores?",
+              "a": "No. Distribution is guarded and handled directly from our Paris house."
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "How are batches formulated?",
+        "What defines an evening extract?"
+      ]
+    }
+  },
+  "living": {
+    "anchor": "reader",
+    "fold": true,
+    "prepared": [
+      "small-batch-rationale",
+      "evening-definition",
+      "paris-atelier"
+    ],
+    "disclosure": "An AI agent speaking for Maison Ombre."
+  },
+  "nav": {
+    "brand": "Maison Ombre",
+    "items": [
+      {
+        "label": "Folio",
+        "href": "#work"
+      },
+      {
+        "label": "Discipline",
+        "href": "#statement"
+      },
+      {
+        "label": "Atelier",
+        "href": "#contact"
+      }
+    ]
+  },
+  "footer": {
+    "wordmark": "MAISON OMBRE",
+    "body": "Small-batch evening fragrances. Conceived and bottled in Paris.",
+    "links": [
+      {
+        "label": "Atelier Direct",
+        "href": "mailto:atelier@maisonombre.fr"
+      }
+    ],
+    "note": "All rights reserved. Paris.",
+    "variant": "wordmark"
+  },
+  "notFound": {
+    "title": "Section absent.",
+    "body": "The drafted space does not exist in this folio.",
+    "variant": "type"
+  },
+  "loader": {
+    "label": "Maison Ombre — Paris",
+    "variant": "counter"
+  },
+  "transition": "view",
+  "cursor": "follower",
+  "defaults": {
+    "space": "l",
+    "align": "start"
+  }
+}

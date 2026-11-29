@@ -395,6 +395,75 @@
         "native",
         "follower"
       ]
+    },
+    "components": {
+      "description": "The brand's own components (feather.compose/0): defined once with slots, used as { kind: use, component, with }.",
+      "type": "object",
+      "maxProperties": 12,
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Za-z0-9]{0,39}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tree"
+        ],
+        "properties": {
+          "slots": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "string"
+            }
+          },
+          "about": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "tree": {
+            "$ref": "#/$defs/node"
+          }
+        }
+      }
+    },
+    "assets": {
+      "description": "The page's named pictures and films, referenced from composed trees as {name}.",
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": [
+              "src"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "src": {
+                "type": "string"
+              },
+              "alt": {
+                "type": "string"
+              },
+              "poster": {
+                "type": "string"
+              },
+              "film": {
+                "type": "string"
+              },
+              "decorative": {
+                "type": "boolean"
+              },
+              "sources": {
+                "type": "array"
+              }
+            }
+          }
+        ]
+      }
     }
   },
   "$defs": {
@@ -2966,6 +3035,1450 @@
           "required": [
             "block"
           ]
+        },
+        {
+          "description": "A section composed from Feather's atoms and molecules (feather.compose/0): the writer's own layout, rendered on the brand's tokens with the floors kept. Use: Any section a library block cannot say in this brand's own form: the hero, the signature moments, the brand's own navigation.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "block": {
+              "const": "composed"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "tree": {
+              "$ref": "#/$defs/node"
+            },
+            "purpose": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "loudness": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          },
+          "required": [
+            "block",
+            "tree"
+          ]
+        },
+        {
+          "description": "The brand foundation on a pilot sheet: the palette with roles, the type pair speaking the page's own headline, the brand's components shown with their real words, and its motion and navigation. Use: The last section of a pilot sheet, so a direction is judged with its system beside it.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "block": {
+              "const": "foundation"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          "required": [
+            "block"
+          ]
+        }
+      ]
+    },
+    "node": {
+      "description": "A node of feather.compose/0: an atom, a molecule or a use of a brand component. At most 7 levels and 48 nodes a section.",
+      "oneOf": [
+        {
+          "description": "Every piece of copy, by its role. Heading levels are derived: the page's first display is its one h1, a section's first display or title its h2, later ones h3. Use: Any words: the headline (display), a section's name (title), the line under it (lede), copy (body), small caps over a heading (eyebrow), a tag (label), a note (caption), a number set large (figure), someone's words (quote).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "text"
+            },
+            "role": {
+              "description": "What the words are; sets the size, face and heading level.",
+              "enum": [
+                "display",
+                "title",
+                "lede",
+                "body",
+                "eyebrow",
+                "label",
+                "caption",
+                "figure",
+                "quote"
+              ]
+            },
+            "text": {
+              "description": "The words. Real words only, never a placeholder (a component's {slot} is filled where it is used).",
+              "type": "string"
+            },
+            "measure": {
+              "description": "The line length.",
+              "enum": [
+                "narrow",
+                "text",
+                "wide"
+              ]
+            },
+            "tone": {
+              "description": "The emphasis of the words on their ground.",
+              "enum": [
+                "ink",
+                "muted",
+                "accent",
+                "inverse"
+              ]
+            },
+            "weight": {
+              "description": "The weight from the type scale; the display's comes from the brand's heading weight.",
+              "enum": [
+                "regular",
+                "medium",
+                "bold"
+              ]
+            },
+            "case": {
+              "description": "Capitals, only for eyebrow and label.",
+              "enum": [
+                "upper",
+                "none"
+              ]
+            },
+            "align": {
+              "description": "The words' alignment in their place.",
+              "enum": [
+                "start",
+                "center",
+                "end"
+              ]
+            },
+            "scale": {
+              "description": "Set a display, title, figure or quote as the image. Never larger than its longest word fits across its place.",
+              "enum": [
+                "normal",
+                "huge",
+                "poster"
+              ]
+            },
+            "effect": {
+              "description": "One signature type effect a page; every one is scroll-driven CSS and absent under reduced motion.",
+              "enum": [
+                "none",
+                "words",
+                "highlight",
+                "outline"
+              ]
+            }
+          }
+        },
+        {
+          "description": "A picture (or a film, when its asset has one) from the project's own assets, with art direction. Use: A photograph or illustration made for the brand: the hero's picture, a product, a place.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "media"
+            },
+            "src": {
+              "description": "A path, an https URL, or {hero_image}: an asset of the page (page.assets).",
+              "type": "string"
+            },
+            "alt": {
+              "description": "What the picture shows, for someone who cannot see it. Required unless decorative.",
+              "type": "string",
+              "maxLength": 300
+            },
+            "decorative": {
+              "description": "The picture says nothing the words do not: hidden from screen readers.",
+              "type": "boolean"
+            },
+            "ratio": {
+              "description": "The frame's aspect ratio.",
+              "enum": [
+                "1:1",
+                "4:5",
+                "3:2",
+                "16:9",
+                "21:9",
+                "3:1",
+                "free"
+              ]
+            },
+            "fit": {
+              "description": "How the picture fills its frame.",
+              "enum": [
+                "cover",
+                "contain"
+              ]
+            },
+            "focal": {
+              "description": "The point of the picture that stays in frame when it is cropped.",
+              "enum": [
+                "center",
+                "top",
+                "bottom",
+                "left",
+                "right",
+                "top-left",
+                "top-right",
+                "bottom-left",
+                "bottom-right"
+              ]
+            },
+            "frame": {
+              "description": "The picture's silhouette.",
+              "enum": [
+                "none",
+                "rounded",
+                "circle",
+                "arch",
+                "pill",
+                "cut"
+              ]
+            },
+            "motion": {
+              "description": "The picture's scroll motion; none under reduced motion.",
+              "enum": [
+                "none",
+                "reveal",
+                "parallax",
+                "drift"
+              ]
+            }
+          }
+        },
+        {
+          "description": "A decorative form drawn as SVG in the brand's colours, always hidden from screen readers. Never a filled square standing in. Use: A mark of the idea: a ring, a wave, a dot grid, an arch behind a picture.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "shape"
+            },
+            "form": {
+              "description": "The form. blob is shaped by its seed.",
+              "enum": [
+                "circle",
+                "pill",
+                "arch",
+                "ring",
+                "line",
+                "dots",
+                "wave",
+                "blob",
+                "star"
+              ]
+            },
+            "size": {
+              "description": "48, 96, 180 or 300px across (never wider than its place).",
+              "enum": [
+                "s",
+                "m",
+                "l",
+                "xl"
+              ]
+            },
+            "fill": {
+              "description": "Its colour.",
+              "enum": [
+                "accent",
+                "surface",
+                "ink",
+                "hero-gradient"
+              ]
+            },
+            "seed": {
+              "description": "Varies a blob's outline (the same seed, the same blob).",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            }
+          }
+        },
+        {
+          "description": "A divider. Use: A hairline between entries, or a strong line under a heading.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "rule"
+            },
+            "orientation": {
+              "description": "Across or down its place.",
+              "enum": [
+                "horizontal",
+                "vertical"
+              ]
+            },
+            "weight": {
+              "description": "Its weight.",
+              "enum": [
+                "hairline",
+                "strong"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The wordmark or logo. Use: The brand's name in its nav, or its logo.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "mark"
+            },
+            "text": {
+              "description": "The wordmark, set in the display face.",
+              "type": "string",
+              "maxLength": 40
+            },
+            "src": {
+              "description": "The logo file; the text is its alt.",
+              "type": "string"
+            },
+            "href": {
+              "description": "Where it links (the top of the page by default inside a nav).",
+              "type": "string"
+            }
+          }
+        },
+        {
+          "description": "A glyph from Feather's icon set, decorative. Use: A small sign beside words: an arrow, a plus, a check.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "icon"
+            },
+            "name": {
+              "description": "Which glyph.",
+              "enum": [
+                "arrow-right",
+                "arrow-up-right",
+                "arrow-down",
+                "plus",
+                "check",
+                "star",
+                "circle",
+                "dot",
+                "sparkle",
+                "play",
+                "pause",
+                "globe",
+                "sound"
+              ]
+            },
+            "size": {
+              "description": "16, 24 or 32px.",
+              "enum": [
+                "s",
+                "m",
+                "l"
+              ]
+            }
+          }
+        },
+        {
+          "description": "Anything pressed. Every target is 44px or more; one primary action a section. Use: A link to act (action), a question for the page's agent (ask), the hero's input (composer), the sound toggle (sound), another language (language).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "control"
+            },
+            "type": {
+              "description": "What pressing it does.",
+              "enum": [
+                "action",
+                "ask",
+                "composer",
+                "sound",
+                "language"
+              ]
+            },
+            "emphasis": {
+              "description": "Its weight.",
+              "enum": [
+                "primary",
+                "secondary",
+                "text"
+              ]
+            },
+            "label": {
+              "description": "Its words (the question, for ask; the placeholder, for composer).",
+              "type": "string",
+              "maxLength": 60
+            },
+            "href": {
+              "description": "Where an action or language link goes: #id for a section, a path or a URL.",
+              "type": "string"
+            },
+            "lang": {
+              "description": "The language of a language link (BCP 47, e.g. fr).",
+              "type": "string",
+              "maxLength": 16
+            }
+          }
+        },
+        {
+          "description": "A drawing made for this brand as inline SVG, coloured only with currentColor or the theme's variables, sanitised to shapes, paths and text before it is drawn. Use: The signature object the idea names (a dial, a ruler, a map) when there is no picture of it.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "art"
+            },
+            "svg": {
+              "description": "One <svg> with a viewBox: shapes, paths and text, coloured with currentColor or var(--ink), var(--accent), var(--primary), var(--muted), var(--surface), var(--bg).",
+              "type": "string"
+            },
+            "alt": {
+              "description": "What the drawing shows. Required unless decorative.",
+              "type": "string",
+              "maxLength": 300
+            },
+            "decorative": {
+              "description": "Hidden from screen readers.",
+              "type": "boolean"
+            },
+            "ratio": {
+              "description": "The drawing's frame; free keeps the viewBox's shape.",
+              "enum": [
+                "1:1",
+                "4:5",
+                "3:2",
+                "16:9",
+                "21:9",
+                "3:1",
+                "free"
+              ]
+            }
+          }
+        },
+        {
+          "description": "A feather-scene field (wave 4): a shader, particles or a model. Decoration over a poster in the theme's colours; it runs only at loudness 3, with WebGL, without reduced motion or a data saver, and the poster is what every other device keeps. Use: The cinematic first screen: a living field behind the hero's words (in layers), or a product to turn.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "scene"
+            },
+            "type": {
+              "description": "What the scene is.",
+              "enum": [
+                "shader",
+                "particles",
+                "model"
+              ]
+            },
+            "preset": {
+              "description": "The shader's or particles' preset.",
+              "enum": [
+                "gradient-noise",
+                "aurora",
+                "grain-field",
+                "flow",
+                "dust",
+                "field",
+                "morph"
+              ]
+            },
+            "model": {
+              "description": "The model scene's GLB.",
+              "type": "string"
+            },
+            "poster": {
+              "description": "The still every device keeps; the theme's field when not set.",
+              "type": "string"
+            },
+            "label": {
+              "description": "What the scene shows (the model's stage name).",
+              "type": "string",
+              "maxLength": 120
+            },
+            "quality": {
+              "description": "A ceiling under what the device allows; poster shows the still everywhere.",
+              "enum": [
+                "auto",
+                "high",
+                "medium",
+                "low",
+                "poster"
+              ]
+            },
+            "ratio": {
+              "description": "The stage's ratio; free fills its place (behind words in layers).",
+              "enum": [
+                "1:1",
+                "4:5",
+                "3:2",
+                "16:9",
+                "21:9",
+                "3:1",
+                "free"
+              ]
+            }
+          }
+        },
+        {
+          "description": "A looping film with a poster and a pause button. Muted, never autoplayed under reduced motion or without script (the poster stays), and paused with one press. Use: Motion footage as the hero's picture, or a moment of the product working.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "film"
+            },
+            "src": {
+              "description": "The film (MP4 or WebM), or {hero_video}.",
+              "type": "string"
+            },
+            "poster": {
+              "description": "The still shown first and kept under reduced motion.",
+              "type": "string"
+            },
+            "alt": {
+              "description": "What the film shows. Required unless decorative.",
+              "type": "string",
+              "maxLength": 300
+            },
+            "decorative": {
+              "description": "Hidden from screen readers.",
+              "type": "boolean"
+            },
+            "ratio": {
+              "description": "The frame's aspect ratio.",
+              "enum": [
+                "1:1",
+                "4:5",
+                "3:2",
+                "16:9",
+                "21:9",
+                "3:1",
+                "free"
+              ]
+            },
+            "frame": {
+              "description": "The film's silhouette.",
+              "enum": [
+                "none",
+                "rounded",
+                "circle",
+                "arch",
+                "pill",
+                "cut"
+              ]
+            },
+            "focal": {
+              "description": "The point that stays in frame.",
+              "enum": [
+                "center",
+                "top",
+                "bottom",
+                "left",
+                "right"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The writer's own field: 12 columns (4 on a phone) whose children are places, each put exactly where the idea needs it. It never collapses below min(100%, 280px); on a phone its places stack in reading order. Use: Every section's arrangement: overlap, offset, turn, poster type, empty space on purpose.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "layout"
+            },
+            "height": {
+              "description": "Its least height.",
+              "enum": [
+                "auto",
+                "half",
+                "three-quarter",
+                "screen"
+              ]
+            },
+            "rows": {
+              "description": "How many rows the places' row spans count on (or auto).",
+              "anyOf": [
+                {
+                  "const": "auto"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                }
+              ]
+            },
+            "gap": {
+              "description": "The gutter between columns and rows.",
+              "enum": [
+                "none",
+                "2xs",
+                "xs",
+                "s",
+                "m",
+                "l",
+                "xl",
+                "2xl",
+                "3xl"
+              ]
+            },
+            "align": {
+              "description": "Where places sit in their rows.",
+              "enum": [
+                "start",
+                "center",
+                "end",
+                "stretch"
+              ]
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "One piece of a layout, put on its columns and rows. Words always sit above the pictures and shapes they overlap, keep at least 3 of the 12 columns, and at least 3 of a phone's 4 (else its whole width). Use: Where a piece goes: its columns, rows, layer, turn and entrance.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "place"
+            },
+            "col": {
+              "description": "Its columns, start/end on the 12 columns (\"2/9\", \"1/-1\" runs to the end) or \"3/span 4\". Required.",
+              "type": "string"
+            },
+            "row": {
+              "description": "Its rows, start/end on the layout's rows (\"2/9\", \"1/-1\" runs to the end) or \"3/span 4\"; omit to flow.",
+              "type": "string"
+            },
+            "phone": {
+              "description": "Its columns on a phone's 4 (\"1/-1\" for the whole width).",
+              "type": "string"
+            },
+            "z": {
+              "description": "Its layer for a deliberate overlap (words are always lifted above pictures and shapes).",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "rotate": {
+              "description": "A turn for the one deliberate break; turned pieces never widen the page, and stand straight on a phone.",
+              "enum": [
+                -90,
+                -12,
+                -6,
+                -3,
+                0,
+                3,
+                6,
+                12,
+                90
+              ]
+            },
+            "nudge": {
+              "description": "A small shift up or down off the grid (24, 48 or 96px).",
+              "enum": [
+                "none",
+                "up-s",
+                "up-m",
+                "up-l",
+                "down-s",
+                "down-m",
+                "down-l"
+              ]
+            },
+            "align": {
+              "description": "Where it sits in its rows.",
+              "enum": [
+                "start",
+                "center",
+                "end",
+                "stretch"
+              ]
+            },
+            "justify": {
+              "description": "Where it sits in its columns; anything but stretch sizes it to its content.",
+              "enum": [
+                "start",
+                "center",
+                "end",
+                "stretch"
+              ]
+            },
+            "motion": {
+              "description": "Its entrance or scroll behaviour: scroll-driven CSS that finishes within the entry, absent under reduced motion.",
+              "enum": [
+                "none",
+                "rise",
+                "fade",
+                "mask",
+                "scale",
+                "slide",
+                "parallax",
+                "sticky"
+              ]
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "A vertical flow. Use: Small things one under the other inside a place.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "stack"
+            },
+            "gap": {
+              "description": "The space between.",
+              "enum": [
+                "none",
+                "2xs",
+                "xs",
+                "s",
+                "m",
+                "l",
+                "xl",
+                "2xl",
+                "3xl"
+              ]
+            },
+            "align": {
+              "description": "Their alignment across.",
+              "enum": [
+                "start",
+                "center",
+                "end",
+                "stretch"
+              ]
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "A wrapping row. Use: Tags, buttons or asks in a row that wraps.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "cluster"
+            },
+            "gap": {
+              "description": "The space between.",
+              "enum": [
+                "none",
+                "2xs",
+                "xs",
+                "s",
+                "m",
+                "l",
+                "xl",
+                "2xl",
+                "3xl"
+              ]
+            },
+            "justify": {
+              "description": "Their distribution along the row.",
+              "enum": [
+                "start",
+                "center",
+                "end",
+                "between"
+              ]
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "Two parts side by side that stack on a phone. Use: A small pairing inside a place: a figure beside its note.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "split"
+            },
+            "ratio": {
+              "description": "The parts' widths, \"5:7\".",
+              "type": "string"
+            },
+            "valign": {
+              "description": "Their vertical alignment.",
+              "enum": [
+                "start",
+                "center",
+                "end"
+              ]
+            },
+            "phone": {
+              "description": "How it recomposes on a phone.",
+              "enum": [
+                "stack",
+                "stack-reverse"
+              ]
+            },
+            "gap": {
+              "description": "The space between.",
+              "enum": [
+                "none",
+                "2xs",
+                "xs",
+                "s",
+                "m",
+                "l",
+                "xl",
+                "2xl",
+                "3xl"
+              ]
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "Even columns per breakpoint. Use: A set of like things (a component used several times).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "grid"
+            },
+            "columns": {
+              "description": "Columns: a count, a fraction (\"1:2\"), or { phone, tablet, desktop }; one on a phone unless said.",
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 6
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\s*\\d{1,2}(\\s*:\\s*\\d{1,2}){0,5}\\s*$"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "phone": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 6
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\s*\\d{1,2}(\\s*:\\s*\\d{1,2}){0,5}\\s*$"
+                        }
+                      ]
+                    },
+                    "tablet": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 6
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\s*\\d{1,2}(\\s*:\\s*\\d{1,2}){0,5}\\s*$"
+                        }
+                      ]
+                    },
+                    "desktop": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 6
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\s*\\d{1,2}(\\s*:\\s*\\d{1,2}){0,5}\\s*$"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "gap": {
+              "description": "The gutter.",
+              "enum": [
+                "none",
+                "2xs",
+                "xs",
+                "s",
+                "m",
+                "l",
+                "xl",
+                "2xl",
+                "3xl"
+              ]
+            },
+            "dense": {
+              "description": "Fill holes with later items.",
+              "type": "boolean"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "A broken-grid placement inside a grid. Use: One item of a grid set off its line.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "offset"
+            },
+            "start": {
+              "description": "The grid line it starts on.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "span": {
+              "description": "How many columns it spans.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "shift": {
+              "description": "A shift up or down.",
+              "enum": [
+                "none",
+                "up-s",
+                "up-m",
+                "up-l",
+                "down-s",
+                "down-m",
+                "down-l"
+              ]
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "A surface around content. Its words take the surface's own ink. Use: A panel, a label, a ticket: content on a ground of its own.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "frame"
+            },
+            "pad": {
+              "description": "Its inner space.",
+              "enum": [
+                "none",
+                "2xs",
+                "xs",
+                "s",
+                "m",
+                "l",
+                "xl",
+                "2xl",
+                "3xl"
+              ]
+            },
+            "surface": {
+              "description": "Its ground.",
+              "enum": [
+                "none",
+                "surface",
+                "accent",
+                "ink",
+                "inverse",
+                "glass"
+              ]
+            },
+            "radius": {
+              "description": "Its corners, from the brand's radius tiers.",
+              "enum": [
+                "none",
+                "s",
+                "m",
+                "l",
+                "pill"
+              ]
+            },
+            "border": {
+              "description": "A 1px edge.",
+              "enum": [
+                "none",
+                "hairline"
+              ]
+            },
+            "height": {
+              "description": "Its least height.",
+              "enum": [
+                "auto",
+                "half",
+                "three-quarter",
+                "screen"
+              ]
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "Content over a picture or a scene, in depth order: the first child is the back. A scrim is added automatically under the words, and words always sit on top. Use: Words over a full picture, a film or a scene: the cinematic first screen.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "layers"
+            },
+            "scrim": {
+              "description": "Ask for the scrim even when no picture is behind (it is always added over a picture, film or scene).",
+              "type": "boolean"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "Escapes the section's margins to the full width. Use: A picture or a band that runs edge to edge.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "bleed"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "Held in view (sticky) while the rest of its layout scrolls past. Use: A heading or picture held beside a scrolling list.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "pin"
+            },
+            "side": {
+              "description": "Which side it holds on (for the writer; the place decides the columns).",
+              "enum": [
+                "start",
+                "end"
+              ]
+            },
+            "until": {
+              "description": "How long it holds: to its section's end.",
+              "enum": [
+                "section",
+                "next"
+              ]
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "A horizontal track the visitor swipes, scrolls or tabs through, with snap points. Focusable, and named for screen readers. Use: A row of like things wider than the screen.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "scroller"
+            },
+            "peek": {
+              "description": "How much of the next item shows.",
+              "enum": [
+                "none",
+                "s",
+                "m"
+              ]
+            },
+            "snap": {
+              "description": "Where items settle.",
+              "enum": [
+                "start",
+                "center"
+              ]
+            },
+            "label": {
+              "description": "Its name for screen readers.",
+              "type": "string",
+              "maxLength": 80
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "An endless row that pauses on hover, focus and its own pause button, and stands still under reduced motion. Use: Names, words or marks running past: a band of energy, never the only place information lives.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "marquee"
+            },
+            "speed": {
+              "description": "40 or 70px a second.",
+              "enum": [
+                "slow",
+                "medium"
+              ]
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "A semantic list: each child an item. Use: Entries in order: steps, readings, names.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "list"
+            },
+            "marker": {
+              "description": "How items are marked.",
+              "enum": [
+                "number",
+                "rule",
+                "dot",
+                "none"
+              ]
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "A real <details>: the first child is the summary the visitor opens, the rest is what it shows. Use: A question and its answer; detail the visitor asks for.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "disclosure"
+            },
+            "open": {
+              "description": "Open at first.",
+              "type": "boolean"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "Its children enter in turn as the section scrolls in; every entrance finishes within the entry, and nothing is hidden without it. Use: Several pieces that should arrive in sequence.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "reveal"
+            },
+            "enter": {
+              "description": "How each child enters.",
+              "enum": [
+                "rise",
+                "fade",
+                "mask",
+                "scale"
+              ]
+            },
+            "stagger": {
+              "description": "The step between children.",
+              "enum": [
+                "none",
+                "s",
+                "m"
+              ]
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "The direction's own navigation: its action controls link #id to sections, the one in view is marked, and it replaces the page header. A fixed nav keeps its own space, so it never covers the hero. Use: How people move on this brand's page: first after the hero or before it, the brand's mark first.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "nav"
+            },
+            "position": {
+              "description": "Where it sits.",
+              "enum": [
+                "top",
+                "side",
+                "floating",
+                "inline"
+              ]
+            },
+            "style": {
+              "description": "How its links look.",
+              "enum": [
+                "bar",
+                "index",
+                "pill",
+                "rail",
+                "numbers"
+              ]
+            },
+            "label": {
+              "description": "Its name for screen readers.",
+              "type": "string",
+              "maxLength": 40
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "A real ARIA tabs pattern of panes: arrow keys, Home and End move between tabs. Without script every pane shows, in order. Use: Comparing or choosing: plans, ages, recipes, the same thing seen three ways.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "tabs"
+            },
+            "style": {
+              "description": "How its tabs look.",
+              "enum": [
+                "underline",
+                "pill",
+                "numbers"
+              ]
+            },
+            "label": {
+              "description": "The tab list's name for screen readers.",
+              "type": "string",
+              "maxLength": 60
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "One pane of tabs; its label is its tab. Use: Inside tabs only.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "pane"
+            },
+            "label": {
+              "description": "Its tab's words. Required.",
+              "type": "string",
+              "maxLength": 40
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "description": "A brand component (page.components), placed with every slot filled. Use: Anything the brand repeats: define it once with slots, use it everywhere.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "use"
+            },
+            "component": {
+              "description": "The component's name in page.components.",
+              "type": "string"
+            },
+            "with": {
+              "description": "Every slot, filled with real words (or a media path for a media slot).",
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              }
+            }
+          }
         }
       ]
     }

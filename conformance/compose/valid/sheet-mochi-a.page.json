@@ -1,0 +1,641 @@
+{
+  "schema": "feather.page/1",
+  "brand": {
+    "schema": "feather-tokens/4",
+    "name": "Press Me Mochi",
+    "colors": {
+      "background": "#FDECEF",
+      "surface": "#FFF7F8",
+      "text": "#2B1A22",
+      "primary": "#E8557A",
+      "primaryText": "#111111",
+      "accent": "#BB7E0D",
+      "mutedForeground": "#635458",
+      "destructive": "#A12314"
+    },
+    "loudness": 1,
+    "typography": {
+      "fontFamily": {
+        "display": "Geist Mono",
+        "body": "Geist"
+      },
+      "display": {
+        "xl": {
+          "size": {
+            "min": 2.6,
+            "max": 6
+          },
+          "leading": 1.0,
+          "tracking": {
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "l": {
+          "tracking": {
+            "min": 0.0,
+            "max": 0.0
+          },
+          "leading": 1.04
+        },
+        "m": {
+          "tracking": {
+            "min": 0.0,
+            "max": 0.0
+          },
+          "leading": 1.08
+        }
+      },
+      "headingWeight": 400,
+      "features": {
+        "balanceTitles": true,
+        "prettyBody": true,
+        "tabularNums": true
+      }
+    },
+    "shape": "soft",
+    "density": "compact",
+    "elevation": "dramatic",
+    "pace": "cinematic",
+    "signature": "expo-out",
+    "contrast": "bold",
+    "surface": "glass",
+    "focus": "accent",
+    "blur": 16
+  },
+  "title": "Mochi Mochi: press, squish, giggle",
+  "description": "Soft, squishy plush characters from Tokyo for children aged 3 to 8 and their parents.",
+  "lang": "en",
+  "loudness": 1,
+  "speaker": {
+    "kind": "company",
+    "name": "Mochi Mochi",
+    "voice": "Playful, warm, a little silly, always gentle"
+  },
+  "components": {
+    "SewnTag": {
+      "about": "the little fabric tag stitched into a plush's seam, holding its age range and one gentle word",
+      "slots": [
+        "ages",
+        "word"
+      ],
+      "tree": {
+        "kind": "frame",
+        "pad": "s",
+        "surface": "surface",
+        "radius": "s",
+        "border": "hairline",
+        "children": [
+          {
+            "kind": "stack",
+            "gap": "2xs",
+            "align": "start",
+            "children": [
+              {
+                "kind": "text",
+                "role": "eyebrow",
+                "text": "{ages}",
+                "case": "upper",
+                "tone": "muted"
+              },
+              {
+                "kind": "rule",
+                "orientation": "horizontal",
+                "weight": "hairline"
+              },
+              {
+                "kind": "text",
+                "role": "label",
+                "text": "{word}",
+                "tone": "ink",
+                "weight": "medium"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "AskNote": {
+      "about": "a folded note in the toy box where a parent's question is written first and the brand answers after",
+      "slots": [
+        "question",
+        "answer"
+      ],
+      "tree": {
+        "kind": "disclosure",
+        "children": [
+          {
+            "kind": "text",
+            "role": "title",
+            "text": "{question}",
+            "tone": "ink",
+            "weight": "regular"
+          },
+          {
+            "kind": "text",
+            "role": "body",
+            "text": "{answer}",
+            "measure": "text",
+            "tone": "muted"
+          }
+        ]
+      }
+    }
+  },
+  "sections": [
+    {
+      "block": "composed",
+      "id": "top",
+      "purpose": "hero",
+      "tree": {
+        "kind": "layout",
+        "height": "screen",
+        "rows": 6,
+        "gap": "m",
+        "align": "stretch",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/7",
+            "row": "1/3",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "text",
+                "role": "display",
+                "text": "Squeeze gently. It squeezes back.",
+                "weight": "regular",
+                "scale": "huge",
+                "effect": "words"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/6",
+            "row": "3/4",
+            "phone": "1/-1",
+            "motion": "fade",
+            "children": [
+              {
+                "kind": "text",
+                "role": "lede",
+                "text": "Soft, squishy plush friends from Tokyo, made for little hands aged 3 to 8 and for the grown-ups who hug along.",
+                "measure": "narrow",
+                "tone": "muted"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "6/13",
+            "row": "1/6",
+            "phone": "1/-1",
+            "z": 1,
+            "motion": "scale",
+            "children": [
+              {
+                "kind": "art",
+                "ratio": "1:1",
+                "alt": "A round, smiling mochi plush pressed down by a finger, its body flattening softly and bouncing back, with small motion lines around it",
+                "svg": "<svg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'><ellipse cx='200' cy='330' rx='150' ry='16' fill='var(--muted)' opacity='0.25'/><path d='M60 300 C60 200 120 150 200 150 C280 150 340 200 340 300 C340 325 300 332 200 332 C100 332 60 325 60 300 Z' fill='var(--surface)' stroke='var(--ink)' stroke-width='4'/><path d='M95 250 C110 205 150 182 190 178' fill='none' stroke='var(--bg)' stroke-width='10' stroke-linecap='round'/><circle cx='165' cy='255' r='8' fill='var(--ink)'/><circle cx='235' cy='255' r='8' fill='var(--ink)'/><ellipse cx='140' cy='280' rx='16' ry='9' fill='var(--accent)' opacity='0.6'/><ellipse cx='260' cy='280' rx='16' ry='9' fill='var(--accent)' opacity='0.6'/><path d='M185 278 Q200 292 215 278' fill='none' stroke='var(--ink)' stroke-width='4' stroke-linecap='round'/><path d='M200 40 L200 120' stroke='var(--primary)' stroke-width='22' stroke-linecap='round'/><circle cx='200' cy='138' r='14' fill='var(--primary)'/><path d='M120 150 l-20 -22 M280 150 l20 -22 M70 210 l-28 -8 M330 210 l28 -8' stroke='var(--primary)' stroke-width='5' stroke-linecap='round'/><text x='200' y='378' text-anchor='middle' font-family='Geist Mono, monospace' font-size='18' fill='var(--ink)'>mochi... mochi</text></svg>"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "10/13",
+            "row": "5/6",
+            "phone": "1/3",
+            "z": 2,
+            "children": [
+              {
+                "kind": "use",
+                "component": "SewnTag",
+                "with": {
+                  "ages": "Ages 3–8",
+                  "word": "Soft all over"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/6",
+            "row": "5/7",
+            "phone": "1/-1",
+            "align": "end",
+            "children": [
+              {
+                "kind": "control",
+                "type": "composer",
+                "label": "Ask us anything about a plush"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "purpose": "nav",
+      "tree": {
+        "kind": "layout",
+        "height": "auto",
+        "gap": "s",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/-1",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "nav",
+                "position": "floating",
+                "style": "pill",
+                "label": "Mochi Mochi",
+                "children": [
+                  {
+                    "kind": "mark",
+                    "text": "Mochi Mochi"
+                  },
+                  {
+                    "kind": "control",
+                    "type": "action",
+                    "emphasis": "text",
+                    "label": "Home",
+                    "href": "#top"
+                  },
+                  {
+                    "kind": "control",
+                    "type": "action",
+                    "emphasis": "text",
+                    "label": "Questions",
+                    "href": "#asks"
+                  },
+                  {
+                    "kind": "control",
+                    "type": "action",
+                    "emphasis": "text",
+                    "label": "Squish",
+                    "href": "#squish"
+                  },
+                  {
+                    "kind": "control",
+                    "type": "action",
+                    "emphasis": "text",
+                    "label": "Play",
+                    "href": "#play"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "asks",
+      "purpose": "voices",
+      "tree": {
+        "kind": "layout",
+        "height": "auto",
+        "rows": 4,
+        "gap": "l",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/5",
+            "row": "1/2",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "text",
+                "role": "eyebrow",
+                "text": "You ask first",
+                "case": "upper",
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "4/12",
+            "row": "2/5",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "reveal",
+                "enter": "rise",
+                "stagger": "m",
+                "children": [
+                  {
+                    "kind": "list",
+                    "marker": "rule",
+                    "children": [
+                      {
+                        "kind": "use",
+                        "component": "AskNote",
+                        "with": {
+                          "question": "Is it safe for small hands?",
+                          "answer": "Every Mochi Mochi friend is made for children aged 3 to 8: soft all over, nothing hard to worry about, ready for long cuddles."
+                        }
+                      },
+                      {
+                        "kind": "use",
+                        "component": "AskNote",
+                        "with": {
+                          "question": "Is it really that squishy?",
+                          "answer": "Press it flat and let go. It sinks slowly, then puffs back up, like a little laugh in your hand."
+                        }
+                      },
+                      {
+                        "kind": "use",
+                        "component": "AskNote",
+                        "with": {
+                          "question": "Will grown-ups like it too?",
+                          "answer": "We hope so. They are made for children and the parents beside them, so squeezing together is part of the game."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "1/3",
+            "row": "3/4",
+            "phone": "1/3",
+            "children": [
+              {
+                "kind": "use",
+                "component": "SewnTag",
+                "with": {
+                  "ages": "Made in Tokyo",
+                  "word": "A little silly"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "squish",
+      "purpose": "squish",
+      "tree": {
+        "kind": "layout",
+        "height": "three-quarter",
+        "rows": 3,
+        "gap": "m",
+        "children": [
+          {
+            "kind": "place",
+            "col": "1/9",
+            "row": "1/3",
+            "phone": "1/-1",
+            "motion": "sticky",
+            "children": [
+              {
+                "kind": "text",
+                "role": "display",
+                "text": "squish",
+                "scale": "poster",
+                "weight": "regular",
+                "tone": "ink",
+                "effect": "outline"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "7/13",
+            "row": "2/4",
+            "phone": "1/-1",
+            "z": 1,
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "text",
+                "role": "lede",
+                "text": "Soft enough to press, round enough to bounce back. That slow return is the moment children wait for, and squeeze again.",
+                "measure": "narrow",
+                "tone": "muted"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "composed",
+      "id": "play",
+      "purpose": "start",
+      "tree": {
+        "kind": "layout",
+        "height": "half",
+        "rows": 2,
+        "gap": "m",
+        "children": [
+          {
+            "kind": "place",
+            "col": "2/9",
+            "row": "1/2",
+            "phone": "1/-1",
+            "motion": "rise",
+            "children": [
+              {
+                "kind": "text",
+                "role": "title",
+                "text": "Find the friend who squeezes back.",
+                "weight": "regular"
+              }
+            ]
+          },
+          {
+            "kind": "place",
+            "col": "2/6",
+            "row": "2/3",
+            "phone": "1/-1",
+            "children": [
+              {
+                "kind": "control",
+                "type": "action",
+                "emphasis": "primary",
+                "label": "Meet the friends",
+                "href": "#top"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "block": "foundation",
+      "id": "foundation"
+    }
+  ],
+  "scenes": {
+    "what-is": {
+      "ask": "What is Mochi Mochi?",
+      "line": "We're a Tokyo toy brand making soft, squishy plush characters for kids aged 3 to 8.",
+      "blocks": [
+        {
+          "block": "statement",
+          "variant": "plain",
+          "title": "Soft things that squish back.",
+          "body": "Joyful, playful, safe, and a little silly. That's the whole recipe."
+        }
+      ],
+      "asks": [
+        "Who are they for?",
+        "How do I reach you?"
+      ]
+    },
+    "safe": {
+      "ask": "Are they safe for little ones?",
+      "line": "Safe is the first thing we promise: gentle, soft plush made with small hands in mind.",
+      "blocks": [
+        {
+          "block": "faq",
+          "variant": "list",
+          "title": "Safe and sound",
+          "items": [
+            {
+              "q": "Who are they made for?",
+              "a": "Children aged 3 to 8 and their parents."
+            },
+            {
+              "q": "What do they feel like?",
+              "a": "Soft and squishy, built to be hugged and to bounce back."
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "Where are you from?",
+        "How do I reach you?"
+      ]
+    },
+    "characters": {
+      "ask": "What are the squishies like?",
+      "line": "Each one is soft, a bit silly, and ready for a squeeze.",
+      "blocks": [
+        {
+          "block": "work",
+          "variant": "grid",
+          "title": "What a squishy does",
+          "items": [
+            {
+              "id": "squeezes-flat-springs-back",
+              "title": "Squeezes flat, springs back"
+            },
+            {
+              "id": "wears-a-silly-face-on-purpose",
+              "title": "Wears a silly face on purpose"
+            },
+            {
+              "id": "goes-to-bed-goes-to-school",
+              "title": "Goes to bed, goes to school"
+            },
+            {
+              "id": "waits-patiently-for-hugs",
+              "title": "Waits patiently for hugs"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "Are they safe for little ones?",
+        "How do I reach you?"
+      ]
+    },
+    "hello": {
+      "ask": "How do I reach you?",
+      "line": "Write to us and a real person will read it.",
+      "blocks": [
+        {
+          "block": "contact",
+          "variant": "plain",
+          "title": "Say hello",
+          "body": "Tell us which squishy you met, or which one you wish existed.",
+          "actions": [
+            {
+              "label": "Write to Mochi Mochi",
+              "href": "mailto:hello@mochimochi.example"
+            }
+          ]
+        }
+      ],
+      "asks": [
+        "What is Mochi Mochi?",
+        "Where are you from?"
+      ]
+    }
+  },
+  "living": {
+    "anchor": "reader",
+    "fold": true,
+    "prepared": [
+      "what-is",
+      "safe",
+      "characters",
+      "hello"
+    ],
+    "disclosure": "An AI agent speaking for Mochi Mochi."
+  },
+  "nav": {
+    "brand": "Mochi Mochi",
+    "items": [
+      {
+        "label": "Squish",
+        "href": "#work"
+      },
+      {
+        "label": "Questions",
+        "href": "#faq"
+      },
+      {
+        "label": "Hello",
+        "href": "#contact"
+      }
+    ]
+  },
+  "footer": {
+    "wordmark": "Mochi Mochi",
+    "body": "Soft, squishy plush from Tokyo, for ages 3 to 8.",
+    "links": [
+      {
+        "label": "Squish shelf",
+        "href": "#work"
+      },
+      {
+        "label": "Questions",
+        "href": "#faq"
+      },
+      {
+        "label": "Say hello",
+        "href": "#contact"
+      }
+    ],
+    "note": "Made with giggles in Tokyo.",
+    "variant": "reveal"
+  },
+  "notFound": {
+    "title": "Nothing here. Press again.",
+    "body": "This page squished away. Head back home.",
+    "variant": "minimal"
+  },
+  "transition": "columns",
+  "cursor": "follower",
+  "defaults": {
+    "space": "s",
+    "align": "offset"
+  }
+}
