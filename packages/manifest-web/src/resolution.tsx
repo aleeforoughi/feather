@@ -18,7 +18,7 @@ export const ExperienceResolution = React.forwardRef<HTMLSpanElement, { resoluti
       <span data-slot="experience-resolution-outcome" className="type-label text-fg-secondary">
         {OUTCOME_WORD[outcome]}
       </span>
-      <span ref={summaryRef} tabIndex={-1} data-slot="experience-resolution-summary" className="break-words outline-none">
+      <span ref={summaryRef} tabIndex={-1} data-slot="experience-resolution-summary" className="wrap-anywhere outline-none">
         {summary}
       </span>
       {artifact &&

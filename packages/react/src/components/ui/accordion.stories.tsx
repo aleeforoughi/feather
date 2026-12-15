@@ -9,7 +9,7 @@ const meta = {
     docs: { description: { component: "Use an accordion to let people expand one section at a time in a list of related questions or details." } },
   },
   render: (args) => (
-    <Accordion {...args} className="w-96">
+    <Accordion {...args} className="w-96 max-w-full">
       <AccordionItem value="shipping">
         <AccordionTrigger>How long does shipping take?</AccordionTrigger>
         <AccordionContent>Most orders arrive within three to five business days.</AccordionContent>

@@ -133,7 +133,7 @@ function Recommendation({ intent, summary, label, confidence, consequence, rever
             <Icon icon={SparklesIcon} size={16} aria-hidden className="text-primary" />
             Recommended
           </p>
-          <p data-slot="recommendation-summary" className="font-heading type-body font-medium text-fg-primary break-words">{summary}</p>
+          <p data-slot="recommendation-summary" className="font-heading type-body font-medium text-fg-primary wrap-anywhere">{summary}</p>
           {confidence !== undefined && (
             <p data-slot="recommendation-confidence" data-variant={confidenceLabel(confidence)} className="type-body-sm text-fg-secondary">{confidenceText(confidence)}</p>
           )}

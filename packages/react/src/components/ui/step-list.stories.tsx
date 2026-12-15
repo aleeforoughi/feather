@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>
 
 export const Plan: Story = {
   render: () => (
-    <StepList className="w-[36rem]">
+    <StepList className="w-[36rem] max-w-full">
       <StepItem index={1} status="done" title="Brand ideas" tags={<Badge variant="outline">Hero</Badge>} detail="Starts first · up to $0.40 and 6 turns · used 1 turn" />
       <StepItem index={2} status="active" title="Brand identity and logo" tags={<Badge variant="outline">Brand designer</Badge>} detail="After Brand ideas · up to $1.50 and 12 turns" />
       <StepItem index={3} status="blocked" title="Landing page" tags={<><Badge variant="outline">Frontend engineer</Badge><Badge variant="secondary">after your design approval</Badge></>} detail="Stopped: the build failed" />

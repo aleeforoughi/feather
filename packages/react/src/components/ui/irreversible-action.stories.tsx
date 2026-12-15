@@ -12,7 +12,7 @@ const meta = {
     label: "Spend AED 1,050",
     consequence: { spend: { amount: 1050, currency: "AED" } },
     onAct: fn(),
-    className: "w-[34rem]",
+    className: "w-[34rem] max-w-full",
   },
 } satisfies Meta<typeof IrreversibleAction>
 

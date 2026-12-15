@@ -37,7 +37,7 @@ export const Chips: Story = {
 export const Cards: Story = {
   args: { title: "Brand designer" },
   render: () => (
-    <div className="grid w-[32rem] gap-3">
+    <div className="grid w-[32rem] max-w-full gap-3">
       <RoleCard title="Brand designer" icon={Palette} kind="Operational" state="working" meta="Claude Sonnet" metrics={["3 tasks", "12 turns", "$0.40"]} />
       <RoleCard title="Copywriter" icon={PenLine} kind="Operational" state="waiting" />
       <RoleCard title="Frontend engineer" icon={Code2} kind="Operational" state="done" metrics={["1 task"]} />

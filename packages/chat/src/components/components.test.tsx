@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react"
 import { ChatProvider } from "../context"
 import { foldTurn } from "../core/turn"
 import { approvalRequest, board, turnEvents } from "../test/fixtures"
+import { AgentCursor } from "./atoms/agent-cursor"
 import { WidgetActions, WidgetCard } from "./molecules/widget-card"
 import { LiveCaption } from "./molecules/live-caption"
 import { TurnRecord } from "./molecules/turn-progress"
@@ -183,5 +184,47 @@ describe("WaitCard", () => {
 describe("React", () => {
   it("is the one React", () => {
     expect(React.version.startsWith("19")).toBe(true)
+  })
+})
+
+describe("AgentCursor", () => {
+  // jsdom has no layout: give the overlay and the tag their sizes by slot.
+  const sized = (overlay: number, tagWidth: number) => {
+    const slot = (el: HTMLElement) => el.getAttribute("data-slot")
+    const cw = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (this: HTMLElement) {
+      return slot(this) === "chat-cursor-layer" ? overlay : 0
+    })
+    const sw = vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockImplementation(function (this: HTMLElement) {
+      return slot(this) === "chat-cursor-tag" ? tagWidth : 0
+    })
+    return () => {
+      cw.mockRestore()
+      sw.mockRestore()
+    }
+  }
+  const tagOf = (c: HTMLElement) => c.querySelector<HTMLElement>("[data-slot=chat-cursor-tag]")!
+
+  it("keeps the tag after the pointer where it fits", () => {
+    const restore = sized(300, 120)
+    const { container } = render(<AgentCursor to={{ x: 40, y: 20 }} />)
+    expect(tagOf(container).getAttribute("data-variant")).toBe("after")
+    expect(tagOf(container).style.maxWidth).toBe("")
+    restore()
+  })
+
+  it("flips the tag before the pointer near the end edge, so the frame never cuts it", () => {
+    const restore = sized(300, 120)
+    const { container } = render(<AgentCursor to={{ x: 250, y: 20 }} />)
+    expect(tagOf(container).getAttribute("data-variant")).toBe("before")
+    expect(tagOf(container).style.maxWidth).toBe("")
+    restore()
+  })
+
+  it("truncates to the roomier side when neither fits", () => {
+    const restore = sized(100, 300)
+    const { container } = render(<AgentCursor to={{ x: 30, y: 20 }} />)
+    expect(tagOf(container).getAttribute("data-variant")).toBe("after")
+    expect(tagOf(container).style.maxWidth).toBe("min(var(--chat-tag-max), 54px)")
+    restore()
   })
 })

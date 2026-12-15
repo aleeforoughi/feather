@@ -60,7 +60,7 @@ function TradeoffList({ kind, title, items, titleId }: { kind: "gain" | "cost"; 
               <Icon icon={glyph} size={16} aria-hidden="true" className="text-fg-primary" />
             </span>
             <span data-slot="tradeoff-item-prefix" className="sr-only">{kind === "gain" ? "Gain:" : "Cost:"}</span>
-            <span data-slot="tradeoff-item-text" className="min-w-0 break-words">{item}</span>
+            <span data-slot="tradeoff-item-text" className="min-w-0 wrap-anywhere">{item}</span>
           </li>
         ))}
       </ul>

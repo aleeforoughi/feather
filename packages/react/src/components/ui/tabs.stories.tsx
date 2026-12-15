@@ -10,7 +10,7 @@ const meta = {
   },
   args: { defaultValue: "overview" },
   render: (args) => (
-    <Tabs {...args} className="w-96">
+    <Tabs {...args} className="w-96 max-w-full">
       <TabsList>
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="activity">Activity</TabsTrigger>
@@ -30,7 +30,7 @@ export const Default: Story = {}
 
 export const Line: Story = {
   render: (args) => (
-    <Tabs {...args} className="w-96">
+    <Tabs {...args} className="w-96 max-w-full">
       <TabsList variant="line">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="activity">Activity</TabsTrigger>
@@ -49,7 +49,7 @@ export const Vertical: Story = {
 
 export const DisabledTab: Story = {
   render: (args) => (
-    <Tabs {...args} className="w-96">
+    <Tabs {...args} className="w-96 max-w-full">
       <TabsList>
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="billing" disabled>Billing</TabsTrigger>

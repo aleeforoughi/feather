@@ -8,7 +8,7 @@ const meta = {
   tags: ["autodocs"],
   parameters: { layout: "padded", docs: { description: { component: "The \"Why?\" control: a real button with aria-expanded and aria-controls, closed by default. With `forceOpen` (a critical node) the detail shows with no control." } } },
   args: {
-    className: "w-[28rem]",
+    className: "w-[28rem] max-w-full",
     expandable: { why: "Weekday evenings brought the most sign-ups in your last three campaigns.", detail: "Sign-ups per weekday evening: 41, 38 and 44, against 17 at weekends." },
   },
 } satisfies Meta<typeof WhyDisclosure>

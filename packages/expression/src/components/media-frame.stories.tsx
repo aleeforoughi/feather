@@ -20,7 +20,7 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 export const Priority: Story = { args: { priority: true, aspect: "21/9" } }
-export const Portrait: Story = { args: { aspect: "4/5", radius: "dialog" }, decorators: [(Story) => <div className="w-80"><Story /></div>] }
+export const Portrait: Story = { args: { aspect: "4/5", radius: "dialog" }, decorators: [(Story) => <div className="w-80 max-w-full"><Story /></div>] }
 export const Video: Story = {
   args: { alt: "A looping gradient clip", video: { autoPlay: true, loop: true, poster: IMAGE, duration: 12 }, sources: [] },
 }

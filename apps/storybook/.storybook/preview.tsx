@@ -22,7 +22,8 @@ function ThemeApplier({ name }: { name: string }) {
 const withFoundation: Decorator = (Story, context) => (
   <FeatherProvider>
     <ThemeApplier name={String(context.globals.theme ?? "feather")} />
-    <div className="bg-background p-6 text-foreground">
+    {/* At most the viewport (less #storybook-root's 1rem padding), so a story's `max-w-full` wrapper fits a phone. */}
+    <div className="max-w-[calc(100vw-2rem)] bg-background p-6 text-foreground">
       <Story />
     </div>
   </FeatherProvider>

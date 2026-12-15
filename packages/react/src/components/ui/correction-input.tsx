@@ -53,7 +53,7 @@ function CorrectionInput({ intent, prompt, original, onAct, className }: Correct
       }}
     >
       {original && (
-        <p id={originalId} data-slot="correction-input-original" className="break-words text-fg-secondary">
+        <p id={originalId} data-slot="correction-input-original" className="wrap-anywhere text-fg-secondary">
           Understood as: <span data-slot="correction-input-original-text" className="font-medium text-fg-primary">{original}</span>
         </p>
       )}

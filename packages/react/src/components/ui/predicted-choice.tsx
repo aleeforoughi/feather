@@ -85,7 +85,7 @@ function PredictedChoice({ intent, prompt, options, predicted, onAct, className 
               <RadioGroupItem value={option.id} id={inputId} aria-describedby={describedBy} />
               <div data-slot="predicted-choice-body" className="flex min-w-0 flex-1 flex-col gap-1">
                 <Label htmlFor={inputId} className="flex-wrap">
-                  <span data-slot="predicted-choice-label" className="min-w-0 break-words">{option.label}</span>
+                  <span data-slot="predicted-choice-label" className="min-w-0 wrap-anywhere">{option.label}</span>
                   {isPredicted && (
                     <Badge variant="secondary" data-slot="predicted-choice-likely">
                       <Icon icon={SparklesIcon} size={16} aria-hidden="true" data-icon="inline-start" />
@@ -94,12 +94,12 @@ function PredictedChoice({ intent, prompt, options, predicted, onAct, className 
                   )}
                 </Label>
                 {option.description && (
-                  <p id={descriptionId} data-slot="predicted-choice-description" className="break-words text-fg-secondary">
+                  <p id={descriptionId} data-slot="predicted-choice-description" className="wrap-anywhere text-fg-secondary">
                     {option.description}
                   </p>
                 )}
                 {detail && (
-                  <p id={summaryId} data-slot="predicted-choice-summary" className="break-words text-fg-secondary">
+                  <p id={summaryId} data-slot="predicted-choice-summary" className="wrap-anywhere text-fg-secondary">
                     {detail}
                   </p>
                 )}

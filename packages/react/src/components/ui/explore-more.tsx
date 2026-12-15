@@ -44,7 +44,7 @@ function ExploreMore({ intent, label, topics, onAct, className }: ExploreMorePro
           </DropdownMenuTrigger>
           <DropdownMenuContent data-slot="explore-more-menu" align="start" className="w-auto min-w-32 max-w-sm">
             {topics!.map((topic) => (
-              <DropdownMenuItem key={topic} data-slot="explore-more-topic" className="whitespace-normal break-words" onClick={() => onAct("expand", topic)}>
+              <DropdownMenuItem key={topic} data-slot="explore-more-topic" className="whitespace-normal wrap-anywhere" onClick={() => onAct("expand", topic)}>
                 {topic}
               </DropdownMenuItem>
             ))}

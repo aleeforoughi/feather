@@ -19,7 +19,7 @@ const meta = {
         <Button variant="outline">Reject</Button>
       </>
     ),
-    className: "w-[36rem]",
+    className: "w-[36rem] max-w-full",
   },
 } satisfies Meta<typeof AttentionCard>
 

@@ -13,7 +13,7 @@ const meta = {
     requester: { name: "Media planner", role: "Planner", kind: "agent" },
     scope: "Weekly budget for the spring campaign",
     onAct: fn(),
-    className: "w-[40rem]",
+    className: "w-[40rem] max-w-full",
   },
 } satisfies Meta<typeof Approval>
 
@@ -56,7 +56,7 @@ export const SendArmsFirst: Story = {
 
 export const LongText: Story = {
   args: {
-    className: "w-80",
+    className: "w-80 max-w-full",
     intent: "approve the long-running vendor contract renewal",
     request: "Renew the three-year agency retainer, including the optional creative studio and the regional media buying add-ons",
     requester: { name: "Procurement and vendor operations assistant", role: "Procurement", kind: "agent" },

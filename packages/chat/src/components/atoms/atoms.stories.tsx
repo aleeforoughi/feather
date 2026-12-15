@@ -28,7 +28,7 @@ export const Needs: Story = { render: () => <NeedsBadge /> }
 /** Where a step stands. */
 export const StateMarks: Story = {
   render: () => (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-wrap items-center gap-4">
       {(["done", "active", "pending", "blocked", "skip"] as const).map((s) => (
         <span key={s} className="flex items-center gap-2 type-caption text-fg-secondary">
           <StateMark state={s} />

@@ -87,7 +87,7 @@ export function Detail({ expandable, expanded, importance }: { expandable: Expan
 
 export function TextAtom({ ir }: { ir: TextNode }) {
   return (
-    <p data-slot="experience-text" className="type-body-sm break-words whitespace-pre-line text-fg-primary">
+    <p data-slot="experience-text" className="type-body-sm wrap-anywhere whitespace-pre-line text-fg-primary">
       {ir.text}
     </p>
   )
@@ -174,7 +174,7 @@ export function StatusAtom({ ir }: { ir: StatusNode }) {
       <Badge variant={attention ? "outline" : "secondary"} className={cx(attention && "border-destructive")}>
         {STATE_WORD[ir.state]}
       </Badge>
-      <span className="min-w-0 break-words text-fg-primary">{ir.label}</span>
+      <span className="min-w-0 wrap-anywhere text-fg-primary">{ir.label}</span>
     </p>
   )
 }
@@ -274,7 +274,7 @@ export function ConfirmationAtom({ ir }: { ir: ConfirmationNode }) {
     <div role="status" data-slot="experience-confirmation" data-region="utility" className="flex items-start gap-2 rounded-card bg-surface-subtle inset-utility type-body-sm text-fg-primary">
       {/* A text glyph: this package imports only Feather and React, and Feather exports no Icon glyph for a check. */}
       <span aria-hidden data-slot="experience-confirmation-icon" className="flex w-4 shrink-0 justify-center">✓</span>
-      <span className="min-w-0 break-words">
+      <span className="min-w-0 wrap-anywhere">
         <span className="sr-only">Done: </span>
         {ir.text}
       </span>
@@ -290,7 +290,7 @@ export function WarningAtom({ ir }: { ir: WarningNode }) {
     <Alert data-slot="experience-warning" data-variant={danger ? "danger" : "caution"} className={danger ? "border-destructive" : "border-warning"}>
       <AlertTitle>{danger ? "Danger" : "Warning"}</AlertTitle>
       <AlertDescription className="space-y-2 text-fg-primary">
-        <p className="break-words">{ir.text}</p>
+        <p className="wrap-anywhere">{ir.text}</p>
         {ir.acknowledge &&
           (acknowledged ? (
             <Outcome>Acknowledged.</Outcome>
@@ -346,8 +346,8 @@ export function ChoiceAtom({ ir, preselected }: { ir: ChoiceNode; preselected: s
           <RadioGroupItem value={option.id} id={optionId} aria-describedby={option.description ? descriptionId : undefined} />
         )}
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <Label htmlFor={optionId} className="break-words">{option.label}</Label>
-          {option.description && <p id={descriptionId} className="type-body-sm break-words text-fg-secondary">{option.description}</p>}
+          <Label htmlFor={optionId} className="wrap-anywhere">{option.label}</Label>
+          {option.description && <p id={descriptionId} className="type-body-sm wrap-anywhere text-fg-secondary">{option.description}</p>}
         </div>
       </div>
     )
@@ -472,7 +472,7 @@ function SwitchPreference({ ir }: { ir: PreferenceNode }) {
   return (
     <div data-slot="experience-preference" data-variant="switch" className="flex flex-col gap-1 type-body-sm">
       <label className="flex items-center justify-between gap-3 type-label text-fg-primary">
-        <span id={`${id}-label`} className="min-w-0 break-words">{ir.label}</span>
+        <span id={`${id}-label`} className="min-w-0 wrap-anywhere">{ir.label}</span>
         <Switch
           checked={on}
           aria-labelledby={`${id}-label`}
@@ -504,7 +504,7 @@ function OptionsPreference({ ir, options }: { ir: PreferenceNode; options: Array
         {options.map((option, i) => (
           <div key={i} data-slot="experience-preference-option" data-state={picked === i ? "selected" : "unselected"} className="flex items-center gap-2 rounded-card border border-line-secondary p-3 motion-state data-[state=selected]:border-primary">
             <RadioGroupItem value={String(i)} id={`${id}-${i}`} />
-            <Label htmlFor={`${id}-${i}`} className="break-words">{wording(option)}</Label>
+            <Label htmlFor={`${id}-${i}`} className="wrap-anywhere">{wording(option)}</Label>
           </div>
         ))}
       </RadioGroup>
@@ -657,7 +657,7 @@ export function AutopickAtom({ ir }: { ir: AutopickNode }) {
   return (
     <div data-slot="experience-autopick" data-variant={outcome ?? "pending"} data-intent={ir.intent} className="flex flex-col gap-2 type-body-sm">
       <p className="type-caps text-fg-secondary">Decided for you</p>
-      <p className="type-label break-words text-fg-primary">{ir.summary}</p>
+      <p className="type-label wrap-anywhere text-fg-primary">{ir.summary}</p>
       {ir.undoWithin !== undefined && !outcome && <p data-slot="experience-autopick-window" className="text-fg-secondary">You can undo this for {ir.undoWithin} {ir.undoWithin === 1 ? "second" : "seconds"}.</p>}
       {outcome ? (
         <Outcome>{outcome === "kept" ? "Kept." : "Undone."}</Outcome>

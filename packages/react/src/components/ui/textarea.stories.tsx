@@ -9,7 +9,7 @@ const meta = {
   parameters: {
     docs: { description: { component: "Use a textarea to collect multi-line free-form text such as comments or descriptions." } },
   },
-  args: { placeholder: "Type your message here", "aria-label": "Message", className: "w-80" },
+  args: { placeholder: "Type your message here", "aria-label": "Message", className: "w-80 max-w-full" },
 } satisfies Meta<typeof Textarea>
 
 export default meta
@@ -19,7 +19,7 @@ export const Default: Story = {}
 
 export const WithLabel: Story = {
   render: (args) => (
-    <Field className="w-80">
+    <Field className="w-80 max-w-full">
       <FieldLabel htmlFor="textarea-bio">Bio</FieldLabel>
       <Textarea {...args} id="textarea-bio" placeholder="Tell us a little about yourself" />
       <FieldDescription>Up to 280 characters.</FieldDescription>
