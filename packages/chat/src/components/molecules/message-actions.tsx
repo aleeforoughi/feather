@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Check, Copy, RotateCcw } from "lucide-react"
-import { Button, Icon, cn } from "@aleeforoughi/feather-react"
+import { Button, Icon, Tooltip, TooltipContent, TooltipTrigger, cn } from "@aleeforoughi/feather-react"
 import { useChat } from "../../context"
 
 export interface MessageActionsProps {
@@ -11,7 +11,7 @@ export interface MessageActionsProps {
   className?: string
 }
 
-/** Under a message: Copy (it says Copied for a moment) and, for the person's own message, Send again. Quiet until hovered. */
+/** Under a message: Copy (it says Copied for a moment) and, for the person's own message, Send again. Quiet until hovered; each says what it does in a tooltip. */
 export function MessageActions({ text, onRerun, className }: MessageActionsProps) {
   const { words, timing } = useChat()
   const [copied, setCopied] = React.useState(false)
@@ -31,13 +31,25 @@ export function MessageActions({ text, onRerun, className }: MessageActionsProps
   const copyLabel = copied ? words.message.copied : words.message.copy
   return (
     <div data-slot="chat-message-actions" className={cn("flex items-center gap-2", className)}>
-      <Button variant="ghost" size="icon-sm" aria-label={copyLabel} onClick={copy} data-slot="chat-message-copy" data-variant={copied ? "copied" : "idle"}>
-        <Icon icon={copied ? Check : Copy} size={16} />
-      </Button>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <Button variant="ghost" size="icon-sm" aria-label={copyLabel} onClick={copy} data-slot="chat-message-copy" data-variant={copied ? "copied" : "idle"} />
+          }
+        >
+          <Icon icon={copied ? Check : Copy} size={16} />
+        </TooltipTrigger>
+        <TooltipContent>{copyLabel}</TooltipContent>
+      </Tooltip>
       {onRerun ? (
-        <Button variant="ghost" size="icon-sm" aria-label={words.message.rerun} onClick={onRerun} data-slot="chat-message-rerun">
-          <Icon icon={RotateCcw} size={16} />
-        </Button>
+        <Tooltip>
+          <TooltipTrigger
+            render={<Button variant="ghost" size="icon-sm" aria-label={words.message.rerun} onClick={onRerun} data-slot="chat-message-rerun" />}
+          >
+            <Icon icon={RotateCcw} size={16} />
+          </TooltipTrigger>
+          <TooltipContent>{words.message.rerun}</TooltipContent>
+        </Tooltip>
       ) : null}
       <span data-slot="chat-message-copied" aria-live="polite" className="sr-only">
         {copied ? words.message.copied : ""}
