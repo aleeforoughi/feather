@@ -420,7 +420,18 @@ export function install(c: Consts): void {
     return { ok: outline || ring, actual: `outline ${s.outlineStyle} ${f2(ow)}px offset ${f2(oo)}px; box-shadow ${s.boxShadow}` }
   }
 
-  const settle = () => new Promise<void>((res) => requestAnimationFrame(() => requestAnimationFrame(() => res())))
+  // At rest means no transition still running. Style is flushed first: a change nothing has read yet (a density
+  // attribute) starts its transitions only at the next style recalc, and under reduced motion every element transitions
+  // `all` over 0.01ms, so a box resized by a token (an icon in its slot) would otherwise be read at its old size and
+  // "move" on the next hover. Then two frames, and more (at most 30) while a CSS transition is still running.
+  const transitioning = () => document.getAnimations().some((a) => a instanceof CSSTransition && a.playState === "running")
+  const frame = () => new Promise<void>((res) => requestAnimationFrame(() => res()))
+  const settle = async () => {
+    void document.documentElement.getBoundingClientRect()
+    await frame()
+    await frame()
+    for (let i = 0; i < 30 && transitioning(); i++) await frame()
+  }
   const visited = new Set<Element>()
 
   const api: AuditApi = {
