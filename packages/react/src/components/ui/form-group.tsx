@@ -313,7 +313,7 @@ function FormGroup({
     >
       {prompt && (
         <div data-slot="form-group-header" data-region="header" className="min-w-0 inset-header">
-          <h3 id={promptId} data-slot="form-group-prompt" className="font-heading type-title text-fg-primary break-words">
+          <h3 id={promptId} data-slot="form-group-prompt" className="font-heading type-title text-fg-primary wrap-anywhere">
             {prompt}
           </h3>
         </div>
@@ -363,7 +363,7 @@ function FormGroup({
                 className="flex min-w-0 flex-col gap-label"
               >
                 <div data-slot="form-group-label-row" className="flex flex-wrap items-baseline justify-between gap-x-2">
-                  <Label htmlFor={fieldId} data-slot="form-group-label" className="break-words">{field.prompt}</Label>
+                  <Label htmlFor={fieldId} data-slot="form-group-label" className="wrap-anywhere">{field.prompt}</Label>
                   <span id={markerId} data-slot="form-group-marker" className="type-caption text-fg-secondary">
                     {field.required === true ? "Required" : "Optional"}
                   </span>
@@ -411,7 +411,7 @@ function FormGroup({
           }
           return (
             <div key={`run-${index}`} data-slot="form-group-section" role="group" aria-labelledby={sectionId} data-group={section.group} className="flex min-w-0 flex-col gap-element">
-              <Heading id={sectionId} data-slot="form-group-section-heading" className="font-heading type-label text-fg-primary break-words">
+              <Heading id={sectionId} data-slot="form-group-section-heading" className="font-heading type-label text-fg-primary wrap-anywhere">
                 {section.group}
               </Heading>
               <div data-slot="form-group-section-fields" className="flex min-w-0 flex-col gap-field">

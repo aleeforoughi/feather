@@ -59,7 +59,7 @@ export function PlainSummary({ plan }: { plan: LayoutPlan }) {
         {items.map((item) => (
           <li key={item.id} data-slot="experience-summary-item" data-variant={item.emphasis} data-feather-node={item.id} data-organism={item.organism} data-emphasis={item.emphasis} className="space-y-1">
             {item.lines.map((line, i) => (
-              <p key={i} data-slot="experience-summary-line" className="break-words whitespace-pre-line">{line}</p>
+              <p key={i} data-slot="experience-summary-line" className="wrap-anywhere whitespace-pre-line">{line}</p>
             ))}
             {item.consequence.map((line, i) => (
               <p key={`c${i}`} data-slot="experience-summary-consequence" className="font-medium">{line}</p>

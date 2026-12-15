@@ -51,7 +51,8 @@ export interface AgentCursorProps {
  * The agent's cursor, like a collaborator's in a design tool: a pointer with an outline that reads on any ground, and a name
  * tag in the agent's colour. It moves on a slightly curved, eased path to where the latest real event points (the theme's
  * curve; the travel scales with the distance and the brand's pace) and clicks on arrival. It never runs ahead of real work.
- * Under reduced motion it moves at once and never clicks.
+ * Under reduced motion it moves at once and never clicks. The tag sits after the pointer; near the overlay's end edge it
+ * flips to before it, and where neither side fits it takes the roomier one and truncates, so it is never cut by the frame.
  */
 export function AgentCursor({ to, click, quiet = false, label, note, className }: AgentCursorProps) {
   const { words } = useChat()
@@ -59,9 +60,44 @@ export function AgentCursor({ to, click, quiet = false, label, note, className }
   const el = React.useRef<HTMLDivElement>(null)
   const at = React.useRef<Point | null>(null)
   const bend = React.useRef<1 | -1>(1)
+  const layer = React.useRef<HTMLDivElement>(null)
+  const tag = React.useRef<HTMLSpanElement>(null)
   const [ring, setRing] = React.useState<{ n: number; p: Point } | null>(null)
+  const [fit, setFit] = React.useState<{ flip: boolean; room: number | null }>({ flip: false, room: null })
   const tx = to?.x
   const ty = to?.y
+  const name = label ?? words.agent
+
+  // Place the tag inside the overlay at the cursor's destination. Physically, the tag starts 16px right of the point
+  // (left-to-right) or ends 4px right of it (right-to-left); flipping swaps the two.
+  React.useLayoutEffect(() => {
+    const box = layer.current
+    const t = tag.current
+    if (!box || !t || tx === undefined) return
+    const measure = () => {
+      const prev = t.style.maxWidth
+      t.style.maxWidth = ""
+      const cap = parseFloat(getComputedStyle(t).maxWidth) || Infinity
+      const w = Math.min(t.scrollWidth, cap)
+      t.style.maxWidth = prev
+      const width = box.clientWidth
+      if (!width) return // not laid out (hidden, or no layout engine): keep the default side
+      const after = width - tx - 16
+      const before = tx + 4
+      const ltr = getComputedStyle(box).direction !== "rtl"
+      const [first, second] = ltr ? [after, before] : [before, after]
+      const flip = first >= w ? false : second >= w ? true : second > first
+      const room = flip ? second : first
+      setFit((f) => {
+        const next = { flip, room: room >= w ? null : Math.max(0, Math.floor(room)) }
+        return f.flip === next.flip && f.room === next.room ? f : next
+      })
+    }
+    measure()
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null
+    ro?.observe(box)
+    return () => ro?.disconnect()
+  }, [tx, name, note])
 
   React.useEffect(() => {
     const node = el.current
@@ -88,14 +124,20 @@ export function AgentCursor({ to, click, quiet = false, label, note, className }
 
   if (!to) return null
   return (
-    <div data-slot="chat-cursor-layer" aria-hidden="true" className={cn("pointer-events-none absolute inset-0 z-layer-cursor", className)}>
+    <div ref={layer} data-slot="chat-cursor-layer" aria-hidden="true" className={cn("pointer-events-none absolute inset-0 z-layer-cursor", className)}>
       {ring && <ClickRipple key={ring.n} at={ring.p} />}
       <div ref={el} data-slot="chat-cursor" data-variant={quiet ? "quiet" : "working"} className="absolute left-0 top-0">
         <svg data-slot="chat-cursor-pointer" width="20" height="24" viewBox="0 0 20 24" className="fill-chat-cursor-fill stroke-chat-cursor-edge">
           <path d="M2 2v17.4l4.7-4.4 3.1 7.1 2.9-1.3-3.1-7 6.6-.4z" strokeWidth="1.5" strokeLinejoin="round" />
         </svg>
-        <span data-slot="chat-cursor-tag" className="absolute start-4 top-5 max-w-(--chat-tag-max) truncate rounded-control bg-chat-agent px-2 type-caption font-medium whitespace-nowrap text-chat-agent-ink shadow-1">
-          {label ?? words.agent}
+        <span
+          ref={tag}
+          data-slot="chat-cursor-tag"
+          data-variant={fit.flip ? "before" : "after"}
+          className={cn("absolute top-5 max-w-(--chat-tag-max) truncate rounded-control bg-chat-agent px-2 type-caption font-medium whitespace-nowrap text-chat-agent-ink shadow-1", fit.flip ? "end-4" : "start-4")}
+          style={fit.room === null ? undefined : { maxWidth: `min(var(--chat-tag-max), ${fit.room}px)` }}
+        >
+          {name}
           {note ? <span data-slot="chat-cursor-note" className="font-normal"> · {note}</span> : null}
         </span>
       </div>

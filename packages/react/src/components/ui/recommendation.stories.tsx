@@ -12,7 +12,7 @@ const meta = {
     summary: "Run a 7-day test on weekday evenings before committing the full budget.",
     confidence: 0.64,
     onAct: fn(),
-    className: "w-[34rem]",
+    className: "w-[34rem] max-w-full",
   },
 } satisfies Meta<typeof Recommendation>
 

@@ -6,7 +6,7 @@ const meta = {
   component: BudgetBar,
   tags: ["autodocs"],
   parameters: { layout: "padded", docs: { description: { component: "A budget meter: fill is the amount used, with optional target and cap markers and a striped reserved segment. Zones ok, warm, hot and over use the success, warning and destructive tokens. Pass `format` for currency, bytes or counts." } } },
-  decorators: [(Story) => <div className="w-96"><Story /></div>],
+  decorators: [(Story) => <div className="w-96 max-w-full"><Story /></div>],
 } satisfies Meta<typeof BudgetBar>
 
 export default meta

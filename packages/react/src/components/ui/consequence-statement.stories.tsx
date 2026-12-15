@@ -6,7 +6,7 @@ const meta = {
   component: ConsequenceStatement,
   tags: ["autodocs"],
   parameters: { layout: "padded", docs: { description: { component: "What an act does, verbatim, before the act. Each entry of an IR consequence is one plain sentence; money is formatted in the locale. Give it an `id` and point the act's `aria-describedby` at it." } } },
-  args: { consequence: { spend: { amount: 1050, currency: "AED" } }, className: "w-[28rem]" },
+  args: { consequence: { spend: { amount: 1050, currency: "AED" } }, className: "w-[28rem] max-w-full" },
 } satisfies Meta<typeof ConsequenceStatement>
 
 export default meta

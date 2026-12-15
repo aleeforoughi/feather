@@ -14,7 +14,7 @@ const meta = {
     docs: { description: { component: "Use a field to pair a form control with its label, helper text, and validation message." } },
   },
   render: (args) => (
-    <Field {...args} className="w-80">
+    <Field {...args} className="w-80 max-w-full">
       <FieldLabel htmlFor="field-email">Email</FieldLabel>
       <Input id="field-email" type="email" placeholder="you@example.com" />
       <FieldDescription>We will only use it to send receipts.</FieldDescription>
@@ -29,7 +29,7 @@ export const Default: Story = {}
 
 export const WithError: Story = {
   render: (args) => (
-    <Field {...args} data-invalid className="w-80">
+    <Field {...args} data-invalid className="w-80 max-w-full">
       <FieldLabel htmlFor="field-error">Email</FieldLabel>
       <Input id="field-error" type="email" defaultValue="not-an-email" aria-invalid />
       <FieldError>Enter a valid email address.</FieldError>
@@ -40,7 +40,7 @@ export const WithError: Story = {
 export const Horizontal: Story = {
   args: { orientation: "horizontal" },
   render: (args) => (
-    <Field {...args} className="w-80">
+    <Field {...args} className="w-80 max-w-full">
       <Checkbox id="field-news" />
       <FieldLabel htmlFor="field-news">Subscribe to the newsletter</FieldLabel>
     </Field>
@@ -49,7 +49,7 @@ export const Horizontal: Story = {
 
 export const FieldSetGroup: Story = {
   render: () => (
-    <FieldSet className="w-80">
+    <FieldSet className="w-80 max-w-full">
       <FieldLegend>Account</FieldLegend>
       <FieldGroup>
         <Field>
@@ -69,7 +69,7 @@ export const FieldSetGroup: Story = {
 
 export const WithSuccess: Story = {
   render: (args) => (
-    <Field {...args} className="w-80">
+    <Field {...args} className="w-80 max-w-full">
       <FieldLabel htmlFor="field-username">Username</FieldLabel>
       <Input id="field-username" defaultValue="jordan" />
       <FieldSuccess>Username available</FieldSuccess>
@@ -82,7 +82,7 @@ function CheckFlow() {
   const [result, setResult] = useState<"none" | "error" | "success">("none")
   const check = () => setResult(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value) ? "success" : "error")
   return (
-    <Field data-invalid={result === "error" || undefined} className="w-80">
+    <Field data-invalid={result === "error" || undefined} className="w-80 max-w-full">
       <FieldLabel htmlFor="field-states">Email</FieldLabel>
       <Input
         id="field-states"

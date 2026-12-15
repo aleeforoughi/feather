@@ -11,7 +11,7 @@ const meta = {
     docs: { description: { component: "Use a card to group related content and actions into a single scannable surface." } },
   },
   render: (args) => (
-    <Card {...args} className="w-80">
+    <Card {...args} className="w-80 max-w-full">
       <CardHeader>
         <CardTitle>Project summary</CardTitle>
         <CardDescription>A quick overview of this week's progress.</CardDescription>
@@ -34,7 +34,7 @@ export const Default: Story = {}
 
 export const WithAction: Story = {
   render: (args) => (
-    <Card {...args} className="w-80">
+    <Card {...args} className="w-80 max-w-full">
       <CardHeader>
         <CardTitle>Team notes</CardTitle>
         <CardDescription>Shared with everyone in your workspace.</CardDescription>

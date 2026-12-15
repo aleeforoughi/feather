@@ -33,4 +33,4 @@ export const Default: Story = {}
 
 export const Disabled: Story = { args: { disabled: true } }
 
-export const Horizontal: Story = { args: { className: "flex gap-6" } }
+export const Horizontal: Story = { args: { className: "flex flex-wrap gap-x-6 gap-y-2" } }
