@@ -136,7 +136,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="field-description"
       className={cn(
-        "text-left type-body-sm text-fg-secondary group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1",
+        "text-start type-body-sm text-fg-secondary group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1",
         "last:mt-0 nth-last-2:-mt-1",
         "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
         className
@@ -204,7 +204,7 @@ function FieldError({
     }
 
     return (
-      <ul data-slot="field-error-list" className="ml-4 flex list-disc flex-col gap-1">
+      <ul data-slot="field-error-list" className="ms-4 flex list-disc flex-col gap-1">
         {uniqueErrors.map(
           (error, index) =>
             error?.message && <li key={index}>{error.message}</li>

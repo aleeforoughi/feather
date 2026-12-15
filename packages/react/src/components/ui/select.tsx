@@ -23,7 +23,7 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
-      className={cn("flex flex-1 text-left", className)}
+      className={cn("flex flex-1 text-start", className)}
       {...props}
     />
   )
@@ -123,7 +123,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default items-center gap-2 rounded-control min-h-control py-2 pr-8 pl-3 type-body text-fg-primary select-none motion-state focus:bg-surface-hover active:bg-surface-pressed not-data-[variant=destructive]:focus:**:text-fg-primary data-disabled:pointer-events-none data-disabled:opacity-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "relative flex w-full cursor-default items-center gap-2 rounded-control min-h-control py-2 pe-8 ps-3 type-body text-fg-primary select-none motion-state focus:bg-surface-hover active:bg-surface-pressed not-data-[variant=destructive]:focus:**:text-fg-primary data-disabled:pointer-events-none data-disabled:opacity-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className
       )}
       {...props}
@@ -133,7 +133,7 @@ function SelectItem({
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
         render={
-          <span data-slot="select-item-indicator" className="pointer-events-none absolute right-3 flex size-4 items-center justify-center motion-draw data-starting-style:draw-start data-ending-style:opacity-0" />
+          <span data-slot="select-item-indicator" className="pointer-events-none absolute end-3 flex size-4 items-center justify-center motion-draw data-starting-style:draw-start data-ending-style:opacity-0" />
         }
       >
         <Icon icon={CheckIcon} size={16} className="pointer-events-none" />

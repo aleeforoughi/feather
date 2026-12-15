@@ -59,7 +59,7 @@ function ProgressIndicator({
   return (
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
-      className={cn("motion-state h-full origin-left bg-primary", className)}
+      className={cn("motion-state h-full origin-left rtl:origin-right bg-primary", className)}
       style={fill === null || typeof style === "function" ? style : { ...style, width: "100%", transform: `scaleX(${fill})` }}
       {...props}
     />
@@ -80,7 +80,7 @@ function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
   return (
     <ProgressPrimitive.Value
       className={cn(
-        "ml-auto type-body-sm text-fg-secondary tabular-nums",
+        "ms-auto type-body-sm text-fg-secondary tabular-nums",
         className
       )}
       data-slot="progress-value"

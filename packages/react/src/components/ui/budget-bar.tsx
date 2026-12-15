@@ -99,7 +99,7 @@ function BudgetBar({ spent, cap, target = null, reserved = 0, size = "default", 
         className={cn("relative w-full rounded-full bg-surface-pressed", mini ? "h-1" : "h-2")}
       >
         <div data-slot="budget-bar-clip" className="absolute inset-0 overflow-hidden rounded-full">
-          <div data-slot="budget-bar-fill" className={cn("motion-state absolute inset-y-0 left-0 w-full origin-left", ZONE_FILL[zone])} style={{ transform: `scaleX(${g.fill / 100})` }} />
+          <div data-slot="budget-bar-fill" className={cn("motion-state absolute inset-y-0 left-0 w-full origin-left rtl:origin-right", ZONE_FILL[zone])} style={{ transform: `scaleX(${g.fill / 100})` }} />
           {zone === "over" && g.overshoot > 0 && (
             <div data-slot="budget-bar-overshoot" className="absolute inset-y-0 bg-destructive" style={{ left: `${g.cap}%`, width: `${g.overshoot}%`, backgroundImage: STRIPES(4) }} />
           )}
@@ -126,7 +126,7 @@ function Marker({ at, strong }: { at: number; strong?: boolean }) {
 }
 
 function MarkerLabel({ at, text, align }: { at: number; text: string; align: "start" | "end" }) {
-  return <span data-slot="budget-bar-marker-label" className={cn("absolute whitespace-nowrap", align === "end" ? "-translate-x-full pr-1" : "pl-1")} style={{ left: `${at}%` }}>{text}</span>
+  return <span data-slot="budget-bar-marker-label" className={cn("absolute whitespace-nowrap", align === "end" ? "-translate-x-full pe-1" : "ps-1")} style={{ left: `${at}%` }}>{text}</span>
 }
 
 export { BudgetBar, budgetGeometry, budgetZone }

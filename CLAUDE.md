@@ -41,6 +41,9 @@ section 12.
   options)`. Its CSS is scoped to `.feather-root` at build time; it must never change the host page (its e2e proves it
   on Godpip's stylesheet). The wheel ships it (`pnpm build:wheel`). Callers start at `docs/callers.md`;
   `examples/python-caller` is the reference caller.
+- `packages/chat` (`@aleeforoughi/feather-chat`): the chat experience (`docs/chat.md`): `src/core` (pure: turn, activity,
+  wait, fold, camera, board), `src/components/{atoms,molecules,organisms,layouts,templates}` with stories and tests,
+  `styles.css` (the `--chat-*` tokens, each aliasing a semantic token, and the chat utilities). Imports react and tokens only.
 - `packages/documents`: document templates and the render kit. Private.
 - `apps/storybook`: Storybook config, the axe suite (`vitest.config.ts`) and the visual suite (`visual/`).
 - `apps/showcase`: consumes the built packages like an outside product.

@@ -62,3 +62,14 @@
 @utility motion-shake {
   animation: feather-shake var(--duration-slow) var(--ease-standard) 1;
 }
+
+/* A native scroll container's quiet bar (a conversation, a rail): thin, and only tinted while the container is hovered or
+   holds focus, the counterpart of ScrollArea's scrollbar="quiet" for plain overflow. */
+@utility scrollbar-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  &:hover,
+  &:focus-within {
+    scrollbar-color: var(--border-primary) transparent;
+  }
+}

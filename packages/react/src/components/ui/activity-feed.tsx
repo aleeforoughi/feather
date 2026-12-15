@@ -138,7 +138,7 @@ function TypedText({ text }: { text: string }) {
   return (
     <>
       {text.slice(0, shown)}
-      {shown < text.length && <span data-slot="typed-text-caret" className="motion-loading ml-1 inline-block h-4 w-1 bg-primary align-middle" aria-hidden />}
+      {shown < text.length && <span data-slot="typed-text-caret" className="motion-loading ms-1 inline-block h-4 w-1 bg-primary align-middle" aria-hidden />}
     </>
   )
 }

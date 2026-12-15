@@ -1,0 +1,315 @@
+/* Feather Chat: the chat experience's tokens and utilities. Import it after Feather for React:
+ *
+ *   @import "tailwindcss";
+ *   @import "@aleeforoughi/feather-react/styles.css";
+ *   @import "@aleeforoughi/feather-chat/styles.css";
+ *   @import "./styles/brand.css";   (written by feather-brand)
+ *
+ * Every chat token is a role mapped onto a Feather semantic token (docs/chat.md, "Tokens"), so a brand reaches the chat
+ * through its own theme and nothing here holds a raw colour, size or duration. A brand may also set any --chat-* token
+ * itself; the loops are derived from the theme's durations, so the brand's pace reaches them too.
+ */
+
+/* Generate the utilities the chat's components use (the published src holds no stories or tests). */
+@source "./src";
+
+:root {
+  /* Surfaces: the conversation, the rail, widget cards and their controls, the person's bubble. */
+  --chat-column: var(--surface-base);
+  --chat-rail: var(--surface-subtle);
+  --chat-widget: var(--surface-subtle);
+  --chat-widget-control: var(--surface-hover);
+  --chat-widget-control-hover: var(--surface-pressed);
+  --chat-bubble: var(--surface-subtle);
+  /* The live surfaces: the canvas behind artboards and boards, its dot grid, an artboard, a board card and its inset, a group. */
+  --chat-canvas: var(--surface-subtle);
+  --chat-canvas-dot: var(--border-secondary);
+  --chat-artboard: var(--surface-base);
+  --chat-node: var(--surface-raised);
+  --chat-node-inset: var(--surface-subtle);
+  --chat-group: var(--surface-hover);
+  --chat-link: var(--border-primary);
+  /* Who acts: the agent's marks (cursor tag, selection, click, rings) and the person's (pointing, comments). */
+  --chat-agent: var(--primary);
+  --chat-agent-ink: var(--primary-foreground);
+  --chat-agent-soft: var(--surface-selected);
+  --chat-person: var(--info);
+  --chat-person-ink: var(--info-foreground);
+  --chat-person-soft: var(--info-muted);
+  --chat-cursor-fill: var(--surface-base);
+  --chat-cursor-edge: var(--text-primary);
+  /* The live caption: its ink, and the light that passes through it while the step runs. */
+  --chat-caption-ink: var(--primary);
+  --chat-caption-glint: color-mix(in oklab, var(--primary) 40%, var(--background));
+  /* Where a step stands. */
+  --chat-state-done: var(--success);
+  --chat-state-active: var(--primary);
+  --chat-state-pending: var(--text-tertiary);
+  --chat-state-blocked: var(--destructive);
+  --chat-state-skip: var(--border-secondary);
+  /* Identity tones: each item on a board keeps one, on its card, ports, curves and chips. */
+  --chat-tone-1: var(--chart-1);
+  --chat-tone-2: var(--chart-2);
+  --chat-tone-3: var(--chart-3);
+  --chat-tone-4: var(--chart-4);
+  --chat-tone-5: var(--chart-5);
+  --chat-tone-6: var(--info);
+  /* Work being made: the glow that drifts across it, the hover over a watched surface and its hint. */
+  --chat-glow: var(--primary);
+  --chat-watch: color-mix(in oklab, var(--primary) 20%, transparent);
+  --chat-watch-hint: var(--surface-inverse);
+  --chat-watch-hint-ink: var(--text-inverse);
+  /* Media: the letterbox behind pictures and films, the scrim under words on them, and those words. */
+  --chat-media: var(--surface-inverse);
+  --chat-media-scrim: var(--media-scrim);
+  --chat-media-ink: var(--ink-on-media);
+  /* Loops: the only durations outside the six (docs/visual-system.md section 10, loading only), each derived from one. */
+  --chat-loop-caret: calc(var(--duration-large) * 2.5);
+  --chat-loop-glint: calc(var(--duration-large) * 6);
+  --chat-loop-glow: calc(var(--duration-large) * 14);
+  --chat-loop-scan: calc(var(--duration-slow) * 5);
+  --chat-loop-scan-slow: calc(var(--duration-slow) * 10);
+  /* Geometry: the conversation's measure, the rail and side panel, a widget's widest, the composer's tallest, the dot grid. */
+  --chat-column-max: 48rem;
+  --chat-widget-max: 36rem;
+  --chat-rail-width: 18rem;
+  --chat-panel-width: 28rem;
+  --chat-composer-max: 10rem;
+  --chat-still-max: calc(var(--spacing) * 56);
+  --chat-tag-max: calc(var(--spacing) * 64);
+  --chat-attachment-width: calc(var(--spacing) * 56);
+  --chat-board-card: calc(var(--spacing) * 72);
+  --chat-live-height: calc(var(--spacing) * 80);
+  --chat-media-tile: calc(var(--spacing) * 36);
+  --chat-dot-gap: calc(var(--spacing) * 6);
+  --chat-dot-size: 1px;
+}
+
+@theme inline {
+  --color-chat-column: var(--chat-column);
+  --color-chat-rail: var(--chat-rail);
+  --color-chat-widget: var(--chat-widget);
+  --color-chat-widget-control: var(--chat-widget-control);
+  --color-chat-widget-control-hover: var(--chat-widget-control-hover);
+  --color-chat-bubble: var(--chat-bubble);
+  --color-chat-canvas: var(--chat-canvas);
+  --color-chat-canvas-dot: var(--chat-canvas-dot);
+  --color-chat-artboard: var(--chat-artboard);
+  --color-chat-node: var(--chat-node);
+  --color-chat-node-inset: var(--chat-node-inset);
+  --color-chat-group: var(--chat-group);
+  --color-chat-link: var(--chat-link);
+  --color-chat-agent: var(--chat-agent);
+  --color-chat-agent-ink: var(--chat-agent-ink);
+  --color-chat-agent-soft: var(--chat-agent-soft);
+  --color-chat-person: var(--chat-person);
+  --color-chat-person-ink: var(--chat-person-ink);
+  --color-chat-person-soft: var(--chat-person-soft);
+  --color-chat-cursor-fill: var(--chat-cursor-fill);
+  --color-chat-cursor-edge: var(--chat-cursor-edge);
+  --color-chat-caption-ink: var(--chat-caption-ink);
+  --color-chat-state-done: var(--chat-state-done);
+  --color-chat-state-active: var(--chat-state-active);
+  --color-chat-state-pending: var(--chat-state-pending);
+  --color-chat-state-blocked: var(--chat-state-blocked);
+  --color-chat-state-skip: var(--chat-state-skip);
+  --color-chat-tone-1: var(--chat-tone-1);
+  --color-chat-tone-2: var(--chat-tone-2);
+  --color-chat-tone-3: var(--chat-tone-3);
+  --color-chat-tone-4: var(--chat-tone-4);
+  --color-chat-tone-5: var(--chat-tone-5);
+  --color-chat-tone-6: var(--chat-tone-6);
+  --color-chat-watch: var(--chat-watch);
+  --color-chat-watch-hint: var(--chat-watch-hint);
+  --color-chat-watch-hint-ink: var(--chat-watch-hint-ink);
+  --color-chat-media: var(--chat-media);
+  --color-chat-media-scrim: var(--chat-media-scrim);
+  --color-chat-media-ink: var(--chat-media-ink);
+}
+
+/* A widget's own controls stand out from its surface: a secondary button or badge takes the widget's control fill, and a
+   clearly stronger one on hover and press. Keyed on slots, so a brand can restyle either without touching code. */
+[data-slot="chat-widget"] [data-slot="button"][data-variant="secondary"],
+[data-slot="chat-widget"] [data-slot="badge"][data-variant="secondary"] {
+  background-color: var(--chat-widget-control);
+}
+[data-slot="chat-widget"] [data-slot="button"][data-variant="secondary"]:not(:disabled):hover,
+[data-slot="chat-widget"] [data-slot="button"][data-variant="secondary"]:not(:disabled):active {
+  background-color: var(--chat-widget-control-hover);
+}
+
+/* An item's identity tone, chosen by data-tone (1 to 6): read by its card edge, ports, curves and chips as --chat-id. */
+[data-tone="1"] { --chat-id: var(--chat-tone-1); }
+[data-tone="2"] { --chat-id: var(--chat-tone-2); }
+[data-tone="3"] { --chat-id: var(--chat-tone-3); }
+[data-tone="4"] { --chat-id: var(--chat-tone-4); }
+[data-tone="5"] { --chat-id: var(--chat-tone-5); }
+[data-tone="6"] { --chat-id: var(--chat-tone-6); }
+@utility bg-chat-id {
+  background-color: var(--chat-id, var(--chat-agent));
+}
+@utility border-chat-id {
+  border-color: var(--chat-id, var(--chat-agent));
+}
+@utility text-chat-id {
+  color: var(--chat-id, var(--chat-agent));
+}
+@utility stroke-chat-id {
+  stroke: var(--chat-id, var(--chat-link));
+}
+
+/* The canvas: a quiet dot grid that pans with the camera (--chat-dot-x, --chat-dot-y) and scales with it (--chat-dot-k). */
+@utility chat-dots {
+  background-color: var(--chat-canvas);
+  background-image: radial-gradient(circle, var(--chat-canvas-dot) var(--chat-dot-size), transparent calc(var(--chat-dot-size) * 1.5));
+  background-size: calc(var(--chat-dot-gap) * var(--chat-dot-k, 1)) calc(var(--chat-dot-gap) * var(--chat-dot-k, 1));
+  background-position: var(--chat-dot-x, 0) var(--chat-dot-y, 0);
+}
+
+/* A caret beside typed words: it blinks on the caret loop. */
+@keyframes feather-chat-caret {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+@utility chat-caret {
+  animation: feather-chat-caret var(--chat-loop-caret) steps(1, end) infinite;
+}
+
+/* The live caption's light: it passes through the words while the step runs (the text itself, clipped). */
+@keyframes feather-chat-glint {
+  0% {
+    background-position: 100% 0;
+  }
+  70%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+@utility chat-glint {
+  background-image: linear-gradient(100deg, var(--chat-caption-ink) 0 38%, var(--chat-caption-glint) 50%, var(--chat-caption-ink) 62% 100%);
+  background-size: 260% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: feather-chat-glint var(--chat-loop-glint) var(--ease-standard) infinite;
+}
+
+/* Work being made: a soft glow that drifts across it on one slow, seamless loop (the band tiles, so the loop never jumps). */
+@keyframes feather-chat-glow {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@utility chat-generating {
+  background-image: linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--chat-glow) 8%, transparent) 25%, color-mix(in oklab, var(--chat-glow) 22%, transparent) 50%, color-mix(in oklab, var(--chat-glow) 8%, transparent) 75%, transparent 100%);
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  animation: feather-chat-glow var(--chat-loop-glow) linear infinite;
+}
+
+/* A check sweeps down a frame while it is measured: a soft band and a thin line (slower while a whole design is reviewed). */
+@keyframes feather-chat-scan {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  12%,
+  86% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+@utility chat-scan {
+  position: absolute;
+  inset: 0;
+  animation: feather-chat-scan var(--chat-loop-scan) var(--ease-standard) infinite;
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: 28%;
+    background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--chat-agent) 14%, transparent));
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: var(--chat-agent);
+  }
+}
+@utility chat-scan-slow {
+  animation-duration: var(--chat-loop-scan-slow);
+}
+
+/* The agent's click: a ring that grows and fades once where it lands. */
+@keyframes feather-chat-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+@utility chat-ripple {
+  animation: feather-chat-ripple var(--duration-large) var(--ease-standard) both;
+}
+
+/* A part that arrives: it fades in and rises one step, once (a new card on a board, a page turned). */
+@keyframes feather-chat-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@utility chat-enter {
+  animation: feather-chat-enter var(--duration-medium) var(--ease-standard) both;
+}
+
+/* A card the person just opened is marked for a moment: a ring that grows out and fades. */
+@keyframes feather-chat-picked {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--chat-agent) 0%, transparent);
+  }
+  25% {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--chat-agent) 50%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 16px color-mix(in oklab, var(--chat-agent) 0%, transparent);
+  }
+}
+@utility chat-picked {
+  animation: feather-chat-picked calc(var(--duration-large) * 3) var(--ease-standard) both;
+}
+
+/* A live view that folds: its height eases on the panel role's grid track, never raw height (section 10). */
+@utility chat-fold {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition-property: grid-template-rows;
+  transition-duration: var(--duration-medium);
+  transition-timing-function: var(--ease-standard);
+  &[data-folded] {
+    grid-template-rows: 0fr;
+  }
+  & > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+}

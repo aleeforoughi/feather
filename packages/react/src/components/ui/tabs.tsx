@@ -65,7 +65,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
         "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:rounded-none group-data-[variant=line]/tabs-list:data-active:bg-transparent",
         "data-active:bg-surface-raised data-active:text-fg-primary",
         pressMotion,
-        "before:absolute before:bg-fg-primary before:opacity-0 before:motion-state group-data-horizontal/tabs:before:inset-x-0 group-data-horizontal/tabs:before:bottom-0 group-data-horizontal/tabs:before:h-indicator group-data-vertical/tabs:before:inset-y-0 group-data-vertical/tabs:before:right-0 group-data-vertical/tabs:before:w-indicator group-data-[variant=line]/tabs-list:data-active:before:opacity-100",
+        "before:absolute before:bg-fg-primary before:opacity-0 before:motion-state group-data-horizontal/tabs:before:inset-x-0 group-data-horizontal/tabs:before:bottom-0 group-data-horizontal/tabs:before:h-indicator group-data-vertical/tabs:before:inset-y-0 group-data-vertical/tabs:before:end-0 group-data-vertical/tabs:before:w-indicator group-data-[variant=line]/tabs-list:data-active:before:opacity-100",
         className
       )}
       {...props}

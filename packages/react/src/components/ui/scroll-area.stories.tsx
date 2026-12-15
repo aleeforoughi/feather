@@ -31,6 +31,9 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 
+/** Hidden until the area is hovered or scrolled: for long content such as a conversation or a rail. */
+export const Quiet: Story = { args: { scrollbar: "quiet" } }
+
 export const Horizontal: Story = {
   render: (args) => (
     <ScrollArea {...args} className="w-72 rounded-card border border-line-secondary whitespace-nowrap">

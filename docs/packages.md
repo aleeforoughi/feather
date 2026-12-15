@@ -9,6 +9,7 @@ foundations   feather-tokens                         (no Feather dependencies)
 product UI    feather-react            ──►  tokens
               feather-manifest-web     ──►  react, liquid, dialog, intent, context, tokens
               feather-manifest-switch  ──►  manifest-web, react, liquid, intent, context, tokens
+              feather-chat             ──►  react, tokens
 
 websites      feather-expression       ──►  tokens
               feather-living           ──►  expression, intent, tokens
@@ -50,6 +51,7 @@ callers       feather-intent, feather-context           (no Feather dependencies
 | `@aleeforoughi/feather-react` | Atoms, molecules and organisms on Base UI and Tailwind CSS v4, styled only through tokens. | `.` (the components and `FeatherProvider`), `./styles.css` (the one stylesheet to import), `./foundation.json` (the component manifest: level, slots, stories) |
 | `@aleeforoughi/feather-manifest-web` | Renders a layout plan on the web: `FeatherExperience` and `PlanView`. Turns every act into a validated reply. | `.` |
 | `@aleeforoughi/feather-manifest-switch` | Switch access over the web body: scanning (one or two switches) and dwell. | `.` |
+| `@aleeforoughi/feather-chat` | The chat experience ([chat.md](chat.md)): an agent conversation with turn stages, a live caption, honest waiting, widget cards, a live artboard workspace and a live node board. The host streams events; Feather never calls a model. | `.` (components, hooks, `ChatProvider`), `./core` (the turn reducer, activity, waiting, the fold, the camera, the board; no React), `./styles.css` |
 
 ### Websites
 
@@ -83,6 +85,7 @@ Dependencies point one way, and the hygiene gate holds them there.
 - `feather-tokens`, `feather-intent` and `feather-context` have no Feather dependencies.
 - `feather-liquid` imports only intent and context. `feather-dialog` imports intent and liquid.
 - `feather-react` imports only tokens. It never imports the IR: an organism mirrors a node's fields by convention.
+- `feather-chat` imports react and tokens only.
 - `feather-manifest-web` joins them: context, dialog, intent, liquid, react and tokens.
 - The website layer stacks: `feather-expression` reads tokens; `feather-living` adds expression and intent;
   `feather-page` adds living.

@@ -4,11 +4,12 @@
 necessary human interaction, shaped to this person, on this device, and the websites around it, from the same tokens:
 change the brand and everything restyles, with accessibility and reduced-motion paths built in.
 
-## Three ways in
+## Four ways in
 
 | You are building | Start here |
 |---|---|
 | **Product UI**: an app, a dashboard, a tool | `@aleeforoughi/feather-react` and `@aleeforoughi/feather-tokens`: 28 atoms, 7 molecules and 10 organisms on Base UI and Tailwind CSS v4, styled only through tokens |
+| **A chat with an agent**: a conversation that shows its work | `@aleeforoughi/feather-chat`: turn stages, a live caption, honest waiting, widget cards, a live artboard and a live node board; your engine streams events ([chat](docs/chat.md)) |
 | **A website**: a studio, a portfolio, a launch | `@aleeforoughi/feather-page`: one `feather.page/1` JSON document and a brand file give a complete, themeable site, with the [Living Page](docs/living.md) layered on |
 | **A caller**: a service that decides what a person must do | The [Experience IR](docs/ir/README.md) and `feather-sdk` for Python, or `@aleeforoughi/feather-embed` for any page: send meaning, get the person's checked reply |
 

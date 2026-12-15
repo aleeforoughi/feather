@@ -1,5 +1,69 @@
 # Feather — changelog
 
+## 1.23.0 — 2026-12-15
+
+**The chat experience, as Feather parts.** Qooe Chat, qooedesign and Qooe Film each built an agent conversation that a
+novice can follow, and a live view of the work. Their experience is now `@aleeforoughi/feather-chat`: global, themeable
+and customizable, rebuilt clean-room on Feather for React. The three products' own repositories are unchanged. Details
+in [docs/chat.md](docs/chat.md).
+
+### `@aleeforoughi/feather-chat` (new)
+- **Tokens:** `--chat-*` roles in `styles.css`, each an alias of a semantic token, mapped into Tailwind (`bg-chat-*`,
+  `text-chat-*`, `border-chat-*`). Identity tones via `data-tone` (`--chat-id`). Loading loops derived from the theme's
+  durations. Layout measures as tokens. Nothing raw.
+- **Core (`./core`, no React):**
+  - the turn reducer (`TurnEvent` → `TurnState`: stages, steps, caption, question, approval, waiting, media, the end);
+  - activity cards: a failed step that was retried is dropped, repeats fold;
+  - honest waiting: `share`, `waitProgress`, `jobProgress`, `batchProgress`;
+  - the live view's fold (`foldStep`);
+  - the camera: fit, focus, zoom, pinch, the cursor's curved path;
+  - the live board: writes, `liveNow`, playback a person's step at a time with `playTiming`;
+  - message helpers: reactions, Enter on touch, the answer grid;
+  - words (`ChatWords`) and pacing (`ChatTiming`).
+- **Atoms:** `IconChip`, `NeedsBadge`, `StateMark`, `HonestPercent`, `GeneratingGlow`, `AgentCursor`, `SelectionFrame`,
+  `ClickRipple`, `BoardPort`, `ToneMark`.
+- **Molecules:** `WidgetCard`, `WidgetActions`, `TypeOut`, `LiveCaption`, `TurnProgress`, `TurnRecord`, `ActivityRow`,
+  `SuggestionChips`, `MessageActions`, `MessageReactions`, `AttachmentCard`, `AttachmentTray`, `OwnAnswer`,
+  `StageRail`, `StepChips`, `WaitMeter`.
+- **Organisms:**
+  - widgets: `QuestionCard`, `VersionApproval`, `StopCard`, `FailedCard`, `NextStepCard`, `WaitCard`, `MadeCard`;
+  - the conversation: `ChatMessage`, `ChatComposer`, `ChatEmpty`, `ChatTurn`;
+  - the live views: `LiveCard`, `LiveFullscreen`, `LiveWorkspace` (the artboard canvas under a following camera),
+    `CheckOverlay`, and `LiveBoard` with `BoardCard` (the live film board).
+- **Layouts:** `ChatLayout`, `ChatRail`, `ChatColumn`. **Template:** `ChatTemplate`.
+- **Hooks:** `ChatProvider` and `useChat` (words and timing), `useTurn`, `useTyped`, `useLiveFold`, `useElapsed`,
+  `useNow`, `useMedia`, `useSize`, `useMotion`.
+- Stories under Chat in Storybook; 46 tests. Every chat story passes axe and the rendered audit in every theme and
+  density: 44px hit areas, the global focus ring, nested radii, and secondary-ink captions for contrast. `useMotion`
+  follows a reduced-motion request live, so typing, playback and gliding stop at once and not on the next load. Content
+  on the zoomed canvas (the artboard name, the selection, the click ripple and the check ring) sits between pixels
+  wherever the zoom is not 100%. It is listed in `optical-exceptions.json`, pending review.
+
+### Feather fixes that lived only in the products
+- **Right to left.** Components used physical classes, so qooedesign overrode them for Persian. Feather for React now uses
+  logical ones, and in left-to-right the result is identical:
+  - `text-left` → `text-start`; `ml`/`mr`/`pl`/`pr` → `ms`/`me`/`ps`/`pe`;
+  - the dialog's and sheet's close button, the select and menu indicators, the alert action, the avatar badge and the
+    vertical tab indicator: `right-*` → `end-*`;
+  - progress, budget bar and the irreversible hold fill from the start edge in both directions (`rtl:origin-right`).
+- **A quiet scrollbar.** `ScrollArea scrollbar="quiet"` hides the bar until the area is hovered or scrolled, and keeps its
+  lane so nothing shifts. `scrollbar-quiet` does the same for a native scroll container. The default is unchanged.
+- **A light and a dark brand.** `feather-brand --dark brand/dark.json` (and `buildThemePair`) writes both themes into one
+  `brand.css`: the dark one's colors are scoped to `.dark`, on the root or any subtree. qooedesign did this with a
+  post-processing script (aleeforoughi/feather#1).
+
+### Gates
+- `pnpm hygiene` releases `packages/chat` at the one version and runs the visual rules on its source.
+- A new check covers the chat tokens: each is defined once, reads only tokens that exist, and is used.
+
+### Principle review (FEATHER.md)
+- **Reusable:** nothing names a product. Every word is in `ChatWords`, every pace in `ChatTiming`.
+- **Not duplicate:** the chat reuses Feather's components. `VersionApproval` and `ChatComposer` say why they are not
+  `Approval` and the Living Page's `Composer`.
+- **Themeable:** every colour and size is a token, and every part has a `data-slot`.
+- **Standard:** keyboard and screen-reader paths, reduced motion, 44px targets.
+- **Clean-room:** written fresh from the products' behaviour, not copied.
+
 ## 1.22.2 — 2026-11-25
 
 **Type fits its box on every screen.** Qooler's device check found three layout bugs in 1.22 blocks at phone width on composed pages.

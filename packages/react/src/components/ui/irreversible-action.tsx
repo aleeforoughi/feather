@@ -286,7 +286,7 @@ function IrreversibleAction({ intent, label, consequence, importance = "critical
           >
             {/* The track clips the fill, so the button itself never needs overflow (it would clip the hit area). */}
             <span aria-hidden data-slot="irreversible-action-track" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-              <span data-slot="irreversible-action-fill" style={{ transform: `scaleX(${progress})` }} className="block size-full origin-left bg-destructive/30" />
+              <span data-slot="irreversible-action-fill" style={{ transform: `scaleX(${progress})` }} className="block size-full origin-left rtl:origin-right bg-destructive/30" />
             </span>
             <span data-slot="irreversible-action-hold-label" className="relative">{holdLabel(act)}</span>
           </Button>

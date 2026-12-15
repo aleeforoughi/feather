@@ -31,7 +31,9 @@ const UI = `${REACT}/src/components/ui`
 const FOUNDATION_CSS = `${TOKENS}/css/foundation.css`
 const STYLES_CSS = `${REACT}/styles.css`
 /** Packages released together, at one version. */
-const RELEASED = [TOKENS, REACT, "packages/intent", "packages/context", "packages/liquid", "packages/manifest-web", "packages/manifest-switch", "packages/manifest-voice", "packages/embed", "packages/documents", "packages/expression", "packages/living", "packages/page"]
+const RELEASED = [TOKENS, REACT, "packages/intent", "packages/context", "packages/liquid", "packages/manifest-web", "packages/manifest-switch", "packages/manifest-voice", "packages/embed", "packages/documents", "packages/expression", "packages/living", "packages/page", "packages/chat"]
+/** The chat experience (packages/chat): its source gets the Gate 1 rules like Feather for React. */
+const CHAT = "packages/chat"
 /** The website layer (docs/visual-system.md section 14): its source gets the expression rules on top of Gate 1. */
 const WEBSITE = ["packages/expression", "packages/living", "packages/page", "packages/scene"]
 /** The one file allowed to call requestAnimationFrame: the clock. */
@@ -117,6 +119,33 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
       const n = m[1]
       if (known.has(n) || /^--(tw|radix|base|anchor|available|transform|popup|accordion|collapsible|scroll|active|tab|indicator|toast|width|height|normal|z|offset|gap|cell|slot|icon|kbd|color-|font-|radius-|text-|spacing)/.test(n)) continue
       problems.push(`${path.relative(root, file)} reads ${n}, which no token defines — a missing connection`)
+    }
+  }
+
+  // ── chat tokens (packages/chat/styles.css) ────────────────────────────────────────────────────
+  // The chat's own tokens are roles aliased onto the semantic tokens: each is defined once, reads only tokens that exist
+  // (a semantic token, a foundation variable or another chat token), and is used by a mapping, a utility or a component.
+  const chatCss = at(`${CHAT}/styles.css`)
+  if (exists(chatCss)) {
+    const chat = read(chatCss)
+    const chatRoot = decls((chat.match(/(^|\n):root\s*\{([^}]*)\}/) ?? [])[2] ?? "")
+    const chatDeclared = new Set()
+    for (const [name] of chatRoot) {
+      if (chatDeclared.has(name)) problems.push(`${CHAT}/styles.css defines ${name} twice — conflicting values`)
+      chatDeclared.add(name)
+    }
+    const chatSources = [chatCss, ...walk(at(`${CHAT}/src`)).filter((f) => /\.tsx?$/.test(f) && !/\.(test|stories)\.tsx?$/.test(f))]
+    const chatCorpus = chatSources.map(read).join("\n")
+    for (const file of chatSources) {
+      for (const m of read(file).matchAll(/var\((--[a-z0-9-]+)/g)) {
+        const n = m[1]
+        if (known.has(n) || chatDeclared.has(n) || /^--(tw|spacing|color-|chat-(id|dot-[xyk]))/.test(n)) continue
+        problems.push(`${path.relative(root, file)} reads ${n}, which no token defines — a missing connection`)
+      }
+    }
+    for (const n of chatDeclared) {
+      const uses = chatCorpus.split(`var(${n})`).length - 1 + (chatCorpus.match(new RegExp(`\\(${n}\\)`, "g")) ?? []).length
+      if (uses === 0) problems.push(`${CHAT}/styles.css defines ${n} but nothing reads it — an orphan chat token`)
     }
   }
 
@@ -545,9 +574,9 @@ export function scanWebsite(rel, source) {
   return findings
 }
 
-/** The files the visual rules cover: packages/react/src and every manifest-*'s src, without stories, tests and test dirs. */
+/** The files the visual rules cover: packages/react/src, every manifest-*'s src, the website layer and the chat, without stories, tests and test dirs. */
 function visualFiles(root) {
-  const dirs = [`${REACT}/src`, ...fs.readdirSync(path.join(root, "packages")).filter((d) => d.startsWith("manifest-")).map((d) => `packages/${d}/src`), ...WEBSITE.map((d) => `${d}/src`)]
+  const dirs = [`${REACT}/src`, ...fs.readdirSync(path.join(root, "packages")).filter((d) => d.startsWith("manifest-")).map((d) => `packages/${d}/src`), ...WEBSITE.map((d) => `${d}/src`), `${CHAT}/src`]
   return dirs.flatMap((dir) => sourceFiles(path.join(root, dir)))
 }
 

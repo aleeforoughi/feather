@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../../lib/cn"
 
 const alertVariants = cva(
-  "group/alert relative grid w-full gap-element rounded-card border border-line-secondary inset-content text-left type-body-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:*:data-[slot=alert-title]:pr-12 has-data-[slot=alert-action]:*:data-[slot=alert-description]:pr-12 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-icon-slot",
+  "group/alert relative grid w-full gap-element rounded-card border border-line-secondary inset-content text-start type-body-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:*:data-[slot=alert-title]:pe-12 has-data-[slot=alert-action]:*:data-[slot=alert-description]:pe-12 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-icon-slot",
   {
     variants: {
       variant: {
@@ -67,7 +67,7 @@ function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-action"
-      className={cn("absolute top-2 right-2", className)}
+      className={cn("absolute top-2 end-2", className)}
       {...props}
     />
   )

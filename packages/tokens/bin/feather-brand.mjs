@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 // feather-brand: theme a product from its brand tokens.
 //
-//   feather-brand [tokens.json] [--out <dir>] [--migrate [--to 3|4]]
+//   feather-brand [tokens.json] [--dark <dark-tokens.json>] [--out <dir>] [--migrate [--to 3|4]]
 //
 // Reads brand/tokens.json by default and writes <out>/brand.css (theme variables and component tokens) and
 // <out>/brand-fonts.css (font imports and open @font-face rules), <out>/brand-preload.html (preload links
 // for display faces, feather-tokens/3 and /4 only), src/styles by default. --migrate rewrites the file in place
 // instead: a qooe-tokens/1 or feather-tokens/2 file becomes feather-tokens/3, and a /3 or /4 file stays what it is.
 // --to 4 upgrades it to feather-tokens/4 (a /3 file only gains the schema), and only when the result compiles: a file
-// that would not theme is refused and left as it was. A migration never goes down. Deterministic: no network.
+// that would not theme is refused and left as it was. A migration never goes down. --dark adds the brand's dark theme
+// from a second tokens file: brand.css then holds both, the dark one scoped to `.dark`. Deterministic: no network.
 import fs from "node:fs"
 import path from "node:path"
-import { buildTheme, migrateTokens } from "../src/index.mjs"
+import { buildTheme, buildThemePair, migrateTokens } from "../src/index.mjs"
 
 const args = process.argv.slice(2)
 const flag = (name) => {
@@ -27,6 +28,7 @@ if (hasTo && (!migrate || toFlag === undefined)) {
   process.exit(1)
 }
 const out = flag("--out") ?? "src/styles"
+const darkPath = flag("--dark")
 const tokensPath = args[0] ?? "brand/tokens.json"
 
 if (!fs.existsSync(tokensPath)) {
@@ -53,7 +55,11 @@ if (migrate) {
   process.exit(0)
 }
 
-const theme = buildTheme(input)
+if (darkPath !== undefined && !fs.existsSync(darkPath)) {
+  console.error(`No ${darkPath}: --dark names the brand's dark tokens file.`)
+  process.exit(1)
+}
+const theme = darkPath !== undefined ? buildThemePair(input, JSON.parse(fs.readFileSync(darkPath, "utf8"))) : buildTheme(input)
 if (!theme.ok) {
   console.error(`Brand theme failed:\n- ${theme.problems.join("\n- ")}`)
   process.exit(1)

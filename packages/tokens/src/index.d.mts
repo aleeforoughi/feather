@@ -122,6 +122,18 @@ export const MIGRATION_TARGETS: readonly MigrationTarget[]
 export function migrateTokens(input: unknown, options?: { to?: MigrationTarget }): MigrationResult
 
 export function buildTheme(tokens: unknown): ThemeResult
+/** A light and a dark brand as one stylesheet: the light theme on :root, the dark one re-scoped to `.dark`. */
+export function buildThemePair(light: unknown, dark: unknown): ThemePairResult
+export type ThemePairResult =
+  | {
+      ok: true
+      css: string
+      fonts: string
+      derived: { light: DerivedEmphasis; dark: DerivedEmphasis }
+      preload: Extract<ThemeResult, { ok: true }>["preload"]
+      summary: { light: Extract<ThemeResult, { ok: true }>["summary"]; dark: Extract<ThemeResult, { ok: true }>["summary"] }
+    }
+  | { ok: false; problems: string[] }
 export function contrastRatio(a: unknown, b: unknown): number | null
 
 export const FONTS: Record<string, string>

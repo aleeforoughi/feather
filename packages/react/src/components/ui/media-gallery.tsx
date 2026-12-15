@@ -16,7 +16,7 @@ function MediaTile({ image, onOpen, className, ...props }: { image: LightboxImag
       type="button"
       data-slot="media-tile"
       onClick={onOpen}
-      className={cn("group/media-tile motion-hover block w-full overflow-hidden rounded-card border border-line-secondary text-left hover:border-line-primary", className)}
+      className={cn("group/media-tile motion-hover block w-full overflow-hidden rounded-card border border-line-secondary text-start hover:border-line-primary", className)}
       {...props}
     >
       <span data-slot="media-tile-stage" className={cn("flex h-32 items-center justify-center p-2", lightboxChecker)}>

@@ -189,7 +189,7 @@ function AlternativeRow({
           aria-expanded={alt.input ? state === "editing" : undefined}
           aria-controls={alt.input && state === "editing" ? formId : undefined}
           onClick={onChoose}
-          className="h-auto! min-h-(--control-height) max-w-full whitespace-normal py-1 text-left"
+          className="h-auto! min-h-(--control-height) max-w-full whitespace-normal py-1 text-start"
         >
           {state === "chosen" && <Icon icon={CheckIcon} aria-hidden="true" />}
           {label}

@@ -1,4 +1,141 @@
 {
   "$comment": "Optical exceptions (docs/visual-system.md section 9). A 0.5 spacing step, a one or two pixel nudge, or an arbitrary value is accepted by `pnpm hygiene` only when it is listed here. Each entry is { \"file\": path from the repository root, \"value\": the class token exactly as written (with or without its variants), \"reason\": why the system cannot express it, \"reviewer\": who approved it }. A repeated exception is promoted into the system instead of listed again.",
-  "exceptions": []
+  "exceptions": [
+    {
+      "file": "packages/chat/src/components/organisms/live-workspace.tsx",
+      "value": "data-slot=chat-artboard-label",
+      "slot": "chat-artboard-label",
+      "property": "font-size",
+      "reason": "An artboard's name sits on the zoomed canvas and is counter-scaled (1em / zoom) so it reads at the caption size whatever the zoom; its computed size before the camera's scale is off the type scale by design.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/atoms/agent-cursor.tsx",
+      "value": "data-slot=chat-selection",
+      "slot": "chat-selection",
+      "property": "x",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/atoms/agent-cursor.tsx",
+      "value": "data-slot=chat-selection",
+      "slot": "chat-selection",
+      "property": "y",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/atoms/agent-cursor.tsx",
+      "value": "data-slot=chat-selection",
+      "slot": "chat-selection",
+      "property": "width",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/atoms/agent-cursor.tsx",
+      "value": "data-slot=chat-selection",
+      "slot": "chat-selection",
+      "property": "height",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/atoms/agent-cursor.tsx",
+      "value": "data-slot=chat-selection-handle",
+      "slot": "chat-selection-handle",
+      "property": "x",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/atoms/agent-cursor.tsx",
+      "value": "data-slot=chat-selection-handle",
+      "slot": "chat-selection-handle",
+      "property": "y",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/atoms/agent-cursor.tsx",
+      "value": "data-slot=chat-selection-handle",
+      "slot": "chat-selection-handle",
+      "property": "width",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/atoms/agent-cursor.tsx",
+      "value": "data-slot=chat-selection-handle",
+      "slot": "chat-selection-handle",
+      "property": "height",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/atoms/agent-cursor.tsx",
+      "value": "data-slot=chat-ripple-ring",
+      "slot": "chat-ripple-ring",
+      "property": "x",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/atoms/agent-cursor.tsx",
+      "value": "data-slot=chat-ripple-ring",
+      "slot": "chat-ripple-ring",
+      "property": "y",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/atoms/agent-cursor.tsx",
+      "value": "data-slot=chat-ripple-ring",
+      "slot": "chat-ripple-ring",
+      "property": "width",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/atoms/agent-cursor.tsx",
+      "value": "data-slot=chat-ripple-ring",
+      "slot": "chat-ripple-ring",
+      "property": "height",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/organisms/check-overlay.tsx",
+      "value": "data-slot=chat-check-ring",
+      "slot": "chat-check-ring",
+      "property": "x",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/organisms/check-overlay.tsx",
+      "value": "data-slot=chat-check-ring",
+      "slot": "chat-check-ring",
+      "property": "y",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/organisms/check-overlay.tsx",
+      "value": "data-slot=chat-check-ring",
+      "slot": "chat-check-ring",
+      "property": "width",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    },
+    {
+      "file": "packages/chat/src/components/organisms/check-overlay.tsx",
+      "value": "data-slot=chat-check-ring",
+      "slot": "chat-check-ring",
+      "property": "height",
+      "reason": "Drawn on the live canvas at the element's own canvas position, then scaled by the camera's zoom: any zoom but 100% lands it between pixels.",
+      "reviewer": "pending owner review (added by Claude for feather-chat 1.23.0)"
+    }
+  ]
 }

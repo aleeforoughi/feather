@@ -37,7 +37,7 @@ function ExploreMore({ intent, label, topics, onAct, className }: ExploreMorePro
         <DropdownMenu>
           <DropdownMenuTrigger
             data-slot="explore-more-trigger"
-            render={<Button variant="outline" className="h-auto! min-h-(--control-height) max-w-full whitespace-normal py-1 text-left" />}
+            render={<Button variant="outline" className="h-auto! min-h-(--control-height) max-w-full whitespace-normal py-1 text-start" />}
           >
             {text}
             <Icon icon={ChevronDownIcon} aria-hidden="true" data-icon="inline-end" />
@@ -55,7 +55,7 @@ function ExploreMore({ intent, label, topics, onAct, className }: ExploreMorePro
           type="button"
           variant="outline"
           data-slot="explore-more-button"
-          className="h-auto! min-h-(--control-height) max-w-full whitespace-normal py-1 text-left"
+          className="h-auto! min-h-(--control-height) max-w-full whitespace-normal py-1 text-start"
           onClick={() => onAct("expand")}
         >
           <Icon icon={PlusIcon} aria-hidden="true" data-icon="inline-start" />

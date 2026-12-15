@@ -295,6 +295,8 @@ Harbor: a dark, glassy, playful brand. Notes follow the file.
 | **Foundations pages** | Tokens, Motion, Loudness and Accessibility floor read the current brand live: swatches, scales, curves, the contrast each role reaches |
 | **`npx feather-brand`** | The exact theme a product gets; a one-line summary of the resolved axes, or every problem and exit 1 |
 | **`buildTheme(tokens)`** from `@aleeforoughi/feather-tokens` | The same engine in code: `{ ok, css, fonts, derived, summary }` or `{ ok: false, problems }` |
+| **`npx feather-brand --dark brand/dark.json`** | A light and a dark theme in one `brand.css`: the light one on `:root`, the dark one's colors on `.dark` (the root or any subtree). The dark file is a full brand on a dark ground; density, contrast and component rules come from the light one |
+| **`buildThemePair(light, dark)`** | The same pair in code; a problem names the side that failed (`light:` or `dark:`) |
 
 ## 8. Moving between schemas
 

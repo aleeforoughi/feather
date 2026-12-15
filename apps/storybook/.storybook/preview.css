@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @import "@aleeforoughi/feather-react/styles.css";
+/* The chat experience: its tokens, utilities and sources (packages/chat/styles.css adds its own src), and its stories. */
+@import "../../../packages/chat/styles.css";
+@source "../../../packages/chat/src/**/*.stories.tsx";
 
 /* The stories' own layout classes. */
 @source "../../../packages/react/src/**/*.stories.tsx";
