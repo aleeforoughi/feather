@@ -1,0 +1,57 @@
+/* Qooe service bindings. Load with Qooe 360's light/dark brand variables.
+   Preserve the utility half-step so existing p-4 and gap-2 retain their size. */
+html:root:root {
+ font-size:100%;
+ --feather-body:var(--q-body);
+ --feather-grid:var(--q-grid);
+ --spacing:calc(var(--feather-grid) / 2);
+ --font-sans:var(--brand-font-body);
+ --font-display:var(--brand-font-display);
+ --font-figtree:var(--brand-font-body);
+ --font-family:var(--brand-font-body);
+ --q-page-pad:clamp(var(--q-space-2),4vw,var(--q-space-4));
+ --q-stack-gap:var(--q-space-2);
+ --q-card-pad:var(--q-space-2);
+ --q-control-pad:var(--q-space-2);
+ --q-motion:var(--duration-base) var(--ease-standard);
+ --q-enter:var(--duration-medium) var(--ease-signature);
+ --q-on-foil:var(--q-ink-on-light,var(--foreground));
+ --q-danger:var(--destructive);
+ --color-danger:var(--destructive);
+ --color-fg-primary:var(--foreground);
+ --color-fg-secondary:var(--text-secondary);
+ --color-fg-tertiary:var(--text-tertiary);
+ --color-surface-raised:var(--card);
+ --color-surface-hover:var(--secondary);
+ --color-surface-subtle:var(--muted);
+ --color-line-secondary:var(--border-secondary);
+ --color-primary:var(--primary);
+ --color-primary-foreground:var(--primary-foreground);
+}
+html:root body,html:root body :is(.type-body,.type-body-sm,[role=log] p,[role=log] li,textarea,[contenteditable=true].composer) {
+ font-family:var(--brand-font-body),Vazirmatn,sans-serif;
+ font-size:var(--feather-body);
+ line-height:1.5;
+}
+html:root body :is(h1,h2,h3,h4,.type-title,.type-heading-1,.type-heading-2,.type-heading-3) {font-family:var(--brand-font-display),Vazirmatn,sans-serif}
+html:root body :is(.type-label,.type-caption,button,select,input,.btn) {font-family:var(--brand-font-body),Vazirmatn,sans-serif}
+html:root:lang(fa) body :is(.type-body,.type-body-sm,[role=log] p,textarea){line-height:1.75}
+html:root body :is([data-slot=card],.whoush-widget.rounded-card,.rounded-card){border-radius:var(--radius-card)}
+html:root body :is([data-slot=dialog-content],.rounded-dialog){border-radius:var(--radius-dialog)}
+html:root body :is([data-slot=button],.btn,.rounded-control,[data-slot=input],[data-slot=select-trigger]){border-radius:var(--radius-control)}
+html:root body :is(.whoush-widget.rounded-card,[data-ui=card]){padding:var(--q-card-pad);gap:var(--q-stack-gap)}
+html:root body :is(.whoush-widget [role=group],[data-ui=actions]){gap:var(--feather-grid)}
+html:root body :is([role=log],[data-ui=page],.feather-container){padding-inline:var(--q-page-pad);margin-inline:auto}
+html:root body [role=log]{gap:var(--q-stack-gap)}
+html:root body :is(.whoush-widget [role=group] [data-slot=button],[data-ui=action]){padding-inline:var(--q-control-pad);padding-block:var(--q-space-1);min-height:var(--q-space-6)}
+html:root:root body :is(.btn.primary,button[data-slot=button][data-variant=default],.qooe-launch .enter){background:var(--qooe-holographic);color:var(--q-on-foil)}
+html:root body :is(.whoush-widget,[data-ui=card])[data-failure]{background:var(--destructive-muted);border:thin solid var(--destructive);color:var(--foreground)}
+html:root body [data-failure] strong{color:var(--destructive)}
+@media(prefers-reduced-motion:no-preference){
+ html:root body :is(.btn,[data-slot=button],[data-slot=input],.rounded-control){transition:background-color var(--q-motion),color var(--q-motion),border-color var(--q-motion),box-shadow var(--q-motion)}
+ html:root body :is([data-failure],[data-ui=notice]){animation:qooe-notice var(--q-enter) both}
+}
+@keyframes qooe-notice{from{opacity:0;translate:0 calc(var(--feather-grid) / 2)}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){
+ html:root body :is([data-slot=button],[data-slot=card],.whoush-widget,[data-failure],.btn){animation:none;transition:none}
+}

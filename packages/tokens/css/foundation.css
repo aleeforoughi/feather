@@ -558,7 +558,14 @@
   * {
     @apply border-border;
   }
+  :root {
+    --feather-grid: var(--q-grid, 0.5rem);
+    --feather-body: var(--q-body, 1rem);
+    --spacing: calc(var(--feather-grid) / 2);
+  }
   body {
+    font-size: var(--feather-body);
+    line-height: 1.5;
     @apply bg-background text-foreground;
   }
   html {
@@ -840,14 +847,14 @@
   letter-spacing: 0;
 }
 @utility type-body {
-  font-size: 1rem;
+  font-size: var(--feather-body);
   line-height: 1.5rem;
   font-weight: 400;
   letter-spacing: 0;
 }
 @utility type-body-sm {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--feather-body);
+  line-height: 1.5;
   font-weight: 400;
   letter-spacing: 0;
 }
