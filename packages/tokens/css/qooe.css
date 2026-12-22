@@ -56,34 +56,31 @@ html:root body [data-failure] strong{color:var(--destructive)}
  html:root body :is([data-slot=button],[data-slot=card],.whoush-widget,[data-failure],.btn){animation:none;transition:none}
 }
 
-/* Qooe 360 foil sweep. The oversized gradient softly blends across small controls. */
-:root {
- --q-foil-soft:color-mix(in srgb,var(--q-on-foil) 4%,transparent);
- --q-foil-size:max(155%,18rem) 140%;
- --q-foil-sweep:background-position var(--duration-medium) var(--ease-standard);
+/* Slide the same oversized gradient both ways. Lighten it without changing the text. */
+@property --q-foil-light {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
 }
-html:root:root body :is(.btn.primary,button[data-slot=button][data-variant=default],.qooe-launch .enter){
- background-size:var(--q-foil-size);
- background-position:50%;
- transition:var(--q-foil-sweep),box-shadow var(--q-motion);
+@media (forced-colors:none) {
+  html:root:root body :is(.btn.primary,button[data-slot=button][data-variant=default],.qooe-launch .enter) {
+    --q-foil-light: 0;
+    background-image:linear-gradient(rgb(255 255 255 / var(--q-foil-light)),rgb(255 255 255 / var(--q-foil-light))),var(--qooe-holographic) !important;
+    background-size:max(180%,30rem) 150% !important;
+    background-position:35% 50%;
+    background-repeat:no-repeat;
+    transition:background-position var(--duration-hover-out,280ms) var(--ease-standard,ease-in-out),
+      --q-foil-light var(--duration-hover-out,280ms) var(--ease-standard,ease-in-out);
+    animation:none !important;
+  }
+  @media (hover:hover) {
+    html:root:root body :is(.btn.primary,button[data-slot=button][data-variant=default],.qooe-launch .enter):is(:hover,:focus-visible):not(:disabled,[aria-disabled=true],[aria-busy=true],[data-disabled]) {
+      --q-foil-light:.12;
+      background-position:65% 50%;
+    }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    html:root:root body :is(.btn.primary,button[data-slot=button][data-variant=default],.qooe-launch .enter) {transition:none}
+    html:root:root body :is(.btn.primary,button[data-slot=button][data-variant=default],.qooe-launch .enter):is(:hover,:focus-visible) {background-position:35% 50%}
+  }
 }
-@keyframes qooe-foil-in {from{background-position:50%}to{background-position:100%}}
-@media (hover:hover) and (forced-colors:none){
- html:root:root body :is(button,.btn,[role=button],[data-slot=button],input[type=submit],input[type=button],.qooe-launch .enter):hover:not(:disabled,[aria-disabled=true],[aria-busy=true],[data-disabled],[data-variant=destructive],.destructive,[role=switch],[role=tab],[role=checkbox]){
-  background-image:linear-gradient(transparent,var(--q-foil-soft),transparent),var(--qooe-holographic);
-  background-size:var(--q-foil-size);
-  background-repeat:no-repeat;
-  background-position:100%;
-  color:var(--q-on-foil);
-  transition:none;
- }
-}
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
- html:root:root body :is(button,.btn,[role=button],[data-slot=button],input[type=submit],input[type=button],.qooe-launch .enter):hover:not(:disabled,[aria-disabled=true],[aria-busy=true],[data-disabled],[data-variant=destructive],.destructive,[role=switch],[role=tab],[role=checkbox]){
-  animation:qooe-foil-in var(--duration-reveal) var(--ease-signature) both;
- }
-}
-@media(prefers-reduced-motion:reduce){
- html:root:root body :is(button,.btn,[role=button],[data-slot=button],input[type=submit],input[type=button],.qooe-launch .enter){transition:none!important}
-}
-
