@@ -1,0 +1,54 @@
+html.dark { color-scheme:dark }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.qooe-launch {
+ margin:0; min-height:100vh; min-height:100svh; display:grid;
+ grid-template: auto 1fr auto / minmax(0,1fr); isolation:isolate;
+ background:var(--background); color:var(--foreground);
+ font:400 var(--q-body)/1.5 var(--brand-font-body);
+ padding-inline:var(--q-page-pad);
+ --diameter:min(74svh,96vw);
+ --flare:-36deg;
+}
+header,footer {display:flex;align-items:center; min-height:clamp(4rem,12svh,8rem)}
+header {justify-content:center}
+header img {width:clamp(5rem,7vw,7rem); height:auto}
+footer {justify-content:space-between; font-size:var(--q-label);color:var(--text-secondary);padding-bottom:env(safe-area-inset-bottom)}
+a {color:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:var(--q-space-6);text-decoration:none}
+footer a{width:var(--q-space-6)}
+.enter,.tilt{font:inherit;border-radius:var(--q-grid);padding-inline:var(--q-space-2);background:var(--qooe-holographic);color:var(--q-on-foil)}
+.tilt {position:absolute;bottom:14svh;left:50%;transform:translateX(-50%);border:0;background:none;color:var(--text-secondary);min-height:3rem}
+.sky {position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
+.eclipse {width:var(--diameter);aspect-ratio:1;position:relative;border-radius:50%;background:var(--qooe-holographic);transform:translate3d(var(--dx,0),var(--dy,0),0)}
+.eclipse::before,.eclipse::after,.halo,.spark,.spark::after {content:"";position:absolute;border-radius:inherit;inset:0}
+.eclipse::before,.halo{
+ background:var(--qooe-holographic);
+ transform:rotate(var(--flare));
+}
+.eclipse::before{filter:blur(calc(var(--diameter)*.088));opacity:.39}
+.halo {filter:blur(calc(var(--diameter)*.018));opacity:.8}
+.eclipse::after{inset:max(.0625rem,calc(var(--diameter)*.002));background:radial-gradient(circle,var(--background) 55%,color-mix(in srgb,var(--background) 93%,var(--foreground)) 95%,var(--background));box-shadow:inset 0 0 var(--q-grid) var(--background)}
+.spark{transform:rotate(var(--flare));z-index:1}
+.spark::before,.spark::after{content:"";position:absolute;mix-blend-mode:screen}
+.spark::before{inset:-14% 23% auto;height:28%;background:var(--qooe-holographic);mask-image:radial-gradient(ellipse, currentColor,transparent 69%);filter:saturate(180%)}
+.spark::after{inset:-8% 25% auto;height:16%;background:radial-gradient(ellipse 5% 16%,var(--foreground),transparent),radial-gradient(ellipse 48% 3%,var(--foreground),transparent),radial-gradient(ellipse 22% 42%,var(--foreground),transparent);filter:blur(.0625rem)}
+main {text-align:center;align-self:center;container-type:inline-size;perspective:75rem}
+h1{font-size:clamp(1rem,1.6vw,1.5rem);font-weight:400;letter-spacing:-.025em;margin:0 0 var(--q-space-3)}
+[role=timer] {position:relative;width:max-content;margin:auto;display:flex;justify-content:center;gap:0;--size:min(14cqw,13svh,8rem);font-size:clamp(.6875rem,2.9cqw,1rem);color:var(--text-secondary);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+b,i {display:block;font:500 var(--size)/1 var(--brand-font-body);width:1.15em;letter-spacing:-.085em;padding-right:.085em;margin-bottom:var(--q-grid);font-variant-numeric:tabular-nums;color:var(--foreground)}
+i {width:.24em;letter-spacing:0;padding:0;font-weight:200;opacity:.55;transform:translateY(-.06em)}
+b{background:var(--qooe-light);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+[role=timer]>div{display:grid;justify-items:center}
+[role=timer] canvas {pointer-events:none;position:absolute;inset:0;width:100%;height:100%}
+.gpu b {opacity:0}
+@media(max-width:36rem){.qooe-launch{padding-inline:var(--q-grid);--diameter:112vw} [role=timer]{--size:min(15.5cqw,15svh)}}
+@media(max-height:28rem){header,footer{min-height:3rem}h1{margin-bottom:var(--q-grid)}.tilt{bottom:0}}
+@media(prefers-reduced-motion:no-preference){
+ .sky {animation:reveal calc(var(--duration-media) * 2) var(--ease-signature) both}
+ @keyframes reveal {0%{transform:scale(.38);opacity:0}50%{opacity:1;transform:scale(1.07)}100%{transform:scale(1)}}
+}
+@media(forced-colors:active){.sky,canvas{display:none}.gpu b,b{opacity:1;-webkit-text-fill-color:currentColor}}
+
+.sky{mask-image:linear-gradient(to bottom,currentColor 28%,color-mix(in srgb,currentColor 7%,transparent) 44% 58%,currentColor 73%)}
+@media (max-width:36rem){.sky{mask-image:none}}
+
