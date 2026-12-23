@@ -24,7 +24,7 @@ import { Textarea } from "@aleeforoughi/feather-react"
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-4">
       <h2 className="font-heading text-sm font-semibold uppercase tracking-wide text-muted-foreground">{title}</h2>
       {children}
     </section>
@@ -40,7 +40,7 @@ export function Showcase() {
       </header>
 
       <Section title="Typography">
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-2">
           <p className="font-heading text-5xl font-bold tracking-tight">Display heading</p>
           <p className="font-heading text-2xl font-semibold">Section heading</p>
           <p className="max-w-prose">Body text sits on the background with comfortable line length and the brand's body face.</p>
@@ -49,7 +49,7 @@ export function Showcase() {
       </Section>
 
       <Section title="Buttons">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-4">
           <Button>
             <Sparkles /> Primary
           </Button>
@@ -67,7 +67,7 @@ export function Showcase() {
       </Section>
 
       <Section title="Badges and avatars">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-4">
           <Badge>New</Badge>
           <Badge variant="secondary">Secondary</Badge>
           <Badge variant="outline">Outline</Badge>
@@ -85,7 +85,7 @@ export function Showcase() {
               <CardTitle>Weekly report</CardTitle>
               <CardDescription>Cards hold related content and one clear action.</CardDescription>
             </CardHeader>
-            <CardContent className="flex flex-col gap-3">
+            <CardContent className="flex flex-col gap-4">
               <Progress value={64} />
               <p className="text-sm text-muted-foreground">64% complete</p>
             </CardContent>
@@ -133,7 +133,7 @@ export function Showcase() {
             <TabsTrigger value="two">Activity</TabsTrigger>
             <TabsTrigger value="three">Settings</TabsTrigger>
           </TabsList>
-          <TabsContent value="one" className="pt-3 text-sm text-muted-foreground">Tab content follows the active tab.</TabsContent>
+          <TabsContent value="one" className="pt-2 text-sm text-muted-foreground">Tab content follows the active tab.</TabsContent>
         </Tabs>
       </Section>
 
@@ -143,7 +143,7 @@ export function Showcase() {
           <AlertTitle>Your report is ready</AlertTitle>
           <AlertDescription>Three new sections were added.</AlertDescription>
         </Alert>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <Skeleton className="size-12 rounded-full" />
           <div className="flex flex-col gap-2">
             <Skeleton className="h-4 w-48" />
@@ -158,7 +158,7 @@ export function Showcase() {
             <TableRow>
               <TableHead>Item</TableHead>
               <TableHead>Type</TableHead>
-              <TableHead className="text-right">Status</TableHead>
+              <TableHead className="text-end">Status</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -166,7 +166,7 @@ export function Showcase() {
               <TableRow key={shot}>
                 <TableCell>{shot}</TableCell>
                 <TableCell>{framing}</TableCell>
-                <TableCell className="text-right">
+                <TableCell className="text-end">
                   <Badge variant="secondary">
                     <Check /> Ready
                   </Badge>

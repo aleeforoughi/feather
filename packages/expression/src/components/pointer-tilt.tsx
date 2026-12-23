@@ -21,7 +21,7 @@ export const PointerTilt = React.forwardRef<HTMLDivElement, PointerTiltProps>(fu
     return pointerTilt(el, { max: limit })
   }, [limit])
   return (
-    <div ref={ref} data-slot="pointer-tilt" className={cn(reduced ? "" : "motion-hover data-[lift=true]:-translate-y-1", className)} {...props}>
+    <div ref={ref} data-slot="pointer-tilt" className={cn(reduced ? "" : "motion-hover data-[lift=true]:-translate-y-2", className)} {...props}>
       {children}
     </div>
   )

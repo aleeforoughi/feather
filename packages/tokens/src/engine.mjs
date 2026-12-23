@@ -62,12 +62,12 @@ export const fontImports = (name) => [`@aleeforoughi/feather-tokens/fonts/${font
  * list is exactly concentric. `card` and `dialog` are the values with nothing rounded nested inside. */
 export const RADIUS_TIERS = {
   sharp: { xs: "0px", control: "0px", card: "0px", dialog: "0px", step: "0px" },
-  soft: { xs: "0.25rem", control: "0.25rem", card: "0.5rem", dialog: "0.75rem", step: "0.25rem" },
+  soft: { xs: "0.25rem", control: "0.5rem", card: "0.75rem", dialog: "1rem", step: "0.25rem" },
   rounded: { xs: "0.25rem", control: "0.5rem", card: "0.75rem", dialog: "1rem", step: "0.25rem" },
-  pill: { xs: "0.25rem", control: "9999px", card: "1rem", dialog: "1.25rem", step: "0.25rem" },
+  pill: { xs: "0.25rem", control: "9999px", card: "0.75rem", dialog: "1rem", step: "0.25rem" },
 }
-/** The radius primitives (section 2): 0, 4, 8, 12, 16 and full. */
-export const RADIUS_PRIMITIVES = { 0: "0px", 4: "0.25rem", 8: "0.5rem", 12: "0.75rem", 16: "1rem", 20: "1.25rem", 24: "1.5rem", full: "9999px" }
+/** The radius primitives (section 2): 0, 4 (small marks: badges, checkboxes, key caps), 8 (atoms), 12 (their container), 16 (a container of containers) and full. */
+export const RADIUS_PRIMITIVES = { 0: "0px", 4: "0.25rem", 8: "0.5rem", 12: "0.75rem", 16: "1rem", full: "9999px" }
 /** The card radius of each shape (the radius a surface gets): what `--radius` aliases. */
 export const SHAPES = Object.fromEntries(Object.entries(RADIUS_TIERS).map(([shape, tiers]) => [shape, tiers.card]))
 
@@ -78,47 +78,47 @@ export const SHAPES = Object.fromEntries(Object.entries(RADIUS_TIERS).map(([shap
 export const DENSITY = { compact: "tight", comfortable: "default", spacious: "spacious" }
 export const DENSITIES = {
   tight: {
-    "--control-height": "2.25rem",
-    "--control-px": "0.75rem",
+    "--control-height": "2.5rem",
+    "--control-px": "1rem",
     "--control-py": "0.5rem",
     "--icon-slot": "1rem",
     "--pad-x": "1rem",
-    "--pad-y": "0.75rem",
+    "--pad-y": "0.5rem",
     "--card-pad": "1rem",
     "--dialog-pad": "1.5rem",
     "--gap": "0.5rem",
     "--group-gap": "1rem",
     "--inset-content-y": "1rem",
     "--inset-content-x": "1.5rem",
-    "--inset-header-top": "1.25rem",
-    "--inset-header-bottom": "0.75rem",
+    "--inset-header-top": "1.5rem",
+    "--inset-header-bottom": "0.5rem",
     "--inset-header-x": "1.5rem",
     "--inset-action": "1rem",
     "--inset-utility-y": "0.5rem",
-    "--inset-utility-x": "0.75rem",
+    "--inset-utility-x": "1rem",
     "--inset-display": "1.5rem",
     "--gap-action": "0.5rem",
-    "--gap-label": "0.25rem",
-    "--gap-field": "0.75rem",
+    "--gap-label": "0.5rem",
+    "--gap-field": "1rem",
   },
   default: {
-    "--control-height": "2.75rem",
+    "--control-height": "3rem",
     "--control-px": "1rem",
-    "--control-py": "0.75rem",
-    "--icon-slot": "1.25rem",
+    "--control-py": "0.5rem",
+    "--icon-slot": "1.5rem",
     "--pad-x": "1.5rem",
     "--pad-y": "1rem",
     "--card-pad": "1.5rem",
     "--dialog-pad": "2rem",
-    "--gap": "0.75rem",
+    "--gap": "1rem",
     "--group-gap": "1.5rem",
-    "--inset-content-y": "1.25rem",
+    "--inset-content-y": "1.5rem",
     "--inset-content-x": "2rem",
     "--inset-header-top": "1.5rem",
     "--inset-header-bottom": "1rem",
     "--inset-header-x": "2rem",
-    "--inset-action": "1.25rem",
-    "--inset-utility-y": "0.75rem",
+    "--inset-action": "1.5rem",
+    "--inset-utility-y": "0.5rem",
     "--inset-utility-x": "1rem",
     "--inset-display": "2rem",
     "--gap-action": "0.5rem",
@@ -126,28 +126,28 @@ export const DENSITIES = {
     "--gap-field": "1rem",
   },
   spacious: {
-    "--control-height": "3.25rem",
-    "--control-px": "1.25rem",
+    "--control-height": "3.5rem",
+    "--control-px": "1.5rem",
     "--control-py": "1rem",
     "--icon-slot": "1.5rem",
     "--pad-x": "2rem",
     "--pad-y": "1.5rem",
     "--card-pad": "2rem",
     "--dialog-pad": "2.5rem",
-    "--gap": "1rem",
+    "--gap": "1.5rem",
     "--group-gap": "2rem",
-    "--inset-content-y": "1.5rem",
+    "--inset-content-y": "2rem",
     "--inset-content-x": "2.5rem",
     "--inset-header-top": "2rem",
-    "--inset-header-bottom": "1.25rem",
+    "--inset-header-bottom": "1.5rem",
     "--inset-header-x": "2.5rem",
-    "--inset-action": "1.5rem",
+    "--inset-action": "2rem",
     "--inset-utility-y": "1rem",
-    "--inset-utility-x": "1.25rem",
+    "--inset-utility-x": "1.5rem",
     "--inset-display": "3rem",
-    "--gap-action": "0.75rem",
+    "--gap-action": "1rem",
     "--gap-label": "0.5rem",
-    "--gap-field": "1.25rem",
+    "--gap-field": "1.5rem",
   },
 }
 
@@ -166,6 +166,39 @@ export const DURATIONS = {
   snappy: { micro: 80, fast: 100, base: 140, medium: 180, slow: 240, large: 320 },
 }
 export const MOTION = DURATIONS
+/** What a brand may tune in its own motion (motionTuning), inside bounds that keep it quick, smooth and readable. */
+export const MOTION_TUNING = { speed: [0.75, 1.5], press: [0.95, 1] }
+/** Named curves. Each eases in and out of its movement: nothing starts or stops dead, and nothing overshoots. */
+export const EASES = { standard: [0.4, 0, 0.2, 1], soft: [0.45, 0, 0.35, 1], crisp: [0.2, 0, 0, 1], glide: [0.16, 1, 0.3, 1] }
+
+/** The brand's own durations, curve and press, from its motion axis and motionTuning. */
+function tunedMotion(axis, tuning, problems) {
+  const base = DURATIONS[axis] ?? DURATIONS.calm
+  const plain = { durations: base, ease: EASE_STANDARD, press: 0.985 }
+  if (tuning === undefined) return plain
+  if (tuning === null || typeof tuning !== "object" || Array.isArray(tuning)) return problems.push("motionTuning must be an object with speed, ease or press"), plain
+  for (const key of Object.keys(tuning)) if (!["speed", "ease", "press"].includes(key)) problems.push(`motionTuning.${key} is not a setting; use speed, ease or press`)
+  const within = (key, fallback) => {
+    const value = tuning[key]
+    if (value === undefined) return fallback
+    const [min, max] = MOTION_TUNING[key]
+    if (typeof value === "number" && value >= min && value <= max) return value
+    problems.push(`motionTuning.${key} must be a number from ${min} to ${max}`)
+    return fallback
+  }
+  const speed = within("speed", 1)
+  const press = within("press", 0.985)
+  let points = EASES.standard
+  if (typeof tuning.ease === "string" && Object.hasOwn(EASES, tuning.ease)) points = EASES[tuning.ease]
+  else if (Array.isArray(tuning.ease) && tuning.ease.length === 4 && tuning.ease.every((n) => typeof n === "number" && n >= 0 && n <= 1) && !(tuning.ease[0] === tuning.ease[1] && tuning.ease[2] === tuning.ease[3])) points = tuning.ease
+  else if (tuning.ease !== undefined) problems.push(`motionTuning.ease must be one of ${Object.keys(EASES).join(", ")}, or four numbers from 0 to 1 that are not a straight line`)
+  return { durations: Object.fromEntries(Object.entries(base).map(([name, ms]) => [name, Math.round((ms * speed) / 10) * 10])), ease: `cubic-bezier(${points.join(", ")})`, press }
+}
+/**
+ * How far each shipped font's capitals sit under the middle of its line, in em, from its own ascent, descent and cap
+ * height (scripts/text-lift.mjs measures them and checks this table). Under 0.01em is nothing at any size a label has.
+ */
+export const TEXT_LIFT = { "Fraunces": 0.012, "Manrope": 0.023, "Nunito": -0.023, "Outfit": 0.032, "Playfair Display": 0.062, "Plus Jakarta Sans": 0.036, "Sora": -0.025 }
 export const EASE_STANDARD = "cubic-bezier(0.4, 0, 0.2, 1)"
 
 /** The contrast floors the engine derives colors to (section 5), against both `--background` and `--card`. */
@@ -272,8 +305,8 @@ const COMPONENT_PROPS = {
   letterSpacing: (v) => (/^-?\d+(\.\d+)?em$/.test(v) ? `letter-spacing: ${v}` : null),
   textTransform: (v) => (["none", "uppercase", "lowercase", "capitalize"].includes(v) ? `text-transform: ${v}` : null),
   fontFamily: (v) => (v === "display" ? "font-family: var(--brand-font-display)" : v === "body" ? "font-family: var(--brand-font-body)" : null),
-  paddingX: (v) => (Number.isFinite(v) && v >= 0 && v <= 16 ? `padding-inline: calc(var(--spacing) * ${v})` : null),
-  height: (v) => (Number.isFinite(v) && v >= 4 && v <= 24 ? `height: calc(var(--spacing) * ${v})` : null),
+  paddingX: (v) => (Number.isFinite(v) && v % 2 === 0 && v >= 0 && v <= 16 ? `padding-inline: calc(var(--spacing) * ${v})` : null),
+  height: (v) => (Number.isFinite(v) && v % 2 === 0 && v >= 4 && v <= 24 ? `height: calc(var(--spacing) * ${v})` : null),
   background: (v) => colorValue(v, "background"),
   foreground: (v) => colorValue(v, "color"),
   borderColor: (v) => colorValue(v, "border-color"),
@@ -360,6 +393,7 @@ export function buildTheme(input) {
   if (v4) checkLoudness(tokens, problems)
   if (!ELEVATION[elevation]) problems.push(`elevation must be one of ${Object.keys(ELEVATION).join(", ")}`)
   if (!DURATIONS[motion] && !(v4 && typeof motion === "object")) problems.push(`motion must be one of ${Object.keys(DURATIONS).join(", ")}`)
+  const tuned = tunedMotion(typeof motion === "string" ? motion : "calm", tokens.motionTuning, problems)
   const rules = componentRules(tokens.components, problems)
   if (problems.length > 0) return { ok: false, problems }
   const familyStack = (name) => (typeof name === "string" ? `"${fontFamilyName(name)}", ${fallback(name)}` : "sans-serif")
@@ -451,7 +485,7 @@ export function buildTheme(input) {
   if (problems.length > 0) return { ok: false, problems }
 
   const shadows = ELEVATION[elevation]
-  const durations = DURATIONS[motion]
+  const { durations } = tuned
   const tiers = RADIUS_TIERS[shape]
   const semanticDensity = DENSITY[density]
   const vars = {
@@ -541,7 +575,9 @@ export function buildTheme(input) {
     "--elevation-3": shadows[3],
     ...Object.fromEntries(Object.entries(SHADOW_ALIASES).map(([name, level]) => [`--shadow-${name}`, `var(--elevation-${level})`])),
     ...Object.fromEntries(Object.entries(durations).map(([name, ms]) => [`--duration-${name}`, `${ms}ms`])),
-    "--ease-standard": EASE_STANDARD,
+    "--ease-standard": tuned.ease,
+    "--press-scale": String(tuned.press),
+    "--text-lift": `${(typeof body === "string" ? TEXT_LIFT[body] : undefined) ?? 0}em`,
     "--motion-duration": "var(--duration-base)",
     "--motion-ease": "var(--ease-standard)",
     ...(headingWeight !== undefined ? { "--heading-weight": String(headingWeight) } : {}),

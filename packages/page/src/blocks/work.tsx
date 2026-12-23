@@ -46,7 +46,7 @@ function WorkPanel({ item, wide }: { item: WorkItem; wide: boolean }) {
               <MediaFrame aspect="4/3" {...mediaProps(item.media)} />
             </div>
           ) : null}
-          <div data-slot="work-meta" className={join("flex flex-col gap-3", wide && "lg:col-span-5")}>
+          <div data-slot="work-meta" className={join("flex flex-col gap-4", wide && "lg:col-span-5")}>
             {meta ? (
               <p data-slot="work-caption" className="type-caps text-fg-secondary">
                 {meta}
@@ -114,7 +114,7 @@ function HoverList({ items }: { items: WorkItem[] }) {
           return (
             <li key={item.id} data-slot="work-item" data-state={active === i ? "active" : "idle"} className="border-t border-line-primary" onPointerEnter={(e) => { setActive(i); place(e) }} onPointerMove={place} onFocus={() => setActive(i)} onBlur={() => setActive(null)}>
               {item.href ? (
-                <a href={item.href} data-slot="work-link" {...cursor} className="group block focus-ring">
+                <a href={item.href} data-slot="work-link" {...cursor} className="group block focus-surface">
                   {row}
                 </a>
               ) : (
@@ -129,7 +129,7 @@ function HoverList({ items }: { items: WorkItem[] }) {
         data-slot="work-preview"
         data-state={shown?.media ? "shown" : "hidden"}
         aria-hidden="true"
-        className="pointer-events-none invisible absolute left-0 top-0 z-layer-raised hidden w-xs data-[state=shown]:visible pointer-fine:block"
+        className="pointer-events-none invisible absolute start-0 top-0 z-layer-raised hidden w-xs data-[state=shown]:visible pointer-fine:block"
       >
         {shown?.media ? <img data-slot="work-preview-media" src={mediaSrc(shown.media)} alt="" decoding="async" className="block aspect-4/3 w-full rounded-card object-cover shadow-2" /> : null}
       </div>

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest"
-import { VISUAL_RULES, scanSource } from "../../../scripts/feather-hygiene.mjs"
+import fs from "node:fs"
+import { buildTheme } from "../src/engine.mjs"
+import { VISUAL_RULES, directionProblems, gridProblems, interactionProblems, hardCodedProblems, nameProblems, scanSource } from "../../../scripts/feather-hygiene.mjs"
 
 // Gate 1 of the visual system (docs/visual-system.md section 12): every static rule catches a probe, and leaves the
 // system's own values alone.
@@ -60,7 +62,7 @@ describe("scanSource: the rules", () => {
   })
 
   it.each([
-    "p-0 p-1 p-2 p-3 p-4 p-5 p-6 p-8 p-10 p-12 p-16 p-20 p-24 p-32",
+    "p-0 p-2 p-4 p-6 p-8 p-10 p-12 p-16 p-20 p-24 p-32",
     "gap-element gap-group h-control size-control size-icon-slot px-control inset-content inset-action",
     "w-px h-px size-px w-full h-full min-h-0 top-1/2 inset-0 -translate-y-1/2",
     "rounded-xs rounded-control rounded-card rounded-dialog rounded-full rounded-none",
@@ -81,13 +83,56 @@ describe("scanSource: the rules", () => {
     expect(rules(tsx("[&_button:not([role=radio])]:rounded-lg"))).toEqual(["radius-tier"])
   })
 
-  it("accepts a listed optical exception for a 0.5 step, a nudge or an arbitrary value, and nothing else", () => {
+  it("accepts a listed optical exception for an arbitrary value, and never for the grid", () => {
     const exceptions = [{ file: FILE, value: "p-0.5" }, { file: FILE, value: "translate-y-px" }, { file: FILE, value: "after:-inset-[14px]" }]
-    expect(rules(tsx("p-0.5 translate-y-px after:-inset-[14px]"), exceptions)).toEqual([])
-    // Another file, another value, or another rule is not covered.
-    expect(rules(tsx("p-0.5"), [{ file: "packages/react/src/other.tsx", value: "p-0.5" }])).toEqual(["spacing-step"])
-    expect(rules(tsx("p-1.5 -mt-px"), exceptions)).toEqual(["spacing-step"])
+    expect(rules(tsx("after:-inset-[14px]"), exceptions)).toEqual([])
+    expect(rules(tsx("p-0.5"), exceptions)).toEqual(["spacing-step"])
+    expect(rules(tsx("translate-y-px"), exceptions)).toEqual(["spacing-step"])
+    // Another file is not covered.
+    expect(rules(tsx("after:-inset-[14px]"), [{ file: "packages/react/src/other.tsx", value: "after:-inset-[14px]" }])).toEqual(["arbitrary-value"])
     expect(rules(tsx("rounded-lg"), [{ file: FILE, value: "rounded-lg" }])).toEqual(["radius-tier"])
+  })
+
+  it.each(["p-1", "gap-3", "px-3", "size-5", "h-11", "sm:mt-1"])("refuses a step off the 8px grid: %s", (className) => {
+    expect(rules(tsx(className))).toEqual(["spacing-step"])
+  })
+
+  it("holds tokens to the grid, the corner scale and kebab-case", () => {
+    expect(gridProblems("x.css", ":root { --control-height: 3rem; --radius-xs: 0.25rem; --radius-card: 0.75rem; --gap: 1rem; }")).toEqual([])
+    for (const css of ["--control-height: 2.75rem", "--gap: 12px", "--radius-card: 0.625rem", "--text-sm--line-height: 1.25rem", "--myToken: 1", "padding: 20px", "line-height: 1.25rem"])
+      expect(gridProblems("x.css", `:root { ${css}; }`), css).toHaveLength(1)
+  })
+
+  it("holds every reference theme to the same grid, corners and token names", () => {
+    const dir = new URL("../themes/", import.meta.url)
+    const known = new Set(["--spacing", ...(fs.readFileSync(new URL("../css/foundation.css", import.meta.url), "utf8").match(/--[\w-]+(?=[:,])/g) ?? [])])
+    for (const file of fs.readdirSync(dir)) {
+      const built = buildTheme(JSON.parse(fs.readFileSync(new URL(file, dir), "utf8")).tokens)
+      expect(built.ok, file).toBe(true)
+      if (!built.ok) continue
+      expect(gridProblems(file, built.css), file).toEqual([])
+      expect([...new Set((built.css ?? "").match(/--[\w-]+(?=:)/g))].filter((name) => !known.has(name) && name !== "--brand-font-mono"), file).toEqual([])
+    }
+  })
+
+  it("asks every focusable component for a focus mode, and every button for the shared motion", () => {
+    expect(interactionProblems(FILE, '<button className="h-control">x</button>')).toHaveLength(2)
+    expect(interactionProblems(FILE, '<button className="focus-control button-motion">x</button>')).toEqual([])
+    expect(interactionProblems(FILE, '<form className="focus-within:ring-2"><Button /></form>')).toHaveLength(1)
+  })
+
+  it("refuses fixed sides, and leaves a popup's own side and a centred mark alone", () => {
+    for (const bad of ["pl-4", "text-left", "-right-2", "sm:ml-auto", "rounded-l-dialog"]) expect(directionProblems(FILE, tsx(bad)), bad).toHaveLength(1)
+    for (const good of ["ps-4", "text-start", "data-[side=left]:-right-2", "left-1/2"]) expect(directionProblems(FILE, tsx(good)), good).toEqual([])
+  })
+
+  it("refuses hard-coded colours, offsets off the grid and names that break the convention", () => {
+    expect(hardCodedProblems(FILE, 'const a = "#ff0000"')).toHaveLength(1)
+    expect(hardCodedProblems(FILE, 'const a = `rgb(0 0 0 / 1)`')).toHaveLength(1)
+    expect(hardCodedProblems(FILE, "sideOffset = 4")).toHaveLength(1)
+    expect(hardCodedProblems(FILE, 'const a = "var(--primary)"; sideOffset = 8')).toEqual([])
+    expect(nameProblems(FILE, '<i data-slot="myPart" />')).toHaveLength(1)
+    expect(nameProblems(FILE, '<i data-slot="my-part" />')).toEqual([])
   })
 
   it("catches a bare lucide icon with size classes or a size prop, outside Icon", () => {

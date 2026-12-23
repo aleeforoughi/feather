@@ -15,7 +15,7 @@ const meta = {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Products</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="grid w-72 gap-1 p-1">
+            <ul className="grid w-72 gap-2 p-2">
               <li>
                 <NavigationMenuLink href="#">
                   <div className="flex flex-col">

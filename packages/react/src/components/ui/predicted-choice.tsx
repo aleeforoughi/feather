@@ -54,7 +54,7 @@ function PredictedChoice({ intent, prompt, options, predicted, onAct, className 
       data-slot="predicted-choice"
       data-variant={current.id === predicted.option ? "predicted" : "changed"}
       data-intent={intent}
-      className={cn("flex flex-col gap-3 type-body-sm", className)}
+      className={cn("flex flex-col gap-4 type-body-sm", className)}
     >
       <p id={promptId} data-slot="predicted-choice-prompt" className="type-label text-fg-primary">
         {prompt}
@@ -80,10 +80,10 @@ function PredictedChoice({ intent, prompt, options, predicted, onAct, className 
               data-slot="predicted-choice-option"
               data-variant={isPredicted ? "likely" : "other"}
               data-state={option.id === selected ? "selected" : "unselected"}
-              className="flex items-start gap-2 rounded-card border border-line-secondary p-3 motion-state data-[state=selected]:border-primary"
+              className="flex items-start gap-2 rounded-card border border-line-secondary p-4 motion-state data-[state=selected]:border-primary"
             >
               <RadioGroupItem value={option.id} id={inputId} aria-describedby={describedBy} />
-              <div data-slot="predicted-choice-body" className="flex min-w-0 flex-1 flex-col gap-1">
+              <div data-slot="predicted-choice-body" className="flex min-w-0 flex-1 flex-col gap-2">
                 <Label htmlFor={inputId} className="flex-wrap">
                   <span data-slot="predicted-choice-label" className="min-w-0 break-words">{option.label}</span>
                   {isPredicted && (
@@ -113,7 +113,7 @@ function PredictedChoice({ intent, prompt, options, predicted, onAct, className 
           type="button"
           data-slot="predicted-choice-action"
           data-variant={action.act}
-          className="h-auto! min-h-(--control-height) max-w-full whitespace-normal py-1"
+          className="h-auto! min-h-(--control-height) max-w-full whitespace-normal py-2"
           onClick={() => (action.act === "accept" ? onAct("accept") : onAct("change", current.id))}
         >
           {action.text}

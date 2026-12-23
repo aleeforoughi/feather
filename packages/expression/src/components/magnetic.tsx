@@ -64,7 +64,7 @@ export const Cursor = React.forwardRef<HTMLDivElement, CursorProps>(function Cur
       data-slot="cursor"
       data-state="idle"
       aria-hidden="true"
-      className={cn("group/cursor pointer-events-none fixed left-0 top-0 -ml-3 -mt-3 size-6 opacity-0 motion-hover-out data-[state=active]:opacity-100", className)}
+      className={cn("group/cursor pointer-events-none fixed start-0 top-0 -ms-4 -mt-2 size-6 opacity-0 motion-hover-out data-[state=active]:opacity-100", className)}
       {...props}
     >
       <span

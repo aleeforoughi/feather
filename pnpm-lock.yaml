@@ -373,12 +373,24 @@ importers:
 
   packages/dialog:
     dependencies:
+      '@aleeforoughi/feather-direction':
+        specifier: workspace:^
+        version: link:../direction
       '@aleeforoughi/feather-intent':
         specifier: workspace:^
         version: link:../intent
       '@aleeforoughi/feather-liquid':
         specifier: workspace:^
         version: link:../liquid
+    devDependencies:
+      '@types/node':
+        specifier: 24.19.0
+        version: 24.19.0
+      vitest:
+        specifier: 5.0.3
+        version: 5.0.3(@types/node@24.19.0)(@vitest/browser-playwright@5.0.3)(@vitest/ui@5.0.3)(jsdom@27.0.1)(vite@8.3.1(@types/node@24.19.0)(esbuild@0.28.2)(jiti@2.7.0))
+
+  packages/direction:
     devDependencies:
       '@types/node':
         specifier: 24.19.0
@@ -691,6 +703,9 @@ importers:
       '@aleeforoughi/feather-dialog':
         specifier: workspace:^
         version: link:../dialog
+      '@aleeforoughi/feather-direction':
+        specifier: workspace:^
+        version: link:../direction
       '@aleeforoughi/feather-intent':
         specifier: workspace:^
         version: link:../intent
@@ -813,6 +828,9 @@ importers:
 
   packages/react:
     dependencies:
+      '@aleeforoughi/feather-direction':
+        specifier: workspace:^
+        version: link:../direction
       '@aleeforoughi/feather-tokens':
         specifier: workspace:^
         version: link:../tokens
@@ -974,6 +992,9 @@ importers:
       '@fontsource-variable/space-grotesk':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource-variable/vazirmatn':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/poppins':
         specifier: ^5.3.0
         version: 5.3.0
@@ -1489,6 +1510,9 @@ packages:
 
   '@fontsource-variable/space-grotesk@5.3.0':
     resolution: {integrity: sha512-2IxmvfB08i9vnGB3Ym/AXvhRE+8XOjWMXIyDum03c+tPwH0FUoMNQfGpU8NXPxjbws0Vvss3AH0Zqt4oJBBAdw==}
+
+  '@fontsource-variable/vazirmatn@5.3.1':
+    resolution: {integrity: sha512-xchDk3DMPwF9kN3YiGnj7sVgc6SwHxtsbdYijPyBX9S6O24lw+SNt4EdUZkBABy9RyMPRBPqp5x0CwdUgIbZqg==}
 
   '@fontsource/poppins@5.3.0':
     resolution: {integrity: sha512-cms1nM7U6SN8epIV1WMVOV8VsA645aSm3wHfzIQnkk188U341ThbJGSl2Sv54V29gnDbT2arMPfLzvVIIVCceQ==}
@@ -5027,6 +5051,8 @@ snapshots:
   '@fontsource-variable/sora@5.3.0': {}
 
   '@fontsource-variable/space-grotesk@5.3.0': {}
+
+  '@fontsource-variable/vazirmatn@5.3.1': {}
 
   '@fontsource/poppins@5.3.0': {}
 

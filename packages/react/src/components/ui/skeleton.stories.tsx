@@ -20,7 +20,7 @@ export const Avatar: Story = { args: { className: "size-12 rounded-full" } }
 
 export const CardPlaceholder: Story = {
   render: () => (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-4">
       <Skeleton className="size-12 rounded-full" />
       <div className="flex flex-col gap-2">
         <Skeleton className="h-4 w-56" />

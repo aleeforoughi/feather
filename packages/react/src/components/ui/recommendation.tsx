@@ -128,7 +128,7 @@ function Recommendation({ intent, summary, label, confidence, consequence, rever
     >
       {/* The icon belongs to the eyebrow, so the summary and everything below share one left edge. */}
       <div data-slot="recommendation-header" data-region="header" className="min-w-0 inset-header">
-        <div data-slot="recommendation-body" className="min-w-0 space-y-1">
+        <div data-slot="recommendation-body" className="min-w-0 space-y-2">
           <p data-slot="recommendation-eyebrow" className="flex items-center gap-2 type-caps text-fg-secondary">
             <Icon icon={SparklesIcon} size={16} aria-hidden className="text-primary" />
             Recommended
@@ -159,7 +159,7 @@ function Recommendation({ intent, summary, label, confidence, consequence, rever
             aria-label={`Accept recommendation: ${actText}`}
             aria-describedby={describedBy}
             onClick={startAccept}
-            className="h-auto! min-h-(--control-height) max-w-full py-1 whitespace-normal"
+            className="h-auto! min-h-(--control-height) max-w-full py-2 whitespace-normal"
           >
             {actText}{needsConfirm ? "…" : ""}
           </Button>
@@ -180,7 +180,7 @@ function Recommendation({ intent, summary, label, confidence, consequence, rever
                   if (e.detail > 1) return
                   confirm()
                 }}
-                className="h-auto! min-h-(--control-height) max-w-full py-1 whitespace-normal"
+                className="h-auto! min-h-(--control-height) max-w-full py-2 whitespace-normal"
               >
                 Yes, {lowerFirst(actText)}
               </Button>

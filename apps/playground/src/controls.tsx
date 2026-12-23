@@ -99,7 +99,7 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <fieldset data-slot="playground-group" className="grid grid-cols-2 gap-field rounded-card border border-line-secondary inset-content">
-      <legend className="px-1 type-label">{title}</legend>
+      <legend className="px-2 type-label">{title}</legend>
       {children}
     </fieldset>
   )

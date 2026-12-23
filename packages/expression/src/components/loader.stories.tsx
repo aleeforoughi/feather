@@ -9,9 +9,9 @@ const Page = ({ header = false }: { header?: boolean }) => (
     <header data-loader-dock={header ? "" : undefined} className="flex h-16 items-center justify-between border-b border-line-primary px-6">
       <span className="type-title">Studio of One</span>
       <nav className="flex gap-6 type-label text-fg-secondary">
-        <a href="#work" className="focus-ring">Work</a>
-        <a href="#studio" className="focus-ring">Studio</a>
-        <a href="#contact" className="focus-ring">Contact</a>
+        <a href="#work" className="focus-control">Work</a>
+        <a href="#studio" className="focus-control">Studio</a>
+        <a href="#contact" className="focus-control">Contact</a>
       </nav>
     </header>
     <main className="flex flex-col gap-6 px-6 py-24">
@@ -26,7 +26,7 @@ const Replay = ({ children }: { children: (key: number) => React.ReactNode }) =>
   return (
     <>
       {children(key)}
-      <button type="button" data-slot="story-replay" className="fixed bottom-4 right-4 z-[60] min-h-12 rounded-control border border-line-primary bg-surface-raised px-4 type-label text-fg-primary focus-ring" onClick={() => setKey((k) => k + 1)}>
+      <button type="button" data-slot="story-replay" className="fixed bottom-4 end-4 z-[60] min-h-12 rounded-control border border-line-primary bg-surface-raised px-4 type-label text-fg-primary focus-control" onClick={() => setKey((k) => k + 1)}>
         Replay
       </button>
     </>

@@ -15,17 +15,17 @@ const CSS = `
 html,body{margin:0}
 body{font:400 16px/24px Arial,sans-serif;background:#fff;color:#111}
 .row{display:flex;align-items:center;gap:16px;padding:16px}
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border:1px solid #767676;border-radius:0;background:#fff;color:#111;font:500 14px/20px Arial,sans-serif;transition:background-color 180ms cubic-bezier(0.4,0,0.2,1)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 16px;border:1px solid #767676;border-radius:0;background:#fff;color:#111;font:500 14px/24px Arial,sans-serif;transition:background-color 180ms cubic-bezier(0.4,0,0.2,1)}
 .btn:hover{background:#eee;transform:translateY(-1px)}
-.sq{width:44px;padding:0}
+.sq{width:48px;padding:0}
 .fld{width:160px}
 .cb{position:relative;display:block;width:16px;height:16px;border:1px solid #767676}
-.cb::after{content:"";position:absolute;inset:-15px}
+.cb::after{content:"";position:absolute;inset:-17px}
 svg{display:block}
 :focus-visible{outline:2px solid #06f;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 `
-const ICON = '<svg class="lucide" width="20" height="20" viewBox="0 0 24 24"></svg>'
+const ICON = '<svg class="lucide" width="24" height="24" viewBox="0 0 24 24"></svg>'
 const CLEAN_ROW = `<div class="row">
   <button class="btn" data-slot="button">Save</button>
   <button class="btn" data-slot="button">Cancel</button>
@@ -38,7 +38,7 @@ const TIGHT_ROW = `<div class="row">
   <button class="btn t" data-slot="button">Cancel</button>
   <button class="btn t sq" data-slot="button" aria-label="Close">${ICON}</button>
 </div>`
-const TIGHT_CSS = ".t{height:36px}.t::after{content:'';position:absolute;inset:-5px}.sq.t{width:36px}"
+const TIGHT_CSS = ".t{height:40px}.t::after{content:'';position:absolute;inset:-5px}.sq.t{width:40px}"
 
 interface Case {
   name: string
@@ -53,25 +53,25 @@ interface Case {
 }
 
 const violating: Case[] = [
-  { name: "regions.inset: content under a header keeps its top inset (36px heading to body)", body: '<div class="row"><div style="padding:0;width:400px;border:1px solid #767676"><div data-region="header" style="padding:24px 32px 16px">Title</div><div data-region="content" style="padding:20px 32px">Body</div></div></div>', only: ["regions.inset"], fires: ["regions.inset"] },
-  { name: "regions.inset: an action region with the content inset", body: '<div class="row"><div data-region="action" style="padding:20px 32px;width:300px"><button class="btn" data-slot="button">Save</button></div></div>', only: ["regions.inset"], fires: ["regions.inset"] },
-  { name: "regions.shell: a dialog shell padded around its regions", body: '<div class="row"><div style="padding:24px;width:360px"><div data-region="content" style="padding:20px 32px">Body</div><div data-region="action" style="padding:20px"><button class="btn" data-slot="button">Save</button></div></div></div>', only: ["regions.shell"], fires: ["regions.shell"] },
+  { name: "regions.inset: content under a header keeps its top inset (32px heading to body)", body: '<div class="row"><div style="padding:0;width:400px;border:1px solid #767676"><div data-region="header" style="padding:24px 32px 16px">Title</div><div data-region="content" style="padding:24px 32px">Body</div></div></div>', only: ["regions.inset"], fires: ["regions.inset"] },
+  { name: "regions.inset: an action region with the content inset", body: '<div class="row"><div data-region="action" style="padding:24px 32px;width:300px"><button class="btn" data-slot="button">Save</button></div></div>', only: ["regions.inset"], fires: ["regions.inset"] },
+  { name: "regions.shell: a dialog shell padded around its regions", body: '<div class="row"><div style="padding:24px;width:360px"><div data-region="content" style="padding:24px 32px">Body</div><div data-region="action" style="padding:24px"><button class="btn" data-slot="button">Save</button></div></div></div>', only: ["regions.shell"], fires: ["regions.shell"] },
   { name: "radius.nesting: a 12px card inside a 12px card (no step between the curves)", body: '<div class="row"><div style="border:1px solid #767676;border-radius:12px;padding:24px;width:240px"><div style="border:1px solid #767676;border-radius:12px;padding:24px">Inner</div></div></div>', theme: rounded, only: ["radius.nesting"], fires: ["radius.nesting"] },
-  { name: "radius.nesting: an 8px item inset in a 8px list", body: '<div class="row"><div style="border:1px solid #767676;border-radius:8px;padding:4px;width:200px"><div style="background:#eee;border-radius:8px;height:36px"></div></div></div>', theme: rounded, only: ["radius.nesting"], fires: ["radius.nesting"] },
+  { name: "radius.nesting: an 8px item inset in an 8px list", body: '<div class="row"><div style="border:1px solid #767676;border-radius:8px;padding:8px;width:200px"><div style="background:#eee;border-radius:8px;height:40px"></div></div></div>', theme: rounded, only: ["radius.nesting"], fires: ["radius.nesting"] },
   { name: "targets.size: a small control next to (not behind) a modal is still a target", body: '<div class="row"><span class="cb nofx" role="checkbox" tabindex="0" aria-checked="false"></span></div><div role="dialog" aria-modal="false" style="position:absolute;left:200px;top:0;width:100px;height:40px">Panel</div>', css: ".nofx::after{content:none}", fires: ["targets.size"] },
   { name: "controls.height: a wrapped label below the control height", body: '<div class="row"><button class="btn" data-slot="button" style="height:40px;width:90px;white-space:normal;line-height:16px;font-size:14px">Launch the recommended test</button></div>', only: ["controls.height", "targets.size"], fires: ["controls.height"] },
   { name: "controls.height: a nearer data-density still decides", body: '<div class="row" data-density="tight"><button class="btn" data-slot="button">Save</button></div>', fires: ["controls.height"] },
   { name: "controls.height: 40px button", body: '<div class="row"><button class="btn" data-slot="button" style="height:40px;width:60px">X</button></div>', fires: ["controls.height"] },
-  { name: "controls.height: 44px button in the tight density", body: CLEAN_ROW, densities: ["tight"], fires: ["controls.height"] },
-  { name: "controls.height: size attribute pins the height", body: '<div class="row"><button class="btn" data-slot="button" data-size="lg" style="height:44px;width:60px">X</button></div>', only: ["controls.height"], fires: ["controls.height"] },
+  { name: "controls.height: 48px button in the tight density", body: CLEAN_ROW, densities: ["tight"], fires: ["controls.height"] },
+  { name: "controls.height: size attribute pins the height", body: '<div class="row"><button class="btn" data-slot="button" data-size="lg" style="height:48px;width:60px">X</button></div>', only: ["controls.height"], fires: ["controls.height"] },
   { name: "controls.height: a native button without a data-slot is still a control", body: '<div class="row"><button class="btn" style="height:40px;width:60px">X</button></div>', fires: ["controls.height"] },
-  { name: "controls.square: icon-only 60 x 44", body: `<div class="row"><button class="btn" data-slot="button" aria-label="x" style="width:60px;padding:0">${ICON}</button></div>`, only: ["controls.square"], fires: ["controls.square"] },
-  { name: "controls.row: 36px next to 44px", body: '<div class="row"><button class="btn" data-slot="button" data-size="sm" style="height:36px">A</button><button class="btn" data-slot="button">B</button></div>', fires: ["controls.row"] },
+  { name: "controls.square: icon-only 60 x 48", body: `<div class="row"><button class="btn" data-slot="button" aria-label="x" style="width:60px;padding:0">${ICON}</button></div>`, only: ["controls.square"], fires: ["controls.square"] },
+  { name: "controls.row: 40px next to 48px", body: '<div class="row"><button class="btn" data-slot="button" data-size="sm" style="height:40px">A</button><button class="btn" data-slot="button">B</button></div>', fires: ["controls.row"] },
   { name: "targets.size: 16px checkbox with no extended area", body: '<div class="row"><span class="cb nofx" role="checkbox" tabindex="0" aria-checked="false"></span></div>', css: ".nofx::after{content:none}", only: ["targets.size"], fires: ["targets.size"] },
   { name: "targets.size: extension with pointer-events none", body: '<div class="row"><span class="cb" role="checkbox" tabindex="0" aria-checked="false"></span></div>', css: ".cb::after{pointer-events:none}", only: ["targets.size"], fires: ["targets.size"] },
   { name: "targets.size: extension clipped by overflow hidden", body: '<div class="row"><span class="cb" role="checkbox" tabindex="0" aria-checked="false" style="overflow:hidden"></span></div>', only: ["targets.size"], fires: ["targets.size"] },
   { name: "targets.size: extension covered by another element", body: '<div class="row"><span class="cb" role="checkbox" tabindex="0" aria-checked="false"></span></div><div style="position:absolute;z-index:9;left:0;top:0;width:100%;height:100%"></div>', fires: ["targets.size"] },
-  { name: "targets.size: 36px button, extension too small", body: TIGHT_ROW, css: TIGHT_CSS + ".t::after{inset:-2px}", densities: ["tight"], fires: ["targets.size"] },
+  { name: "targets.size: 40px button, extension too small", body: TIGHT_ROW, css: TIGHT_CSS + ".t::after{inset:-2px}", densities: ["tight"], fires: ["targets.size"] },
   { name: "targets.size: a text field below the density's control height", body: '<div class="row"><input class="btn fld" data-slot="input" style="height:32px" value=""></div>', densities: ["tight"], only: ["targets.size", "controls.height"], fires: ["targets.size"] },
   { name: "borders.width: 2px border", body: '<div class="row"><div style="border:2px solid #111;width:40px;height:40px"></div></div>', only: ["borders.width"], fires: ["borders.width"] },
   { name: "focus.ring: 1px outline", body: CLEAN_ROW, css: ":focus-visible{outline-width:1px}", fires: ["focus.ring"] },
@@ -80,13 +80,15 @@ const violating: Case[] = [
   { name: "focus.ring: no ring at all", body: CLEAN_ROW, css: ":focus-visible{outline:none}", fires: ["focus.ring"] },
   { name: "shift.hover: padding grows on hover", body: CLEAN_ROW, css: ".btn:hover{padding:0 24px}", fires: ["shift.hover"] },
   { name: "shift.focus: margin appears on focus", body: CLEAN_ROW, css: ".btn:focus-visible{margin-right:8px}", fires: ["shift.focus"] },
-  { name: "type.size: 13px", body: '<p style="font-size:13px;line-height:20px">Text</p>', only: ["type.size"], fires: ["type.size"] },
+  { name: "type.size: 13px", body: '<p style="margin:0;font-size:13px;line-height:24px">Text</p>', only: ["type.size"], fires: ["type.size"] },
   { name: "type.weight: 300", body: '<p style="font-weight:300">Text</p>', only: ["type.weight"], fires: ["type.weight"] },
   { name: "type.line-height: 22px", body: '<p style="line-height:22px">Text</p>', only: ["type.line-height"], fires: ["type.line-height"] },
   { name: "type.line-height: normal on text", body: '<p style="line-height:normal">Text</p>', fires: ["type.line-height"] },
+  { name: "spacing.grid: 12px padding", body: '<div class="row"><div style="padding:12px;width:200px">Text</div></div>', only: ["spacing.grid"], fires: ["spacing.grid"] },
+  { name: "focus.single: a field and its container both ringed", body: '<div class="row"><form class="shell"><input class="btn fld" data-slot="input" value=""></form></div>', css: ".shell:focus-within{outline:2px solid #111;outline-offset:2px}", only: ["focus.single"], fires: ["focus.single"] },
   { name: "radius.tier: 6px in a sharp theme", body: '<div class="row"><div style="border:1px solid #111;border-radius:6px;width:40px;height:40px"></div></div>', only: ["radius.tier"], fires: ["radius.tier"] },
   { name: "radius.tier: 4px in a sharp theme", body: '<div class="row"><div style="border:1px solid #111;border-radius:4px;width:40px;height:40px"></div></div>', only: ["radius.tier"], fires: ["radius.tier"] },
-  { name: "radius.tier: 12px in a pill theme", body: '<div class="row"><div style="border:1px solid #111;border-radius:12px;width:40px;height:40px"></div></div>', theme: pill, only: ["radius.tier"], fires: ["radius.tier"] },
+  { name: "radius.tier: 10px in a pill theme", body: '<div class="row"><div style="border:1px solid #111;border-radius:10px;width:40px;height:40px"></div></div>', theme: pill, only: ["radius.tier"], fires: ["radius.tier"] },
   { name: "radius.nesting: 16px child flush in a 4px parent", body: '<div class="row"><div style="border:1px solid #111;border-radius:4px;width:100px;height:100px"><div style="width:100%;height:100%;border-radius:16px;background:#ddd"></div></div></div>', theme: pill, only: ["radius.nesting"], fires: ["radius.nesting"] },
   { name: "icons.size: 18px icon", body: '<div class="row"><svg class="lucide" width="18" height="18" viewBox="0 0 24 24"></svg></div>', only: ["icons.size"], fires: ["icons.size"] },
   { name: "icons.size: data-slot=icon at 22px", body: '<div class="row"><svg data-slot="icon" width="22" height="22" viewBox="0 0 24 24"></svg></div>', only: ["icons.size"], fires: ["icons.size"] },
@@ -102,10 +104,10 @@ const violating: Case[] = [
 ]
 
 const clean: Case[] = [
-  { name: "clean: content directly under a header attaches to it (top inset 0)", body: '<div class="row"><div style="padding:0;width:400px;border:1px solid #767676"><div data-region="header" style="padding:24px 32px 16px">Title</div><div data-region="content" style="padding:0 32px 20px">Body</div></div></div>' },
-  { name: "clean: a dialog with header, content and action regions owning their insets", body: '<div class="row"><div style="padding:0;width:400px;border:1px solid #767676"><div data-region="header" style="padding:24px 32px 16px">Title</div><div data-region="content" style="padding:0 32px 20px">Body</div><div data-region="action" style="padding:20px;display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-slot="button">Cancel</button><button class="btn" data-slot="button">Save</button></div></div></div>' },
-  { name: "clean: a 12px card holding an 8px control, inside a 16px card", body: '<div class="row"><div style="border:1px solid #767676;border-radius:16px;padding:24px;width:280px"><div style="border:1px solid #767676;border-radius:12px;padding:24px"><div style="background:#eee;border-radius:8px;height:44px"></div></div></div></div>', theme: rounded },
-  { name: "clean: an 8px item inset 4px in a 12px list is concentric", body: '<div class="row"><div style="border:1px solid #767676;border-radius:12px;padding:4px;width:200px"><div style="background:#eee;border-radius:8px;height:36px"></div></div></div>', theme: rounded },
+  { name: "clean: content directly under a header attaches to it (top inset 0)", body: '<div class="row"><div style="padding:0;width:400px;border:1px solid #767676"><div data-region="header" style="padding:24px 32px 16px">Title</div><div data-region="content" style="padding:0 32px 24px">Body</div></div></div>' },
+  { name: "clean: a dialog with header, content and action regions owning their insets", body: '<div class="row"><div style="padding:0;width:400px;border:1px solid #767676"><div data-region="header" style="padding:24px 32px 16px">Title</div><div data-region="content" style="padding:0 32px 24px">Body</div><div data-region="action" style="padding:24px;display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-slot="button">Cancel</button><button class="btn" data-slot="button">Save</button></div></div></div>' },
+  { name: "clean: a 12px card holding an 8px control, inside a 16px card", body: '<div class="row"><div style="border:1px solid #767676;border-radius:16px;padding:24px;width:280px"><div style="border:1px solid #767676;border-radius:12px;padding:24px"><div style="background:#eee;border-radius:8px;height:48px"></div></div></div></div>', theme: rounded },
+  { name: "clean: an 8px item inset 8px in a 12px list is concentric", body: '<div class="row"><div style="border:1px solid #767676;border-radius:12px;padding:8px;width:200px"><div style="background:#eee;border-radius:8px;height:40px"></div></div></div>', theme: rounded },
   { name: "clean: a flush child matches its parent's corner", body: '<div class="row"><div style="border:1px solid #767676;border-radius:12px;overflow:hidden;width:200px"><div style="background:#eee;border-radius:12px;height:80px"></div></div></div>', theme: rounded },
   { name: "clean: a fixed-position element in a scrolled story is not a hover shift", body: '<div class="row"><button class="btn" data-slot="button">Save</button></div><div style="height:1400px"></div><input type="radio" aria-hidden="true" tabindex="-1" style="position:fixed;top:0;left:0;width:20px;height:20px;opacity:0;pointer-events:none"><div class="row"><button class="btn" data-slot="button">Lower</button></div>' },
   { name: "clean: a small control behind an open modal dialog is not a target", body: '<div class="row"><span class="cb nofx" role="checkbox" tabindex="-1" aria-checked="false"></span></div><div role="dialog" aria-modal="true" style="position:absolute;inset:40px;background:#fff"><p>Dialog</p></div>', css: ".nofx::after{content:none}" },
@@ -115,9 +117,9 @@ const clean: Case[] = [
   { name: "clean: a display:none element is not a shift, even after scroll", body: '<div class="row"><button class="btn" data-slot="button">Save</button></div><div style="height:1400px"></div><div style="display:none" class="sb-preparing-story"></div>' },
   { name: "clean: every control, default density, sharp theme", body: CLEAN_ROW },
   { name: "clean: every control, default density, pill theme (snappy)", body: CLEAN_ROW, theme: pill, css: ".btn{border-radius:16px}" },
-  { name: "clean: 36px controls with a 5px extended hit area, tight density", body: TIGHT_ROW, css: TIGHT_CSS, densities: ["tight"] },
-  { name: "clean: a 36px text field is its own target at tight density", body: '<div class="row"><input class="btn fld t" data-slot="input" value=""></div>', css: TIGHT_CSS, densities: ["tight"] },
-  { name: "clean: 52px controls, spacious density", body: CLEAN_ROW.replaceAll('class="btn', 'class="btn s').replace('class="cb', 'class="cb'), css: ".s{height:52px}.sq.s{width:52px}", densities: ["spacious"] },
+  { name: "clean: 40px controls with a 4px extended hit area, tight density", body: TIGHT_ROW, css: TIGHT_CSS, densities: ["tight"] },
+  { name: "clean: a 40px text field is its own target at tight density", body: '<div class="row"><input class="btn fld t" data-slot="input" value=""></div>', css: TIGHT_CSS, densities: ["tight"] },
+  { name: "clean: 56px controls, spacious density", body: CLEAN_ROW.replaceAll('class="btn', 'class="btn s').replace('class="cb', 'class="cb'), css: ".s{height:56px}.sq.s{width:56px}", densities: ["spacious"] },
   { name: "clean: a 2px box-shadow ring is an equivalent focus ring", body: CLEAN_ROW, css: ":focus-visible{outline:none;box-shadow:0 0 0 2px #06f}" },
   { name: "clean: a gapped ring (2px gap, 2px ring) is equivalent", body: CLEAN_ROW, css: ":focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #06f}" },
   { name: "clean: nested radius, 4px child inside a 16px parent (pill)", body: '<div class="row"><div style="border:1px solid #111;border-radius:16px;width:100px;height:100px"><div style="width:100%;height:100%;border-radius:4px;background:#ddd"></div></div></div>', theme: pill },

@@ -66,19 +66,8 @@ export function safeUrl(url: string): string | undefined {
   return scheme === "http" || scheme === "https" ? trimmed : undefined
 }
 
-const RTL = new Set(["ar", "he", "fa", "ur", "ps", "sd", "ug", "yi", "dv", "ckb"])
-
 /** The writing direction of a BCP 47 locale. */
-export function directionOf(locale: string): "ltr" | "rtl" {
-  try {
-    const info = (new Intl.Locale(locale) as Intl.Locale & { getTextInfo?: () => { direction?: string }; textInfo?: { direction?: string } })
-    const direction = info.getTextInfo?.().direction ?? info.textInfo?.direction
-    if (direction === "rtl" || direction === "ltr") return direction
-    return RTL.has(info.language) ? "rtl" : "ltr"
-  } catch {
-    return RTL.has(locale.split("-")[0]!.toLowerCase()) ? "rtl" : "ltr"
-  }
-}
+export { directionOf } from "@aleeforoughi/feather-direction"
 
 /** The URL when it is absolute http or https, else undefined: the only links a collapsed experience renders (docs/lifecycle.md). */
 export function httpUrl(url: string): string | undefined {

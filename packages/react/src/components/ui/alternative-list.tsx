@@ -138,8 +138,8 @@ function AlternativeList({ alternatives, onAct, className }: AlternativeListProp
   }
 
   return (
-    <div data-slot="alternative-list" data-variant={chosen ? "chosen" : "open"} className={cn("flex flex-col gap-3", className)}>
-      <ul data-slot="alternative-list-items" className="flex flex-col gap-3">
+    <div data-slot="alternative-list" data-variant={chosen ? "chosen" : "open"} className={cn("flex flex-col gap-4", className)}>
+      <ul data-slot="alternative-list-items" className="flex flex-col gap-4">
         {alternatives.map((alt) => (
           <AlternativeRow
             key={alt.id}
@@ -183,7 +183,7 @@ function AlternativeRow({
     <li
       data-slot="alternative-list-item"
       data-variant={state}
-      className="flex flex-col gap-2 rounded-card border border-line-secondary p-3 motion-state data-[variant=chosen]:border-primary"
+      className="flex flex-col gap-2 rounded-card border border-line-secondary p-4 motion-state data-[variant=chosen]:border-primary"
     >
       <div data-slot="alternative-list-row" className="flex flex-wrap items-center gap-2">
         <Button
@@ -196,7 +196,7 @@ function AlternativeRow({
           aria-expanded={alt.input ? state === "editing" : undefined}
           aria-controls={alt.input && state === "editing" ? formId : undefined}
           onClick={onChoose}
-          className="h-auto! min-h-(--control-height) max-w-full whitespace-normal py-1 text-left"
+          className="h-auto! min-h-(--control-height) max-w-full whitespace-normal py-2 text-start"
         >
           {state === "chosen" && <Icon icon={CheckIcon} aria-hidden="true" />}
           {label}

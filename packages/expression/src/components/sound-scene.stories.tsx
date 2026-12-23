@@ -140,7 +140,7 @@ const Waiting = () => (
   </p>
 )
 
-const BUTTON = "inline-flex min-h-12 items-center justify-center rounded-control border border-line-primary px-4 type-label text-fg-primary focus-ring motion-hover-out not-disabled:hover:bg-surface-hover"
+const BUTTON = "inline-flex min-h-12 items-center justify-center rounded-control border border-line-primary px-4 type-label text-fg-primary focus-control motion-hover-out not-disabled:hover:bg-surface-hover"
 
 function SectionLoopsDemo() {
   const { mixer, kit } = useStudio()
@@ -190,7 +190,7 @@ function CuesDemo() {
       <Bar mixer={mixer} />
       <div className="flex flex-col gap-4 p-6">
         <p className="type-body text-fg-secondary max-w-prose">With sound on, a tick on hover (a fine pointer only) and a click on press (pointer, Enter or Space; never on key repeat), at most five a second.</p>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-4">
           <CueButton mixer={mixer} kit={kit}>
             Book a call
           </CueButton>
@@ -289,14 +289,14 @@ function Reactive({ mixer }: { mixer: Mixer }) {
     }
   }, [mixer, audible, reduced])
   return (
-    <div data-slot="story-visual" aria-hidden="true" className="flex h-48 items-end gap-1">
+    <div data-slot="story-visual" aria-hidden="true" className="flex h-48 items-end gap-2">
       {Array.from({ length: BANDS }, (_, i) => (
         <span
           key={i}
           ref={(el) => {
             bars.current[i] = el
           }}
-          className="block h-full w-3 origin-bottom rounded-full bg-current"
+          className="block h-full w-4 origin-bottom rounded-full bg-current"
           style={{ transform: `scaleY(${(0.12 + 0.1 * Math.sin((i / (BANDS - 1)) * Math.PI)).toFixed(3)})` }}
         />
       ))}

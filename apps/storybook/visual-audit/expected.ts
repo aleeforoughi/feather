@@ -13,12 +13,12 @@ export const DENSITIES = ["tight", "default", "spacious"] as const
 export type Density = (typeof DENSITIES)[number]
 
 /** Control height per density (section 3). */
-export const CONTROL_HEIGHT: Record<Density, number> = { tight: 36, default: 44, spacious: 52 }
-export const CONTROL_HEIGHT_SET = [36, 44, 52]
+export const CONTROL_HEIGHT: Record<Density, number> = { tight: 40, default: 48, spacious: 56 }
+export const CONTROL_HEIGHT_SET = [40, 48, 56]
 
 /** `data-size` values that pin a height regardless of density (section 3). `default` (or no attribute) follows the density. */
 // Pinned sizes only: `default` and `icon` follow the surrounding density (visual-system.md section 3).
-export const SIZE_HEIGHT: Record<string, number> = { xs: 36, sm: 36, lg: 52, "icon-xs": 36, "icon-sm": 36, "icon-lg": 52 }
+export const SIZE_HEIGHT: Record<string, number> = { xs: 40, sm: 40, lg: 56, "icon-xs": 40, "icon-sm": 40, "icon-lg": 56 }
 
 /**
  * The data-slot names of the control frame (section 3): buttons, fields, triggers and the organisms' action buttons.
@@ -51,36 +51,36 @@ export const CONTROL_SLOTS = [
   "explore-more-button",
 ]
 
-/** Interactive elements whose hit area must reach 44 x 44 (section 3, Targets). */
+/** Interactive elements whose hit area must reach 48 x 48 (section 3, Targets). */
 export const INTERACTIVE_SELECTOR =
   'button, a[href], input:not([type="hidden"]), select, textarea, [role="checkbox"], [role="radio"], [role="switch"], [role="tab"], [role="menuitem"], [role="option"], summary'
-export const TARGET = 44
+export const TARGET = 48
 
 export const TYPE_SIZES = [12, 14, 16, 18, 20, 24, 28, 32, 40, 48, 64]
 export const WEIGHTS = [400, 500, 600, 700]
-export const LINE_GRID = 4
-export const ICON_SIZES = [16, 20, 24, 32]
+export const LINE_GRID = 8
+export const ICON_SIZES = [16, 24, 32]
 export const BORDER_WIDTHS = [0, 1]
 export const FOCUS = { width: 2, offset: 2 }
 export const CURVE = "cubic-bezier(0.4, 0, 0.2, 1)"
 
-/** Radius values by brand shape (section 7): xs, the control base, and the card and dialog tiers plus one step per
- * level of rounded surface nested inside them (up to two). 0 and "full" are always allowed. */
+/** Radius values by brand shape (section 7): xs, the control base, the card (12px, around atoms) and the
+ * dialog (16px, around containers, the largest). 0 and "full" are always allowed. */
 export const RADIUS_TIERS: Record<string, number[]> = {
   sharp: [0],
-  soft: [0, 4, 8, 12, 16, 20],
-  rounded: [0, 4, 8, 12, 16, 20, 24],
-  pill: [0, 4, 16, 20, 24, 28],
+  soft: [0, 4, 8, 12, 16],
+  rounded: [0, 4, 8, 12, 16],
+  pill: [0, 4, 12, 16],
 }
 /** The radius step per brand shape: a surface is at least one step larger than a rounded surface inside it. */
 export const RADIUS_STEP: Record<string, number> = { sharp: 0, soft: 4, rounded: 4, pill: 4 }
 
 /** Region insets per density, in px (section 3a): [top, right, bottom, left]. */
 export const REGION_INSETS: Record<string, Record<string, [number, number, number, number]>> = {
-  content: { tight: [16, 24, 16, 24], default: [20, 32, 20, 32], spacious: [24, 40, 24, 40] },
-  header: { tight: [20, 24, 12, 24], default: [24, 32, 16, 32], spacious: [32, 40, 20, 40] },
-  action: { tight: [16, 16, 16, 16], default: [20, 20, 20, 20], spacious: [24, 24, 24, 24] },
-  utility: { tight: [8, 12, 8, 12], default: [12, 16, 12, 16], spacious: [16, 20, 16, 20] },
+  content: { tight: [16, 24, 16, 24], default: [24, 32, 24, 32], spacious: [32, 40, 32, 40] },
+  header: { tight: [24, 24, 8, 24], default: [24, 32, 16, 32], spacious: [32, 40, 24, 40] },
+  action: { tight: [16, 16, 16, 16], default: [24, 24, 24, 24], spacious: [32, 32, 32, 32] },
+  utility: { tight: [8, 16, 8, 16], default: [8, 16, 8, 16], spacious: [16, 24, 16, 24] },
   display: { tight: [24, 24, 24, 24], default: [32, 32, 32, 32], spacious: [48, 48, 48, 48] },
 }
 
@@ -146,10 +146,10 @@ export async function fromEngine(): Promise<Expected> {
     for (const [shape, v] of Object.entries(tiers)) {
       const xs = numbers(v)?.filter((n) => n < 9999)
       if (xs) {
-        // The engine's tiers are { xs, control, card, dialog, step }: card and dialog grow by one step per nesting level.
+        // The engine's tiers are { xs, control, card, dialog, step }: a card holding a card takes the dialog's corner, the largest.
         const t = v as Record<string, string>
         const step = numbers({ s: t.step })?.[0]
-        const grown = step !== undefined && t.card && t.dialog ? [0, 1, 2].flatMap((k) => [...(numbers({ a: t.card }) ?? []), ...(numbers({ b: t.dialog }) ?? [])].map((r) => r + k * step)) : []
+        const grown = step !== undefined && t.card && t.dialog ? [0].flatMap((k) => [...(numbers({ a: t.card }) ?? []), ...(numbers({ b: t.dialog }) ?? [])].map((r) => r + k * step)) : []
         const base = (numbers({ x: t.xs, c: t.control }) ?? []).filter((n) => n < 9999)
         out.radiusTiers[shape] = [...new Set([0, ...(t.step !== undefined ? [...base, ...grown] : xs)])].sort((a, b) => a - b)
         used = true
@@ -201,17 +201,19 @@ export function loadThemes(expected: Expected): ThemeSpec[] {
 
 /** Rule ids, grouped for the summary. */
 export const RULES: Record<string, string> = {
-  "controls.height": "control height is 36/44/52 and matches the density or size",
+  "controls.height": "control height is 40/48/56 and matches the density or size",
   "controls.square": "icon-only control is square",
   "controls.row": "controls in one row share a height",
-  "targets.size": "hit area reaches 44 x 44",
+  "targets.size": "hit area reaches 48 x 48",
   "borders.width": "border width is 0 or 1px",
   "focus.ring": "focus outline is 2px, offset 2px (or an equivalent 2px ring)",
   "shift.hover": "hover changes no box",
   "shift.focus": "focus changes no box",
   "type.size": "font-size is on the scale",
   "type.weight": "font-weight is 400/500/600/700",
-  "type.line-height": "line-height is a multiple of 4px",
+  "type.line-height": "line-height is a multiple of 8px",
+  "focus.single": "focus shows one ring, on the outer edge of what is focused",
+  "spacing.grid": "padding, margin and gap are multiples of 8px",
   "regions.inset": "a data-region uses its role's inset for its density (section 3a)",
   "regions.shell": "a shell divided into regions has no padding of its own",
   "radius.tier": "border-radius is in the theme's tier set",

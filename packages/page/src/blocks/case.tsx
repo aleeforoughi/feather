@@ -18,7 +18,7 @@ export function CaseBlock({ block }: BlockProps<"case">) {
   const facts = block.facts && block.facts.length > 0 ? (
     <dl data-slot="case-facts" className="flex flex-col">
       {block.facts.map((fact) => (
-        <div key={fact.label} data-slot="case-fact" className="flex flex-col gap-1 border-t border-line-primary py-3 sm:flex-row sm:justify-between sm:gap-6">
+        <div key={fact.label} data-slot="case-fact" className="flex flex-col gap-2 border-t border-line-primary py-2 sm:flex-row sm:justify-between sm:gap-6">
           <dt data-slot="case-fact-label" className="type-caps text-fg-secondary">
             {fact.label}
           </dt>

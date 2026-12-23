@@ -103,7 +103,7 @@ export function ActionAtom({ ir, emphasis }: { ir: ActionNode; emphasis: string 
       data-slot="experience-action"
       variant={emphasis === "primary" || emphasis === "critical" ? "default" : "outline"}
       onClick={() => emit(ir.id, "activate")}
-      className="h-auto! min-h-(--control-height) max-w-full py-1 whitespace-normal"
+      className="h-auto! min-h-(--control-height) max-w-full py-2 whitespace-normal"
     >
       {upperFirst(ir.label ?? ir.intent)}
     </Button>
@@ -150,7 +150,7 @@ export function DateAtom({ ir }: { ir: DateNode }) {
 
 export function LocationAtom({ ir }: { ir: LocationNode }) {
   return (
-    <div data-slot="experience-location" className="space-y-1 type-body-sm">
+    <div data-slot="experience-location" className="space-y-2 type-body-sm">
       <p className="font-medium text-fg-primary">
         <span className="sr-only">Location: </span>
         {ir.name}
@@ -205,7 +205,7 @@ export function ProgressAtom({ ir }: { ir: ProgressNode }) {
         >
           <div
             data-slot="experience-progress-fill"
-            className={cx("h-full w-full origin-left bg-primary motion-state", percent === undefined && "scale-x-1/3", percent === undefined && !m.reduced && "motion-loading")}
+            className={cx("h-full w-full origin-left rtl:origin-right bg-primary motion-state", percent === undefined && "scale-x-1/3", percent === undefined && !m.reduced && "motion-loading")}
             style={percent === undefined ? undefined : { transform: `scaleX(${percent / 100})` }}
           />
         </div>
@@ -226,7 +226,7 @@ function Transcript({ text }: { text: string }) {
   return (
     <details data-slot="experience-media-transcript" className="type-body-sm">
       <summary data-slot="experience-media-transcript-trigger" className="hit-area block min-h-6 cursor-pointer rounded-xs type-label text-fg-primary underline-offset-4 motion-hover hover:underline">Transcript</summary>
-      <p className="mt-1 text-fg-secondary">{text}</p>
+      <p className="mt-2 text-fg-secondary">{text}</p>
     </details>
   )
 }
@@ -237,7 +237,7 @@ export function MediaAtom({ ir, textEquivalent = false }: { ir: MediaNode; textE
   // With no audio to hear, the text equivalent stands in place of the audio or video.
   if (textEquivalent) {
     return (
-      <figure data-slot="experience-media" data-variant={`${ir.kind}.text`} className="space-y-1 type-body-sm">
+      <figure data-slot="experience-media" data-variant={`${ir.kind}.text`} className="space-y-2 type-body-sm">
         <p className="font-medium text-fg-primary">{upperFirst(ir.kind)}: {words ?? "no description"}</p>
         {ir.transcript && <p data-slot="experience-media-text" className="text-fg-secondary">{ir.transcript}</p>}
       </figure>
@@ -336,7 +336,7 @@ export function ChoiceAtom({ ir, preselected }: { ir: ChoiceNode; preselected: s
     const optionId = `${id}-${option.id}`
     const descriptionId = `${optionId}-description`
     return (
-      <div key={option.id} data-slot="experience-choice-option" data-state={(multiple ? many.includes(option.id) : single === option.id) ? "selected" : "unselected"} className="flex items-start gap-2 rounded-card border border-line-secondary p-3 motion-state data-[state=selected]:border-primary">
+      <div key={option.id} data-slot="experience-choice-option" data-state={(multiple ? many.includes(option.id) : single === option.id) ? "selected" : "unselected"} className="flex items-start gap-2 rounded-card border border-line-secondary p-4 motion-state data-[state=selected]:border-primary">
         {multiple ? (
           <Checkbox
             id={optionId}
@@ -347,7 +347,7 @@ export function ChoiceAtom({ ir, preselected }: { ir: ChoiceNode; preselected: s
         ) : (
           <RadioGroupItem value={option.id} id={optionId} aria-describedby={option.description ? descriptionId : undefined} />
         )}
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
           <Label htmlFor={optionId} className="break-words">{option.label}</Label>
           {option.description && <p id={descriptionId} className="type-body-sm break-words text-fg-secondary">{option.description}</p>}
         </div>
@@ -355,7 +355,7 @@ export function ChoiceAtom({ ir, preselected }: { ir: ChoiceNode; preselected: s
     )
   })
   return (
-    <div data-slot="experience-choice" data-variant={sent ? "chosen" : multiple ? "multiple" : "single"} className="flex flex-col gap-3 type-body-sm">
+    <div data-slot="experience-choice" data-variant={sent ? "chosen" : multiple ? "multiple" : "single"} className="flex flex-col gap-4 type-body-sm">
       <p id={promptId} data-slot="experience-choice-prompt" className="font-medium text-fg-primary">{ir.prompt}</p>
       {multiple ? (
         <div role="group" aria-labelledby={promptId} className="grid gap-2">{rows}</div>
@@ -363,7 +363,7 @@ export function ChoiceAtom({ ir, preselected }: { ir: ChoiceNode; preselected: s
         <RadioGroup aria-labelledby={promptId} defaultValue={preselected} onValueChange={(value) => setSingle(String(value))}>{rows}</RadioGroup>
       )}
       <div>
-        <Button type="button" data-slot="experience-choice-submit" disabled={!ready} onClick={send} className="h-auto! min-h-(--control-height) max-w-full py-1 whitespace-normal">
+        <Button type="button" data-slot="experience-choice-submit" disabled={!ready} onClick={send} className="h-auto! min-h-(--control-height) max-w-full py-2 whitespace-normal">
           {multiple ? (many.length > 0 ? `Choose ${many.length} selected` : "Choose") : single ? `Choose ${label(single)}` : "Choose"}
         </Button>
       </div>
@@ -473,8 +473,8 @@ function SwitchPreference({ ir }: { ir: PreferenceNode }) {
   const [on, setOn] = React.useState(ir.value === true)
   const [problem, setProblem] = React.useState<string>()
   return (
-    <div data-slot="experience-preference" data-variant="switch" className="flex flex-col gap-1 type-body-sm">
-      <label className="flex items-center justify-between gap-3 type-label text-fg-primary">
+    <div data-slot="experience-preference" data-variant="switch" className="flex flex-col gap-2 type-body-sm">
+      <label className="flex items-center justify-between gap-4 type-label text-fg-primary">
         <span id={`${id}-label`} className="min-w-0 break-words">{ir.label}</span>
         <Switch
           checked={on}
@@ -501,11 +501,11 @@ function OptionsPreference({ ir, options }: { ir: PreferenceNode; options: Array
   const [problem, setProblem] = React.useState<string>()
   const wording = (o: string | number | boolean) => (typeof o === "boolean" ? (o ? "On" : "Off") : String(o))
   return (
-    <div data-slot="experience-preference" data-variant="options" className="flex flex-col gap-3 type-body-sm">
+    <div data-slot="experience-preference" data-variant="options" className="flex flex-col gap-4 type-body-sm">
       <p id={`${id}-label`} className="font-medium text-fg-primary">{ir.label}</p>
       <RadioGroup aria-labelledby={`${id}-label`} defaultValue={String(startAt)} onValueChange={(value) => setPicked(Number(value))}>
         {options.map((option, i) => (
-          <div key={i} data-slot="experience-preference-option" data-state={picked === i ? "selected" : "unselected"} className="flex items-center gap-2 rounded-card border border-line-secondary p-3 motion-state data-[state=selected]:border-primary">
+          <div key={i} data-slot="experience-preference-option" data-state={picked === i ? "selected" : "unselected"} className="flex items-center gap-2 rounded-card border border-line-secondary p-4 motion-state data-[state=selected]:border-primary">
             <RadioGroupItem value={String(i)} id={`${id}-${i}`} />
             <Label htmlFor={`${id}-${i}`} className="break-words">{wording(option)}</Label>
           </div>

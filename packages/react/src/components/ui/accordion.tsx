@@ -33,7 +33,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger relative flex flex-1 items-start justify-between gap-2 rounded-control border border-transparent py-3 text-left type-label text-fg-primary motion-hover hover:underline aria-disabled:pointer-events-none aria-disabled:opacity-disabled **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:text-fg-secondary",
+          "group/accordion-trigger relative flex min-h-12 flex-1 items-center justify-between gap-2 rounded-control border border-transparent py-2 text-start type-label text-fg-primary focus-control motion-hover hover:underline aria-disabled:pointer-events-none aria-disabled:opacity-disabled **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:text-fg-secondary",
           className
         )}
         {...props}
@@ -62,7 +62,7 @@ function AccordionContent({
         <div
           data-slot="accordion-content-body"
           className={cn(
-            "pt-0 pb-3 [&_a]:underline [&_a]:underline-offset-3 [&_a]:motion-hover [&_a]:hover:text-fg-primary [&_p:not(:last-child)]:mb-4",
+            "pt-0 pb-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:motion-hover [&_a]:hover:text-fg-primary [&_p:not(:last-child)]:mb-4",
             className
           )}
         >

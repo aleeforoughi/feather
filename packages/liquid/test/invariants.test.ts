@@ -102,7 +102,7 @@ describe.each(fixtures)("%s", (_file, ir) => {
     if (p.manifestation === "voice") expect(output.audio).not.toBe("unavailable")
     if (context.device?.surface === "terminal" && output.visual !== "unavailable") expect(p.manifestation).toBe("text")
     if (context.device?.reducedMotion || context.persona?.motion === "reduced") expect(p.motion).toBe("reduced")
-    if (context.capability?.precision === "low") expect(p.minTarget).toBe(44)
+    if (context.capability?.precision === "low") expect(p.minTarget).toBe(48)
 
     // The plan is data: it survives JSON, and composing again gives the same plan.
     expect(JSON.parse(JSON.stringify(p))).toEqual(p)

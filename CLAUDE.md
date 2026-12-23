@@ -20,6 +20,8 @@ section 12.
 - `conformance/ir`: valid and invalid IR fixtures; every invalid one lists exactly the issues it must produce.
 - `packages/context` (`@aleeforoughi/feather-context`): the render context types (persona, capability, device,
   brand). Types only.
+- `packages/direction` (`@aleeforoughi/feather-direction`): reading direction and script. `src/scripts.ts` is the one
+  table; run its `generate` script after changing it. `Locale` in `packages/react` applies it.
 - `packages/liquid` (`@aleeforoughi/feather-liquid`): the composer, `compose(experience, context) → LayoutPlan`.
   Imports only intent and context. Its rules are in `src/rules.ts`, documented in `docs/composer.md`, and proven in
   `test/rules.test.ts` (every rule), `test/invariants.test.ts` (what must always hold) and `test/plans/`
@@ -51,7 +53,8 @@ section 12.
 
 - Every visual value comes from `docs/visual-system.md`: spacing steps, density utilities (`h-control`, `p-card`…),
   `type-*` roles, `text-fg-*`/`border-line-*`/`bg-surface-*` emphasis, radius tiers, `shadow-1|2|3`, 1px borders,
-  `motion-*` roles, `Icon` for glyphs, 44px hit areas. An arbitrary value needs an entry in
+  `motion-*` roles, `Icon` for glyphs, 48px hit areas. Everything is on the 0.5rem grid (even steps only), corners are
+  4/8/12/16px by layer, sides are start and end, and each focusable part names its focus mode. An arbitrary value needs an entry in
   `packages/react/optical-exceptions.json`. `pnpm hygiene` and the rendered audit (`pnpm test:audit`, in CI)
   enforce it. Normalize, never redesign.
 - Components read semantic tokens only, never raw colors. Every visible part has a `data-slot`, and every

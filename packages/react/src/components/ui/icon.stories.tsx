@@ -26,7 +26,7 @@ export const Sizes: Story = {
   render: () => (
     <div className="flex items-center gap-group text-fg-primary">
       <Icon icon={SearchIcon} size={16} />
-      <Icon icon={SearchIcon} size={20} />
+      <Icon icon={SearchIcon} size={32} />
       <Icon icon={SearchIcon} size={24} />
       <Icon icon={SearchIcon} size={32} />
     </div>

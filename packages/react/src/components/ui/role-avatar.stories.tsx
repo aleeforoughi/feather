@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>
 export const Avatars: Story = {
   args: { title: "Brand designer", icon: Palette },
   render: () => (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-4">
       <RoleAvatar title="Brand designer" icon={Palette} />
       <RoleAvatar title="Copywriter" />
       <RoleAvatar title="Hero" icon={Sparkles} emphasis />
@@ -37,7 +37,7 @@ export const Chips: Story = {
 export const Cards: Story = {
   args: { title: "Brand designer" },
   render: () => (
-    <div className="grid w-[32rem] gap-3">
+    <div className="grid w-[32rem] gap-4">
       <RoleCard title="Brand designer" icon={Palette} kind="Operational" state="working" meta="Claude Sonnet" metrics={["3 tasks", "12 turns", "$0.40"]} />
       <RoleCard title="Copywriter" icon={PenLine} kind="Operational" state="waiting" />
       <RoleCard title="Frontend engineer" icon={Code2} kind="Operational" state="done" metrics={["1 task"]} />

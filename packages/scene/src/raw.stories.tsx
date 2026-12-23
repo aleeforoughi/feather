@@ -186,7 +186,7 @@ function DepthHero({ strength, focus }: { strength: number; focus: number }) {
             setTilt("off")
           } else setTilt((await scene.enableTilt()) ? "on" : "refused")
         }}
-        className="type-label self-start rounded-full border px-5"
+        className="type-label self-start rounded-full border px-6"
         style={{ minHeight: 44, borderColor: "rgb(246 244 240 / 0.5)" }}
       >
         {tilt === "on" ? "Motion on: tilt to look around" : tilt === "refused" ? "Motion is off on this device" : "Turn on motion"}

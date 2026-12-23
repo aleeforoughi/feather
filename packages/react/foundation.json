@@ -1,6 +1,6 @@
 {
   "name": "@aleeforoughi/feather-react",
-  "version": "1.23.0",
+  "version": "1.24.0",
   "tokenSchema": "feather-tokens/3",
   "themeAxes": {
     "shape": [
@@ -788,6 +788,24 @@
       "stories": [
         "Default",
         "Single Image"
+      ]
+    },
+    {
+      "name": "locale",
+      "level": "atom",
+      "file": "src/components/ui/locale.tsx",
+      "exports": [
+        "DirectionProvider",
+        "Locale"
+      ],
+      "slots": [
+        "locale"
+      ],
+      "stories": [
+        "Arabic",
+        "English",
+        "Hebrew",
+        "Persian"
       ]
     },
     {

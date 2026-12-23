@@ -7,7 +7,7 @@
     "manifestation": "web",
     "chrome": "card",
     "density": "comfortable",
-    "minTarget": 44,
+    "minTarget": 48,
     "motion": "full",
     "contrast": "AA",
     "cues": "audio-and-text",
@@ -111,7 +111,7 @@
         "rule": "density-and-targets",
         "level": "task",
         "subject": "plan.minTarget",
-        "value": 44,
+        "value": 48,
         "because": "a phone is used by touch",
         "overrode": [
           {
@@ -533,7 +533,7 @@
     "manifestation": "web",
     "chrome": "card",
     "density": "spacious",
-    "minTarget": 44,
+    "minTarget": 48,
     "motion": "reduced",
     "contrast": "AAA",
     "cues": "audio-and-text",
@@ -651,8 +651,8 @@
         "rule": "density-and-targets",
         "level": "accessibility",
         "subject": "plan.minTarget",
-        "value": 44,
-        "because": "low motor precision: targets of at least 44 px",
+        "value": 48,
+        "because": "low motor precision: targets of at least 48 px",
         "overrode": [
           {
             "rule": "defaults",

@@ -58,7 +58,7 @@ function NavigationMenuItem({
 // A trigger is a control in the frame: the density's height and padding, the control radius and the label role.
 const navigationMenuTriggerStyle = (props?: { className?: string }) =>
   cn(
-    "group/navigation-menu-trigger hit-area inline-flex h-control w-max items-center justify-center gap-2 rounded-control px-control type-label text-fg-primary motion-state hover:bg-surface-hover focus:bg-surface-hover active:bg-surface-pressed disabled:pointer-events-none disabled:opacity-disabled data-popup-open:bg-surface-hover data-open:bg-surface-hover",
+    "group/navigation-menu-trigger hit-area focus-control button-motion inline-flex h-control w-max items-center justify-center gap-2 rounded-control px-control type-label text-fg-primary hover:bg-surface-hover focus:bg-surface-hover active:bg-surface-pressed disabled:pointer-events-none disabled:opacity-disabled data-popup-open:bg-surface-hover data-open:bg-surface-hover",
     props?.className
   )
 
@@ -87,7 +87,7 @@ function NavigationMenuContent({
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
       className={cn(
-        "h-full w-auto p-1 motion-popover data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:data-[activation-direction=left]:-translate-x-2 data-starting-style:data-[activation-direction=right]:translate-x-2 data-ending-style:data-[activation-direction=left]:translate-x-2 data-ending-style:data-[activation-direction=right]:-translate-x-2",
+        "h-full w-auto p-2 motion-popover data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:data-[activation-direction=left]:-translate-x-2 data-starting-style:data-[activation-direction=right]:translate-x-2 data-ending-style:data-[activation-direction=left]:translate-x-2 data-ending-style:data-[activation-direction=right]:-translate-x-2",
         className
       )}
       {...props}
@@ -113,7 +113,7 @@ function NavigationMenuPositioner({
         alignOffset={alignOffset}
         data-slot="navigation-menu-positioner"
         className={cn(
-          "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) motion-popover [transition-property:top,left,right,bottom] data-instant:transition-none data-[side=bottom]:before:-top-2 data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0",
+          "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) motion-popover [transition-property:top,left,right,bottom] data-instant:transition-none data-[side=bottom]:before:-top-2 data-[side=bottom]:before:end-0 data-[side=bottom]:before:start-0",
           className
         )}
         {...props}
@@ -134,7 +134,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "flex items-center gap-2 rounded-control min-h-control px-3 py-2 type-body-sm text-fg-primary motion-hover hover:bg-surface-hover focus:bg-surface-hover active:bg-surface-pressed data-active:bg-surface-selected [&_svg:not([class*='size-'])]:size-4",
+        "flex items-center gap-2 rounded-control min-h-control focus-item px-2 py-2 type-body-sm text-fg-primary motion-hover hover:bg-surface-hover focus:bg-surface-hover active:bg-surface-pressed data-active:bg-surface-selected [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

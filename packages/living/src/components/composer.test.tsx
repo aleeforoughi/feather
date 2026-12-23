@@ -59,11 +59,11 @@ describe("Composer", () => {
     await user.click(screen.getByRole("button", { name: "Send" }))
     expect(onSend).toHaveBeenLastCalledWith("hi")
   })
-  it("sets text at 16px (type-body), growing from 40 to 192px", () => {
+  it("sets text at 16px (type-body), growing from 48 to 192px", () => {
     render(<Composer speaker={speaker} onSend={() => {}} />)
     const box = screen.getByRole("textbox") as HTMLTextAreaElement
     expect(box.className).toContain("type-body")
-    expect(box.className).toContain("min-h-10")
+    expect(box.className).toContain("min-h-12")
     expect(box.style.maxHeight).toBe("192px")
     expect(box.style.getPropertyValue("field-sizing") || (box.style as unknown as Record<string, string>).fieldSizing).toBe("content")
   })

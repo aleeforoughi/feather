@@ -79,7 +79,7 @@ and a Warning `high` unless they say otherwise.
 | `irreversible-explicit` (7.2) | An irreversible act never gets `plan.focus`. Whatever commits the effect gets `confirm`, once: an IrreversibleAction, or an irreversible act that no IrreversibleAction confirms (by its `confirms`, or implied when there is only one). The mode is `confirm` on screen, `spoken-keyword` by voice and `typed-keyword` in text, and the keyword modes carry `keyword` in the plan's language (English when Feather has none for it). An irreversible Choice is never preselected, and its prediction shows beside it as a `PredictionNote`. |
 | `recommendation-first` (7.3) | Alternatives follow in the `secondary` region, one AlternativeList per node they are alternatives to (`~alternatives:<for>`, or `~alternatives` when they name none). A reversible Choice preselects its predicted option, or the caller's selection. Focus starts on a reversible primary act. |
 | `critical-never-hidden` (7.4) | A critical node (with the IR's defaults) has emphasis `critical`, and its detail shows open (`expanded: true`), whatever the persona. |
-| `density-and-targets` (7.5) | `plan.density` comes from the person, then the brand, then `comfortable`. Low precision gives `spacious` density and 44 px targets. Touch surfaces get 44 px targets; others get the 24 px minimum (`plan.minTarget`). |
+| `density-and-targets` (7.5) | `plan.density` comes from the person, then the brand, then `comfortable`. Low precision gives `spacious` density and 48 px targets. Touch surfaces get 48 px targets; others get the 24 px minimum (`plan.minTarget`). |
 | `output-routing` (7.6) | `plan.manifestation` follows output first: no visual output or a speaker gives `voice` (`text` when there is no audio either), and a terminal gives `text`. Switch access, needed or preferred, gives `switch` only where there is a screen. Anything else gets `web`. An input preference never removes a screen, so `inputMode: "voice"` keeps `web`. A person who cannot speak (`input.voice: false`) is never routed to voice: without a screen they get `text`. While the person's eyes or hands are busy (`temporary`), the experience is `voice` when speech works both ways (they can hear and speak, and the room is not `noisy`). No audio output, or a noisy room, makes `plan.cues` `text-only`, and with no audio output an audio or video Media gets `textEquivalent: true`. |
 | `explanation-depth` (7.7) | `expanded` on nodes with detail: brief closes it, detailed opens it. |
 | `reduced-motion` (7.8) | `plan.motion` is `reduced` when the OS or the person asks, over any brand motion. |
@@ -116,7 +116,7 @@ interface LayoutPlan {
   manifestation: "web" | "switch" | "voice" | "text"
   chrome: "card" | "none"
   density: "compact" | "comfortable" | "spacious"
-  minTarget: 24 | 44
+  minTarget: 24 | 48
   motion: "full" | "reduced"
   contrast: "AA" | "AAA"
   cues: "audio-and-text" | "text-only"
@@ -155,7 +155,7 @@ The web manifestation renders a plan with Feather's organisms and atoms. It must
 - **Apply the plan:**
   - `chrome` `card` wraps the experience in a Card, and `none` renders it bare.
   - `density` sets the theme's spacing for the experience.
-  - `minTarget` 44 makes every control at least 44 px.
+  - `minTarget` 48 makes every control at least 48 px.
   - `motion` `reduced` makes every organism move as if the OS asked for reduced motion.
   - `contrast` is set as `data-contrast` on the experience's root. Every theme ships an AAA block under
     `[data-contrast="AAA"]` (see `docs/visual-system.md` section 5), so a low-vision plan gets 7:1 text.

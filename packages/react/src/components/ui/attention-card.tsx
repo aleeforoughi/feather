@@ -45,13 +45,13 @@ function AttentionCard({
         {icon && (
           <span
             data-slot="attention-card-icon"
-            className={cn("flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-5", !m.reduced && "motion-wiggle", variant === "danger" ? "bg-destructive text-primary-foreground" : "bg-primary text-primary-foreground")}
+            className={cn("flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-6", !m.reduced && "motion-wiggle", variant === "danger" ? "bg-destructive text-primary-foreground" : "bg-primary text-primary-foreground")}
             aria-hidden
           >
             {icon}
           </span>
         )}
-        <div data-slot="attention-card-content" className="min-w-0 flex-1 space-y-1">
+        <div data-slot="attention-card-content" className="min-w-0 flex-1 space-y-2">
           {eyebrow && <p data-slot="attention-card-eyebrow" className="type-caps text-fg-secondary">{eyebrow}</p>}
           <h2 data-slot="attention-card-title" className="font-heading type-title text-fg-primary">{title}</h2>
           {description && <div data-slot="attention-card-description" className="type-body-sm text-fg-secondary">{description}</div>}

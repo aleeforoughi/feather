@@ -9,7 +9,7 @@ export type StepStatus = "pending" | "active" | "done" | "blocked"
 
 /** An ordered plan: numbered steps, each with its status, title, tags and a detail line. */
 function StepList({ className, ...props }: React.ComponentProps<"ol">) {
-  return <ol data-slot="step-list" className={cn("space-y-3", className)} {...props} />
+  return <ol data-slot="step-list" className={cn("space-y-4", className)} {...props} />
 }
 
 function StepItem({
@@ -49,7 +49,7 @@ function StepItem({
         {status === "active" && !m.reduced && <span data-slot="step-marker-pulse" className="motion-ping absolute inset-0 rounded-full border border-primary" />}
         <span data-slot="step-marker-index">{index}</span>
       </span>
-      <div data-slot="step-item-body" className="min-w-0 flex-1 space-y-1">
+      <div data-slot="step-item-body" className="min-w-0 flex-1 space-y-2">
         <div data-slot="step-item-heading" className="flex flex-wrap items-center gap-2">
           <span data-slot="step-item-title" className="type-label text-fg-primary">{title}</span>
           {tags}

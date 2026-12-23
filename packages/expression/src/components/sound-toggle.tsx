@@ -118,9 +118,9 @@ export function SoundToggle({ src, label = "Sound", preference: given, mixer: pa
       aria-pressed={on}
       aria-label={label}
       onClick={() => (live && live.preference === preference ? live.toggle() : preference.toggle())}
-      className={cn("inline-flex min-h-12 min-w-12 items-center justify-center rounded-control text-fg-primary focus-ring motion-hover-out not-disabled:hover:bg-surface-hover", className)}
+      className={cn("inline-flex min-h-12 min-w-12 items-center justify-center rounded-control text-fg-primary focus-control button-motion not-disabled:hover:bg-surface-hover", className)}
     >
-      <span data-slot="sound-toggle-bars" aria-hidden="true" className="flex h-5 items-center gap-1">
+      <span data-slot="sound-toggle-bars" aria-hidden="true" className="flex h-6 w-6 items-center justify-between">
         {BARS.map((height, i) => (
           <span
             key={i}
@@ -128,7 +128,7 @@ export function SoundToggle({ src, label = "Sound", preference: given, mixer: pa
               bars.current[i] = el
             }}
             data-slot="sound-toggle-bar"
-            className={cn("block h-full w-1 origin-center rounded-full bg-current", on ? "" : "text-fg-secondary")}
+            className={cn("block h-full w-indicator origin-center rounded-full bg-current", on ? "" : "text-fg-secondary")}
             style={{ transform: `scaleY(${on ? height : 0.2})` }}
           />
         ))}

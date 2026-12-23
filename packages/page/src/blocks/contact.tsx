@@ -22,7 +22,7 @@ export function ContactBlock({ block }: BlockProps<"contact">) {
           </p>
         ) : null}
         {actions.length > 0 ? (
-          <ul data-slot="contact-actions" role="list" className={join("flex flex-wrap gap-3", centre && "justify-center")}>
+          <ul data-slot="contact-actions" role="list" className={join("flex flex-wrap gap-4", centre && "justify-center")}>
             {actions.map((action, i) => {
               const link = (
                 <a href={action.href} data-slot="contact-action" data-variant={i === 0 ? "primary" : "quiet"} className={i === 0 ? BUTTON_PRIMARY : BUTTON_QUIET}>

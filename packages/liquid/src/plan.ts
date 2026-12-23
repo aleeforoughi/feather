@@ -126,7 +126,7 @@ export interface LayoutPlan {
   chrome: "card" | "none"
   density: Density
   /** Smallest target size, in CSS pixels. */
-  minTarget: 24 | 44
+  minTarget: 24 | 48
   motion: "full" | "reduced"
   /** The WCAG contrast level the theme must reach. */
   contrast: "AA" | "AAA"

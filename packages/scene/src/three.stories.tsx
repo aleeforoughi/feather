@@ -109,7 +109,7 @@ function FlaskViewer({ url }: { url: string }) {
         <h2 className="type-heading-2 text-fg-primary">Field Flask, 750 ml</h2>
         <p className="type-body text-fg-secondary">Turn it to see how it is made. Every part named on the flask is also in the list below.</p>
       </div>
-      <div ref={group} role="group" aria-label="Field Flask, to turn and inspect" aria-describedby={instructions} data-slot="story-stage" className="focus-ring relative w-full rounded-card" style={{ height: FRAME_HEIGHT }}>
+      <div ref={group} role="group" aria-label="Field Flask, to turn and inspect" aria-describedby={instructions} data-slot="story-stage" className="focus-control relative w-full rounded-card" style={{ height: FRAME_HEIGHT }}>
         <World still={<Poster title="Field Flask" line="750 ml, double-walled steel." />} gate={false} {...scene} />
         <div data-slot="story-hotspots" className="absolute inset-0" style={{ pointerEvents: "none" }}>
           {spots.map((spot) =>
@@ -123,7 +123,7 @@ function FlaskViewer({ url }: { url: string }) {
                   setFeature(spot.id)
                   viewer.view(spot.id)
                 }}
-                className="focus-ring absolute left-0 top-0 inline-flex h-control items-center gap-2 rounded-full border border-line-primary bg-surface-raised px-4 type-label text-fg-primary"
+                className="focus-control absolute start-0 top-0 inline-flex h-control items-center gap-2 rounded-full border border-line-primary bg-surface-raised px-4 type-label text-fg-primary"
                 style={{ transform: `translate(${spot.x}px, ${spot.y}px) translate(-50%, -50%)`, pointerEvents: "auto", opacity: spot.facing ? 1 : 0.45 }}
               >
                 {spot.label}
@@ -137,11 +137,11 @@ function FlaskViewer({ url }: { url: string }) {
       </p>
       <div className="flex flex-wrap items-center gap-4">
         {viewer.presets.map((p) => (
-          <button key={p.id} type="button" data-slot="story-preset" onClick={() => viewer.view(p.id)} className="focus-ring inline-flex h-control items-center rounded-control border border-line-primary px-4 type-label text-fg-primary">
+          <button key={p.id} type="button" data-slot="story-preset" onClick={() => viewer.view(p.id)} className="focus-control inline-flex h-control items-center rounded-control border border-line-primary px-4 type-label text-fg-primary">
             {p.label}
           </button>
         ))}
-        <button type="button" data-slot="story-pause" aria-pressed={!spinning} onClick={() => setSpinning((s) => !s)} className="focus-ring inline-flex h-control items-center rounded-control border border-line-primary px-4 type-label text-fg-primary">
+        <button type="button" data-slot="story-pause" aria-pressed={!spinning} onClick={() => setSpinning((s) => !s)} className="focus-control inline-flex h-control items-center rounded-control border border-line-primary px-4 type-label text-fg-primary">
           {spinning ? "Stop turning" : "Turn slowly"}
         </button>
       </div>
@@ -201,7 +201,7 @@ function ParticleDemo({ mode }: { mode: ParticleMode }) {
         <World still={<Poster title={copy.title} line={copy.line} light="var(--primary)" />} gate={false} paused={paused} {...scene} />
       </div>
       <div className="flex flex-wrap items-center gap-4">
-        <button type="button" data-slot="story-pause" aria-pressed={paused} onClick={() => setPaused((p) => !p)} className="focus-ring inline-flex h-control items-center rounded-control border border-line-primary px-4 type-label text-fg-primary">
+        <button type="button" data-slot="story-pause" aria-pressed={paused} onClick={() => setPaused((p) => !p)} className="focus-control inline-flex h-control items-center rounded-control border border-line-primary px-4 type-label text-fg-primary">
           {paused ? "Play" : "Pause"}
         </button>
         {mode === "morph" ? (

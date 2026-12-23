@@ -426,7 +426,7 @@ function FormGroup({
                 {hint && <p id={hintId} data-slot="form-group-hint" className="type-body-sm text-fg-tertiary">{hint}</p>}
                 {problem && (
                   <p id={errorId} data-slot="form-group-error" className="flex items-start gap-2 type-body-sm font-medium text-fg-primary">
-                    <span data-slot="form-group-error-icon" className="flex h-5 shrink-0 items-center">
+                    <span data-slot="form-group-error-icon" className="flex h-6 shrink-0 items-center">
                       <Icon icon={CircleAlertIcon} size={16} aria-hidden className="text-destructive" />
                     </span>
                     <span data-slot="form-group-error-text">
@@ -464,7 +464,7 @@ function FormGroup({
               type="submit"
               data-slot="form-group-submit"
               variant={primary ? "default" : "outline"}
-              className="h-auto! min-h-(--control-height) max-w-full py-1 whitespace-normal"
+              className="h-auto! min-h-(--control-height) max-w-full py-2 whitespace-normal"
             >
               {act}
             </Button>
@@ -491,7 +491,7 @@ function FormGroup({
           className={cn("flex items-start gap-2 rounded-xs type-label text-fg-primary", status ? "basis-full" : "sr-only")}
         >
           {status && (
-            <span data-slot="form-group-status-icon" className="flex h-5 shrink-0 items-center">
+            <span data-slot="form-group-status-icon" className="flex h-6 shrink-0 items-center">
               {phase !== "editing" ? <Icon icon={CircleCheckIcon} size={16} aria-hidden /> : <Icon icon={CircleAlertIcon} size={16} aria-hidden className="text-destructive" />}
             </span>
           )}

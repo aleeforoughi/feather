@@ -34,7 +34,7 @@ export const Default: Story = {}
 export const Horizontal: Story = {
   render: (args) => (
     <ScrollArea {...args} className="w-72 rounded-card border border-line-secondary whitespace-nowrap">
-      <div className="flex gap-3 p-4">
+      <div className="flex gap-4 p-4">
         {Array.from({ length: 12 }, (_, i) => (
           <div key={i} className="flex size-20 shrink-0 items-center justify-center rounded-xs bg-surface-subtle type-body-sm">
             {i + 1}

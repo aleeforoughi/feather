@@ -55,9 +55,9 @@ export function PlainSummary({ plan }: { plan: LayoutPlan }) {
   const items = summarize(plan)
   return (
     <section data-slot="experience-summary" data-variant={plan.manifestation} aria-label="Summary" className="type-body-sm text-fg-primary">
-      <ul data-slot="experience-summary-items" className="flex flex-col gap-3">
+      <ul data-slot="experience-summary-items" className="flex flex-col gap-4">
         {items.map((item) => (
-          <li key={item.id} data-slot="experience-summary-item" data-variant={item.emphasis} data-feather-node={item.id} data-organism={item.organism} data-emphasis={item.emphasis} className="space-y-1">
+          <li key={item.id} data-slot="experience-summary-item" data-variant={item.emphasis} data-feather-node={item.id} data-organism={item.organism} data-emphasis={item.emphasis} className="space-y-2">
             {item.lines.map((line, i) => (
               <p key={i} data-slot="experience-summary-line" className="break-words whitespace-pre-line">{line}</p>
             ))}

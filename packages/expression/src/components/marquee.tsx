@@ -7,7 +7,7 @@ import { onReducedMotionChange } from "../core/motion"
 const FALLBACK_SECONDS = 40
 
 const BUTTON =
-  "inline-flex min-h-12 min-w-12 items-center justify-center rounded-control border border-line-primary bg-surface-base px-3 type-label text-fg-primary focus-ring not-disabled:hover:bg-surface-hover motion-hover-out"
+  "inline-flex min-h-12 min-w-12 items-center justify-center rounded-control border border-line-primary bg-surface-base px-4 type-label text-fg-primary focus-control button-motion not-disabled:hover:bg-surface-hover"
 
 export interface MarqueeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
   children: React.ReactNode
@@ -77,10 +77,10 @@ export const Marquee = React.forwardRef<HTMLDivElement, MarqueeProps>(function M
             className="flex w-max motion-marquee"
             style={{ animationDuration: `${seconds}s`, animationDirection: direction === "right" ? "reverse" : "normal", animationPlayState: paused ? "paused" : "running" }}
           >
-            <div ref={content} data-slot="marquee-content" className="flex shrink-0 items-center gap-8 pr-8">
+            <div ref={content} data-slot="marquee-content" className="flex shrink-0 items-center gap-8 pe-8">
               {children}
             </div>
-            <div data-slot="marquee-copy" aria-hidden="true" inert className="flex shrink-0 items-center gap-8 pr-8">
+            <div data-slot="marquee-copy" aria-hidden="true" inert className="flex shrink-0 items-center gap-8 pe-8">
               {children}
             </div>
           </div>
@@ -126,7 +126,7 @@ export const Reel = React.forwardRef<HTMLDivElement, ReelProps>(function Reel({ 
         role="region"
         aria-label={label}
         tabIndex={0}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto focus-ring"
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto focus-control"
       >
         {React.Children.map(children, (child) => (
           <div data-slot="reel-item" className="shrink-0 snap-start">

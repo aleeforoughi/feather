@@ -187,7 +187,7 @@ function IrreversibleAction({ intent, label, consequence, importance = "critical
     >
       {/* The icon belongs to the warning, so the consequence and the action share one left edge. */}
       <div data-slot="irreversible-action-header" data-region="header" className="min-w-0 inset-header">
-        <div data-slot="irreversible-action-body" className="min-w-0 space-y-1">
+        <div data-slot="irreversible-action-body" className="min-w-0 space-y-2">
           <p data-slot="irreversible-action-warning" className="flex items-center gap-2 type-caps text-fg-primary">
             <Icon icon={TriangleAlertIcon} size={16} aria-hidden className="text-destructive" />
             Cannot be undone
@@ -223,7 +223,7 @@ function IrreversibleAction({ intent, label, consequence, importance = "critical
               disabled={armed}
               aria-describedby={consequenceId}
               onClick={arm}
-              className="h-auto! min-h-(--control-height) max-w-full border-destructive py-1 whitespace-normal"
+              className="h-auto! min-h-(--control-height) max-w-full border-destructive py-2 whitespace-normal"
             >
               {act}…
             </Button>
@@ -244,7 +244,7 @@ function IrreversibleAction({ intent, label, consequence, importance = "critical
                     if (e.detail > 1) return
                     confirm()
                   }}
-                  className="h-auto! min-h-(--control-height) max-w-full py-1 whitespace-normal"
+                  className="h-auto! min-h-(--control-height) max-w-full py-2 whitespace-normal"
                 >
                   Yes, {lowerFirst(act)}
                 </Button>
@@ -282,11 +282,11 @@ function IrreversibleAction({ intent, label, consequence, importance = "critical
                 releaseHold(true)
               }
             }}
-            className="h-auto! min-h-(--control-height) max-w-full touch-none border-destructive py-1 whitespace-normal"
+            className="h-auto! min-h-(--control-height) max-w-full touch-none border-destructive py-2 whitespace-normal"
           >
             {/* The track clips the fill, so the button itself never needs overflow (it would clip the hit area). */}
             <span aria-hidden data-slot="irreversible-action-track" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-              <span data-slot="irreversible-action-fill" style={{ transform: `scaleX(${progress})` }} className="block size-full origin-left bg-destructive/30" />
+              <span data-slot="irreversible-action-fill" style={{ transform: `scaleX(${progress})` }} className="block size-full origin-left rtl:origin-right bg-destructive/30" />
             </span>
             <span data-slot="irreversible-action-hold-label" className="relative">{holdLabel(act)}</span>
           </Button>

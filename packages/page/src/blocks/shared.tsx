@@ -36,11 +36,11 @@ export function BlockTitle({ id, children }: { id: string; children: string }) {
   )
 }
 
-/** Controls are 48px tall (44px hit area at least). The first act of a block is primary; the rest are quiet. */
+/** Controls are 48px tall (48px hit area at least). The first act of a block is primary; the rest are quiet. */
 export const BUTTON_PRIMARY =
-  "inline-flex min-h-12 min-w-12 items-center justify-center rounded-control bg-primary px-6 type-label text-primary-foreground focus-ring"
+  "inline-flex min-h-12 min-w-12 items-center justify-center rounded-control bg-primary px-6 type-label text-primary-foreground focus-control button-motion not-disabled:hover:bg-primary/80"
 export const BUTTON_QUIET =
-  "inline-flex min-h-12 min-w-12 items-center justify-center rounded-control border border-line-primary bg-surface-base px-6 type-label text-fg-primary focus-ring not-disabled:hover:bg-surface-hover motion-hover-out"
+  "inline-flex min-h-12 min-w-12 items-center justify-center rounded-control border border-line-primary bg-surface-base px-6 type-label text-fg-primary focus-control button-motion not-disabled:hover:bg-surface-hover"
 
 /** Whether the page runs the pointer follower (`cursor: "follower"`): blocks then label their links for it
  * (`data-cursor="view"`). Off by default, so a page without it renders exactly as before. */
@@ -62,7 +62,7 @@ export function CardBody({ href, children }: { href?: string; children: React.Re
     )
   }
   return (
-    <a href={href} data-slot="card-link" {...cursor} className="group flex h-full flex-col rounded-card focus-ring">
+    <a href={href} data-slot="card-link" {...cursor} className="group flex h-full flex-col rounded-card focus-surface">
       {children}
     </a>
   )

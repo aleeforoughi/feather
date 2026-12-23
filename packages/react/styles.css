@@ -8,6 +8,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@aleeforoughi/feather-tokens/foundation.css";
+@import "@aleeforoughi/feather-direction/scripts.css";
 
 /* Generate the utilities Feather's components use. */
 @source "./src";
@@ -39,6 +40,9 @@
 }
 @utility draw-start {
   clip-path: inset(0 100% 0 0);
+  &:dir(rtl) {
+    clip-path: inset(0 0 0 100%);
+  }
 }
 /* An error: one 3px shake on transform (never a box), as aria-invalid arrives. */
 @keyframes feather-shake {

@@ -38,8 +38,9 @@ function Lightbox({
   React.useEffect(() => {
     if (index === null || !many) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") step(1)
-      if (e.key === "ArrowLeft") step(-1)
+      const onward = getComputedStyle(document.activeElement ?? document.body).direction === "rtl" ? "ArrowLeft" : "ArrowRight"
+      if (e.key === onward) step(1)
+      else if (e.key === "ArrowLeft" || e.key === "ArrowRight") step(-1)
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)

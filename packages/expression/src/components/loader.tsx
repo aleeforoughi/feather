@@ -27,7 +27,7 @@ export interface LoaderProps {
 type LoaderState = "loading" | "asking" | "leaving"
 
 const BUTTON =
-  "inline-flex min-h-12 min-w-12 items-center justify-center rounded-control border border-line-primary bg-surface-base px-4 type-label text-fg-primary focus-ring not-disabled:hover:bg-surface-hover motion-hover-out"
+  "inline-flex min-h-12 min-w-12 items-center justify-center rounded-control border border-line-primary bg-surface-base px-4 type-label text-fg-primary focus-control button-motion not-disabled:hover:bg-surface-hover"
 
 /** The house curves, read from the theme (WAAPI does not resolve var() in an easing). */
 function curve(name: string, fallback: string): string {
@@ -274,7 +274,7 @@ export const Loader = React.forwardRef<HTMLDivElement, LoaderProps>(function Loa
         </>
       )}
       {state === "asking" ? (
-        <div data-slot="loader-sound" role="group" aria-label="Sound" className={cn("flex gap-3", variant === "dock" ? "absolute inset-x-0 top-1/2 mt-8 justify-center" : "relative")}>
+        <div data-slot="loader-sound" role="group" aria-label="Sound" className={cn("flex gap-4", variant === "dock" ? "absolute inset-x-0 top-1/2 mt-8 justify-center" : "relative")}>
           <button ref={offButton} type="button" data-slot="loader-sound-off" className={BUTTON} onClick={() => choose("off")}>
             {soundOffLabel}
           </button>

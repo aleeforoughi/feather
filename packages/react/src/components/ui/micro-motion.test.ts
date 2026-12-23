@@ -92,7 +92,7 @@ describe("FieldSuccess", () => {
 describe("Switch thumb", () => {
   it("rests on whole pixels, travelled by transform", () => {
     expect(renderToStaticMarkup(h(Switch, { defaultChecked: true, "aria-label": "Alerts" }))).toContain("transform:translateX(16px)")
-    expect(renderToStaticMarkup(h(Switch, { defaultChecked: true, size: "sm", "aria-label": "Alerts" }))).toContain("transform:translateX(12px)")
+    expect(renderToStaticMarkup(h(Switch, { defaultChecked: true, size: "sm", "aria-label": "Alerts" }))).toContain("transform:translateX(16px)")
   })
 })
 

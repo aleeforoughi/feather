@@ -180,10 +180,10 @@ function composeOpen(experience: Experience, context: RenderContext, trace: Trac
   ])
   const touchOnly = capability.input?.touch === true && capability.input?.pointer !== true
   const minTarget = decide<LayoutPlan["minTarget"]>(trace, "plan.minTarget", [
-    capability.precision === "low" && { rule: "density-and-targets", level: "accessibility", value: 44, because: "low motor precision: targets of at least 44 px" },
-    touchOnly && { rule: "density-and-targets", level: "accessibility", value: 44, because: "touch is the only pointer: targets of at least 44 px" },
-    persona.inputMode === "touch" && { rule: "density-and-targets", level: preference("inputMode"), value: 44, because: "the person prefers touch" },
-    (device.surface === "phone" || device.surface === "tablet" || device.surface === "watch") && { rule: "density-and-targets", level: "task", value: 44, because: `a ${device.surface} is used by touch` },
+    capability.precision === "low" && { rule: "density-and-targets", level: "accessibility", value: 48, because: "low motor precision: targets of at least 48 px" },
+    touchOnly && { rule: "density-and-targets", level: "accessibility", value: 48, because: "touch is the only pointer: targets of at least 48 px" },
+    persona.inputMode === "touch" && { rule: "density-and-targets", level: preference("inputMode"), value: 48, because: "the person prefers touch" },
+    (device.surface === "phone" || device.surface === "tablet" || device.surface === "watch") && { rule: "density-and-targets", level: "task", value: 48, because: `a ${device.surface} is used by touch` },
     { rule: "defaults", level: "default", value: 24, because: "WCAG 2.2 AA minimum target" },
   ])
 

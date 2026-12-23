@@ -33,7 +33,7 @@ export interface CapabilityProfile {
   output?: { visual?: "available" | "unavailable"; audio?: "available" | "unavailable" }
   /** "low" asks for stronger contrast (AAA). */
   vision?: "typical" | "low"
-  /** Motor precision: "low" asks for targets of at least 44 px, and spacing to match. */
+  /** Motor precision: "low" asks for targets of at least 48 px, and spacing to match. */
   precision?: "typical" | "low"
   /** Reading: "plain" asks for less to read at once: detail stays behind "Why?" and other options fold away. */
   reading?: "typical" | "plain"

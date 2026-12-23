@@ -7,7 +7,7 @@ const SIZE = { s: "type-display-s", m: "type-display-m", l: "type-display-l", xl
 
 function By({ q, centre = false }: { q: QuoteItem; centre?: boolean }) {
   return (
-    <figcaption data-slot="quote-by" className={join("flex flex-col gap-1", centre && "items-center")}>
+    <figcaption data-slot="quote-by" className={join("flex flex-col gap-2", centre && "items-center")}>
       <span data-slot="quote-name" className="type-title text-fg-primary">
         {q.by}
       </span>

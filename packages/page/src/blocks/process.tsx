@@ -21,7 +21,7 @@ export function ProcessBlock({ block }: BlockProps<"process">) {
         {block.title ? <BlockTitle id={titleId}>{block.title}</BlockTitle> : null}
         <ol data-slot="process" role="list" className="col-span-full grid grid-cols-1 gap-8 md:grid-cols-3">
           {block.steps.map((step, i) => (
-            <li key={step.title} data-slot="process-step" className="flex flex-col gap-3 border-t border-line-primary pt-4">
+            <li key={step.title} data-slot="process-step" className="flex flex-col gap-4 border-t border-line-primary pt-4">
               <p data-slot="process-number" aria-hidden="true" className="type-caps numeric text-fg-secondary">
                 {num(i)}
               </p>
@@ -52,7 +52,7 @@ export function ProcessBlock({ block }: BlockProps<"process">) {
           }
           snap={block.scroll?.snap ?? false}
           steps={block.steps.map((step, i) => (
-            <div key={step.title} data-slot="process-step" className="flex flex-col gap-3">
+            <div key={step.title} data-slot="process-step" className="flex flex-col gap-4">
               <p data-slot="process-number" aria-hidden="true" className="type-caps numeric text-fg-secondary">
                 {num(i)}
               </p>
@@ -115,7 +115,7 @@ export function ProcessBlock({ block }: BlockProps<"process">) {
       <KnobBody knobs={knobs}>
         <ol data-slot="process" role="list" className="col-span-full grid grid-cols-1 gap-8 md:grid-cols-3">
           {block.steps.map((step, i) => (
-            <li key={step.title} data-slot="process-step" className="flex flex-col gap-3 border-t border-line-primary pt-4">
+            <li key={step.title} data-slot="process-step" className="flex flex-col gap-4 border-t border-line-primary pt-4">
               <p data-slot="process-number" aria-hidden="true" className="type-caps numeric text-fg-secondary">
                 {num(i)}
               </p>

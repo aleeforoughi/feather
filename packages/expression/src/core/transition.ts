@@ -55,7 +55,7 @@ async function curtain(): Promise<() => Promise<void>> {
   layer.style.cssText = "position:fixed;inset:0;display:flex;z-index:2147483000;pointer-events:none"
   const columns = Array.from({ length: CURTAIN.columns }, () => {
     const c = document.createElement("span")
-    c.style.cssText = "flex:1;height:100%;background:var(--color-surface-inverse, #111);transform:scaleY(0);transform-origin:bottom"
+    c.style.cssText = "flex:1;height:100%;background:var(--color-surface-inverse);transform:scaleY(0);transform-origin:bottom"
     layer.append(c)
     return c
   })

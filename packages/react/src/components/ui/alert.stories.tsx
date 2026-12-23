@@ -38,7 +38,7 @@ export const Destructive: Story = {
 
 export const WithButton: Story = {
   render: (args) => (
-    <div className="flex max-w-md flex-col gap-3">
+    <div className="flex max-w-md flex-col gap-4">
       <Alert {...args}>
         <Info />
         <AlertTitle>Trial ending soon</AlertTitle>

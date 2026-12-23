@@ -97,6 +97,12 @@ export function install(c: Consts): void {
   const px = (v: string): number => parseFloat(v)
   const near = (a: number, b: number, t = 0.01) => Math.abs(a - b) <= t
   const f2 = (n: number) => String(Math.round(n * 100) / 100)
+  /** A computed colour's alpha, whichever syntax the browser writes it in. */
+  const alpha = (v: string) => {
+    if (v === "transparent") return 0
+    const m = /\/\s*([\d.]+)(%?)\s*\)$|^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)$/.exec(v)
+    return m ? (m[2] === "%" ? Number(m[1]) / 100 : Number(m[1] ?? m[3])) : 1
+  }
   const inList = (n: number, list: number[], t = 0.01) => list.some((x) => near(n, x, t))
 
   function splitTop(s: string): string[] {
@@ -408,7 +414,7 @@ export function install(c: Consts): void {
     const s = cs(el)
     const ow = px(s.outlineWidth)
     const oo = px(s.outlineOffset)
-    const outline = s.outlineStyle !== "none" && near(ow, c.focus.width) && near(oo, c.focus.offset)
+    const outline = alpha(s.outlineColor) > 0 && s.outlineStyle !== "none" && near(ow, c.focus.width) && (near(oo, c.focus.offset) || near(oo, -c.focus.width))
     const layers = splitTop(s.boxShadow === "none" ? "" : s.boxShadow).map((l) => {
       const inset = /\binset\b/.test(l)
       const nums = l.replace(/(rgba?|hsla?|oklch|oklab|lab|lch|color|color-mix)\([^)]*(\([^)]*\)[^)]*)*\)/g, "").match(/-?[\d.]+px/g) ?? []
@@ -514,6 +520,26 @@ export function install(c: Consts): void {
           out.push(make("type.line-height", "line-height", el, `a multiple of ${c.lineGrid}px`, s.lineHeight))
       }
 
+      // 4a. the grid (section 2): every padding, margin and gap is a multiple of 8px. Not spacing: a visually hidden
+      // element's -1px, an auto margin, and the room a display line reserves for glyphs that hang out of its box.
+      for (const el of els) {
+        const s = cs(el)
+        const r = rect(el)
+        if (r.width <= 1 && r.height <= 1) continue
+        const props = ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "marginTop", "marginRight", "marginBottom", "marginLeft", ...(/flex|grid/.test(s.display) ? ["rowGap", "columnGap"] : [])] as const
+        for (const p of props) {
+          const v = px(s[p as "paddingTop"])
+          if (!v || !Number.isFinite(v) || near(v / 8, Math.round(v / 8), 0.01)) continue
+          // What label-centred takes back of the font's own offset (section 4a): under 2px, on the block axis.
+          if ((p === "paddingTop" || p === "paddingBottom") && v < 2.5 && s.getPropertyValue("--lift").trim() !== "") continue
+          if (p.startsWith("margin")) {
+            const own = (el as HTMLElement).computedStyleMap?.().get(p.replace(/[A-Z]/, (ch) => `-${ch.toLowerCase()}`))
+            if (String(own) === "auto" || el.matches('[data-slot="display-title"], [data-slot="statement-fill"]')) continue
+          }
+          out.push(make("spacing.grid", p, el, "a multiple of 8px", `${f2(v)}px`))
+        }
+      }
+
       // 4b. regions (section 3a): each data-region uses its role's inset for its density, and a shell holding regions
       // has no padding of its own.
       for (const el of els.filter((e) => e.hasAttribute("data-region"))) {
@@ -559,7 +585,7 @@ export function install(c: Consts): void {
             const touching = [near(r.left, pb.l, 0.5), near(r.right, pb.r, 0.5), near(r.top, pb.t, 0.5), near(r.bottom, pb.b, 0.5)].filter(Boolean).length
             if (touching >= 2) {
               if (own > pr + 0.01) out.push(make("radius.nesting", "border-radius", el, `<= parent ${f2(pr)}px (flush in ${slotOf(anc)})`, `${f2(own)}px`))
-            } else if (pr < own + o.radiusStep - 0.01) {
+            } else if (pr < own + o.radiusStep - 0.01 && !(near(pr, Math.max(...o.radii), 0.01) && own <= pr)) {
               out.push(make("radius.nesting", "border-radius", el, `parent >= ${f2(own + o.radiusStep)}px (one step above ${f2(own)}px)`, `parent ${slotOf(anc)} is ${f2(pr)}px`))
             }
             break
@@ -713,7 +739,13 @@ export function install(c: Consts): void {
       visited.add(el)
       idOf(el)
       const failures: Failure[] = []
-      const ring = ringOk(el)
+      // A field drawn as a container wears the ring itself (field-shell); then its input shows none, and never both.
+      const own = ringOk(el)
+      const shells: { ok: boolean; actual: string }[] = []
+      for (let p = el.parentElement; p; p = p.parentElement) if (cs(p).outlineStyle !== "none" && alpha(cs(p).outlineColor) > 0) shells.push(ringOk(p))
+      const typed = el.matches('textarea, input, [contenteditable="true"]')
+      const ring = own.ok || !typed ? own : (shells.find((s) => s.ok) ?? own)
+      if (shells.length + (own.ok ? 1 : 0) > 1) failures.push(make("focus.single", "outline", el, "one ring, on the outer edge of what is focused", `${shells.length + (own.ok ? 1 : 0)} rings`))
       if (!ring.ok) failures.push(make("focus.ring", "outline", el, `outline ${c.focus.width}px offset ${c.focus.offset}px (or an equivalent ${c.focus.width}px ring)`, ring.actual))
       return { end: false, failures }
     },

@@ -81,10 +81,10 @@ describe("density, targets, motion and contrast", () => {
     expect(rootOf(view("ad-campaign-launch", desktop).container).style.getPropertyValue("--spacing")).toBe("")
   })
 
-  it("writes minTarget as data-min-target; the 44 px targets come from the components, not from plan classes", () => {
+  it("writes minTarget as data-min-target; the 48 px targets come from the components, not from plan classes", () => {
     const touch = rootOf(view("user-signup", phone).container)
-    expect(touch.getAttribute("data-min-target")).toBe("44")
-    expect(touch.className).not.toContain("min-h-[44px]")
+    expect(touch.getAttribute("data-min-target")).toBe("48")
+    expect(touch.className).not.toContain("min-h-[48px]")
     const precise = rootOf(view("user-signup", desktop).container)
     expect(precise.getAttribute("data-min-target")).toBe("24")
   })

@@ -28,7 +28,7 @@ export const WithLabel: Story = {
     children: (
       <>
         <ProgressLabel>Uploading</ProgressLabel>
-        <ProgressValue className="ml-auto" />
+        <ProgressValue className="ms-auto" />
       </>
     ),
   },

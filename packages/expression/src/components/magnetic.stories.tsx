@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Cursor, Magnetic } from "./magnetic"
 
 const Cta = () => (
-  <button type="button" data-slot="story-cta" className="min-h-12 rounded-control border border-line-primary bg-surface-inverse px-6 type-label text-fg-inverse focus-ring">
+  <button type="button" data-slot="story-cta" className="min-h-12 rounded-control border border-line-primary bg-surface-inverse px-6 type-label text-fg-inverse focus-control">
     Get started
   </button>
 )

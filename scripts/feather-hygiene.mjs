@@ -85,7 +85,7 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
   const mapped = new Map()
   for (const [name, value] of scopes["@theme inline"]) {
     for (const ref of value.matchAll(/var\((--[a-z0-9-]+)/g)) {
-      if (!semantic.has(ref[1]) && !written.has(ref[1])) problems.push(`@theme ${name} maps to ${ref[1]}, which is not defined — a broken mapping`)
+      if (!semantic.has(ref[1]) && !written.has(ref[1]) && !new RegExp(`^\\s*${ref[1]}:`, "m").test(css)) problems.push(`@theme ${name} maps to ${ref[1]}, which is not defined — a broken mapping`)
       mapped.set(ref[1], name)
     }
   }
@@ -199,7 +199,7 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
   }
   // The dialog engine is pure, like the composer: it imports the IR, the composer and its own modules, nothing from
   // Node (no I/O) and no DOM, and it reads no clock and no randomness (docs/manifestations.md section 1).
-  const DIALOG_IMPORTS = new Set(["@aleeforoughi/feather-intent", "@aleeforoughi/feather-liquid"])
+  const DIALOG_IMPORTS = new Set(["@aleeforoughi/feather-direction", "@aleeforoughi/feather-intent", "@aleeforoughi/feather-liquid"])
   for (const file of sourceFiles(at("packages/dialog/src"))) {
     const source = read(file)
     const text = code(source)
@@ -238,7 +238,7 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
   for (const dep of Object.keys(voicePkg.dependencies ?? {})) if (!VOICE_IMPORTS.has(dep)) problems.push(`${voicePkg.name} depends on ${dep}; it depends only on the dialog engine, the composer and the IR`)
   // The web manifestation renders plans with Feather: it imports Feather's packages and React, never the network or
   // a model, and reads semantic tokens only, like every component.
-  const WEB_IMPORTS = new Set(["react", "@aleeforoughi/feather-intent", "@aleeforoughi/feather-context", "@aleeforoughi/feather-liquid", "@aleeforoughi/feather-dialog", "@aleeforoughi/feather-react", "@aleeforoughi/feather-tokens"])
+  const WEB_IMPORTS = new Set(["react", "@aleeforoughi/feather-intent", "@aleeforoughi/feather-context", "@aleeforoughi/feather-liquid", "@aleeforoughi/feather-dialog", "@aleeforoughi/feather-direction", "@aleeforoughi/feather-react", "@aleeforoughi/feather-tokens"])
   for (const file of walk(at("packages/manifest-web/src")).filter((f) => /\.tsx?$/.test(f) && !/\.(test|stories)\.tsx?$/.test(f) && !f.includes(`${path.sep}test${path.sep}`))) {
     const text = read(file)
     for (const m of text.matchAll(/from\s+"([^"]+)"/g)) {
@@ -316,6 +316,8 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
 
   // ── inputs (docs/visual-system.md section 9a) ─────────────────────────────────────────────────────────────────────
   for (const file of [...sourceFiles(at(UI)), ...sourceFiles(at("packages/manifest-web/src"))]) problems.push(...inputProblems(path.relative(root, file), stripComments(read(file))), ...tipProblems(path.relative(root, file), stripComments(read(file))))
+  problems.push(...gridProblems("foundation.css", stripComments(read(at("packages/tokens/css/foundation.css")))))
+  for (const file of visualFiles(root)) problems.push(...hardCodedProblems(path.relative(root, file).split(path.sep).join("/"), stripComments(read(file))), ...nameProblems(path.relative(root, file), stripComments(read(file))), ...interactionProblems(path.relative(root, file), stripComments(read(file))), ...directionProblems(path.relative(root, file), stripComments(read(file))))
 
   // ── visual (Gate 1, docs/visual-system.md section 12) ─────────────────────────────────────────────────────────────
   const exceptions = loadExceptions(at(OPTICAL_EXCEPTIONS), problems)
@@ -334,6 +336,65 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
 
 const TIP_SLOT = /<p\b[^>]*?data-slot="[\w-]*(?:hint|tip)"[^>]*?className="([^"]*)"|<p\b[^>]*?className="([^"]*)"[^>]*?data-slot="[\w-]*(?:hint|tip)"/g
 /** A tip is always smaller than body text, and grey. */
+/** Tokens that hold a size, and the ones that hold a corner (sections 2 and 7). */
+const SIZE_TOKEN = /^--(?:control-(?:height|px|py)|icon-slot|pad-[xy]|card-pad|dialog-pad|gap(?:-\w+)?|group-gap|inset-[\w-]+|layout-(?:gutter|margin|max)|line-[a-z0-9-]+|text-\w+--line-height)$/
+const RADIUS_TOKEN = /^--radius-(?:xs|control|card|dialog)$/
+const CORNERS = new Set(["0px", "0", "0.25rem", "0.5rem", "0.75rem", "1rem", "9999px"])
+const onGrid = (value) => value === "0" || value === "0px" || (/^-?\d*\.?\d+rem$/.test(value) && Number.isInteger(parseFloat(value) * 2))
+
+/** The strict grid (section 2) in a stylesheet: sizes, gaps and line heights are rem in steps of 0.5rem; corners are 4, 8, 12 or 16px. */
+export function gridProblems(name, css) {
+  const problems = []
+  for (const [, token, raw] of css.matchAll(/(--[A-Za-z0-9_-]+)\s*:\s*([^;{}]+);/g)) {
+    const value = raw.trim()
+    if (!/^--[a-z0-9]+(?:-{1,2}[a-z0-9]+)*$/.test(token)) problems.push(`${name}: ${token} is not kebab-case`)
+    if (value.startsWith("var(") || value === "none" || value === "100%") continue
+    if (SIZE_TOKEN.test(token) && !onGrid(value)) problems.push(`${name}: ${token}: ${value} is off the 0.5rem grid`)
+    if (RADIUS_TOKEN.test(token) && !CORNERS.has(value)) problems.push(`${name}: ${token}: ${value} is not a corner of the system (4, 8, 12 or 16px in rem, 0 or full)`)
+  }
+  for (const [, prop, value] of css.matchAll(/(?<=[{;\s])((?:padding|margin|gap|row-gap|column-gap|line-height)[a-z-]*)\s*:\s*([^;{}]+);/g)) {
+    for (const [size] of value.matchAll(/(?<![\w.-])\d*\.?\d+(?:px|rem)\b/g)) if (!onGrid(size) && !(size === "0px")) problems.push(`${name}: ${prop}: ${value.trim()} is off the 0.5rem grid`)
+  }
+  return problems
+}
+
+/** Where a raw value is data and not style: sample pictures, and the WebGL layer, which reads tokens into numbers. */
+const RAW_VALUES = /(?:^packages\/scene\/|\/fixtures\.ts$)/
+
+/** No hard-coded values: a component's colours are tokens and its offsets are on the grid. */
+export function hardCodedProblems(file, text) {
+  if (RAW_VALUES.test(file)) return []
+  return [
+    ...[...text.matchAll(/(["'`])(?:(?!\1)[^\n])*?(#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(\s*\d)/g)].map((m) => `${file} hard-codes the colour ${m[2]}: use a token`),
+    ...[...text.matchAll(/\b(sideOffset|alignOffset)\s*=\s*\{?(\d+)/g)].filter((m) => Number(m[2]) % 8).map((m) => `${file} ${m[1]} ${m[2]} is off the 8px grid`),
+  ]
+}
+
+/** One naming convention: every slot, variant, state and size a component writes is kebab-case. */
+export function nameProblems(file, text) {
+  return [...text.matchAll(/\bdata-(slot|variant|state|size)="([^"]*)"/g)].filter((m) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(m[2])).map((m) => `${file} data-${m[1]}="${m[2]}" is not kebab-case`)
+}
+
+/** Focus and button motion (sections 8 and 10): each component names its focus mode, and a button drawn by hand shares the one motion. */
+export function interactionProblems(file, text) {
+  const problems = []
+  const focusable = /<(?:button|input|textarea|select|summary|a)\b|<\w+Primitive\.(?:Trigger|Item|CheckboxItem|RadioItem|SubmenuTrigger|Tab|Link)\b/.test(text)
+  if (focusable && !/\bfocus-(?:field|control|item|surface|none)\b|\bfield-shell\b|<Button\b|buttonVariants|data-slot="\w+-trigger" \{\.\.\.props\}|\bCONTROL|\bBUTTON/.test(text)) problems.push(`${file} draws something focusable without a focus mode: focus-field, focus-control, focus-item, focus-surface or field-shell`)
+  for (const [tag] of text.matchAll(/<button\b(?:[^>"'`{]|"[^"]*"|'[^']*'|`[^`]*`|=>|\{(?:[^{}]|\{[^{}]*\})*\})*>/g)) {
+    if (/\bbutton-motion\b|\bpressMotion\b|className=\{(?:BUTTON|className|i === 0)|focus-(?:item|surface)/.test(tag)) continue
+    problems.push(`${file} ${/data-slot="([^"]+)"/.exec(tag)?.[1] ?? "<button>"} has no shared motion: use Button, or button-motion`)
+  }
+  if (/\bfocus-within:/.test(text)) problems.push(`${file} uses focus-within, which lights a container for anything inside it: use field-shell`)
+  return problems
+}
+
+/** Sides that follow the reading direction (section 4a). A popup's own side (data-[side=left]) and a centred mark are physical. */
+export function directionProblems(file, text) {
+  return [...text.matchAll(/(?<=["'`\s])((?:[^\s"'`]*:)?)-?((?:text-(?:left|right)|rounded-[lr]|border-[lr]|[mp][lr]|left|right)(?:-(?:\d[\w./]*|px|auto|\[[^\]]+\]|card|dialog|control))?)(?=["'`\s])/g)]
+    .filter((m) => !/side=(?:left|right)/.test(m[1]) && m[2] !== "left-1/2" && !/^(?:left|right|[mp][lr])$/.test(m[2]))
+    .map((m) => `${file} ${m[1]}${m[2]} is a fixed side: use the start or end one`)
+}
+
 export function tipProblems(file, text) {
   return [...text.matchAll(TIP_SLOT)].map((m) => m[1] ?? m[2]).filter((c) => !c.includes("sr-only") && !(c.includes("type-body-sm") && c.includes("text-fg-tertiary")))
     .map((c) => `${file} has a tip styled "${c}": a tip is type-body-sm text-fg-tertiary (section 9a)`)
@@ -421,8 +482,8 @@ export const VISUAL_RULES = [
   "lcp-lazy",
 ]
 
-/** The Tailwind steps the system allows (section 2): 0, 0.5 (optical only), 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32. */
-const STEPS = new Set(["0", "1", "2", "3", "4", "5", "6", "8", "10", "12", "16", "20", "24", "32"])
+/** The Tailwind steps the system allows (section 2): the 0.5rem grid. A step is 0.25rem, so only even steps exist. */
+const STEPS = new Set(["0", "2", "4", "6", "8", "10", "12", "16", "20", "24", "32"])
 const SPACING = "(?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y|inset|inset-x|inset-y|top|right|bottom|left|start|end|size|w|h|min-w|min-h|max-w|max-h|basis|translate-x|translate-y|scroll-m|scroll-p)"
 const SPACING_RE = new RegExp(`^-?${SPACING}-(\\d+(?:\\.\\d+)?)$`)
 /** A one pixel nudge (mt-px, -translate-y-px), which is an optical exception. w-px, h-px and size-px are 1px lines and fine. */
@@ -490,7 +551,7 @@ function lucideNames(source) {
 
 /**
  * The visual findings in one source file: [{ rule, file, token, line }]. `exceptions` is the allowlist of
- * optical-exceptions.json ({ file, value }): a 0.5 step, a one pixel nudge or an arbitrary value listed there is accepted.
+ * optical-exceptions.json ({ file, value }): an arbitrary value listed there is accepted. The grid has no exceptions.
  * `rel` is the file's path from the repository root.
  */
 export function scanSource(rel, source, exceptions = []) {
@@ -499,7 +560,7 @@ export function scanSource(rel, source, exceptions = []) {
   const add = (rule, token, line) => findings.push({ rule, file: rel, token, line })
   for (const { token, line } of classTokens(source)) {
     const core = coreOf(token)
-    for (const rule of ruleOfToken(token)) if (!((rule === "spacing-step" || rule === "arbitrary-value") && allowed(token, core))) add(rule, token, line)
+    for (const rule of ruleOfToken(token)) if (!(rule === "arbitrary-value" && allowed(token, core))) add(rule, token, line)
   }
   const text = stripComments(source)
   for (const m of text.matchAll(/transition(?:-property)?\s*:\s*["']?\s*all\b/g)) add("transition-all", m[0], text.slice(0, m.index).split("\n").length)

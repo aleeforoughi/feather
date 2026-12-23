@@ -41,7 +41,7 @@ function Streaming() {
     return () => clearInterval(t)
   }, [])
   return (
-    <div className="w-[32rem] space-y-3">
+    <div className="w-[32rem] space-y-4">
       <div className="flex items-center gap-2 text-sm"><LiveDot live /> Live · Brand designer is working <WorkingDots /></div>
       <ActivityFeed followKey={n} className="rounded-card border border-line-secondary">
         {LINES.slice(0, n).map((l, i) => (

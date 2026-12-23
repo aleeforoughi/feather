@@ -115,7 +115,7 @@ export function VoiceBody({ plan, experience, onReply }: BodyProps) {
     <div data-slot="playground-voice" className="flex flex-col gap-2">
       <div data-testid="voice-log" role="log" aria-live="polite" aria-label="Transcript" tabIndex={0} className={`${LOG} flex flex-col gap-label`}>
         {shown.map((s, i) => (
-          <p key={i} data-variant={s.who} className={s.who === "you" ? "pl-4" : undefined}>
+          <p key={i} data-variant={s.who} className={s.who === "you" ? "ps-4" : undefined}>
             <span className="font-medium">{s.who === "feather" ? "Feather says:" : "You said:"}</span> {s.text}
           </p>
         ))}

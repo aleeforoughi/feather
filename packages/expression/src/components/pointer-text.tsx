@@ -13,7 +13,7 @@ export const UnderlineLink = React.forwardRef<HTMLAnchorElement, UnderlineLinkPr
       ref={forwarded}
       data-slot="underline-link"
       data-reduced={reduced ? "true" : "false"}
-      className={cn("group/line relative inline-block pb-1 text-fg-primary focus-ring", className)}
+      className={cn("group/line relative inline-block pb-2 text-fg-primary focus-control", className)}
       {...props}
     >
       {children}

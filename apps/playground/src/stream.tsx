@@ -170,7 +170,7 @@ function StreamVoice({ history, context, onReply }: TranscriptProps) {
     <div data-slot="playground-voice" className="flex flex-col gap-2">
       <div data-testid="voice-log" role="log" aria-live="polite" aria-label="Transcript" tabIndex={0} className={`${LOG} flex flex-col gap-label`}>
         {items.map((s, i) => (
-          <p key={i} data-variant={s.who} className={s.who === "you" ? "pl-4" : undefined}>
+          <p key={i} data-variant={s.who} className={s.who === "you" ? "ps-4" : undefined}>
             <span className="font-medium">{s.who === "feather" ? "Feather says:" : "You said:"}</span> {s.text}
           </p>
         ))}
@@ -255,11 +255,11 @@ export function StreamView({ onReply }: { onReply: (reply: ReplyEvent, body: str
       <p className="type-body-sm text-fg-secondary">
         You are the caller. Each update is applied with <code className="font-mono">applyUpdate</code> and the body is handed the new experience, which changes in place. When it resolves, only the summary and the artifact stay.
       </p>
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         <Choice label="Body" value={body} items={BODIES} onChange={(v) => setBody(v || "web")} />
         <Choice label="Device (web)" value={device} items={DEVICES} onChange={(v) => setDevice(v || "phone")} />
       </div>
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-4">
         <p data-testid="stream-revision" data-revision={revision} className="type-label">
           Revision {revision}
           <span className="font-normal text-fg-secondary"> · {resolved ? "resolved" : next ? `next: ${next.revision}` : "no scripted update left"}</span>
@@ -295,19 +295,19 @@ export function StreamView({ onReply }: { onReply: (reply: ReplyEvent, body: str
 
       <div className="flex flex-col gap-label">
         <p className="type-label">Update just applied</p>
-        <pre data-testid="stream-last-update" className="min-h-control max-h-72 overflow-auto rounded-control bg-muted px-control py-3 font-mono type-caption">{last === null ? "none yet" : pretty(last)}</pre>
+        <pre data-testid="stream-last-update" className="min-h-control max-h-72 overflow-auto rounded-control bg-muted px-control py-2 font-mono type-caption">{last === null ? "none yet" : pretty(last)}</pre>
       </div>
       {issues && (
         <div data-testid="stream-issues" role="status" className="rounded-card border border-destructive inset-content type-body-sm">
           <p className="font-medium">This update was refused. What is shown has not changed.</p>
-          <pre className="mt-3 whitespace-pre-wrap font-mono type-caption">{formatIssues(issues)}</pre>
+          <pre className="mt-2 whitespace-pre-wrap font-mono type-caption">{formatIssues(issues)}</pre>
         </div>
       )}
 
       <div className="flex flex-col gap-label">
         <Label htmlFor={pasteId}>Your own update (JSON, feather.update/0)</Label>
         <Textarea id={pasteId} data-testid="stream-editor" spellCheck={false} value={pasted} onChange={(e) => setPasted(e.target.value)} className="min-h-40 font-mono type-caption" />
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <Button variant="outline" data-testid="stream-apply" onClick={applyPasted}>
             Apply to the current experience
           </Button>

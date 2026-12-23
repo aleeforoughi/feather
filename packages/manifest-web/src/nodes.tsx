@@ -71,7 +71,7 @@ export function NodeView({ node }: { node: PlanNode }) {
   const attached = (node.attached ?? []).filter((a) => a.node?.type === "Tradeoff" || a.organism === "PredictionNote")
   return (
     <NodeFrame node={node}>
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-4">
         {node.type === "AlternativeGroup" ? <Alternatives group={node} /> : ir && <Body node={node} ir={ir} />}
         {ir?.expandable && !OWN_DETAIL.has(ir.type) && <Detail expandable={ir.expandable} expanded={node.expanded} importance={ir.importance} />}
         {attached.map((a) => (
@@ -258,7 +258,7 @@ function Alternatives({ group }: { group: PlanNode }) {
     })
   })
   return (
-    <div ref={ref} className="flex flex-col gap-3">
+    <div ref={ref} className="flex flex-col gap-4">
       <AlternativeList alternatives={alternatives} onAct={(id, act, value) => void emit(id, act, value)} />
     </div>
   )

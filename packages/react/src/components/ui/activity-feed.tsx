@@ -60,12 +60,12 @@ function ActivityFeed({ className, children, followKey, emptyText = "Nothing yet
         className="max-h-[60vh] overflow-y-auto px-container pt-8 pb-6"
         style={FADE}
       >
-        {empty ? <p data-slot="activity-feed-empty" className="type-body-sm text-fg-secondary">{emptyText}</p> : <ol data-slot="activity-feed-list" className="space-y-3">
+        {empty ? <p data-slot="activity-feed-empty" className="type-body-sm text-fg-secondary">{emptyText}</p> : <ol data-slot="activity-feed-list" className="space-y-4">
           <AnimatePresence initial={false}>{children}</AnimatePresence>
         </ol>}
       </div>
       {!pinned && (
-        <div data-slot="activity-feed-latest-anchor" className="absolute bottom-3 left-1/2 -translate-x-1/2">
+        <div data-slot="activity-feed-latest-anchor" className="absolute bottom-4 left-1/2 -translate-x-1/2">
           <Button type="button" size="sm" data-slot="activity-feed-latest" onClick={() => setPinned(true)} className="rounded-full">
             <Icon icon={ArrowDownIcon} size={16} /> Latest
           </Button>
@@ -111,8 +111,8 @@ function ActivityItem({
       transition={{ duration: m.duration, ease: m.ease }}
       className={cn("flex gap-element type-body-sm", className)}
     >
-      {icon && <span data-slot="activity-item-icon" className={cn("flex h-5 shrink-0 items-center [&_svg]:size-icon-slot", toneIcon[tone])}>{icon}</span>}
-      <div data-slot="activity-item-body" className="min-w-0 flex-1 space-y-1">
+      {icon && <span data-slot="activity-item-icon" className={cn("flex h-6 shrink-0 items-center [&_svg]:size-icon-slot", toneIcon[tone])}>{icon}</span>}
+      <div data-slot="activity-item-body" className="min-w-0 flex-1 space-y-2">
         {(time || actor || meta) && (
           <div data-slot="activity-item-meta-row" className="flex flex-wrap items-baseline gap-x-2">
             {time && <span data-slot="activity-item-time" className="font-mono type-caption text-fg-tertiary">{time}</span>}
@@ -138,7 +138,7 @@ function TypedText({ text }: { text: string }) {
   return (
     <>
       {text.slice(0, shown)}
-      {shown < text.length && <span data-slot="typed-text-caret" className="motion-loading ml-1 inline-block h-4 w-1 bg-primary align-middle" aria-hidden />}
+      {shown < text.length && <span data-slot="typed-text-caret" className="motion-loading ms-2 inline-block h-4 w-indicator bg-primary align-middle" aria-hidden />}
     </>
   )
 }
@@ -158,7 +158,7 @@ function LiveDot({ live = false, tone = "good", className }: { live?: boolean; t
 function WorkingDots({ className }: { className?: string }) {
   const m = useThemeMotion()
   return (
-    <span data-slot="working-dots" className={cn("flex gap-1", className)} aria-hidden>
+    <span data-slot="working-dots" className={cn("flex gap-2", className)} aria-hidden>
       {[0, 1, 2].map((i) => (
         <motion.span key={i} data-slot="working-dot" className="size-2 rounded-full bg-primary" animate={m.reduced ? {} : { opacity: [0.2, 1, 0.2] }} transition={{ duration: 1.6, ease: m.ease, repeat: Infinity, delay: i * 0.2 }} />
       ))}

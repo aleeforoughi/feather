@@ -56,7 +56,7 @@ export function LivingTurn({ turn, speaker, registry, onAsk, onFold, className, 
   if (turn.folded) {
     return (
       <article id={turn.id} data-slot="turn" data-variant="folded" aria-labelledby={receiptId} className={cn("w-full scroll-mt-4", className)} {...props}>
-        <button id={receiptId} type="button" data-slot="turn-receipt" aria-expanded={false} onClick={() => onFold?.(turn.id, false)} className="type-caption rounded-control min-h-control focus-ring w-full px-4 text-left text-fg-secondary motion-state">
+        <button id={receiptId} type="button" data-slot="turn-receipt" aria-expanded={false} onClick={() => onFold?.(turn.id, false)} className="type-caption rounded-control min-h-control focus-control button-motion underline-offset-4 hover:underline w-full px-4 text-start text-fg-secondary">
           {receipt(turn)}
         </button>
       </article>
@@ -98,7 +98,7 @@ export function LivingTurn({ turn, speaker, registry, onAsk, onFold, className, 
         </div>
       ) : null}
       {turn.error ? (
-        <div data-slot="turn-error" role="alert" className="type-body flex flex-col gap-1 text-fg-primary">
+        <div data-slot="turn-error" role="alert" className="type-body flex flex-col gap-2 text-fg-primary">
           <p data-slot="turn-error-message">{turn.error.message}</p>
           {turn.error.next ? (
             <p data-slot="turn-error-next" className="text-fg-secondary">
@@ -110,14 +110,14 @@ export function LivingTurn({ turn, speaker, registry, onAsk, onFold, className, 
       {turn.asks.length > 0 && !live ? (
         <div data-slot="turn-asks" className="flex flex-wrap gap-2">
           {turn.asks.map((a) => (
-            <button key={a} type="button" data-slot="turn-next" onClick={() => onAsk?.(a)} className="type-label rounded-control h-control focus-ring border border-line-secondary px-4 text-fg-primary motion-state">
+            <button key={a} type="button" data-slot="turn-next" onClick={() => onAsk?.(a)} className="type-label rounded-control h-control focus-control button-motion not-disabled:hover:bg-surface-hover border border-line-secondary px-4 text-fg-primary">
               {a}
             </button>
           ))}
         </div>
       ) : null}
       {!live ? (
-        <button type="button" data-slot="turn-fold" aria-expanded={true} onClick={() => onFold?.(turn.id, true)} className="type-caption rounded-control min-h-control focus-ring self-start px-2 text-fg-secondary motion-state">
+        <button type="button" data-slot="turn-fold" aria-expanded={true} onClick={() => onFold?.(turn.id, true)} className="type-caption rounded-control min-h-control focus-control button-motion underline-offset-4 hover:underline self-start px-2 text-fg-secondary">
           Fold
         </button>
       ) : null}

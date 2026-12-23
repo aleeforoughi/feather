@@ -10,7 +10,7 @@ function Router() {
       <p data-slot="story-page" className="type-body text-fg-primary">
         Page {page}
       </p>
-      <button type="button" data-slot="story-go" className="min-h-12 rounded-control border border-line-primary px-4 type-label text-fg-primary focus-ring" onClick={() => go(() => setPage((p) => (p === "One" ? "Two" : "One")))}>
+      <button type="button" data-slot="story-go" className="min-h-12 rounded-control border border-line-primary px-4 type-label text-fg-primary focus-control" onClick={() => go(() => setPage((p) => (p === "One" ? "Two" : "One")))}>
         Go
       </button>
     </div>

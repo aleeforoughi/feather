@@ -76,7 +76,7 @@ function useViewportWidth(): number {
   return width
 }
 
-const MASK_PAD = "py-1 -my-1"
+const MASK_PAD = "py-2 -my-2"
 
 /**
  * DisplayTitle: display type that enters by line, word or character (the reveal role), in one of seven effects. The

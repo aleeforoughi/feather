@@ -15,14 +15,14 @@ function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   )
 }
 
-// A 20px circle, the same box as the checkbox, so a row of choices shares one geometry. The hit area reaches 44 x 44px.
+// A 20px circle, the same box as the checkbox, so a row of choices shares one geometry. The hit area reaches 48 x 48px.
 // Micro-motion (section 10): the circle fills over `motion-toggle` and the dot grows from half its size as it appears.
 function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
   return (
     <RadioPrimitive.Root
       data-slot="radio-group-item"
       className={cn(
-        "group/radio-group-item peer hit-area flex aspect-square size-5 shrink-0 rounded-full border border-line-primary motion-toggle disabled:cursor-not-allowed disabled:opacity-disabled aria-invalid:border-destructive aria-invalid:aria-checked:border-primary data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground",
+        "group/radio-group-item peer hit-area focus-control flex aspect-square size-6 shrink-0 rounded-full border border-line-primary motion-toggle disabled:cursor-not-allowed disabled:opacity-disabled aria-invalid:border-destructive aria-invalid:aria-checked:border-primary data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground",
         pressMotion,
         errorMotion,
         className

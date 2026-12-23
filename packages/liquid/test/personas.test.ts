@@ -45,7 +45,7 @@ describe("reference personas", () => {
 
   it("touch-first: larger targets", () => {
     expect(plan("flight-search-tradeoff.json", desk).minTarget).toBe(24)
-    expect(plan("flight-search-tradeoff.json", withPersona("touch-first")).minTarget).toBe(44)
+    expect(plan("flight-search-tradeoff.json", withPersona("touch-first")).minTarget).toBe(48)
   })
 
   it("calm: reduced motion, more room", () => {
@@ -67,7 +67,7 @@ describe("reference capability profiles", () => {
 
   it("low-precision: larger targets and more room", () => {
     const p = plan("flight-search-tradeoff.json", withCapability("low-precision"))
-    expect([p.minTarget, p.density]).toEqual([44, "spacious"])
+    expect([p.minTarget, p.density]).toEqual([48, "spacious"])
   })
 
   it("no-screen-speaking: a voice route, confirmed by a spoken keyword", () => {

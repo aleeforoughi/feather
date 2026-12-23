@@ -21,7 +21,7 @@ function Issues({ problems }: { problems: Problem[] }) {
   return (
     <div data-testid="issues" data-slot="playground-issues" role="status" className="rounded-card border border-destructive inset-content type-body-sm">
       <p className="font-medium">{problems.length === 1 ? "1 issue" : `${problems.length} issues`} to fix before this can render</p>
-      <ul className="mt-3 flex flex-col gap-2">
+      <ul className="mt-2 flex flex-col gap-2">
         {problems.map((p, i) => (
           <li key={i} data-slot="playground-issue">
             {p.path && <code className="font-mono type-caption">{p.path}</code>} {p.message} <span className="text-fg-secondary">[{p.code}]</span>
@@ -39,7 +39,7 @@ function LastReply({ reply }: { reply: { text: string; body: string } | null }) 
       <p className="type-label">
         Last reply <span data-testid="last-reply-body" className="font-normal text-fg-secondary">{reply ? `(sent by the ${reply.body} body)` : ""}</span>
       </p>
-      <pre data-testid="last-reply" data-body={reply?.body} className="min-h-control overflow-x-auto rounded-control bg-muted px-control py-3 font-mono type-caption">{reply?.text || "none yet"}</pre>
+      <pre data-testid="last-reply" data-body={reply?.body} className="min-h-control overflow-x-auto rounded-control bg-muted px-control py-2 font-mono type-caption">{reply?.text || "none yet"}</pre>
     </div>
   )
 }
@@ -82,7 +82,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-background text-fg-primary">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line-secondary px-container py-3">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line-secondary px-container py-2">
         <h1 className="type-title">Feather playground</h1>
         <p data-testid="compose-time" data-compose-ms={ms.toFixed(3)} className="type-body-sm text-fg-secondary">
           Compose time: <span className="font-medium text-fg-primary">{ms.toFixed(3)} ms</span> (average of {RUNS} runs)
@@ -110,12 +110,12 @@ export default function App() {
               <TabsTrigger value="plan">Plan</TabsTrigger>
               <TabsTrigger value="trace">Trace</TabsTrigger>
             </TabsList>
-            <TabsContent value="rendered" className="flex flex-col gap-3 pt-3">
+            <TabsContent value="rendered" className="flex flex-col gap-4 pt-2">
               {composed.ok && rendered ? (
                 <>
-                  <div className="flex flex-wrap items-end gap-3">
+                  <div className="flex flex-wrap items-end gap-4">
                     <Choice label="Context" className="min-w-72" value={preset} items={[{ value: "custom", label: "The controls on the left" }, ...PRESET_CONTEXTS.map((c) => ({ value: c.id, label: c.title }))]} onChange={setPreset} />
-                    <p data-testid="rendered-body" className="pb-3 type-body-sm text-fg-secondary">Body: <span className="font-medium text-fg-primary">{rendered.plan.manifestation}</span></p>
+                    <p data-testid="rendered-body" className="pb-2 type-body-sm text-fg-secondary">Body: <span className="font-medium text-fg-primary">{rendered.plan.manifestation}</span></p>
                   </div>
                   {/* Focus is not moved here: the view is remounted as the JSON becomes valid again, and typing must not be interrupted. */}
                   <Body key={rendered.plan.manifestation} plan={rendered.plan} experience={composed.experience} onReply={onReply} />
@@ -125,7 +125,7 @@ export default function App() {
               )}
               <LastReply reply={reply} />
             </TabsContent>
-            <TabsContent value="contexts" className="flex flex-col gap-3 pt-3">
+            <TabsContent value="contexts" className="flex flex-col gap-4 pt-2">
               {composed.ok ? (
                 <div className="grid gap-4 xl:grid-cols-2">
                   {four.map(({ id, title, plan }) => (
@@ -142,18 +142,18 @@ export default function App() {
               )}
               <LastReply reply={reply} />
             </TabsContent>
-            <TabsContent value="person" className="pt-3">
+            <TabsContent value="person" className="pt-2">
               {composed.ok ? <PersonView experience={composed.experience} onReply={onReply} /> : <p className="type-body-sm text-fg-secondary">Nothing to render until the IR is valid.</p>}
               <LastReply reply={reply} />
             </TabsContent>
-            <TabsContent value="stream" className="pt-3">
+            <TabsContent value="stream" className="pt-2">
               <StreamView onReply={onReply} />
               <LastReply reply={reply} />
             </TabsContent>
-            <TabsContent value="plan" className="pt-3">
+            <TabsContent value="plan" className="pt-2">
               {composed.ok ? <pre data-testid="plan-json" className="overflow-x-auto rounded-card bg-muted inset-content font-mono type-caption">{JSON.stringify(composed.plan, null, 2)}</pre> : <p className="type-body-sm text-fg-secondary">No plan until the IR is valid.</p>}
             </TabsContent>
-            <TabsContent value="trace" className="pt-3">
+            <TabsContent value="trace" className="pt-2">
               {composed.ok ? <Trace plan={composed.plan} /> : <p className="type-body-sm text-fg-secondary">No trace until the IR is valid.</p>}
             </TabsContent>
           </Tabs>

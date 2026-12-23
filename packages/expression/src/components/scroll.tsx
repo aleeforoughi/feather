@@ -58,5 +58,5 @@ export const ScrollProgress = React.forwardRef<HTMLDivElement, Omit<React.HTMLAt
     if (typeof forwarded === "function") forwarded(node)
     else if (forwarded) forwarded.current = node
   }
-  return <div ref={set} data-slot="scroll-progress" aria-hidden="true" className={cn("pointer-events-none fixed inset-x-0 top-0 z-10 h-1 bg-surface-inverse", className)} style={{ clipPath: "inset(0 100% 0 0)", ...style }} {...props} />
+  return <div ref={set} data-slot="scroll-progress" aria-hidden="true" className={cn("pointer-events-none fixed inset-x-0 top-0 z-10 h-indicator bg-surface-inverse", className)} style={{ clipPath: "inset(0 100% 0 0)", ...style }} {...props} />
 })

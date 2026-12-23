@@ -127,7 +127,7 @@ function PageFrame({ page, head, children }: { page: PageDocument; head: React.R
           items={page.nav.items}
           brand={
             name ? (
-              <a href="/" data-slot="page-brand" className="inline-flex min-h-12 min-w-12 items-center type-label text-fg-primary focus-ring">
+              <a href="/" data-slot="page-brand" className="inline-flex min-h-12 min-w-12 items-center type-label text-fg-primary focus-control button-motion underline-offset-4 hover:underline">
                 {name}
               </a>
             ) : undefined

@@ -17,7 +17,7 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
     <fieldset
       data-slot="field-set"
       className={cn(
-        "flex flex-col gap-field has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3",
+        "flex flex-col gap-field has-[>[data-slot=checkbox-group]]:gap-4 has-[>[data-slot=radio-group]]:gap-4",
         className
       )}
       {...props}
@@ -48,7 +48,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="field-group"
       className={cn(
-        "group/field-group @container/field-group flex w-full flex-col gap-field data-[slot=checkbox-group]:gap-3 *:data-[slot=field-group]:gap-field",
+        "group/field-group @container/field-group flex w-full flex-col gap-field data-[slot=checkbox-group]:gap-4 *:data-[slot=field-group]:gap-field",
         className
       )}
       {...props}
@@ -95,7 +95,7 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="field-content"
       className={cn(
-        "group/field-content flex flex-1 flex-col gap-1",
+        "group/field-content flex flex-1 flex-col gap-2",
         className
       )}
       {...props}
@@ -138,8 +138,8 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="field-description"
       className={cn(
-        "text-left type-body-sm text-fg-tertiary group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1",
-        "last:mt-0 nth-last-2:-mt-1",
+        "text-start type-body-sm text-fg-tertiary group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-2",
+        "last:mt-0 nth-last-2:-mt-2",
         "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
         className
       )}
@@ -160,7 +160,7 @@ function FieldSeparator({
       data-slot="field-separator"
       data-content={!!children}
       className={cn(
-        "relative -my-2 h-5 type-body-sm group-data-[variant=outline]/field-group:-mb-2",
+        "relative -my-2 h-6 type-body-sm group-data-[variant=outline]/field-group:-mb-2",
         className
       )}
       {...props}
@@ -206,7 +206,7 @@ function FieldError({
     }
 
     return (
-      <ul data-slot="field-error-list" className="ml-4 flex list-disc flex-col gap-1">
+      <ul data-slot="field-error-list" className="ms-4 flex list-disc flex-col gap-2">
         {uniqueErrors.map(
           (error, index) =>
             error?.message && <li key={index}>{error.message}</li>

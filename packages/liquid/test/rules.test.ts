@@ -169,14 +169,14 @@ rule("density-and-targets", () => {
     expect(plan(doc(text), { brand: { density: "spacious" } }).density).toBe("spacious")
     expect(plan(doc(text)).density).toBe("comfortable")
   })
-  it("gives low precision 44 px targets and spacious density, over the person's own density", () => {
+  it("gives low precision 48 px targets and spacious density, over the person's own density", () => {
     const p = plan(doc(text), { capability: { precision: "low" }, persona: { density: "compact" } })
-    expect(p.minTarget).toBe(44)
+    expect(p.minTarget).toBe(48)
     expect(p.density).toBe("spacious")
     expect(decided(p, "plan.density").overrode?.map((o) => o.value)).toContain("compact")
   })
-  it("gives touch surfaces 44 px targets, others the 24 px minimum", () => {
-    expect(plan(doc(text), { device: { surface: "phone" } }).minTarget).toBe(44)
+  it("gives touch surfaces 48 px targets, others the 24 px minimum", () => {
+    expect(plan(doc(text), { device: { surface: "phone" } }).minTarget).toBe(48)
     expect(plan(doc(text), { device: { surface: "desktop" } }).minTarget).toBe(24)
   })
   it("ranks a learned preference below an explicit setting, field by field", () => {

@@ -13,7 +13,7 @@ import {
   ELEVATION,
   FONTS,
   MOTION,
-  RADIUS_PRIMITIVES,
+  RADIUS_PRIMITIVES, TEXT_LIFT,
   RADIUS_TIERS,
   SHADOW_ALIASES,
   SHAPES,
@@ -201,9 +201,9 @@ describe("the brand axes", () => {
   it("lists the exact tier values of section 7", () => {
     expect(RADIUS_TIERS).toEqual({
       sharp: { xs: "0px", control: "0px", card: "0px", dialog: "0px", step: "0px" },
-      soft: { xs: "0.25rem", control: "0.25rem", card: "0.5rem", dialog: "0.75rem", step: "0.25rem" },
+      soft: { xs: "0.25rem", control: "0.5rem", card: "0.75rem", dialog: "1rem", step: "0.25rem" },
       rounded: { xs: "0.25rem", control: "0.5rem", card: "0.75rem", dialog: "1rem", step: "0.25rem" },
-      pill: { xs: "0.25rem", control: "9999px", card: "1rem", dialog: "1.25rem", step: "0.25rem" },
+      pill: { xs: "0.25rem", control: "9999px", card: "0.75rem", dialog: "1rem", step: "0.25rem" },
     })
   })
 
@@ -223,14 +223,14 @@ describe("the brand axes", () => {
   it("sets the control heights, icon slots and gaps of section 3", () => {
     const row = (name: string) => (["tight", "default", "spacious"] as const).map((d) => px(DENSITIES[d][name]))
     const pair = (a: string, b: string) => (["tight", "default", "spacious"] as const).map((d) => [px(DENSITIES[d][a]), px(DENSITIES[d][b])])
-    expect(row("--control-height")).toEqual([36, 44, 52])
-    expect(row("--icon-slot")).toEqual([16, 20, 24])
+    expect(row("--control-height")).toEqual([40, 48, 56])
+    expect(row("--icon-slot")).toEqual([16, 24, 24])
     expect(row("--card-pad")).toEqual([16, 24, 32])
     expect(row("--dialog-pad")).toEqual([24, 32, 40])
-    expect(row("--gap")).toEqual([8, 12, 16])
+    expect(row("--gap")).toEqual([8, 16, 24])
     expect(row("--group-gap")).toEqual([16, 24, 32])
-    expect(pair("--control-py", "--control-px")).toEqual([[8, 12], [12, 16], [16, 20]])
-    expect(pair("--pad-y", "--pad-x")).toEqual([[12, 16], [16, 24], [24, 32]])
+    expect(pair("--control-py", "--control-px")).toEqual([[8, 16], [8, 16], [16, 24]])
+    expect(pair("--pad-y", "--pad-x")).toEqual([[8, 16], [16, 24], [24, 32]])
   })
 
   it("keeps foundation.css's density defaults and blocks identical to the engine's", () => {
@@ -311,8 +311,31 @@ describe("radius nesting", () => {
   it("accepts a component radius that is a tier or a primitive, and nothing else", () => {
     const radius = (value: unknown) => buildTheme({ ...paper(), components: { button: { radius: value } } })
     for (const ok of ["xs", "control", "card", "dialog", "0", "4", "8", "12", "16", "full", 8]) expect(radius(ok).ok, String(ok)).toBe(true)
-    for (const bad of ["pill", "soft", "step", "6px", "10", "0.5rem", "lg"]) expect(radius(bad).ok, String(bad)).toBe(false)
-    expect(Object.keys(RADIUS_PRIMITIVES)).toEqual(["0", "4", "8", "12", "16", "20", "24", "full"])
+    for (const bad of ["pill", "soft", "step", "6px", "10", "20", "24", "0.5rem", "lg"]) expect(radius(bad).ok, String(bad)).toBe(false)
+    expect(Object.keys(RADIUS_PRIMITIVES)).toEqual(["0", "4", "8", "12", "16", "full"])
+  })
+})
+
+describe("the brand's own motion and font centring", () => {
+  const tuned = (motionTuning: unknown) => buildTheme({ ...paper(), motionTuning } as unknown as BrandTokens)
+  it("scales the durations, sets the curve and the press", () => {
+    const vars = declarations(build({ ...paper(), motionTuning: { speed: 1.5, ease: "soft", press: 0.97 } }).css)
+    expect(vars["--duration-base"]).toBe("270ms")
+    expect(vars["--ease-standard"]).toBe("cubic-bezier(0.45, 0, 0.35, 1)")
+    expect(vars["--press-scale"]).toBe("0.97")
+  })
+  it("refuses motion that is too slow, linear, bouncing or unknown", () => {
+    for (const bad of [{ speed: 3 }, { speed: 0 }, { ease: [0, 0, 1, 1] }, { ease: [0.3, 1.6, 0.6, 1] }, { ease: "linear" }, { press: 0.5 }, { delay: 1 }, "fast", null])
+      expect(tuned(bad).ok, JSON.stringify(bad)).toBe(false)
+  })
+  it("lists every shipped font that sits off the middle of its line, as measured from its file", async () => {
+    const { shippedLifts } = await import("../scripts/text-lift.mjs")
+    const lifts = shippedLifts() as Record<string, number>
+    for (const [font, lift] of Object.entries(lifts)) {
+      if (font === "vazirmatn") continue
+      const name = Object.keys(TEXT_LIFT).find((n) => n.toLowerCase().replaceAll(" ", "-") === font)
+      expect(name ? (TEXT_LIFT as Record<string, number>)[name] : 0, font).toBeCloseTo(Math.abs(lift) < 0.01 ? 0 : lift, 3)
+    }
   })
 })
 

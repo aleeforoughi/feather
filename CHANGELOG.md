@@ -1,5 +1,31 @@
 # Feather — changelog
 
+## 1.24.0 — 2026-12-23
+
+**One strict system.** Every measurement is on an 8px grid in rem, every corner follows its layer, and direction, focus and motion each have one rule that every component and theme takes.
+
+### Changes you will see
+- **Sizes.** Controls are 40, 48 and 56px (they were 36, 44 and 52). Icons are 16, 24 and 32px; 20 is gone. Touch targets are at least 48px, in the composer's plans too (`minTarget` 48).
+- **Corners.** 4px small marks, 8px controls, 12px their container, 16px a container of containers. `soft` and `rounded` themes now look the same; dialogs that were 20 or 24px are 16.
+- **Line heights** are all multiples of 8px: labels and small text 24, titles 24, large body 32.
+- **Focus** eases in, and shows on one element. Fields get a soft glow. A chat box lights as a whole only while its text is edited, and its buttons light only themselves.
+
+### New: `@aleeforoughi/feather-direction`
+- The reading direction and script of a language: `directionOf`, `scriptOf`, `localeAttributes`, and `scripts.css`.
+- Persian, Arabic and Urdu get no letter spacing, taller lines and Vazirmatn (`feather-tokens/fonts/vazirmatn.css`).
+
+### `@aleeforoughi/feather-react`
+- New: `Locale` and `DirectionProvider`. Components name sides as start and end, and icons that point turn with the language.
+- `Sheet` takes `side="start"` and `side="end"`, and opens at the end by default.
+
+### `@aleeforoughi/feather-tokens`
+- New: `motionTuning` (speed, curve, press), `--line-*`, `--focus-glow`, `--focus-duration`, `--press-scale` and `--text-lift`, measured from each font.
+- **Refused now:** component radius 20 and 24, and odd `paddingX` and `height` steps.
+
+### Gates
+- `pnpm hygiene` fails on a size off the grid, another corner, a hard-coded colour or offset, a name that is not kebab-case, a fixed left or right side, a focusable component with no focus mode, and a button without the shared motion.
+- The rendered audit adds `spacing.grid` and `focus.single`.
+
 ## 1.23.0 — 2026-12-23
 
 **Every field explains itself.** Every field people type in has a label, an example inside it and a tip below it.

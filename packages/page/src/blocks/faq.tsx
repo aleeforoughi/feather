@@ -20,7 +20,7 @@ export function FaqBlock({ block }: BlockProps<"faq">) {
       <div data-slot="faq" className="col-span-full flex max-w-3xl flex-col">
         {block.items.map((item) => (
           <details key={item.q} data-slot="faq-item" className="border-t border-line-primary py-4">
-            <summary data-slot="faq-question" className="flex min-h-12 items-center type-title text-fg-primary focus-ring">
+            <summary data-slot="faq-question" className="flex min-h-12 items-center type-title text-fg-primary focus-control">
               {item.q}
             </summary>
             <p data-slot="faq-answer" className="max-w-prose pb-2 pt-2 type-body text-prose text-fg-secondary">

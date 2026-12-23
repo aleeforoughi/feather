@@ -39,6 +39,7 @@ export function Composer({ speaker, disclosure, onSend, onStop, streaming = fals
     return disclosureLine(speaker)
   }, [disclosure, speaker])
 
+  const input = React.useRef<HTMLTextAreaElement>(null)
   const send = (value: string) => {
     const t = value.trim()
     if (!t) return
@@ -49,14 +50,22 @@ export function Composer({ speaker, disclosure, onSend, onStop, streaming = fals
   const label = `Ask ${speaker.name}`
 
   return (
-    <form data-slot="composer" data-variant={streaming ? "streaming" : "idle"} aria-label="Conversation" onSubmit={(e) => e.preventDefault()} className={cn("composer-edge rounded-dialog flex w-full max-w-3xl flex-col gap-2 border bg-surface-raised p-4", className)} {...props}>
+    <form data-slot="composer" data-variant={streaming ? "streaming" : "idle"} aria-label="Conversation" onSubmit={(e) => e.preventDefault()}
+      onMouseDown={(e) => {
+        // The whole box is the field: pressing its padding puts the caret in the text.
+        if (e.target instanceof Element && !e.target.closest("button, textarea, p")) {
+          e.preventDefault()
+          input.current?.focus()
+        }
+      }}
+      className={cn("composer-edge field-shell rounded-card flex w-full max-w-3xl flex-col gap-2 border bg-surface-raised p-4", className)} {...props}>
       <p id={descId} data-slot="composer-disclosure" className="type-caption text-fg-secondary">
         {line}
       </p>
       {starters && starters.length > 0 ? (
         <div data-slot="composer-starters" className="flex flex-wrap gap-2">
           {starters.map((s) => (
-            <button key={s} type="button" data-slot="composer-starter" onClick={() => send(s)} className={cn("type-label rounded-control h-control focus-ring border border-line-secondary bg-surface-base px-4 text-fg-primary motion-state", still)}>
+            <button key={s} type="button" data-slot="composer-starter" onClick={() => send(s)} className={cn("type-label rounded-control h-control focus-control button-motion not-disabled:hover:bg-surface-hover border border-line-secondary bg-surface-base px-4 text-fg-primary", still)}>
               {s}
             </button>
           ))}
@@ -64,6 +73,7 @@ export function Composer({ speaker, disclosure, onSend, onStop, streaming = fals
       ) : null}
       <div data-slot="composer-row" className="flex items-end gap-2">
         <textarea
+          ref={input}
           data-slot="composer-input"
           aria-label={label}
           aria-describedby={descId}
@@ -77,7 +87,7 @@ export function Composer({ speaker, disclosure, onSend, onStop, streaming = fals
             send(text)
           }}
           style={GROW}
-          className="type-body min-h-10 w-full resize-none bg-transparent py-2 text-fg-primary placeholder:text-fg-tertiary focus-visible:outline-none"
+          className="type-body min-h-12 w-full resize-none bg-transparent py-2 text-fg-primary placeholder:text-fg-tertiary focus-none"
         />
         <button
           type="button"
@@ -86,7 +96,7 @@ export function Composer({ speaker, disclosure, onSend, onStop, streaming = fals
           aria-label={streaming ? "Stop" : "Send"}
           disabled={!streaming && empty}
           onClick={() => (streaming ? onStop?.() : send(text))}
-          className={cn("rounded-control focus-ring flex size-12 shrink-0 items-center justify-center bg-surface-inverse text-fg-inverse motion-state disabled:bg-surface-disabled disabled:text-fg-disabled", still)}
+          className={cn("rounded-control focus-control button-motion not-disabled:hover:opacity-muted flex size-12 shrink-0 items-center justify-center bg-surface-inverse text-fg-inverse disabled:bg-surface-disabled disabled:text-fg-disabled", still)}
         >
           {streaming ? (
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">

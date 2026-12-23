@@ -22,7 +22,7 @@ export function OfferBlock({ block }: BlockProps<"offer">) {
       {block.items.map((item) => (
         <article key={item.name} data-slot="offer-item" className="min-w-0">
           <CardBody {...(item.href ? { href: item.href } : {})}>
-            <div data-slot="offer-card" className="flex h-full flex-col gap-3 rounded-card border border-line-primary bg-surface-raised p-6">
+            <div data-slot="offer-card" className="flex h-full flex-col gap-4 rounded-card border border-line-primary bg-surface-raised p-6">
               <h3 data-slot="offer-name" className="type-title text-fg-primary">
                 {item.name}
               </h3>
@@ -63,17 +63,17 @@ export function OfferBlock({ block }: BlockProps<"offer">) {
               </caption>
               <thead data-slot="offer-head">
                 <tr data-slot="offer-head-row" className="border-b border-line-primary">
-                  <th scope="col" data-slot="offer-th" className="py-3 pe-6 text-start type-caps text-fg-secondary">
+                  <th scope="col" data-slot="offer-th" className="py-2 pe-6 text-start type-caps text-fg-secondary">
                     What
                   </th>
-                  <th scope="col" data-slot="offer-th" className="py-3 pe-6 text-start type-caps text-fg-secondary">
+                  <th scope="col" data-slot="offer-th" className="py-2 pe-6 text-start type-caps text-fg-secondary">
                     Price
                   </th>
-                  <th scope="col" data-slot="offer-th" className="hidden py-3 pe-6 text-start type-caps text-fg-secondary md:table-cell">
+                  <th scope="col" data-slot="offer-th" className="hidden py-2 pe-6 text-start type-caps text-fg-secondary md:table-cell">
                     Includes
                   </th>
                   {anyLink ? (
-                    <th scope="col" data-slot="offer-th" className="py-3 text-end type-caps text-fg-secondary">
+                    <th scope="col" data-slot="offer-th" className="py-2 text-end type-caps text-fg-secondary">
                       <span className="sr-only" data-slot="offer-th-label">
                         Book
                       </span>
@@ -96,7 +96,7 @@ export function OfferBlock({ block }: BlockProps<"offer">) {
                     {anyLink ? (
                       <td data-slot="offer-act" className="py-6 text-end">
                         {item.href ? (
-                          <a href={item.href} data-slot="offer-link" className="inline-flex min-h-12 min-w-12 items-center justify-end type-label text-fg-primary underline underline-offset-4 focus-ring">
+                          <a href={item.href} data-slot="offer-link" className="inline-flex min-h-12 min-w-12 items-center justify-end type-label text-fg-primary underline underline-offset-4 focus-control button-motion underline-offset-4 hover:underline">
                             Book<span data-slot="offer-link-name" className="sr-only">{` ${item.name}`}</span>
                           </a>
                         ) : null}

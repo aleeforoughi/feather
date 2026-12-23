@@ -235,12 +235,12 @@ export function LivingPage({ children, speaker, registry, prepared, onAsk, discl
         {showJump || anyOpen ? (
           <div data-slot="living-controls" className="flex gap-2">
             {showJump ? (
-              <button type="button" data-slot="living-jump" onClick={jump} className="type-label rounded-control h-control focus-ring border border-line-secondary bg-surface-raised px-4 text-fg-primary motion-state">
+              <button type="button" data-slot="living-jump" onClick={jump} className="type-label rounded-control h-control focus-control button-motion not-disabled:hover:bg-surface-hover border border-line-secondary bg-surface-raised px-4 text-fg-primary">
                 Jump to latest
               </button>
             ) : null}
             {anyOpen ? (
-              <button type="button" data-slot="living-back" onClick={back} className="type-label rounded-control h-control focus-ring border border-line-secondary bg-surface-raised px-4 text-fg-primary motion-state">
+              <button type="button" data-slot="living-back" onClick={back} className="type-label rounded-control h-control focus-control button-motion not-disabled:hover:bg-surface-hover border border-line-secondary bg-surface-raised px-4 text-fg-primary">
                 Back to the page
               </button>
             ) : null}

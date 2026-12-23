@@ -45,7 +45,7 @@ function RoleAvatar({ title, icon: Glyph, emphasis, size = "default", className 
   return (
     <Avatar size={size} title={title} data-slot="role-avatar" data-variant={emphasis ? "emphasis" : "default"} className={cn(emphasis && "ring-2 ring-primary ring-offset-1 ring-offset-background", className)}>
       <AvatarFallback className={cn(emphasis ? "bg-primary text-primary-foreground" : "bg-surface-subtle text-fg-primary")}>
-        {Glyph ? <Icon icon={Glyph as LucideIcon} size={size === "lg" ? 20 : 16} aria-hidden /> : <span data-slot="role-avatar-initials" aria-hidden className="type-caps">{roleInitials(title)}</span>}
+        {Glyph ? <Icon icon={Glyph as LucideIcon} size={size === "lg" ? 24 : 16} aria-hidden /> : <span data-slot="role-avatar-initials" aria-hidden className="type-caps">{roleInitials(title)}</span>}
         <span data-slot="role-avatar-title" className="sr-only">{title}</span>
       </AvatarFallback>
     </Avatar>
@@ -55,7 +55,7 @@ function RoleAvatar({ title, icon: Glyph, emphasis, size = "default", className 
 /** A compact pill: avatar and title, with an optional tag (e.g. "advisory"). */
 function RoleChip({ title, icon, emphasis, tag, className }: RoleBase & { tag?: React.ReactNode }) {
   return (
-    <span data-slot="role-chip" data-variant="chip" className={cn("inline-flex min-w-0 items-center gap-2 rounded-full border border-line-secondary bg-surface-base py-1 pr-3 pl-1 type-label text-fg-primary", className)}>
+    <span data-slot="role-chip" data-variant="chip" className={cn("inline-flex min-w-0 items-center gap-2 rounded-full border border-line-secondary bg-surface-base pe-4 type-label text-fg-primary", className)}>
       <RoleAvatar title={title} icon={icon} emphasis={emphasis} size="sm" />
       <span data-slot="role-chip-title" className="truncate">{title}</span>
       {tag && <span data-slot="role-chip-tag" className="type-caption text-fg-secondary">{tag}</span>}
@@ -77,7 +77,7 @@ function RoleCard({ title, icon, emphasis, kind, state, meta, metrics, className
   return (
     <div data-slot="role-card" data-region="content" data-variant="card" className={cn("flex items-start gap-element rounded-card border border-line-secondary bg-card inset-content text-fg-primary", className)}>
       <RoleAvatar title={title} icon={icon} emphasis={emphasis} size="lg" />
-      <div data-slot="role-card-body" className="min-w-0 flex-1 space-y-1">
+      <div data-slot="role-card-body" className="min-w-0 flex-1 space-y-2">
         <div data-slot="role-card-heading" className="flex flex-wrap items-center gap-2">
           <span data-slot="role-card-title" className="truncate type-label">{title}</span>
           {kind && <Badge variant={emphasis ? "default" : "secondary"}>{kind}</Badge>}

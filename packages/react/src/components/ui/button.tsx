@@ -6,11 +6,11 @@ import { Icon } from "./icon"
 
 // The control frame (docs/visual-system.md section 3): the height, padding, icon slot and gap come from the density.
 // A pinned size sets data-density on the button itself, so its own frame resolves onto tight (xs, sm) or spacious (lg).
-// An icon-only size is the square of the same height. The hit area reaches 44 x 44px through an invisible ::after.
+// An icon-only size is the square of the same height. The hit area reaches 48 x 48px through an invisible ::after.
 // Micro-motion (section 10): the press scales in over `micro` and releases over `hover`; while loading, the label and its
 // icons fade to transparent (the box keeps its size) and a spinner in the variant's foreground fades in over them.
 const buttonVariants = cva(
-  "group/button hit-area inline-flex shrink-0 items-center justify-center gap-2 rounded-control border border-transparent bg-clip-padding type-label whitespace-nowrap motion-hover select-none not-disabled:not-aria-busy:active:not-aria-[haspopup]:press active:motion-press aria-busy:cursor-progress data-loading:text-transparent disabled:cursor-not-allowed disabled:opacity-disabled aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-slot",
+  "group/button hit-area inline-flex shrink-0 items-center justify-center gap-2 rounded-control border border-transparent bg-clip-padding type-label whitespace-nowrap label-centred focus-control motion-hover select-none not-disabled:not-aria-busy:active:not-aria-[haspopup]:press active:motion-press aria-busy:cursor-progress data-loading:text-transparent disabled:cursor-not-allowed disabled:opacity-disabled aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-slot",
   {
     variants: {
       variant: {
@@ -54,7 +54,7 @@ const SPINNER_TONE: Record<string, string> = {
 }
 
 /**
- * The semantic density a size pins: xs and sm are tight, lg is spacious, and `icon` is the default 44px square (the visual audit's
+ * The semantic density a size pins: xs and sm are tight, lg is spacious, and `icon` is the default 48px square (the visual audit's
  * SIZE_HEIGHT pins it there). `default` follows the surrounding density.
  */
 const SIZE_DENSITY: Record<string, "tight" | "default" | "spacious" | undefined> = {

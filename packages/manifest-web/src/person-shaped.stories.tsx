@@ -57,5 +57,5 @@ export const DeliberatePredictedChoice: Story = {
   },
 }
 
-/** Prefers touch at a desk: every control at least 44 px. */
+/** Prefers touch at a desk: every control at least 48 px. */
 export const TouchFirstFlightSearch: Story = { args: { experience: flightSearch.ir, context: { device: desk, persona: REFERENCE_PERSONAS["touch-first"].persona } } }

@@ -14,16 +14,16 @@ export const ExperienceResolution = React.forwardRef<HTMLSpanElement, { resoluti
   const { outcome, summary, artifact } = resolution
   const href = artifact?.href === undefined ? undefined : httpUrl(artifact.href)
   return (
-    <p role="status" data-slot="experience-resolution" data-variant={outcome} className="flex flex-wrap items-baseline gap-x-2 gap-y-1 type-body text-fg-primary">
+    <p role="status" data-slot="experience-resolution" data-variant={outcome} className="flex flex-wrap items-baseline gap-x-2 gap-y-2 type-body text-fg-primary">
       <span data-slot="experience-resolution-outcome" className="type-label text-fg-secondary">
         {OUTCOME_WORD[outcome]}
       </span>
-      <span ref={summaryRef} tabIndex={-1} data-slot="experience-resolution-summary" className="break-words outline-none">
+      <span ref={summaryRef} tabIndex={-1} data-slot="experience-resolution-summary" className="break-words focus-none">
         {summary}
       </span>
       {artifact &&
         (href ? (
-          <a data-slot="experience-resolution-artifact" data-variant="link" href={href} target="_blank" rel="noreferrer noopener" className="hit-area inline-flex min-h-6 items-center rounded-xs type-label text-fg-primary underline underline-offset-4">
+          <a data-slot="experience-resolution-artifact" data-variant="link" href={href} target="_blank" rel="noreferrer noopener" className="hit-area focus-control inline-flex min-h-6 items-center rounded-xs type-label text-fg-primary underline underline-offset-4">
             {artifact.label}
             <span className="sr-only"> (opens in a new tab)</span>
           </a>

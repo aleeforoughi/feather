@@ -250,7 +250,7 @@ export function SceneLayer({ scene, media, label, placement = "frame", aspect = 
       <div ref={root} data-slot="scene-layer" data-variant={scene.kind} data-placement="behind" data-state={running ? "live" : "poster"} className={join("absolute inset-0 -z-10", className)}>
         <World still={still} gate={SCENE_GATE} paused={paused} {...world} />
         {pause ? (
-          <div data-slot="scene-controls" className="absolute bottom-6 right-6 z-layer-raised">
+          <div data-slot="scene-controls" className="absolute bottom-6 end-6 z-layer-raised">
             {pause}
           </div>
         ) : null}
@@ -264,7 +264,7 @@ export function SceneLayer({ scene, media, label, placement = "frame", aspect = 
         <World still={still} gate={SCENE_GATE} paused={paused} {...world} />
       </div>
       {pause ? (
-        <div data-slot="scene-controls" className="flex flex-wrap gap-3">
+        <div data-slot="scene-controls" className="flex flex-wrap gap-4">
           {pause}
         </div>
       ) : null}
@@ -318,7 +318,7 @@ function ModelStage({
         ref={stage}
         data-slot="scene-stage"
         {...(viewer ? { role: "group", "aria-label": `${label}, to turn and inspect`, "aria-describedby": `${id}-keys` } : description ? { role: "img", "aria-label": description } : {})}
-        className="relative w-full overflow-hidden rounded-card border border-line-primary focus-ring"
+        className="relative w-full overflow-hidden rounded-card border border-line-primary focus-surface"
         style={{ aspectRatio: aspect }}
       >
         {world}
@@ -336,7 +336,7 @@ function ModelStage({
                     setChosen(spot.id)
                     viewer.view(spot.id)
                   }}
-                  className="pointer-events-auto absolute left-0 top-0 inline-flex min-h-12 items-center rounded-full border border-line-primary bg-surface-raised px-4 type-label text-fg-primary focus-ring"
+                  className="pointer-events-auto absolute start-0 top-0 inline-flex min-h-12 items-center rounded-full border border-line-primary bg-surface-raised px-4 type-label text-fg-primary focus-control button-motion not-disabled:hover:bg-surface-hover"
                   style={{ transform: `translate(${spot.x}px, ${spot.y}px) translate(-50%, -50%)`, opacity: spot.facing ? 1 : 0.6 }}
                 >
                   {spot.label}
@@ -351,7 +351,7 @@ function ModelStage({
           <p id={`${id}-keys`} data-slot="scene-keys" className="type-caption text-fg-secondary">
             Drag to turn it, or focus it and use the arrow keys; 1 to 4 for the front, side, back and top.
           </p>
-          <div data-slot="scene-controls" className="flex flex-wrap items-center gap-3">
+          <div data-slot="scene-controls" className="flex flex-wrap items-center gap-4">
             <button type="button" data-slot="scene-pause" data-variant={turning ? "playing" : "paused"} onClick={() => setTurning((v) => !v)} className={BUTTON_QUIET}>
               {turning ? "Stop turning" : "Turn slowly"}
             </button>
@@ -373,7 +373,7 @@ function ModelStage({
                         setFinish(v.id)
                         viewer.setVariant(v.id)
                       }}
-                      className="size-5 accent-primary focus-ring"
+                      className="size-6 accent-primary focus-control"
                     />
                     {v.label}
                   </label>

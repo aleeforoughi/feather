@@ -23,7 +23,7 @@ const meta = {
           <TableHead>Invoice</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Method</TableHead>
-          <TableHead className="text-right">Amount</TableHead>
+          <TableHead className="text-end">Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -32,7 +32,7 @@ const meta = {
             <TableCell className="font-medium">{invoice.id}</TableCell>
             <TableCell>{invoice.status}</TableCell>
             <TableCell>{invoice.method}</TableCell>
-            <TableCell className="text-right">{invoice.amount}</TableCell>
+            <TableCell className="text-end">{invoice.amount}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -52,21 +52,21 @@ export const WithCaptionAndFooter: Story = {
       <TableHeader>
         <TableRow>
           <TableHead>Invoice</TableHead>
-          <TableHead className="text-right">Amount</TableHead>
+          <TableHead className="text-end">Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {invoices.map((invoice) => (
           <TableRow key={invoice.id}>
             <TableCell className="font-medium">{invoice.id}</TableCell>
-            <TableCell className="text-right">{invoice.amount}</TableCell>
+            <TableCell className="text-end">{invoice.amount}</TableCell>
           </TableRow>
         ))}
       </TableBody>
       <TableFooter>
         <TableRow>
           <TableCell>Total</TableCell>
-          <TableCell className="text-right">$750.00</TableCell>
+          <TableCell className="text-end">$750.00</TableCell>
         </TableRow>
       </TableFooter>
     </Table>

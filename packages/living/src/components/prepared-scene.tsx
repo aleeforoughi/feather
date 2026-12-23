@@ -48,7 +48,7 @@ export function PreparedSceneView({ scene, speaker, registry, scenes = [], href 
       {next.length > 0 ? (
         <nav data-slot="prepared-next" aria-label="Next" className="flex flex-wrap gap-2">
           {next.map((n) => (
-            <a key={n.target.intent} href={href(n.target.intent)} data-slot="prepared-link" className="type-label rounded-control min-h-control focus-ring inline-flex items-center border border-line-secondary px-4 text-fg-primary">
+            <a key={n.target.intent} href={href(n.target.intent)} data-slot="prepared-link" className="type-label rounded-control min-h-control focus-control button-motion not-disabled:hover:bg-surface-hover inline-flex items-center border border-line-secondary px-4 text-fg-primary">
               {n.ask}
             </a>
           ))}

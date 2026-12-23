@@ -12,7 +12,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
       type={type}
       data-slot="input"
       className={cn(
-        "h-control w-full min-w-0 rounded-control border border-line-primary bg-transparent px-control type-body text-fg-primary motion-state file:inline-flex file:h-6 file:border-0 file:bg-transparent file:type-label file:text-fg-primary placeholder:text-fg-tertiary disabled:pointer-events-none disabled:cursor-not-allowed disabled:border-line-disabled disabled:bg-surface-disabled disabled:text-fg-disabled disabled:placeholder:text-fg-disabled aria-invalid:border-destructive",
+        "h-control focus-field label-centred w-full min-w-0 rounded-control border border-line-primary bg-transparent px-control type-body text-fg-primary motion-state file:inline-flex file:h-6 file:border-0 file:bg-transparent file:type-label file:text-fg-primary placeholder:text-fg-tertiary disabled:pointer-events-none disabled:cursor-not-allowed disabled:border-line-disabled disabled:bg-surface-disabled disabled:text-fg-disabled disabled:placeholder:text-fg-disabled aria-invalid:border-destructive",
         errorMotion,
         className
       )}

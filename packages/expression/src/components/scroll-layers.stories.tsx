@@ -92,7 +92,7 @@ const ProcessCards = () => (
     {PROCESS.map((step) => (
       <article key={step.n} data-slot="story-card" className={`flex min-h-80 flex-col justify-between gap-12 rounded-card border border-line-tertiary p-8 shadow-2 ${step.tone}`}>
         <p className="type-caps text-fg-secondary numeric">{step.n}</p>
-        <div data-slot="story-card-text" className="flex flex-col gap-3">
+        <div data-slot="story-card-text" className="flex flex-col gap-4">
           <h2 className="type-display-s text-fg-primary">{step.title}</h2>
           <p className="max-w-prose type-body-lg text-fg-secondary">{step.body}</p>
         </div>
@@ -136,9 +136,9 @@ const Work = ({ label = "Selected work" }: { label?: string }) => (
     {WORK.map((w) => (
       <article key={w.client} data-slot="story-work" className="flex w-72 flex-col gap-4 sm:w-96">
         <div data-slot="story-work-art" className={`aspect-4/5 w-full rounded-card bg-linear-to-br ${w.art}`} aria-hidden="true" />
-        <div data-slot="story-work-text" className="flex flex-col gap-1">
+        <div data-slot="story-work-text" className="flex flex-col gap-2">
           <h2 className="type-heading-3 text-fg-primary">
-            <a href={`#${w.client.toLowerCase().replace(/\W+/g, "-")}`} className="rounded-control focus-ring">
+            <a href={`#${w.client.toLowerCase().replace(/\W+/g, "-")}`} className="rounded-control focus-control">
               {w.client}
             </a>
           </h2>

@@ -170,15 +170,15 @@ export function OverlayMenu({ items, label = "Site", openLabel = "Menu", closeLa
             data-state={state}
             aria-expanded={open}
             aria-controls={panelId}
-            className="inline-flex min-h-12 min-w-12 items-center justify-center gap-3 rounded-control px-2 type-label text-fg-primary focus-ring noscript:hidden"
+            className="inline-flex min-h-12 min-w-12 items-center justify-center gap-4 rounded-control px-2 type-label text-fg-primary focus-control button-motion underline-offset-4 hover:underline noscript:hidden"
             onClick={() => setOpen((o) => !o)}
           >
             <span data-slot="overlay-menu-toggle-label">{open ? closeLabel : openLabel}</span>
             <span aria-hidden="true" data-slot="overlay-menu-icon" className="relative block size-4">
-              <span data-slot="overlay-menu-line" data-state={state} className="absolute inset-x-0 top-1 block motion-switch data-[state=open]:translate-y-1">
+              <span data-slot="overlay-menu-line" data-state={state} className="absolute inset-x-0 top-0 block motion-switch data-[state=open]:translate-y-2">
                 <span data-slot="overlay-menu-stroke" data-state={state} className="block h-px bg-current motion-state data-[state=open]:rotate-45" />
               </span>
-              <span data-slot="overlay-menu-line" data-state={state} className="absolute inset-x-0 top-3 block motion-switch data-[state=open]:-translate-y-1">
+              <span data-slot="overlay-menu-line" data-state={state} className="absolute inset-x-0 top-4 block motion-switch data-[state=open]:-translate-y-2">
                 <span data-slot="overlay-menu-stroke" data-state={state} className="block h-px bg-current motion-state data-[state=open]:-rotate-45" />
               </span>
             </span>
@@ -203,7 +203,7 @@ export function OverlayMenu({ items, label = "Site", openLabel = "Menu", closeLa
                   data-slot="overlay-menu-link"
                   data-state={item.current ? "current" : undefined}
                   aria-current={item.current ? "page" : undefined}
-                  className="block min-h-12 py-1 type-display-m text-fg-primary focus-ring not-data-[state=current]:text-fg-secondary not-data-[state=current]:hover:text-fg-primary"
+                  className="block min-h-12 py-2 type-display-m text-fg-primary focus-control not-data-[state=current]:text-fg-secondary not-data-[state=current]:hover:text-fg-primary"
                   onClick={close}
                 >
                   {item.label}

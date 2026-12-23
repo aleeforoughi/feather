@@ -39,7 +39,7 @@ export const REFERENCE_PERSONAS: Record<"delegator" | "deliberate" | "touch-firs
   "touch-first": {
     title: "Prefers touch, even at a desk",
     persona: { inputMode: "touch" },
-    changes: "targets of at least 44 px on a desktop",
+    changes: "targets of at least 48 px on a desktop",
   },
   calm: {
     title: "Less motion, more room",
@@ -62,7 +62,7 @@ export const REFERENCE_CAPABILITIES: Record<
   { title: string; capability: CapabilityProfile; changes: string }
 > = {
   "low-vision": { title: "Low vision", capability: { vision: "low" }, changes: "WCAG AAA contrast" },
-  "low-precision": { title: "Low motor precision, touch only", capability: { precision: "low", input: { touch: true, pointer: false } }, changes: "targets of at least 44 px; spacious density" },
+  "low-precision": { title: "Low motor precision, touch only", capability: { precision: "low", input: { touch: true, pointer: false } }, changes: "targets of at least 48 px; spacious density" },
   "no-screen-speaking": { title: "No screen; hears and speaks", capability: { output: { visual: "unavailable" } }, changes: "the voice manifestation; irreversible acts confirmed by a spoken keyword" },
   "no-screen-typing": {
     title: "No screen; hears, does not speak",

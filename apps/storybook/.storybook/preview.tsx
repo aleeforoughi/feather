@@ -1,6 +1,7 @@
 import { useLayoutEffect } from "react"
 import type { Decorator, Preview } from "@storybook/react-vite"
 import "./preview.css"
+import "@aleeforoughi/feather-tokens/fonts/vazirmatn.css"
 import "@aleeforoughi/feather-tokens/fonts/sora.css"
 import "@aleeforoughi/feather-tokens/fonts/inter.css"
 import "@aleeforoughi/feather-tokens/fonts/fraunces.css"

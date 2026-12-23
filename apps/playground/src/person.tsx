@@ -38,12 +38,12 @@ export function PersonView({ experience, onReply }: { experience: Experience; on
 
   return (
     <div data-testid="person-view" className="flex flex-col gap-4">
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-3">
         <Choice label="Persona" value={persona} items={[{ value: NONE, label: "None" }, ...personaKeys.map((k) => ({ value: k, label: REFERENCE_PERSONAS[k].title }))]} onChange={(v) => setPersona(v || NONE)} />
         <Choice label="Capability profile" value={capability} items={[{ value: NONE, label: "None" }, ...capabilityKeys.map((k) => ({ value: k, label: REFERENCE_CAPABILITIES[k].title }))]} onChange={(v) => setCapability(v || NONE)} />
         <Choice label="Device" value={surface} items={[{ value: "phone", label: "Phone" }, { value: "desktop", label: "Desktop" }]} onChange={(v) => setSurface(v || "phone")} />
       </div>
-      <div data-testid="person-changes" role="status" className="flex flex-col gap-1 rounded-card border border-line-secondary inset-content type-body-sm">
+      <div data-testid="person-changes" role="status" className="flex flex-col gap-2 rounded-card border border-line-secondary inset-content type-body-sm">
         {p || c ? (
           <>
             {p && <p><span className="font-medium">{p.title}:</span> {p.changes}</p>}

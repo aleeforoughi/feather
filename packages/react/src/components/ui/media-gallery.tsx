@@ -16,13 +16,13 @@ function MediaTile({ image, onOpen, className, ...props }: { image: LightboxImag
       type="button"
       data-slot="media-tile"
       onClick={onOpen}
-      className={cn("group/media-tile motion-hover block w-full overflow-hidden rounded-card border border-line-secondary text-left hover:border-line-primary", className)}
+      className={cn("group/media-tile focus-surface motion-hover block w-full overflow-hidden rounded-card border border-line-secondary text-start hover:border-line-primary", className)}
       {...props}
     >
       <span data-slot="media-tile-stage" className={cn("flex h-32 items-center justify-center p-2", lightboxChecker)}>
         <img data-slot="media-tile-image" src={image.src} alt={image.alt} loading="lazy" className="max-h-full max-w-full object-contain" />
       </span>
-      <span data-slot="media-tile-label" className="block truncate px-3 py-2 type-caption text-fg-secondary">
+      <span data-slot="media-tile-label" className="block truncate px-4 py-2 type-caption text-fg-secondary">
         {image.caption ?? image.alt}
       </span>
     </button>
@@ -51,7 +51,7 @@ function MediaGallery({ sections, empty = "No images yet.", className }: { secti
     <div data-slot="media-gallery" className={cn("space-y-8", className)}>
       {sections.map((section) => (
         <section key={section.key} data-slot="media-gallery-section" aria-labelledby={`media-${section.key}`}>
-          <h2 data-slot="media-gallery-title" id={`media-${section.key}`} className="mb-3 flex items-baseline gap-2 type-title text-fg-primary">
+          <h2 data-slot="media-gallery-title" id={`media-${section.key}`} className="mb-2 flex items-baseline gap-2 type-title text-fg-primary">
             {section.title}
             <span data-slot="media-gallery-count" className="type-body-sm text-fg-secondary">{section.items.length}</span>
           </h2>

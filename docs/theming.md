@@ -34,6 +34,7 @@ Change the file, run `npx feather-brand`, and every button, field, dialog, page 
 | `typography` | all | Fonts, heading weight; `/3`+ adds open fonts, the fluid display scale, type features, `voiceFace` | none |
 | `shape` | all | `sharp`, `soft`, `rounded`, `pill` | `rounded` |
 | `density` | all | `compact`, `comfortable`, `spacious` | `comfortable` |
+| `motionTuning` | all | `speed`, `ease`, `press`: the brand's own motion (docs/visual-system.md section 10) | none |
 | `elevation` | all | `flat`, `soft`, `dramatic` | `soft` |
 | `motion` | all | Product durations: `calm`, `snappy` | `calm` |
 | `pace`, `signature`, `overshoot`, `spring`, `reduced` | /3+ | The expression motion roles | `calm`, `expo-out` |
@@ -65,7 +66,7 @@ Optional colours you may name: `accent` (default: `primary`), `primaryText`, `bo
 |---|---|
 | Spacing | A 4px grid. `--spacing` is `0.25rem`; every gap is a step of it |
 | Radius | `shape` picks one set of four tiers (`xs`, `control`, `card`, `dialog`) plus a `step` that keeps curves inside curves concentric. `sharp` is all 0; `pill` makes controls fully round |
-| Density | `density` sets control height (36, 44 or 52px), padding and gaps together |
+| Density | `density` sets control height (40, 48 or 56px), padding and gaps together |
 | Elevation | `elevation` sets three shadow levels, `shadow-1` to `shadow-3`; `flat` keeps only level 3 |
 | Motion | `motion` sets six durations (micro 100, fast 140, base 180, medium 240, slow 320, large 420ms for `calm`; shorter for `snappy`) and one curve for all product UI |
 | Type | Roles (`type-display` to `type-caption`), in the brand's display and body fonts |
@@ -134,7 +135,7 @@ Only these properties exist, each with bounded values:
 | `letterSpacing` | an `em` value, for example `-0.01em` |
 | `textTransform` | `none`, `uppercase`, `lowercase`, `capitalize` |
 | `fontFamily` | `display` or `body` |
-| `paddingX`, `height` | a step of the 4px grid (0 to 16, and 4 to 24) |
+| `paddingX`, `height` | an even step, so 8px each (0 to 16, and 4 to 24) |
 | `background`, `foreground`, `borderColor` | a role (`primary`, `background`, `surface`, `text`, `accent`, `muted`, `border`, `destructive`) or a hex |
 
 The slot names are in `@aleeforoughi/feather-react/foundation.json` (and visible in Storybook's DOM as `data-slot`).

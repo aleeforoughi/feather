@@ -10,7 +10,7 @@ const items = [
 ]
 
 const Brand = () => (
-  <a href="#home" data-slot="story-wordmark" className="inline-flex min-h-11 items-center type-label text-fg-primary focus-ring">
+  <a href="#home" data-slot="story-wordmark" className="inline-flex min-h-12 items-center type-label text-fg-primary focus-control">
     Feather
   </a>
 )
@@ -52,7 +52,7 @@ export const Default: Story = {}
 export const WithActions: Story = {
   args: {
     actions: (
-      <button type="button" data-slot="story-action" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control px-2 type-label text-fg-primary focus-ring">
+      <button type="button" data-slot="story-action" className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-control px-2 type-label text-fg-primary focus-control">
         Sound
       </button>
     ),

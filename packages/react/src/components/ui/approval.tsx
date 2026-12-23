@@ -123,7 +123,7 @@ function Approval({ intent, request, requester, scope, consequence, arm, importa
 
   const content = (
     <div
-      data-slot="approval-content" className="space-y-3 text-fg-primary"
+      data-slot="approval-content" className="space-y-4 text-fg-primary"
       onKeyDown={(e) => {
         if (e.key === "Escape" && (mode === "armed" || mode === "rejecting")) {
           e.preventDefault()
@@ -201,7 +201,7 @@ function Approval({ intent, request, requester, scope, consequence, arm, importa
       <AttentionCard
         eyebrow={`Approval needed: ${intent}`}
         title={request}
-        icon={<Icon icon={ShieldCheckIcon} size={20} />}
+        icon={<Icon icon={ShieldCheckIcon} size={24} />}
         description={content}
       />
     </div>

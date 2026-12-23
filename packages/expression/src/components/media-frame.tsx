@@ -156,8 +156,8 @@ export const MediaFrame = React.forwardRef<HTMLDivElement, MediaFrameProps>(func
         </picture>
       )}
       {showControl && (
-        <div data-slot="media-frame-control" className="absolute bottom-4 right-4">
-          <button type="button" data-slot="media-frame-toggle" data-variant={playing ? "pause" : "play"} aria-label={playing ? "Pause video" : "Play video"} onClick={toggle} className="size-control hit-area focus-ring inline-flex items-center justify-center rounded-full bg-surface-inverse text-fg-inverse">
+        <div data-slot="media-frame-control" className="absolute bottom-4 end-4">
+          <button type="button" data-slot="media-frame-toggle" data-variant={playing ? "pause" : "play"} aria-label={playing ? "Pause video" : "Play video"} onClick={toggle} className="size-control hit-area focus-control button-motion not-disabled:hover:opacity-muted inline-flex items-center justify-center rounded-full bg-surface-inverse text-fg-inverse">
             <Glyph playing={playing} />
           </button>
         </div>

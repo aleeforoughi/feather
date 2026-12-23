@@ -38,7 +38,7 @@ function WhyDisclosure({ expandable, open, onOpenChange, forceOpen = false, clas
     onOpenChange?.(next)
   }
   const panel = (
-    <div id={panelId} hidden={!isOpen} data-slot="why-disclosure-panel" data-variant={isOpen ? "open" : "closed"} className="space-y-1 type-body-sm text-fg-secondary">
+    <div id={panelId} hidden={!isOpen} data-slot="why-disclosure-panel" data-variant={isOpen ? "open" : "closed"} className="space-y-2 type-body-sm text-fg-secondary">
       {entries.map((e) => (
         <div key={e.kind} data-slot="why-disclosure-entry" data-variant={e.kind}>{e.content}</div>
       ))}
@@ -46,13 +46,13 @@ function WhyDisclosure({ expandable, open, onOpenChange, forceOpen = false, clas
   )
   if (forceOpen) {
     return (
-      <div data-slot="why-disclosure" data-variant="forced" className={cn("space-y-1", className)}>
+      <div data-slot="why-disclosure" data-variant="forced" className={cn("space-y-2", className)}>
         {panel}
       </div>
     )
   }
   return (
-    <div data-slot="why-disclosure" data-variant={isOpen ? "open" : "closed"} className={cn("space-y-1", className)}>
+    <div data-slot="why-disclosure" data-variant={isOpen ? "open" : "closed"} className={cn("space-y-2", className)}>
       <button
         type="button"
         data-slot="why-disclosure-trigger"
@@ -65,7 +65,7 @@ function WhyDisclosure({ expandable, open, onOpenChange, forceOpen = false, clas
             toggle()
           }
         }}
-        className="group/why hit-area inline-flex min-h-10 items-center gap-2 rounded-xs px-1 type-label text-fg-primary underline-offset-4 motion-hover hover:underline"
+        className="group/why hit-area focus-control button-motion inline-flex min-h-10 items-center gap-2 rounded-xs px-2 type-label text-fg-primary underline-offset-4 hover:underline"
       >
         Why?
         <Icon icon={ChevronDownIcon} size={16} aria-hidden className="motion-state group-aria-expanded/why:rotate-180" />

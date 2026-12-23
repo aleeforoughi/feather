@@ -47,9 +47,9 @@ export const WorkGridCursor: Story = {
       <ul data-slot="story-grid" className="grid gap-6 sm:grid-cols-2">
         {PROJECTS.map((p, i) => (
           <li key={p.name}>
-            <a href="#work" data-cursor={p.cursor} aria-label={`${p.name}: ${p.kind}`} className="block focus-ring rounded-card">
+            <a href="#work" data-cursor={p.cursor} aria-label={`${p.name}: ${p.kind}`} className="block focus-control rounded-card">
               <img src={PICTURES[i % PICTURES.length]} alt="" className="aspect-4/3 w-full rounded-card object-cover" />
-              <span className="mt-3 block type-label">{p.name}</span>
+              <span className="mt-2 block type-label">{p.name}</span>
               <span className="block type-body text-fg-secondary">{p.kind}</span>
             </a>
           </li>
@@ -70,7 +70,7 @@ export const TiltedCard: Story = {
         <img src={PICTURES[1]} alt="" className="aspect-4/3 w-full rounded-card object-cover" />
         <h3 className="mt-4 type-heading-m">Northline Annual Report</h3>
         <p className="type-body text-fg-secondary">Forty pages on how a small team moved two million tonnes of freight.</p>
-        <a href="#report" className="mt-4 inline-block focus-ring type-label">
+        <a href="#report" className="mt-4 inline-block focus-control type-label">
           Read the report
         </a>
       </PointerTilt>
@@ -85,7 +85,7 @@ export const TagField: Story = {
     <Stage loudness={2}>
       <PointerField radius={300} strength={0.6} className="mx-auto flex max-w-2xl flex-wrap justify-center gap-4 py-24">
         {TAGS.map((t) => (
-          <span key={t} data-pointer-item className="rounded-full border border-line-primary px-5 py-2 type-label">
+          <span key={t} data-pointer-item className="rounded-full border border-line-primary px-6 py-2 type-label">
             {t}
           </span>
         ))}
@@ -117,10 +117,10 @@ export const LinksAndButtons: Story = {
         <UnderlineLink href="#contact">Contact</UnderlineLink>
       </nav>
       <div className="mt-12 flex flex-wrap gap-4">
-        <button type="button" className="group h-control rounded-control bg-surface-inverse px-6 type-label text-fg-inverse focus-ring">
+        <button type="button" className="group h-control rounded-control bg-surface-inverse px-6 type-label text-fg-inverse focus-control">
           <RollText>Start a project</RollText>
         </button>
-        <a href="#reel" className="group inline-flex h-control items-center rounded-control border border-line-primary px-6 type-label focus-ring">
+        <a href="#reel" className="group inline-flex h-control items-center rounded-control border border-line-primary px-6 type-label focus-control">
           <RollText>Watch the reel</RollText>
         </a>
       </div>
@@ -140,7 +140,7 @@ export const ReducedMotion: Story = {
         <PointerTilt className="mt-8 max-w-sm rounded-card bg-surface-subtle p-6">
           <p className="type-body">Nothing tilts, follows or rolls here. Colour and underline only.</p>
         </PointerTilt>
-        <button type="button" className="group mt-8 h-control rounded-control bg-surface-inverse px-6 type-label text-fg-inverse focus-ring">
+        <button type="button" className="group mt-8 h-control rounded-control bg-surface-inverse px-6 type-label text-fg-inverse focus-control">
           <RollText>Start a project</RollText>
         </button>
       </Stage>

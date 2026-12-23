@@ -224,6 +224,22 @@
         "type": "string"
       }
     },
+    "motionTuning": {
+      "type": "object",
+      "description": "The brand's own motion, over the motion axis: how fast, on which curve, and how far a held control gives.",
+      "additionalProperties": false,
+      "properties": {
+        "speed": { "type": "number", "minimum": 0.75, "maximum": 1.5, "default": 1, "description": "Multiplies every duration: under 1 is quicker." },
+        "ease": {
+          "anyOf": [
+            { "enum": ["standard", "soft", "crisp", "glide"] },
+            { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number", "minimum": 0, "maximum": 1 } }
+          ],
+          "default": "standard"
+        },
+        "press": { "type": "number", "minimum": 0.95, "maximum": 1, "default": 0.985, "description": "The scale of a held control." }
+      }
+    },
     "components": {
       "description": "Component tokens: per data-slot (\"button\") or per variant (\"button.outline\").",
       "type": "object",
@@ -318,11 +334,13 @@
           },
           "paddingX": {
             "type": "number",
+            "multipleOf": 2,
             "minimum": 0,
             "maximum": 16
           },
           "height": {
             "type": "number",
+            "multipleOf": 2,
             "minimum": 4,
             "maximum": 24
           },

@@ -56,10 +56,10 @@
   --chart-4: color-mix(in oklab, #7a4e1d 60%, #ebe7df);
   --chart-5: color-mix(in oklab, #241f21 45%, #ebe7df);
   --radius-xs: 0.25rem;
-  --radius-control: 0.25rem;
-  --radius-card: 0.5rem;
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
   --radius-step: 0.25rem;
-  --radius-dialog: 0.75rem;
+  --radius-dialog: 1rem;
   --radius: var(--radius-card);
   --sidebar: #f4f1ea;
   --sidebar-foreground: var(--text-primary);
@@ -72,28 +72,28 @@
   --brand-font-body: "Inter Variable", sans-serif;
   --brand-font-display: "Fraunces Variable", sans-serif;
   --spacing: 0.25rem;
-  --control-height: 3.25rem;
-  --control-px: 1.25rem;
+  --control-height: 3.5rem;
+  --control-px: 1.5rem;
   --control-py: 1rem;
   --icon-slot: 1.5rem;
   --pad-x: 2rem;
   --pad-y: 1.5rem;
   --card-pad: 2rem;
   --dialog-pad: 2.5rem;
-  --gap: 1rem;
+  --gap: 1.5rem;
   --group-gap: 2rem;
-  --inset-content-y: 1.5rem;
+  --inset-content-y: 2rem;
   --inset-content-x: 2.5rem;
   --inset-header-top: 2rem;
-  --inset-header-bottom: 1.25rem;
+  --inset-header-bottom: 1.5rem;
   --inset-header-x: 2.5rem;
-  --inset-action: 1.5rem;
+  --inset-action: 2rem;
   --inset-utility-y: 1rem;
-  --inset-utility-x: 1.25rem;
+  --inset-utility-x: 1.5rem;
   --inset-display: 3rem;
-  --gap-action: 0.75rem;
+  --gap-action: 1rem;
   --gap-label: 0.5rem;
-  --gap-field: 1.25rem;
+  --gap-field: 1.5rem;
   --opacity-disabled: 0.5;
   --elevation-1: none;
   --elevation-2: none;
@@ -110,6 +110,8 @@
   --duration-slow: 320ms;
   --duration-large: 420ms;
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --press-scale: 0.985;
+  --text-lift: 0em;
   --motion-duration: var(--duration-base);
   --motion-ease: var(--ease-standard);
   --brand-font-voice: "Fraunces Variable", sans-serif;
@@ -162,49 +164,49 @@
 /* Density: any element with data-density overrides the density variables for its subtree. */
 [data-density="tight"],
 :root:root[data-density="tight"] {
-  --control-height: 2.25rem;
-  --control-px: 0.75rem;
+  --control-height: 2.5rem;
+  --control-px: 1rem;
   --control-py: 0.5rem;
   --icon-slot: 1rem;
   --pad-x: 1rem;
-  --pad-y: 0.75rem;
+  --pad-y: 0.5rem;
   --card-pad: 1rem;
   --dialog-pad: 1.5rem;
   --gap: 0.5rem;
   --group-gap: 1rem;
   --inset-content-y: 1rem;
   --inset-content-x: 1.5rem;
-  --inset-header-top: 1.25rem;
-  --inset-header-bottom: 0.75rem;
+  --inset-header-top: 1.5rem;
+  --inset-header-bottom: 0.5rem;
   --inset-header-x: 1.5rem;
   --inset-action: 1rem;
   --inset-utility-y: 0.5rem;
-  --inset-utility-x: 0.75rem;
+  --inset-utility-x: 1rem;
   --inset-display: 1.5rem;
   --gap-action: 0.5rem;
-  --gap-label: 0.25rem;
-  --gap-field: 0.75rem;
+  --gap-label: 0.5rem;
+  --gap-field: 1rem;
 }
 
 [data-density="default"],
 :root:root[data-density="default"] {
-  --control-height: 2.75rem;
+  --control-height: 3rem;
   --control-px: 1rem;
-  --control-py: 0.75rem;
-  --icon-slot: 1.25rem;
+  --control-py: 0.5rem;
+  --icon-slot: 1.5rem;
   --pad-x: 1.5rem;
   --pad-y: 1rem;
   --card-pad: 1.5rem;
   --dialog-pad: 2rem;
-  --gap: 0.75rem;
+  --gap: 1rem;
   --group-gap: 1.5rem;
-  --inset-content-y: 1.25rem;
+  --inset-content-y: 1.5rem;
   --inset-content-x: 2rem;
   --inset-header-top: 1.5rem;
   --inset-header-bottom: 1rem;
   --inset-header-x: 2rem;
-  --inset-action: 1.25rem;
-  --inset-utility-y: 0.75rem;
+  --inset-action: 1.5rem;
+  --inset-utility-y: 0.5rem;
   --inset-utility-x: 1rem;
   --inset-display: 2rem;
   --gap-action: 0.5rem;
@@ -214,28 +216,28 @@
 
 [data-density="spacious"],
 :root:root[data-density="spacious"] {
-  --control-height: 3.25rem;
-  --control-px: 1.25rem;
+  --control-height: 3.5rem;
+  --control-px: 1.5rem;
   --control-py: 1rem;
   --icon-slot: 1.5rem;
   --pad-x: 2rem;
   --pad-y: 1.5rem;
   --card-pad: 2rem;
   --dialog-pad: 2.5rem;
-  --gap: 1rem;
+  --gap: 1.5rem;
   --group-gap: 2rem;
-  --inset-content-y: 1.5rem;
+  --inset-content-y: 2rem;
   --inset-content-x: 2.5rem;
   --inset-header-top: 2rem;
-  --inset-header-bottom: 1.25rem;
+  --inset-header-bottom: 1.5rem;
   --inset-header-x: 2.5rem;
-  --inset-action: 1.5rem;
+  --inset-action: 2rem;
   --inset-utility-y: 1rem;
-  --inset-utility-x: 1.25rem;
+  --inset-utility-x: 1.5rem;
   --inset-display: 3rem;
-  --gap-action: 0.75rem;
+  --gap-action: 1rem;
   --gap-label: 0.5rem;
-  --gap-field: 1.25rem;
+  --gap-field: 1.5rem;
 }
 
 /* Contrast: a plan that asks for AAA (low vision) sets data-contrast="AAA" on its root. */

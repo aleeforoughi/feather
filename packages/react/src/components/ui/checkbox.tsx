@@ -6,7 +6,7 @@ import { errorMotion, pressMotion } from "../../lib/micro"
 import { CheckIcon } from "lucide-react"
 import { Icon } from "./icon"
 
-// A 20px box (the check is a 16px icon inside its 1px border). The hit area reaches 44 x 44px through the ::after of
+// A 20px box (the check is a 16px icon inside its 1px border). The hit area reaches 48 x 48px through the ::after of
 // `hit-area`, which nothing around the box may clip. Micro-motion (section 10): the box fills over `motion-toggle`, the
 // check draws on from the inline start as it appears (only on a change, never on load), and it fades as it goes.
 function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
@@ -14,7 +14,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer hit-area flex size-5 shrink-0 items-center justify-center rounded-xs border border-line-primary motion-toggle group-has-disabled/field:opacity-disabled disabled:cursor-not-allowed disabled:opacity-disabled aria-invalid:border-destructive aria-invalid:aria-checked:border-primary data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground",
+        "peer hit-area focus-control flex size-6 shrink-0 items-center justify-center rounded-xs border border-line-primary motion-toggle group-has-disabled/field:opacity-disabled disabled:cursor-not-allowed disabled:opacity-disabled aria-invalid:border-destructive aria-invalid:aria-checked:border-primary data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground",
         pressMotion,
         errorMotion,
         className

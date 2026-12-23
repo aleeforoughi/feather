@@ -55,7 +55,7 @@ describe("the optical registry", () => {
 
 describe("Icon", () => {
   it("renders the slot size, with a slot and a variant", () => {
-    for (const size of [16, 20, 24, 32] as const) {
+    for (const size of [16, 24, 32] as const) {
       const out = html({ icon: CheckIcon, size })
       expect(attr(out, "width")).toBe(String(size))
       expect(attr(out, "height")).toBe(String(size))

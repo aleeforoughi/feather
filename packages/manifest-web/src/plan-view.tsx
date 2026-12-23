@@ -2,9 +2,10 @@
 import * as React from "react"
 import { validateReply, type Experience, type ReplyEvent, type ReplyIssue } from "@aleeforoughi/feather-intent"
 import type { LayoutPlan, PlanNode } from "@aleeforoughi/feather-liquid"
-import { Button, Card, CardContent, MotionPreference } from "@aleeforoughi/feather-react"
+import { Button, Card, CardContent, DirectionProvider, MotionPreference } from "@aleeforoughi/feather-react"
 import { DENSITY } from "@aleeforoughi/feather-tokens"
-import { directionOf, OTHER_OPTIONS_LABEL } from "@aleeforoughi/feather-dialog"
+import { directionOf, localeAttributes } from "@aleeforoughi/feather-direction"
+import { OTHER_OPTIONS_LABEL } from "@aleeforoughi/feather-dialog"
 import { NodeView } from "./nodes"
 import { experienceCurrency, experienceOf, firstControl, nodeIndex } from "./plan-utils"
 import { RenderingContext, type Emit, type Rendering } from "./rendering"
@@ -59,7 +60,7 @@ function OtherOptions({ nodes, keyOf }: { nodes: PlanNode[]; keyOf: (node: PlanN
  * Renders a plan: the regions in order (main, then secondary), each node in a wrapper with `data-feather-node`,
  * `data-organism` and `data-emphasis`. The plan's chrome, density, motion, contrast, expansion,
  * confirmation, preselection and focus are applied; the renderer never re-decides. The plan's minimum target is written
- * as `data-min-target` only: every component reaches 44 x 44px through `hit-area` (docs/visual-system.md section 3), so
+ * as `data-min-target` only: every component reaches 48 x 48px through `hit-area` (docs/visual-system.md section 3), so
  * the renderer adds no target classes of its own.
  *
  * A voice or text plan has no screen to draw on, so it renders a plain, accessible summary instead.
@@ -129,6 +130,7 @@ export function PlanView({ plan, onReply, experience, onRejectedReply, autoFocus
 
   const classes = ["text-fg-primary outline-none", className ?? ""].filter(Boolean).join(" ")
   return (
+    <DirectionProvider direction={directionOf(plan.locale)}>
     <MotionPreference.Provider value={plan.motion}>
       <RenderingContext.Provider value={rendering}>
         <div
@@ -146,8 +148,7 @@ export function PlanView({ plan, onReply, experience, onRejectedReply, autoFocus
           data-motion={plan.motion}
           data-contrast={plan.contrast}
           data-cues={plan.cues}
-          lang={plan.locale}
-          dir={directionOf(plan.locale)}
+          {...localeAttributes(plan.locale)}
           className={classes}
         >
           <div data-slot="experience-updates" aria-live="polite" aria-atomic="true" className="sr-only">
@@ -163,5 +164,6 @@ export function PlanView({ plan, onReply, experience, onRejectedReply, autoFocus
         </div>
       </RenderingContext.Provider>
     </MotionPreference.Provider>
+    </DirectionProvider>
   )
 }

@@ -49,7 +49,7 @@ function Facts({ facts, className }: { facts: { label: string; value: string }[]
   return (
     <dl data-slot="hero-facts" className={className}>
       {facts.map((f) => (
-        <div key={f.label} data-slot="hero-fact" className="flex flex-col gap-1 border-t border-line-primary pt-3">
+        <div key={f.label} data-slot="hero-fact" className="flex flex-col gap-2 border-t border-line-primary pt-2">
           <dt data-slot="hero-fact-label" className="type-caps text-fg-secondary">
             {f.label}
           </dt>
@@ -109,7 +109,7 @@ function Index({ entries }: { entries: { id: string; title: string }[] }) {
       <ol data-slot="hero-index-list" role="list" className="flex flex-col">
         {entries.map((e, i) => (
           <li key={e.id} data-slot="hero-index-item" className="border-t border-line-primary">
-            <a href={`#${e.id}`} data-slot="hero-index-link" className="group flex min-h-12 items-baseline gap-6 py-4 focus-ring">
+            <a href={`#${e.id}`} data-slot="hero-index-link" className="group flex min-h-12 items-baseline gap-6 py-4 focus-control">
               <span data-slot="hero-index-number" aria-hidden="true" className="type-caps numeric text-fg-secondary">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -172,7 +172,7 @@ function Film({ media, alt, priority }: { media: Media; alt: string; priority: b
       {/* The media scrim (feather-tokens/4) holds text-ink-on-media at 4.5:1 over any frame. */}
       <div data-slot="hero-film-scrim" aria-hidden="true" className="absolute inset-0 bg-media-scrim" />
       {p.video ? (
-        <div data-slot="hero-film-control" className="absolute bottom-6 right-6 z-layer-raised">
+        <div data-slot="hero-film-control" className="absolute bottom-6 end-6 z-layer-raised">
           <button type="button" data-slot="hero-film-toggle" data-variant={playing ? "pause" : "play"} onClick={toggle} className={BUTTON_QUIET}>
             {playing ? "Pause film" : "Play film"}
           </button>
@@ -230,8 +230,8 @@ export function HeroBlock({ block, priority = true, onAsk }: BlockProps<"hero">)
   const acts = (className: string) =>
     starters.length > 0 || block.actions?.length ? (
       <div data-slot="hero-acts-row" className={className}>
-        <Starters starters={starters} onAsk={onAsk} className="flex flex-wrap gap-3" />
-        <Actions actions={block.actions} lead={starters.length === 0} className="flex flex-wrap gap-3" />
+        <Starters starters={starters} onAsk={onAsk} className="flex flex-wrap gap-4" />
+        <Actions actions={block.actions} lead={starters.length === 0} className="flex flex-wrap gap-4" />
       </div>
     ) : null
 
@@ -246,8 +246,8 @@ export function HeroBlock({ block, priority = true, onAsk }: BlockProps<"hero">)
     )
     const rest = (
       <>
-        <Starters starters={starters} onAsk={onAsk} className={join("col-span-full mt-12 flex flex-wrap gap-3", centre && "justify-center")} />
-        <Actions actions={block.actions} lead={starters.length === 0} className={join("col-span-full flex flex-wrap gap-3", starters.length === 0 ? "mt-12" : "mt-3", centre && "justify-center")} />
+        <Starters starters={starters} onAsk={onAsk} className={join("col-span-full mt-12 flex flex-wrap gap-4", centre && "justify-center")} />
+        <Actions actions={block.actions} lead={starters.length === 0} className={join("col-span-full flex flex-wrap gap-4", starters.length === 0 ? "mt-12" : "mt-2", centre && "justify-center")} />
         {facts.length > 0 ? <Facts facts={facts} className="col-span-full mt-12 grid grid-cols-2 gap-6 lg:grid-cols-4" /> : null}
       </>
     )
@@ -277,7 +277,7 @@ export function HeroBlock({ block, priority = true, onAsk }: BlockProps<"hero">)
         <Eyebrow text={block.eyebrow} />
         {title("l")}
         <Lede text={block.lede} />
-        {acts("mt-6 flex flex-wrap gap-3")}
+        {acts("mt-6 flex flex-wrap gap-4")}
         {facts.length > 0 ? <Facts facts={facts} className="mt-6 grid grid-cols-2 gap-6" /> : null}
       </div>
     )
@@ -318,7 +318,7 @@ export function HeroBlock({ block, priority = true, onAsk }: BlockProps<"hero">)
             <Eyebrow text={block.eyebrow} />
             {title("xl")}
             <Lede text={block.lede} />
-            {acts("mt-6 flex flex-wrap gap-3")}
+            {acts("mt-6 flex flex-wrap gap-4")}
           </div>
         </div>
       </div>
@@ -352,8 +352,8 @@ export function HeroBlock({ block, priority = true, onAsk }: BlockProps<"hero">)
           </div>
           <Facts facts={facts.slice(half)} className="order-3 flex flex-col gap-6 lg:col-span-3 lg:text-end" />
         </div>
-        <div data-slot="hero-acts" className="col-span-full mt-12 flex flex-col items-center gap-3">
-          {acts("flex flex-wrap justify-center gap-3")}
+        <div data-slot="hero-acts" className="col-span-full mt-12 flex flex-col items-center gap-4">
+          {acts("flex flex-wrap justify-center gap-4")}
         </div>
       </Section>
     )
@@ -366,7 +366,7 @@ export function HeroBlock({ block, priority = true, onAsk }: BlockProps<"hero">)
           <Eyebrow text={block.eyebrow} />
           {title("l")}
           <Lede text={block.lede} />
-          {acts("mt-6 flex flex-wrap gap-3")}
+          {acts("mt-6 flex flex-wrap gap-4")}
         </div>
         <Index entries={index} />
       </Section>
@@ -387,8 +387,8 @@ export function HeroBlock({ block, priority = true, onAsk }: BlockProps<"hero">)
         </div>
         <div data-slot="hero-row" className="col-span-full mt-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-2">
           <Lede text={block.lede} />
-          <div data-slot="hero-acts" className="flex flex-col gap-3 lg:items-end">
-            {acts("flex flex-wrap gap-3 lg:justify-end")}
+          <div data-slot="hero-acts" className="flex flex-col gap-4 lg:items-end">
+            {acts("flex flex-wrap gap-4 lg:justify-end")}
           </div>
         </div>
         {model ? <SceneLayer scene={block.scene} media={block.media} label={block.title} aspect="16/9" priority={priority} className="col-span-full mt-16" /> : null}
@@ -405,8 +405,8 @@ export function HeroBlock({ block, priority = true, onAsk }: BlockProps<"hero">)
       </div>
       <div data-slot="hero-row" className="col-span-full mt-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-2">
         <Lede text={block.lede} />
-        <div data-slot="hero-acts" className="flex flex-col gap-3 lg:items-end">
-          {acts("flex flex-wrap gap-3 lg:justify-end")}
+        <div data-slot="hero-acts" className="flex flex-col gap-4 lg:items-end">
+          {acts("flex flex-wrap gap-4 lg:justify-end")}
         </div>
       </div>
       {block.media ? <FlowMedia media={block.media} alt={block.title} priority={priority} knobs={knobs} pattern={pattern} className="col-span-full mt-16" /> : null}

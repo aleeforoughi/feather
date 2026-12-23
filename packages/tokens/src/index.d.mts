@@ -54,6 +54,8 @@ export interface BrandTokens {
   /** feather-tokens/4: the brand's default loudness (default 1); a block's data-loudness overrides it. */
   loudness?: Loudness
   /** feather-tokens/3. Cinematic stretches only the expression roles; product UI runs calm. */
+  /** The brand's own motion over the axis: speed 0.75 to 1.5, a named or custom curve, and the scale of a held control. */
+  motionTuning?: { speed?: number; ease?: "standard" | "soft" | "crisp" | "glide" | [number, number, number, number]; press?: number }
   pace?: "calm" | "snappy" | "cinematic"
   signature?: SignatureName | { cubicBezier: [number, number, number, number] }
   overshoot?: boolean
@@ -137,7 +139,10 @@ export type SemanticDensity = "tight" | "default" | "spacious"
 export const HEADING_WEIGHTS: readonly [400, 500, 600, 700]
 /** Per shape: each radius tier, plus `step`, the radius one enclosing level adds (section 7). */
 export const RADIUS_TIERS: Record<"sharp" | "soft" | "rounded" | "pill", Record<RadiusTier | "step", string>>
-export const RADIUS_PRIMITIVES: Record<"0" | "4" | "8" | "12" | "16" | "20" | "24" | "full", string>
+export const RADIUS_PRIMITIVES: Record<"0" | "4" | "8" | "12" | "16" | "full", string>
+export const TEXT_LIFT: Record<string, number>
+export const EASES: Record<"standard" | "soft" | "crisp" | "glide", [number, number, number, number]>
+export const MOTION_TUNING: Record<"speed" | "press", [number, number]>
 /** The card radius of each shape. */
 export const SHAPES: { sharp: string; soft: string; rounded: string; pill: string }
 /** Brand density axis value → semantic density. */

@@ -9,7 +9,7 @@ type Logo = BlockProps<"logos">["block"]["items"][number]
 /** Names are always text. A mark is optional and decorative (empty alt), so nothing depends on an image loading. */
 function Name({ item, as: Tag }: { item: Logo; as: "li" | "span" }) {
   return (
-    <Tag data-slot="logos-item" className="inline-flex shrink-0 items-center gap-3">
+    <Tag data-slot="logos-item" className="inline-flex shrink-0 items-center gap-4">
       {item.src ? <img data-slot="logos-mark" src={mediaSrc(item.src)} alt="" loading="lazy" decoding="async" className="h-6 w-auto" /> : null}
       <span data-slot="logos-name" className="type-title text-fg-secondary">
         {item.name}
@@ -66,9 +66,9 @@ export function LogosBlock({ block }: BlockProps<"logos">) {
             ))}
           </Marquee>
         ) : knobs.named ? (
-          <ul data-slot="logos-list" role="list" className="grid grid-cols-2 border-l border-t border-line-primary sm:grid-cols-4">
+          <ul data-slot="logos-list" role="list" className="grid grid-cols-2 border-s border-t border-line-primary sm:grid-cols-4">
             {block.items.map((item) => (
-              <li key={item.name} data-slot="logos-cell" className={join("flex min-h-24 items-center border-b border-r border-line-primary p-6", centre && "justify-center")}>
+              <li key={item.name} data-slot="logos-cell" className={join("flex min-h-24 items-center border-b border-e border-line-primary p-6", centre && "justify-center")}>
                 <Name item={item} as="span" />
               </li>
             ))}

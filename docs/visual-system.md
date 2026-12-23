@@ -26,7 +26,7 @@ PRINCIPLES     the review layer: hierarchy, balance, rhythm, optical balance… 
 Decided with the owner (docs/PLAN.md section 12, decision 7):
 - The rules are the frame that brand themes live inside. A brand axis selects among compliant value sets and
   can never produce a non-compliant one.
-- The default control height is 44px.
+- The default control height is 48px.
 - V1 lands before L5.
 
 **Hygiene normalizes; it never redesigns.** A component keeps its purpose, anatomy and behaviour. Only its
@@ -35,7 +35,9 @@ values move onto the system.
 ## 1. Laws
 
 1. Use a token wherever one expresses the intent. Never use a raw number.
-2. Layout runs on an 8px rhythm with a 4px half-step. 2px exists only for optical correction.
+2. Every measurement is in rem, in steps of **0.5rem** (8px at the 16px default): space, padding, margin, height, width,
+   icons and line heights. There is no half step. Text sizes are in rem and letter spacing in em; hairlines (1px
+   borders, the 2px focus line) are not spacing.
 3. Equal roles get equal geometry. Every control in a row shares one height, one border width and one radius
    tier.
 4. Hierarchy comes from emphasis (color and contrast), never from ad-hoc thickness, size or opacity.
@@ -51,30 +53,27 @@ values move onto the system.
 
 ## 2. Primitives
 
-**Space.** The `--spacing` unit is fixed at **4px** (it no longer scales with density). The allowed steps, as
-Tailwind numbers × 4px, are:
+**Space.** One grid of 0.5rem. The Tailwind numbering stays (`--spacing` is 0.25rem), so only its even steps exist:
 
-| step | 0 | 0.5 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16 | 20 | 24 | 32 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| px | 0 | 2 | 4 | 8 | 12 | 16 | 20 | 24 | 32 | 40 | 48 | 64 | 80 | 96 | 128 |
+| step | 0 | 2 | 4 | 6 | 8 | 10 | 12 | 16 | 20 | 24 | 32 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| rem | 0 | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 | 4 | 5 | 6 | 8 |
+| px | 0 | 8 | 16 | 24 | 32 | 40 | 48 | 64 | 80 | 96 | 128 |
 
-Rules for the steps:
-- 0.5 (2px) is an optical exception only (§9).
-- 5 (20px) is for generous control padding and icon slots.
-- Every other step is forbidden: 1.5, 2.5, 3.5, 7, 9, 11, 14 and so on.
+Every other step fails `pnpm hygiene`, and no exception can be listed for one.
 
-The relationships: 4 is intimate, 8 tightly related, 12 compact, 16 normal, 24 a group boundary, 32 a strong
-group, 48 a section, and 64 or more a major section.
+The relationships: 8 tightly related, 16 normal, 24 a group boundary, 32 a strong group, 48 a section, and 64 or more a
+major section. Things that belong together sit closer than things that do not (proximity), and siblings share one gap.
 
 **Type scale.** The root is 16px, and sizes are in rem: 0.75, 0.875, 1, 1.125, 1.25, 1.5, 1.75, 2, 2.5, 3 and
 4rem (12, 14, 16, 18, 20, 24, 28, 32, 40, 48 and 64px).
 - The Tailwind scale is redefined to match. `text-xs` through `text-2xl` are already 12 to 24px. `3xl` becomes
   28px, `4xl` 32px, `5xl` 40px, `6xl` 48px and `7xl` 64px.
-- Every line height lands on the 4px grid (§4).
+- Every line height lands on the 0.5rem grid (§4), so text lines up with the controls and icons beside it.
 - The weights are 400, 500, 600 and 700. `typography.headingWeight` is limited to these four (it previously
   allowed 100 to 900).
 
-**Radius.** The values are 0, 4, 8, 12, 16, 20, 24 and full. They form a hierarchy built up from the control radius (§7).
+**Radius.** The values are 0, 0.25, 0.5, 0.75 and 1rem (4, 8, 12, 16px) and full, one for each layer (§7).
 
 **Border.** Width is 1px. Focus is 2px. Nothing else exists.
 
@@ -84,7 +83,7 @@ dialog, sheet). A brand's elevation axis picks the values (§8). Components neve
 **Motion.** One curve, `--ease-standard: cubic-bezier(0.4, 0, 0.2, 1)`. Six durations (§10). Six distances: 1, 2,
 4, 8, 16 and 24px.
 
-**Icon.** Sizes are 16, 20, 24 and 32px. The icon-to-label gap is 8px.
+**Icon.** Sizes are 1, 1.5 and 2rem (16, 24 and 32px). The icon-to-label gap is 8px.
 
 ## 3. Density and the control frame
 
@@ -93,11 +92,11 @@ semantic density:
 
 | brand density → | `compact` → **tight** | `comfortable` → **default** | `spacious` → **spacious** |
 |---|---|---|---|
-| control height | 36px | **44px** | 52px |
-| control padding (y × x) | 8 × 12 | 12 × 16 | 16 × 20 |
-| icon slot in a control | 16px | 20px | 24px |
-| container padding (y × x) | 12 × 16 | 16 × 24 | 24 × 32 |
-| element gap | 8px | 12px | 16px |
+| control height | 40px | **48px** | 56px |
+| control padding (y × x) | 8 × 16 | 8 × 16 | 16 × 24 |
+| icon slot in a control | 16px | 24px | 24px |
+| container padding (y × x) | 8 × 16 | 16 × 24 | 24 × 32 |
+| element gap | 8px | 16px | 24px |
 | group gap | 16px | 24px | 32px |
 
 How density is applied:
@@ -132,22 +131,22 @@ A row `[Input][Select][Button]` is one continuous band. An icon-only control is 
 
 No fourth height exists.
 
-**Targets.** Every interactive element has a hit area of at least 44 × 44px.
+**Targets.** Every interactive element has a hit area of at least 48 × 48px.
 - A text-entry field (input, textarea, contenteditable) is its own target. It cannot carry an extended hit area,
-  so its height is the density's control height, 36px at tight density. Tight density is opt-in for pointer-heavy
+  so its height is the density's control height, 40px at tight density. Tight density is opt-in for pointer-heavy
   utility surfaces; the composer routes low motor precision to spacious.
-- Stacked choice rows (checkbox, radio, menu items) therefore sit on a 44px pitch.
+- Stacked choice rows (checkbox, radio, menu items) therefore sit on a 48px pitch.
 - **A list item is a control row.** Select, dropdown-menu and navigation items are `min-h-control`: the control height
   of the density, growing only if the label wraps. A select's items use the trigger's type role (`type-body`), so
   the chosen value reads the same open and closed, and its list is at least as wide as the trigger and grows to fit its
-  longest option. The list insets its items by one step (4px), so item text lines up with the trigger's text at
+  longest option. The list insets its items by one step (8px), so item text lines up with the trigger's text at
   default density, and the list's corner is one step larger than the items' (section 7).
 - A control whose label wraps grows by its extra lines instead of clipping: its control height is then a minimum
   (`min-h-(--control-height)`), never a cap.
 - The nearest `data-density` governs. A plan's own density (set by the web manifestation from `plan.density`)
   overrides the page's.
 - `default` and `icon` sizes follow the surrounding density; only `xs`, `sm` and `lg` (and their `icon-` twins)
-  pin a height. A tight 36px control and a 16px
+  pin a height. A tight 40px control and a 16px
 checkbox reach it through an invisible extended hit area (`::after` inset), never by growing visually.
 
 ## 3a. Regions: who owns the space
@@ -159,8 +158,8 @@ region owns its inset.
 ```text
 Dialog (shell: padding 0)
 ├── header   inset-header    directional: 24 above, 16 below, 32 at the sides
-├── content  inset-content   axis: 20 block, 32 inline
-└── action   inset-action    perimeter: 20 on every side
+├── content  inset-content   axis: 24 block, 32 inline
+└── action   inset-action    perimeter: 24 on every side
                └── buttons   gap-action 8
                      └── a button keeps its own control padding
 ```
@@ -178,19 +177,19 @@ Dialog (shell: padding 0)
 
 | `data-region` | for | pattern | tight | default | spacious |
 |---|---|---|---|---|---|
-| `content` | body, forms, information, settings | **axis**: T = B, L = R, inline ≥ block | 16 / 24 | 20 / 32 | 24 / 40 |
-| `header` | a heading attached to what follows | **directional**: L = R, top > bottom | 20 · 24 · 12 | 24 · 32 · 16 | 32 · 40 · 20 |
-| `action` | footers, action bars, decisions | **perimeter**: T = R = B = L | 16 | 20 | 24 |
-| `utility` | toolbars, filters, metadata | **axis** | 8 / 12 | 12 / 16 | 16 / 20 |
+| `content` | body, forms, information, settings | **axis**: T = B, L = R, inline ≥ block | 16 / 24 | 24 / 32 | 32 / 40 |
+| `header` | a heading attached to what follows | **directional**: L = R, top > bottom | 24 · 24 · 8 | 24 · 32 · 16 | 32 · 40 · 24 |
+| `action` | footers, action bars, decisions | **perimeter**: T = R = B = L | 16 | 24 | 32 |
+| `utility` | toolbars, filters, metadata | **axis** | 8 / 16 | 8 / 16 | 16 / 24 |
 | `display` | empty states, presentation, centered panels | **perimeter** | 24 | 32 | 48 |
 
 Axis values are given as block / inline. Header values are top · sides · bottom. Gaps per density: action 8 · 8
-· 12, label 4 · 8 · 8, field 12 · 16 · 20, and heading↔body is the element gap (8 · 12 · 16).
+· 16, label 8 · 8 · 8, field 16 · 16 · 24, and heading↔body is the element gap (8 · 16 · 24).
 
 **Rules.**
 1. **Same role, same inset.** A dialog footer, a card's action area and a sheet footer all use `inset-action`.
 2. **Different role, new spacing context.** A divider or surface change resets ownership. The footer does not
-   inherit the body's 32px sides; its 20px perimeter balances the controls inside its own edges.
+   inherit the body's 32px sides; its 24px perimeter balances the controls inside its own edges.
 3. **Equivalent edges match.** A perimeter region has all four sides equal, and an axis region has
    top = bottom and left = right. Only a header is directional, and its asymmetry ties it to the content below.
 4. **A header attaches to the content below it.** When content follows a header directly with no boundary,
@@ -216,16 +215,16 @@ Components use roles, not sizes. Each role is a `type-<role>` utility.
 | heading-1 | 40 / 48 | 700 | −0.02em |
 | heading-2 | 32 / 40 | 600 | −0.015em |
 | heading-3 | 24 / 32 | 600 | −0.01em |
-| title | 20 / 28 | 600 | 0 |
-| body-lg | 18 / 28 | 400 | 0 |
+| title | 20 / 24 | 600 | 0 |
+| body-lg | 18 / 32 | 400 | 0 |
 | body | 16 / 24 | 400 | 0 |
-| body-sm | 14 / 20 | 400 | 0 |
-| label | 14 / 20 | 500 | 0.005em |
+| body-sm | 14 / 24 | 400 | 0 |
+| label | 14 / 24 | 500 | 0.005em |
 | caption | 12 / 16 | 400 | 0.005em |
 | caps (eyebrow) | 12 / 16 | 500 | 0.06em, uppercase |
 
 How the roles apply:
-- Line heights are written in rem on the 4px grid (for example 3.5rem for display), never as unitless ratios that
+- Line heights are tokens (`--line-<role>`) in rem on the 0.5rem grid (for example 3.5rem for display), never as unitless ratios that
   resolve to fractions.
 - The heading roles use the brand's display font and the brand's `headingWeight` when it sets one (400 to 700).
 - Prose is at most 70ch wide. Body text is never `line-height: 1`.
@@ -235,6 +234,33 @@ How the roles apply:
   `font-optical-sizing: auto`;
 - `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale`, as progressive enhancement;
 - never `scale()` on a container of persistent text, never CSS `zoom`, and never a fractional font size.
+
+## 4a. Direction and script
+
+Two facts, both from the language, both in `@aleeforoughi/feather-direction`. **Direction** is which way a line runs.
+**Script** is what its letters need. They are separate: Hebrew runs right to left, but its letters do not join.
+
+`<Locale locale="fa-IR">` sets both for what is inside; `localeAttributes(locale)` gives the same attributes to any
+element. A passage in another language gets its own `Locale`, so English inside Persian is set as English.
+
+**Direction.** Components name sides by the reading direction: `ps-4`, `me-2`, `text-start`, `rounded-e-dialog`, `end-4`.
+A fixed side (`pl-4`, `text-left`) fails `pnpm hygiene`. Alignment, padding, menus, sheets, switches and progress turn
+together. `Icon` turns the glyphs that point along the line (arrows, chevrons, reply, undo) and no others.
+
+**Script.** One table, `src/scripts.ts`, from which `css/scripts.css` is generated.
+
+| | Latin | Persian, Arabic, Urdu… | Hebrew |
+|---|---|---|---|
+| direction | left to right | right to left | right to left |
+| letter spacing | the role's | **none**: the letters join, and any spacing breaks a word apart | the role's |
+| caption, title | 16, 24 | 24, 32 | 16, 24 |
+| body | 24 | 32 | 24 |
+| heading 3, 2, 1, display | 32, 40, 48, 56 | 40, 56, 64, 80 | as Latin |
+| face | the brand's | Vazirmatn, then the brand's | the brand's |
+
+**Optical centre.** A font's own ascent and descent can hold its letters off the middle of the line. `text-lift.mjs`
+measures every font Feather ships; the theme writes the offset as `--text-lift` (in em, so it grows with the text), and
+`label-centred` takes it back on buttons, badges and fields without moving their icons. Most fonts need none.
 
 ## 5. Emphasis: one hierarchy for text, icons and borders
 
@@ -313,34 +339,24 @@ only then a shadow.
 
 ## 7. Radius and shape: a hierarchy
 
-Corner radius is a hierarchy, built from the bottom up. **The control (button) radius is the base and the
-minimum**: every button, input, select and toggle has it, wherever it sits. **Each enclosing level adds one step**
-(4px), so a curve inside a curve is always tighter, and the curves read as one family:
+A corner follows the layer, so a curve inside a curve is always tighter:
 
-```text
-control 8  →  card holding controls 12  →  card holding a card 16  →  dialog holding that 20
-```
+| layer | token | size |
+|---|---|---|
+| a small mark: a checkbox, a key cap, a badge that is not a pill | `--radius-xs` | 0.25rem (4px) |
+| **primary**, a control: button, field, menu item | `--radius-control` | 0.5rem (8px) |
+| **secondary**, the container of controls: card, menu, chat box | `--radius-card` | 0.75rem (12px) |
+| **tertiary**, a container of containers: dialog, sheet, a card holding cards | `--radius-dialog` | 1rem (16px), the largest |
 
-| shape | xs | control (base) | step | card | dialog |
-|---|---|---|---|---|---|
-| `sharp` | 0 | 0 | 0 | 0 | 0 |
-| `soft` | 4 | 4 | 4 | 8 | 12 |
-| `rounded` (default) | 4 | 8 | 4 | 12 | 16 |
-| `pill` | 4 | full | 4 | 16 | 20 |
-
-The card and dialog values above are for a surface with nothing rounded inside it. Every level of rounded surface
-nested inside adds one step: a card that holds a card is 16 in `rounded`, and a dialog holding that card is 20.
-The radius scale is therefore 0, 4, 8, 12, 16, 20, 24 and full.
+A brand's `shape` picks `sharp` (every corner 0), `soft` or `rounded` (the sizes above), or `pill` (controls full, the
+rest above). `soft` and `rounded` are now the same. Nothing else exists: any other corner fails `pnpm hygiene`.
 
 - **It is automatic.** `rounded-card` and `rounded-dialog` compute their radius from their content (`:has()`),
-  so no component needs to know where it is placed. The extra steps live in `--surface-extra`, a property that
+  so no component needs to know where it is placed. A card holding a card takes the dialog's corner, and none goes past it. The extra step lives in `--surface-extra`, a property that
   does not inherit, so a container's nesting never leaks into the surfaces inside it. The tokens are
   `--radius-xs`, `--radius-control`, `--radius-card`, `--radius-dialog` and `--radius-step`.
-- **Concentric by construction.** A list, menu or segmented control that insets its items by one step (4px,
-  `p-1`) is exactly concentric with them: 8px items in a 12px container.
-- **Marks inside a control are one step under it.** A tooltip's arrow or a key cap inside a tooltip is not flush
-  with the curve around it, so it uses `rounded-inset`: the xs radius, but never closer than one step under the
-  control. In `soft`, where the control is already xs, that is square.
+- **Marks that sit inside a control's curve** (a tooltip's arrow, a key cap in a tooltip) use `rounded-inset`: 4px, and
+  square where the control is square.
 - **Flush children match.** A child flush with its container on two sides (a clipped image, a header band) takes
   the container's corner, never a larger one.
 - **The audit checks it** (`radius.nesting`). A rounded surface inside a rounded surface must be at least one step
@@ -360,12 +376,20 @@ The radius scale is therefore 0, 4, 8, 12, 16, 20, 24 and full.
 **Indicators.** A selection indicator (the active tab line, a selected rail) is 2px, the weight of the focus
 ring, drawn with `h-indicator` or `w-indicator`. It is never a border.
 
-**Focus.**
-- `outline: 2px solid var(--ring)` with `outline-offset: 2px` on `:focus-visible`, the same on every focusable
-  element.
-- Three variants: `--ring` (default), `--ring-danger` (fields in error) and `--ring-inverse` (on inverse
-  surfaces).
-- Focus is visually distinct from hover and selected, and never changes width, height or border.
+**Focus.** One clear 2px line (`--ring-width`), on one element: the outer edge of what is focused. It eases in and out over
+`--focus-duration`, never changes a box, and is never colour or glow alone. Each component names the mode that suits how
+it is used; `pnpm hygiene` fails on a focusable one without a mode.
+
+| mode | for | what shows |
+|---|---|---|
+| `focus-field` | something you type or choose in | the line on the field's own edge, and a soft glow around it (`--focus-glow`) |
+| `field-shell` + `focus-none` | a container drawn as a field, such as a chat box | the same, on the container, while its text is edited. A button inside it shows its own and leaves the container alone. |
+| `focus-control` | something you press | the line, 2px outside, for the keyboard only |
+| `focus-item` | a row in a menu or list | the line inside its edge, over a gentle highlight |
+| `focus-surface` | a card or a picture | the line outside, and the glow |
+
+`focus-within` is not used: it lights a container for anything inside it. The colour is `--ring`, `--ring-danger` (a field in
+error) or `--ring-inverse` (on inverse surfaces).
 
 **Elevation axis.**
 
@@ -415,7 +439,18 @@ type, so they need only a label. `pnpm hygiene` fails on a component that render
 
 ## 10. Motion
 
-**One curve**, `--ease-standard`, for every UI transition. Brands no longer choose a curve.
+**One curve**, `--ease-standard`, for every UI transition.
+
+**A brand's own motion.** `motionTuning` changes it in one place, for every component, inside bounds that keep it smooth:
+
+| setting | values | default |
+|---|---|---|
+| `speed` | 0.75 (quicker) to 1.5 (calmer), over every duration | 1 |
+| `ease` | `standard`, `soft`, `crisp`, `glide`, or four numbers from 0 to 1 that are not a straight line | `standard` |
+| `press` | how far a held control gives, 0.95 to 1 | 0.985 |
+
+**Every button moves the same way.** `Button` has the shared motion built in; a button drawn any other way takes
+`button-motion`. `pnpm hygiene` fails on one without it. Disabled and busy buttons do not move.
 
 **Six durations.** The brand's `motion` axis scales them:
 
@@ -434,7 +469,7 @@ nearest primitive.
 
 | role | primitive | distance | use |
 |---|---|---|---|
-| `press` | micro | scale 0.985 | active and press feedback |
+| `press` | micro | scale `--press-scale` | active and press feedback |
 | `focus` | fast | none | focus ring appearance (never delayed) |
 | `hover` | base | 0 to 1px (cards 2px) | surface, border, color, icon on hover |
 | `state` | base | none | color and state changes, errors, success, selection, checkbox and radio marks |
@@ -457,7 +492,7 @@ Rules for motion:
   `grid-template-rows` track, never raw height.
 - **Interaction grammar:**
   - rest → hover: surface or border emphasis, optional 1px lift;
-  - pressed: stronger tone, scale 0.985;
+  - pressed: stronger tone, scale `--press-scale`;
   - focus-visible: the ring;
   - selected: semantic surface or border color, and a moving indicator where one exists (tabs, segmented
     control);
@@ -551,9 +586,9 @@ It also checks theme compliance:
 
 **Gate 2, rendered audit** (`apps/storybook/visual-audit`, CI). Every story, in both reference themes and in all
 three densities, is rendered in the Playwright container and measured through computed styles and boxes:
-- **Controls.** Every control-frame element is exactly 36, 44 or 52px tall, matching its density or size.
+- **Controls.** Every control-frame element is exactly 40, 48 or 56px tall, matching its density or size.
   Controls sharing a row share a height. Icon-only controls are square.
-- **Targets.** Every interactive element's hit area reaches 44 × 44px.
+- **Targets.** Every interactive element's hit area reaches 48 × 48px.
 - **Borders and focus.**
   - Border widths are 0 or 1px.
   - The focus outline is 2px with a 2px offset.

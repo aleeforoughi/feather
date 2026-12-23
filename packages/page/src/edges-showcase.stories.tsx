@@ -28,7 +28,7 @@ function Replay({ children }: { children: (key: number) => React.ReactNode }) {
   return (
     <>
       {children(key)}
-      <button type="button" onClick={() => setKey((k) => k + 1)} className="fixed bottom-4 right-4 z-[60] inline-flex min-h-12 items-center rounded-control border border-line-primary bg-surface-base px-4 type-label text-fg-primary focus-ring">
+      <button type="button" onClick={() => setKey((k) => k + 1)} className="fixed bottom-4 end-4 z-[60] inline-flex min-h-12 items-center rounded-control border border-line-primary bg-surface-base px-4 type-label text-fg-primary focus-control">
         Replay
       </button>
     </>
@@ -102,7 +102,7 @@ export const RouteTransitions: Story = {
       <>
         <div role="toolbar" aria-label="Route transition" className="flex flex-wrap items-center justify-center gap-2 bg-surface-subtle p-2">
           {(["view", "push", "columns", "fade", "none"] as const).map((v) => (
-            <button key={v} type="button" aria-pressed={v === variant} onClick={() => setVariant(v)} className="inline-flex min-h-12 items-center rounded-control px-4 type-label text-fg-secondary focus-ring aria-pressed:bg-surface-base aria-pressed:text-fg-primary">
+            <button key={v} type="button" aria-pressed={v === variant} onClick={() => setVariant(v)} className="inline-flex min-h-12 items-center rounded-control px-4 type-label text-fg-secondary focus-control aria-pressed:bg-surface-base aria-pressed:text-fg-primary">
               {v}
             </button>
           ))}
@@ -110,7 +110,7 @@ export const RouteTransitions: Story = {
             →
           </span>
           {(Object.keys(BRANDS) as BrandName[]).map((b) => (
-            <button key={b} type="button" aria-current={b === brand ? "page" : undefined} onClick={() => go(b)} className="inline-flex min-h-12 items-center rounded-control border border-line-primary bg-surface-base px-4 type-label text-fg-primary focus-ring">
+            <button key={b} type="button" aria-current={b === brand ? "page" : undefined} onClick={() => go(b)} className="inline-flex min-h-12 items-center rounded-control border border-line-primary bg-surface-base px-4 type-label text-fg-primary focus-control">
               {b}
             </button>
           ))}
