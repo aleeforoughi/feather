@@ -79,7 +79,7 @@ export const RADIUS_STEP: Record<string, number> = { sharp: 0, soft: 4, rounded:
 export const REGION_INSETS: Record<string, Record<string, [number, number, number, number]>> = {
   content: { tight: [16, 24, 16, 24], default: [24, 32, 24, 32], spacious: [32, 40, 32, 40] },
   header: { tight: [24, 24, 8, 24], default: [24, 32, 16, 32], spacious: [32, 40, 24, 40] },
-  action: { tight: [16, 16, 16, 16], default: [24, 24, 24, 24], spacious: [32, 32, 32, 32] },
+  action: { tight: [16, 24, 16, 24], default: [24, 32, 24, 32], spacious: [32, 40, 32, 40] },
   utility: { tight: [8, 16, 8, 16], default: [8, 16, 8, 16], spacious: [16, 24, 16, 24] },
   display: { tight: [24, 24, 24, 24], default: [32, 32, 32, 32], spacious: [48, 48, 48, 48] },
 }
@@ -213,6 +213,10 @@ export const RULES: Record<string, string> = {
   "type.weight": "font-weight is 400/500/600/700",
   "type.line-height": "line-height is a multiple of 8px",
   "focus.single": "focus shows one ring, on the outer edge of what is focused",
+  "spacing.proximity": "a field's own parts are 8px apart, and the next field at least twice as far",
+  "align.choice": "a tick box or radio is centred on the first line of its words",
+  "align.icon": "an icon in a row is centred on the text beside it",
+  "type.tip": "a tip is 12px",
   "spacing.grid": "padding, margin and gap are multiples of 8px",
   "regions.inset": "a data-region uses its role's inset for its density (section 3a)",
   "regions.shell": "a shell divided into regions has no padding of its own",

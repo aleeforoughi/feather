@@ -159,7 +159,7 @@ region owns its inset.
 Dialog (shell: padding 0)
 ├── header   inset-header    directional: 24 above, 16 below, 32 at the sides
 ├── content  inset-content   axis: 24 block, 32 inline
-└── action   inset-action    perimeter: 24 on every side
+└── action   inset-action    axis: 24 block, 32 inline
                └── buttons   gap-action 8
                      └── a button keeps its own control padding
 ```
@@ -179,23 +179,28 @@ Dialog (shell: padding 0)
 |---|---|---|---|---|---|
 | `content` | body, forms, information, settings | **axis**: T = B, L = R, inline ≥ block | 16 / 24 | 24 / 32 | 32 / 40 |
 | `header` | a heading attached to what follows | **directional**: L = R, top > bottom | 24 · 24 · 8 | 24 · 32 · 16 | 32 · 40 · 24 |
-| `action` | footers, action bars, decisions | **perimeter**: T = R = B = L | 16 | 24 | 32 |
+| `action` | footers, action bars, decisions | **axis**: the content's sides, so buttons start on the text's edge | 16 / 24 | 24 / 32 | 32 / 40 |
 | `utility` | toolbars, filters, metadata | **axis** | 8 / 16 | 8 / 16 | 16 / 24 |
 | `display` | empty states, presentation, centered panels | **perimeter** | 24 | 32 | 48 |
 
 Axis values are given as block / inline. Header values are top · sides · bottom. Gaps per density: action 8 · 8
-· 16, label 8 · 8 · 8, field 16 · 16 · 24, and heading↔body is the element gap (8 · 16 · 24).
+· 16, label 8 · 8 · 8, field 16 · 24 · 32, group 24 · 32 · 40, and heading↔body is the element gap (8 · 16 · 24).
+
+**Proximity.** Distance says what belongs together, so each level is at least twice the one inside it: a label, its field
+and its tip are 8 apart; the next field is 24 away; the next group of fields 32. A button that sends one field is 16 from
+it. The rendered audit fails when a field's own parts are not clearly closer than the next field (`spacing.proximity`).
 
 **Rules.**
 1. **Same role, same inset.** A dialog footer, a card's action area and a sheet footer all use `inset-action`.
-2. **Different role, new spacing context.** A divider or surface change resets ownership. The footer does not
-   inherit the body's 32px sides; its 24px perimeter balances the controls inside its own edges.
+2. **One edge.** Every region of a surface starts and ends on the same line: a header's title, the body's text and the
+   footer's first button share it. A quiet button with no edge of its own is pulled out by its padding, so its words do.
 3. **Equivalent edges match.** A perimeter region has all four sides equal, and an axis region has
    top = bottom and left = right. Only a header is directional, and its asymmetry ties it to the content below.
 4. **A header attaches to the content below it.** When content follows a header directly with no boundary,
    the content's top inset collapses to 0, and the header's bottom inset (16 by default) alone sets the
    heading-to-body distance. A divider or surface change between them is a boundary (`data-boundary` on the
-   content region), and both insets stay.
+   content region), and both insets stay. Actions attach the same way to the text or fields they act on, unless a
+   divider or surface change (a card's or dialog's footer) sets them apart.
 5. **A single-region surface** (a card that is only content) puts the region on the surface itself
    (`data-region="content"` with `inset-content`). A surface with several regions keeps padding 0.
 6. **Ownership nests.** The shell owns structure, a region its inset, a group its gap, and a control its padding.
@@ -382,7 +387,7 @@ it is used; `pnpm hygiene` fails on a focusable one without a mode.
 
 | mode | for | what shows |
 |---|---|---|
-| `focus-field` | something you type or choose in | the line on the field's own edge, and a soft glow around it (`--focus-glow`) |
+| `focus-field` | something you type or choose in | the line on the field's own edge, and a soft glow around it (`--focus-glow-*`) |
 | `field-shell` + `focus-none` | a container drawn as a field, such as a chat box | the same, on the container, while its text is edited. A button inside it shows its own and leaves the container alone. |
 | `focus-control` | something you press | the line, 2px outside, for the keyboard only |
 | `focus-item` | a row in a menu or list | the line inside its edge, over a gentle highlight |
@@ -429,13 +434,18 @@ Every field people type in has three parts. `TextField` requires all three, so u
 - **Label**, above. It names the field and never disappears. A placeholder never replaces it.
 - **Example**, the placeholder. A realistic answer (`you@example.com`) or a few words on what goes there, in
   `text-fg-tertiary`. Never the only place for a rule, because it goes as soon as the person types.
-- **Tip**, below. One short sentence: what is accepted, or why it is asked. Always smaller than body text and grey:
-  `type-body-sm text-fg-tertiary`, which stays readable in every theme (§5). It stays when an error shows, and is
+- **Tip**, below. One short sentence: what is accepted, or why it is asked. Always 12px and grey:
+  `type-tip text-fg-tertiary`, which stays readable in every theme (§5). It stays when an error shows, and is
   connected with `aria-describedby`.
 
 A form built from the IR gets an example and a tip for each kind of question. A caller of `FormGroup` can replace
 them with `placeholder` and `tip`. Menus need a label and a tip. Checkboxes, switches and sliders have nothing to
 type, so they need only a label. `pnpm hygiene` fails on a component that renders a text field without both.
+
+**A tick box, radio or switch beside its words** goes in a `choice-row`: the mark is centred on the first line of the words,
+also when they wrap or the script has taller lines. A tip for it sits 8 below its words. Plain rows in a list
+sit 24 apart, so their 48px touch areas never overlap. The audit fails when the two
+centres are more than 1px apart (`align.choice`), and the same for an icon beside text (`align.icon`).
 
 ## 10. Motion
 
@@ -470,7 +480,7 @@ nearest primitive.
 | role | primitive | distance | use |
 |---|---|---|---|
 | `press` | micro | scale `--press-scale` | active and press feedback |
-| `focus` | fast | none | focus ring appearance (never delayed) |
+| `focus` | medium | none | the focus line and glow, easing in and out (`--focus-duration`) |
 | `hover` | base | 0 to 1px (cards 2px) | surface, border, color, icon on hover |
 | `state` | base | none | color and state changes, errors, success, selection, checkbox and radio marks |
 | `switch` | medium | thumb travel | switch thumb and track |
@@ -521,7 +531,7 @@ the expression roles, except for the switch's overshoot below. The resting appea
 | press | controls (button, icon button, linked badge, checkbox, radio, switch, tab) scale 0.985 | `active:press` with `active:motion-press`: in over `micro`, released over the control's own role, so it reverses from where it is. Never on disabled, busy or popup triggers |
 | press, rows | menu and select items, navigation triggers and links take the pressed surface | `active:bg-surface-pressed`; a full-width row never scales |
 | hover | surface, border, text and icon colour | the control's role (`motion-hover`, `motion-state` or `motion-toggle`); links inside prose too |
-| focus | the 2px ring, offset 2px | an outline, so it never changes the box; it appears at once |
+| focus | the 2px ring, offset 2px | an outline, so it never changes the box; it eases in and out |
 | toggle | checkbox and radio fill; the check draws on; the radio dot grows from half size; the switch thumb travels | `motion-toggle`, `motion-draw` with `data-starting-style:draw-start`; the thumb on `switch` (a spring with the brand's `--spring-bounce` when `--ease-overshoot` overshoots, else the one curve) |
 | open, close | the accordion chevron turns 180° | `motion-state` |
 | loading | a button keeps its size, its label fades out and a spinner fades in; `aria-busy`, still focusable, presses ignored | `Button loading`; the spinner is Tailwind's `animate-spin` (1s linear, loading only, like the 1600ms breath) |
@@ -591,14 +601,14 @@ three densities, is rendered in the Playwright container and measured through co
 - **Targets.** Every interactive element's hit area reaches 48 × 48px.
 - **Borders and focus.**
   - Border widths are 0 or 1px.
-  - The focus outline is 2px with a 2px offset.
+  - The focus line is 2px: 2px outside the element, or on its inner edge for fields and rows.
   - Focusing or hovering any control changes no element's box: there is no layout shift.
 - **Type.**
   - `font-size` is on the scale.
   - `font-weight` is in {400, 500, 600, 700}.
-  - `line-height` is a whole multiple of 4px.
+  - `line-height` is a whole multiple of 8px.
 - **Radius.** `border-radius` is in the theme's tier set. A flush-nested child's radius is at most its parent's.
-- **Icons.** Icon boxes are 16, 20, 24 or 32px.
+- **Icons.** Icon boxes are 16, 24 or 32px.
 - **Whole pixels.** Borders, icons and control edges sit on whole pixels at DPR 1: no fractional x, y, width or
   height.
 - **Motion.**

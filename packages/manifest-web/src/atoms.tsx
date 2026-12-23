@@ -103,7 +103,7 @@ export function ActionAtom({ ir, emphasis }: { ir: ActionNode; emphasis: string 
       data-slot="experience-action"
       variant={emphasis === "primary" || emphasis === "critical" ? "default" : "outline"}
       onClick={() => emit(ir.id, "activate")}
-      className="h-auto! min-h-(--control-height) max-w-full py-2 whitespace-normal"
+      className="control-wrap"
     >
       {upperFirst(ir.label ?? ir.intent)}
     </Button>
@@ -225,7 +225,7 @@ export function ProgressAtom({ ir }: { ir: ProgressNode }) {
 function Transcript({ text }: { text: string }) {
   return (
     <details data-slot="experience-media-transcript" className="type-body-sm">
-      <summary data-slot="experience-media-transcript-trigger" className="hit-area block min-h-6 cursor-pointer rounded-xs type-label text-fg-primary underline-offset-4 motion-hover hover:underline">Transcript</summary>
+      <summary data-slot="experience-media-transcript-trigger" className="hit-area focus-control block min-h-6 cursor-pointer rounded-xs type-label text-fg-primary underline-offset-4 motion-hover hover:underline">Transcript</summary>
       <p className="mt-2 text-fg-secondary">{text}</p>
     </details>
   )
@@ -258,7 +258,7 @@ export function MediaAtom({ ir, textEquivalent = false }: { ir: MediaNode; textE
       {ir.kind === "audio" && (src ? <audio src={src} controls preload="metadata" aria-label={words ?? "Audio"} className="w-full" /> : <p className="text-fg-secondary">Audio</p>)}
       {ir.kind === "document" &&
         (src ? (
-          <a href={src} target="_blank" rel="noreferrer noopener" className="hit-area inline-flex min-h-6 items-center rounded-xs type-label text-fg-primary underline underline-offset-4">
+          <a href={src} target="_blank" rel="noreferrer noopener" className="hit-area focus-control inline-flex min-h-6 items-center rounded-xs type-label text-fg-primary underline underline-offset-4">
             {words ?? "Open the document"}
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
@@ -336,7 +336,7 @@ export function ChoiceAtom({ ir, preselected }: { ir: ChoiceNode; preselected: s
     const optionId = `${id}-${option.id}`
     const descriptionId = `${optionId}-description`
     return (
-      <div key={option.id} data-slot="experience-choice-option" data-state={(multiple ? many.includes(option.id) : single === option.id) ? "selected" : "unselected"} className="flex items-start gap-2 rounded-card border border-line-secondary p-4 motion-state data-[state=selected]:border-primary">
+      <div key={option.id} data-slot="experience-choice-option" data-state={(multiple ? many.includes(option.id) : single === option.id) ? "selected" : "unselected"} className="choice-row rounded-card border border-line-secondary p-4 motion-state data-[state=selected]:border-primary">
         {multiple ? (
           <Checkbox
             id={optionId}
@@ -358,12 +358,12 @@ export function ChoiceAtom({ ir, preselected }: { ir: ChoiceNode; preselected: s
     <div data-slot="experience-choice" data-variant={sent ? "chosen" : multiple ? "multiple" : "single"} className="flex flex-col gap-4 type-body-sm">
       <p id={promptId} data-slot="experience-choice-prompt" className="font-medium text-fg-primary">{ir.prompt}</p>
       {multiple ? (
-        <div role="group" aria-labelledby={promptId} className="grid gap-2">{rows}</div>
+        <div role="group" aria-labelledby={promptId} className="grid grid-cols-1 gap-2">{rows}</div>
       ) : (
         <RadioGroup aria-labelledby={promptId} defaultValue={preselected} onValueChange={(value) => setSingle(String(value))}>{rows}</RadioGroup>
       )}
       <div>
-        <Button type="button" data-slot="experience-choice-submit" disabled={!ready} onClick={send} className="h-auto! min-h-(--control-height) max-w-full py-2 whitespace-normal">
+        <Button type="button" data-slot="experience-choice-submit" disabled={!ready} onClick={send} className="control-wrap">
           {multiple ? (many.length > 0 ? `Choose ${many.length} selected` : "Choose") : single ? `Choose ${label(single)}` : "Choose"}
         </Button>
       </div>
@@ -419,12 +419,13 @@ export function InputAtom({ ir }: { ir: InputNode }) {
       data-variant={sent ?? (text === "" ? "blank" : "ready")}
       data-kind={ir.kind}
       noValidate
-      className="flex flex-col gap-2 type-body-sm"
+      className="flex flex-col gap-4 type-body-sm"
       onSubmit={(e) => {
         e.preventDefault()
         submit()
       }}
     >
+      <div data-slot="experience-input-group" className="flex flex-col gap-label">
       <Label htmlFor={fieldId}>{ir.prompt}</Label>
       {ir.kind === "long-text" ? (
         <Textarea {...common} />
@@ -439,7 +440,8 @@ export function InputAtom({ ir }: { ir: InputNode }) {
           autoComplete={AUTOCOMPLETE[ir.kind] ?? "off"}
         />
       )}
-      {hint && <p id={hintId} data-slot="experience-input-hint" className="type-body-sm text-fg-tertiary">{hint}</p>}
+      {hint && <p id={hintId} data-slot="experience-input-hint" className="type-tip text-fg-tertiary">{hint}</p>}
+      </div>
       <div className="flex flex-wrap items-center gap-action">
         <Button type="submit" data-slot="experience-input-submit" disabled={text === ""}>Send answer</Button>
         {ir.required !== true && (
@@ -505,7 +507,7 @@ function OptionsPreference({ ir, options }: { ir: PreferenceNode; options: Array
       <p id={`${id}-label`} className="font-medium text-fg-primary">{ir.label}</p>
       <RadioGroup aria-labelledby={`${id}-label`} defaultValue={String(startAt)} onValueChange={(value) => setPicked(Number(value))}>
         {options.map((option, i) => (
-          <div key={i} data-slot="experience-preference-option" data-state={picked === i ? "selected" : "unselected"} className="flex items-center gap-2 rounded-card border border-line-secondary p-4 motion-state data-[state=selected]:border-primary">
+          <div key={i} data-slot="experience-preference-option" data-state={picked === i ? "selected" : "unselected"} className="choice-row rounded-card border border-line-secondary p-4 motion-state data-[state=selected]:border-primary">
             <RadioGroupItem value={String(i)} id={`${id}-${i}`} />
             <Label htmlFor={`${id}-${i}`} className="break-words">{wording(option)}</Label>
           </div>
@@ -573,7 +575,7 @@ function FieldPreference({ ir }: { ir: PreferenceNode }) {
         />
         <Button type="submit" data-slot="experience-preference-submit" disabled={text === ""}>Set</Button>
       </div>
-      <p id={`${id}-tip`} data-slot="experience-preference-tip" className="type-body-sm text-fg-tertiary">You can change this later.</p>
+      <p id={`${id}-tip`} data-slot="experience-preference-tip" className="type-tip text-fg-tertiary">You can change this later.</p>
       <Problem id={`${id}-problem`}>{problem}</Problem>
       <p role="status" data-slot="experience-preference-status" className="sr-only">{saved ? `${ir.label} set.` : ""}</p>
     </form>

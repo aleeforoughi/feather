@@ -6,7 +6,7 @@ import { Button } from "./button"
 import { XIcon } from "lucide-react"
 
 import { Icon } from "./icon"
-import { usePortalContainer } from "../../lib/portal-container"
+import { usePortalProps } from "../../lib/portal-container"
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
@@ -17,8 +17,8 @@ function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
 }
 
 function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
-  const container = usePortalContainer()
-  return <DialogPrimitive.Portal data-slot="dialog-portal" container={container} {...props} />
+  const portal = usePortalProps()
+  return <DialogPrimitive.Portal data-slot="dialog-portal" {...portal} {...props} />
 }
 
 function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
@@ -116,6 +116,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       data-region="action"
+      data-boundary=""
       className={cn(
         "relative flex flex-col-reverse gap-action rounded-b-dialog bg-surface-subtle inset-action before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-line-tertiary sm:flex-row sm:justify-end",
         className

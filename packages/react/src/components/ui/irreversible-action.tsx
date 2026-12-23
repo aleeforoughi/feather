@@ -204,7 +204,7 @@ function IrreversibleAction({ intent, label, consequence, importance = "critical
             </p>
           )}
           {!done && mode === "hold" && (
-            <p id={hintId} data-slot="irreversible-action-hint" className="type-body-sm text-fg-tertiary">
+            <p id={hintId} data-slot="irreversible-action-hint" className="type-tip text-fg-tertiary">
               Press and hold for {(holdMs / 1000).toFixed(holdMs % 1000 === 0 ? 0 : 1)} seconds, with the pointer or by holding Space or Enter. Letting go early does nothing.
             </p>
           )}
@@ -223,7 +223,7 @@ function IrreversibleAction({ intent, label, consequence, importance = "critical
               disabled={armed}
               aria-describedby={consequenceId}
               onClick={arm}
-              className="h-auto! min-h-(--control-height) max-w-full border-destructive py-2 whitespace-normal"
+              className="control-wrap border-destructive"
             >
               {act}…
             </Button>
@@ -244,7 +244,7 @@ function IrreversibleAction({ intent, label, consequence, importance = "critical
                     if (e.detail > 1) return
                     confirm()
                   }}
-                  className="h-auto! min-h-(--control-height) max-w-full py-2 whitespace-normal"
+                  className="control-wrap"
                 >
                   Yes, {lowerFirst(act)}
                 </Button>
@@ -282,7 +282,7 @@ function IrreversibleAction({ intent, label, consequence, importance = "critical
                 releaseHold(true)
               }
             }}
-            className="h-auto! min-h-(--control-height) max-w-full touch-none border-destructive py-2 whitespace-normal"
+            className="control-wrap touch-none border-destructive"
           >
             {/* The track clips the fill, so the button itself never needs overflow (it would clip the hit area). */}
             <span aria-hidden data-slot="irreversible-action-track" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">

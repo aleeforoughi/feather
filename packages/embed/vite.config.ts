@@ -17,7 +17,7 @@ function scopeFeatherCss(): Plugin {
         if (file.type !== "asset" || !file.fileName.endsWith(".css")) continue
         const withFiles = String(file.source).replace(/url\(\s*["']?data:font\/(woff2|woff);base64,([A-Za-z0-9+/=]+)["']?\s*\)/g, (_all, ext: string, data: string) => {
           const source = Buffer.from(data, "base64")
-          const name = `fonts/jetbrains-mono-${createHash("sha256").update(source).digest("hex").slice(0, 8)}.${ext}`
+          const name = `fonts/feather-${createHash("sha256").update(source).digest("hex").slice(0, 8)}.${ext}`
           this.emitFile({ type: "asset", fileName: name, source })
           return `url(./${name})`
         })

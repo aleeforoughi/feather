@@ -61,7 +61,7 @@ function CardAction({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-action"
       className={cn(
-        "col-start-2 row-span-2 row-start-1 self-start justify-self-end",
+        "col-start-2 row-span-2 row-start-1 flex h-(--line-title) items-center self-start justify-self-end",
         className
       )}
       {...props}
@@ -85,6 +85,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-footer"
       data-region="action"
+      data-boundary=""
       className={cn(
         "flex items-center gap-action rounded-b-card border-t border-line-tertiary bg-surface-subtle inset-action",
         className

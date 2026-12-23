@@ -82,7 +82,7 @@ function BreadcrumbSeparator({
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      className={cn("flex items-center", className)}
+      className={cn("pointer-events-none flex items-center", className)}
       {...props}
     >
       {children ?? (

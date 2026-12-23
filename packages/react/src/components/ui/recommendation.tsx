@@ -159,7 +159,7 @@ function Recommendation({ intent, summary, label, confidence, consequence, rever
             aria-label={`Accept recommendation: ${actText}`}
             aria-describedby={describedBy}
             onClick={startAccept}
-            className="h-auto! min-h-(--control-height) max-w-full py-2 whitespace-normal"
+            className="control-wrap"
           >
             {actText}{needsConfirm ? "…" : ""}
           </Button>
@@ -180,7 +180,7 @@ function Recommendation({ intent, summary, label, confidence, consequence, rever
                   if (e.detail > 1) return
                   confirm()
                 }}
-                className="h-auto! min-h-(--control-height) max-w-full py-2 whitespace-normal"
+                className="control-wrap"
               >
                 Yes, {lowerFirst(actText)}
               </Button>

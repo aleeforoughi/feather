@@ -32,12 +32,12 @@ function Tradeoff({ summary, gains, costs, importance, className, ...props }: Tr
       data-slot="tradeoff"
       data-variant={variant}
       data-importance={importance}
-      className={cn("flex flex-col gap-2 type-body-sm", className)}
+      className={cn("flex flex-col gap-4 type-body-sm", className)}
       {...props}
     >
       {summary && <p data-slot="tradeoff-summary" className="text-fg-primary">{summary}</p>}
       {(hasGains || hasCosts) && (
-        <div data-slot="tradeoff-columns" className="grid gap-4 sm:grid-cols-2">
+        <div data-slot="tradeoff-columns" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {hasGains && <TradeoffList kind="gain" title="Gains" items={gains!} titleId={`${uid}-gains`} />}
           {hasCosts && <TradeoffList kind="cost" title="Costs" items={costs!} titleId={`${uid}-costs`} />}
         </div>

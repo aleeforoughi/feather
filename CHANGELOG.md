@@ -8,6 +8,8 @@
 - **Sizes.** Controls are 40, 48 and 56px (they were 36, 44 and 52). Icons are 16, 24 and 32px; 20 is gone. Touch targets are at least 48px, in the composer's plans too (`minTarget` 48).
 - **Corners.** 4px small marks, 8px controls, 12px their container, 16px a container of containers. `soft` and `rounded` themes now look the same; dialogs that were 20 or 24px are 16.
 - **Line heights** are all multiples of 8px: labels and small text 24, titles 24, large body 32.
+- **Forms.** Tips are 12px. A label, its field and its tip sit 8px apart and the next field 24px away, so each field reads as one. Tick boxes line up with the first line of their words.
+- **Edges.** A footer's buttons start on the same line as the text above them, a card's menu sits on its title's line, and a table's caption starts with its first column. Buttons sit one inset below what they act on, not two, and long words wrap instead of stretching a list past its card.
 - **Focus** eases in, and shows on one element. Fields get a soft glow. A chat box lights as a whole only while its text is edited, and its buttons light only themselves.
 
 ### New: `@aleeforoughi/feather-direction`
@@ -19,12 +21,12 @@
 - `Sheet` takes `side="start"` and `side="end"`, and opens at the end by default.
 
 ### `@aleeforoughi/feather-tokens`
-- New: `motionTuning` (speed, curve, press), `--line-*`, `--focus-glow`, `--focus-duration`, `--press-scale` and `--text-lift`, measured from each font.
+- New: `type-tip` and `choice-row`; `motionTuning` (speed, curve, press), `--line-*`, `--focus-glow-*`, `--focus-duration`, `--press-scale` and `--text-lift`, measured from each font.
 - **Refused now:** component radius 20 and 24, and odd `paddingX` and `height` steps.
 
 ### Gates
 - `pnpm hygiene` fails on a size off the grid, another corner, a hard-coded colour or offset, a name that is not kebab-case, a fixed left or right side, a focusable component with no focus mode, and a button without the shared motion.
-- The rendered audit adds `spacing.grid` and `focus.single`.
+- The rendered audit adds `spacing.grid`, `spacing.proximity`, `align.choice`, `align.icon`, `type.tip` and `focus.single`.
 
 ## 1.23.0 — 2026-12-23
 

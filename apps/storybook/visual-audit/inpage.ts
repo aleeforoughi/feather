@@ -428,6 +428,15 @@ export function install(c: Consts): void {
 
   const settle = () => new Promise<void>((res) => requestAnimationFrame(() => requestAnimationFrame(() => res())))
   const visited = new Set<Element>()
+  /** Focus eases in, so it is judged where it ends, not on the way. */
+  const arrive = () => { for (const a of document.getAnimations()) if (a instanceof CSSTransition) a.finish() }
+  /** What an element wears on its edge. Compared with how it rested, it says whether focus lit it. */
+  let worn = new Map<Element, string>()
+  function edge(el: Element): string {
+    const s = cs(el)
+    const outline = s.outlineStyle !== "none" && px(s.outlineWidth) > 0 && alpha(s.outlineColor) > 0 ? `${s.outlineColor} ${s.outlineWidth} ${s.outlineOffset}` : "none"
+    return [outline, s.boxShadow, s.borderTopColor, s.borderTopWidth].join("|")
+  }
 
   const api: AuditApi = {
     setDensity(d) {
@@ -451,7 +460,7 @@ export function install(c: Consts): void {
         // A control whose label wraps grows instead of clipping: its height is then a minimum (visual-system.md §3).
         if (lines(el) > 1) {
           if (r.height < want - 0.1) out.push(make("controls.height", "height", el, `>= ${want}px (${why}, wrapped label)`, `${f2(r.height)}px`))
-        } else if (!inList(r.height, c.controlHeights)) out.push(make("controls.height", "height", el, `36 | 44 | 52 (${why}: ${want})`, `${f2(r.height)}px`))
+        } else if (!inList(r.height, c.controlHeights)) out.push(make("controls.height", "height", el, `${c.controlHeights.join(" | ")} (${why}: ${want})`, `${f2(r.height)}px`))
         else if (!near(r.height, want)) out.push(make("controls.height", "height", el, `${want}px (${why})`, `${f2(r.height)}px`))
         if (isIconOnly(el) && !near(r.width, r.height)) out.push(make("controls.square", "width", el, "square (width = height)", `${f2(r.width)} x ${f2(r.height)}px`))
       }
@@ -520,6 +529,56 @@ export function install(c: Consts): void {
           out.push(make("type.line-height", "line-height", el, `a multiple of ${c.lineGrid}px`, s.lineHeight))
       }
 
+      // 9a. fields: tips are the smallest text, a field's parts sit closer than the next field, marks and icons sit on
+      // the first line of their words.
+      const shown = (el: Element) => { const r = rect(el); return r.width > 1 && r.height > 1 && cs(el).visibility !== "hidden" }
+      for (const el of els.filter((e) => e.matches('[data-slot$="-tip"], [data-slot$="-hint"], [data-slot="field-description"]') && shown(e)))
+        if (px(cs(el).fontSize) > 12) out.push(make("type.tip", "font-size", el, "12px", cs(el).fontSize))
+      const FIELD = '[data-slot="field"]:not([data-orientation="horizontal"]), [data-slot="form-group-field"]'
+      for (const el of els.filter((e) => e.matches(FIELD) && shown(e))) {
+        const next = el.nextElementSibling
+        const parts = [...el.children].filter(shown).map(rect)
+        const inner = Math.max(0, ...parts.slice(1).map((r, i) => r.top - parts[i].bottom))
+        if (inner > 8.5) out.push(make("spacing.proximity", "gap", el, "8px between a label, its field and its tip", `${f2(inner)}px`))
+        if (!next || !next.matches(FIELD) || !shown(next)) continue
+        const outer = rect(next).top - rect(el).bottom
+        if (outer >= 0 && outer < 2 * Math.max(8, inner) - 0.5) out.push(make("spacing.proximity", "gap", el, `at least ${f2(2 * Math.max(8, inner))}px to the next field`, `${f2(outer)}px`))
+      }
+      const firstLine = (n: Node): DOMRect | undefined => {
+        const range = document.createRange()
+        range.selectNodeContents(n)
+        const walker = document.createTreeWalker(n, NodeFilter.SHOW_TEXT)
+        for (let t = n.nodeType === 3 ? n : walker.nextNode(); t; t = walker.nextNode()) {
+          if (!t.textContent?.trim() || t.parentElement?.closest("svg")) continue
+          range.selectNodeContents(t)
+          const r = range.getClientRects()[0]
+          if (r && r.width > 1 && r.height > 1) return r
+        }
+        return undefined
+      }
+      const middle = (r: DOMRect) => (r.top + r.bottom) / 2
+      for (const el of els.filter((e) => e.matches('[role="checkbox"], [role="radio"], input[type="checkbox"], input[type="radio"]') && shown(e) && rect(e).width <= 32)) {
+        const label = (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)) || el.closest("label")
+        const line = label && firstLine(label)
+        if (!line || (line.left < rect(el).right && line.right > rect(el).left)) continue
+        const off = middle(rect(el)) - middle(line)
+        if (Math.abs(off) > 1) out.push(make("align.choice", "position", el, "centred on the first line of its words", `${f2(off)}px off`))
+      }
+      for (const el of els.filter((e) => e.matches('svg[data-slot*="icon"], svg.lucide') && shown(e))) {
+        const row = el.parentElement
+        if (!row || !/flex$/.test(cs(row).display) || !cs(row).flexDirection.startsWith("row")) continue
+        const near2 = [el.previousSibling, el.nextSibling].filter((n): n is ChildNode => !!n && (n.nodeType === 3 || (n instanceof HTMLElement && shown(n))))
+        for (const n of near2) {
+          const line = firstLine(n)
+          if (!line || (line.left < rect(el).right && line.right > rect(el).left)) continue
+          const all = document.createRange()
+          all.selectNodeContents(n)
+          const whole = n instanceof HTMLElement ? rect(n) : all.getBoundingClientRect()
+          const off = middle(rect(el)) - middle(line)
+          if (Math.abs(off) > 1 && Math.abs(middle(rect(el)) - middle(whole)) > 1) out.push(make("align.icon", "position", el, "centred on the text beside it", `${f2(off)}px off`))
+        }
+      }
+
       // 4a. the grid (section 2): every padding, margin and gap is a multiple of 8px. Not spacing: a visually hidden
       // element's -1px, an auto margin, and the room a display line reserves for glyphs that hang out of its box.
       for (const el of els) {
@@ -530,6 +589,8 @@ export function install(c: Consts): void {
         for (const p of props) {
           const v = px(s[p as "paddingTop"])
           if (!v || !Number.isFinite(v) || near(v / 8, Math.round(v / 8), 0.01)) continue
+          // A border counts inside the space it bounds: 7px and a 1px border are 8.
+          if (p.startsWith("padding") && near((v + px(s[`border${p.slice(7)}Width` as "borderTopWidth"])) / 8, Math.round((v + px(s[`border${p.slice(7)}Width` as "borderTopWidth"])) / 8), 0.01)) continue
           // What label-centred takes back of the font's own offset (section 4a): under 2px, on the block axis.
           if ((p === "paddingTop" || p === "paddingBottom") && v < 2.5 && s.getPropertyValue("--lift").trim() !== "") continue
           if (p.startsWith("margin")) {
@@ -550,9 +611,9 @@ export function install(c: Consts): void {
           continue
         }
         const base = table[densityOf(el, o).name] ?? table.default
-        // Content right after a header, with no boundary, attaches to it: its top inset is 0 (section 3a, rule 4).
+        // Content right after a header, with no boundary, attaches to it: its top inset is 0. Actions attach the same way (section 3a, rule 4).
         const prev = el.previousElementSibling
-        const attached = role === "content" && prev?.getAttribute("data-region") === "header" && !el.hasAttribute("data-boundary")
+        const attached = ((role === "content" && prev?.getAttribute("data-region") === "header") || (role === "action" && ["header", "content"].includes(prev?.getAttribute("data-region") ?? ""))) && !el.hasAttribute("data-boundary")
         const want: [number, number, number, number] = attached ? [0, base[1], base[2], base[3]] : base
         const s = cs(el)
         const got = [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].map(px)
@@ -715,7 +776,9 @@ export function install(c: Consts): void {
     },
 
     baseline() {
+      arrive()
       base = snapshot()
+      worn = new Map([...document.querySelectorAll("body *")].map((el) => [el, edge(el)]))
     },
 
     compare(rule, triggerId) {
@@ -734,18 +797,22 @@ export function install(c: Consts): void {
     },
 
     focusCheck() {
+      arrive()
       const el = document.activeElement
       if (!el || el === document.body || el === document.documentElement || visited.has(el)) return { end: true, failures: [] }
       visited.add(el)
       idOf(el)
       const failures: Failure[] = []
-      // A field drawn as a container wears the ring itself (field-shell); then its input shows none, and never both.
+      // A field drawn as a container wears the ring itself (field-shell); then its input shows nothing, and never both.
+      // Lit means anything drawn on the edge that was not there at rest: an outline, a shadow or a changed border.
+      const lit = (n: Element) => worn.has(n) && worn.get(n) !== edge(n)
       const own = ringOk(el)
-      const shells: { ok: boolean; actual: string }[] = []
-      for (let p = el.parentElement; p; p = p.parentElement) if (cs(p).outlineStyle !== "none" && alpha(cs(p).outlineColor) > 0) shells.push(ringOk(p))
+      const shells: Element[] = []
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) if (lit(p)) shells.push(p)
       const typed = el.matches('textarea, input, [contenteditable="true"]')
-      const ring = own.ok || !typed ? own : (shells.find((s) => s.ok) ?? own)
-      if (shells.length + (own.ok ? 1 : 0) > 1) failures.push(make("focus.single", "outline", el, "one ring, on the outer edge of what is focused", `${shells.length + (own.ok ? 1 : 0)} rings`))
+      const ring = own.ok || !typed ? own : (shells.map(ringOk).find((s) => s.ok) ?? own)
+      const rings = shells.length + (own.ok || lit(el) ? 1 : 0)
+      if (rings > 1) failures.push(make("focus.single", "outline", el, "one ring, on the outer edge of what is focused", `${rings} rings`))
       if (!ring.ok) failures.push(make("focus.ring", "outline", el, `outline ${c.focus.width}px offset ${c.focus.offset}px (or an equivalent ${c.focus.width}px ring)`, ring.actual))
       return { end: false, failures }
     },

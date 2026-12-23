@@ -5,6 +5,7 @@ import { Badge } from "./badge"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "./breadcrumb"
 import { Button } from "./button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./card"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "./dialog"
 import { Icon } from "./icon"
 import { Input } from "./input"
 import { Label } from "./label"
@@ -67,7 +68,7 @@ function Sample({ locale }: { locale: keyof typeof WORDS }) {
           <div className="flex flex-col gap-2">
             <Label htmlFor={id}>{w.name}</Label>
             <Input id={id} placeholder={w.example} aria-describedby={`${id}-tip`} />
-            <p id={`${id}-tip`} className="type-body-sm text-fg-tertiary">{w.tip}</p>
+            <p id={`${id}-tip`} className="type-tip text-fg-tertiary">{w.tip}</p>
           </div>
           <Label className="flex items-center justify-between gap-4">
             {w.notify}
@@ -96,3 +97,35 @@ export const Persian: Story = { render: () => <Sample locale="fa-IR" /> }
 export const Arabic: Story = { args: { locale: "ar-AE" }, render: () => <Sample locale="ar-AE" /> }
 export const Hebrew: Story = { args: { locale: "he-IL" }, render: () => <Sample locale="he-IL" /> }
 export const English: Story = { args: { locale: "en-US" }, render: () => <Sample locale="en-US" /> }
+
+/** English inside Persian, and Persian inside that: each part runs its own way, and a dialog keeps the language it was opened from. */
+export const Nested: Story = {
+  render: () => (
+    <Locale locale="fa-IR" className="flex w-80 flex-col gap-6">
+      <Row name="پیشرفت" />
+      <Locale locale="en-US" className="flex flex-col gap-6">
+        <Row name="Progress" />
+        <Locale locale="fa-IR"><Row name="پیشرفت" /></Locale>
+      </Locale>
+      <Dialog>
+        <DialogTrigger render={<Button variant="outline" />}>باز کردن</DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>فیلم تازه</DialogTitle>
+            <DialogDescription>این پنجره هم به فارسی است.</DialogDescription>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+    </Locale>
+  ),
+}
+
+function Row({ name }: { name: string }) {
+  return (
+    <div className="flex items-center gap-4">
+      <Icon icon={ArrowRightIcon} />
+      <Switch defaultChecked aria-label={name} />
+      <Progress value={30} aria-label={name} className="flex-1" />
+    </div>
+  )
+}

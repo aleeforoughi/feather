@@ -2,7 +2,7 @@ import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/naviga
 import { cn } from "../../lib/cn"
 import { ChevronDownIcon } from "lucide-react"
 import { Icon } from "./icon"
-import { usePortalContainer } from "../../lib/portal-container"
+import { usePortalProps } from "../../lib/portal-container"
 
 function NavigationMenu({
   align = "start",
@@ -103,9 +103,9 @@ function NavigationMenuPositioner({
   alignOffset = 0,
   ...props
 }: NavigationMenuPrimitive.Positioner.Props) {
-  const container = usePortalContainer()
+  const portal = usePortalProps()
   return (
-    <NavigationMenuPrimitive.Portal container={container}>
+    <NavigationMenuPrimitive.Portal {...portal}>
       <NavigationMenuPrimitive.Positioner
         side={side}
         sideOffset={sideOffset}
@@ -155,7 +155,7 @@ function NavigationMenuIndicator({
       )}
       {...props}
     >
-      <div data-slot="navigation-menu-indicator-arrow" className="relative top-1/2 size-2 rotate-45 rounded-tl-xs bg-line-secondary shadow-2" />
+      <div data-slot="navigation-menu-indicator-arrow" className="relative top-1/2 size-2 rotate-45 rounded-xs bg-line-secondary shadow-2" />
     </NavigationMenuPrimitive.Icon>
   )
 }

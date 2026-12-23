@@ -1,7 +1,8 @@
 import * as React from "react"
-import { directionOf, localeAttributes } from "@aleeforoughi/feather-direction"
+import { localeAttributes } from "@aleeforoughi/feather-direction"
 import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { cn } from "../../lib/cn"
+import { LocaleProvider } from "../../lib/portal-container"
 
 export interface LocaleProps extends Omit<React.ComponentProps<"div">, "lang" | "dir"> {
   /** The language of what is inside, as a BCP 47 tag: "fa-IR", "ar-AE", "en-US". */
@@ -14,10 +15,10 @@ export interface LocaleProps extends Omit<React.ComponentProps<"div">, "lang" | 
  */
 function Locale({ locale, className, ...props }: LocaleProps) {
   return (
-    <DirectionProvider direction={directionOf(locale)}>
+    <LocaleProvider locale={locale}>
       <div data-slot="locale" {...localeAttributes(locale)} className={cn("font-sans", className)} {...props} />
-    </DirectionProvider>
+    </LocaleProvider>
   )
 }
 
-export { DirectionProvider, Locale }
+export { DirectionProvider, Locale, LocaleProvider }

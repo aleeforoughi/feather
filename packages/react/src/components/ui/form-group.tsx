@@ -423,7 +423,7 @@ function FormGroup({
                     <span aria-hidden data-slot="form-group-currency" className="shrink-0 type-label text-fg-secondary">{field.currency}</span>
                   )}
                 </div>
-                {hint && <p id={hintId} data-slot="form-group-hint" className="type-body-sm text-fg-tertiary">{hint}</p>}
+                {hint && <p id={hintId} data-slot="form-group-hint" className="type-tip text-fg-tertiary">{hint}</p>}
                 {problem && (
                   <p id={errorId} data-slot="form-group-error" className="flex items-start gap-2 type-body-sm font-medium text-fg-primary">
                     <span data-slot="form-group-error-icon" className="flex h-6 shrink-0 items-center">
@@ -447,7 +447,7 @@ function FormGroup({
           }
           return (
             <div key={`run-${index}`} data-slot="form-group-section" role="group" aria-labelledby={sectionId} data-group={section.group} className="flex min-w-0 flex-col gap-element">
-              <Heading id={sectionId} data-slot="form-group-section-heading" className="font-heading type-label text-fg-primary break-words">
+              <Heading id={sectionId} data-slot="form-group-section-heading" className="font-heading type-body font-semibold text-fg-primary break-words">
                 {section.group}
               </Heading>
               <div data-slot="form-group-section-fields" className="flex min-w-0 flex-col gap-field">
@@ -464,7 +464,7 @@ function FormGroup({
               type="submit"
               data-slot="form-group-submit"
               variant={primary ? "default" : "outline"}
-              className="h-auto! min-h-(--control-height) max-w-full py-2 whitespace-normal"
+              className="control-wrap"
             >
               {act}
             </Button>

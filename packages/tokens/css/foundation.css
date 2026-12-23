@@ -7,6 +7,9 @@
 @import "../fonts/jetbrains-mono.css";
 
 @custom-variant dark (&:is(.dark *));
+/* The nearest `dir` wins, so English inside Persian is left to right again, and Persian inside that is not. Written out,
+   because `:dir()` is rewritten at build time into a list of languages. */
+@custom-variant rtl (&:is(:where([dir="rtl"], [dir="rtl"] *):not(:where([dir="rtl"] [dir="ltr"], [dir="rtl"] [dir="ltr"] *)), :where([dir="rtl"] [dir="ltr"] [dir="rtl"], [dir="rtl"] [dir="ltr"] [dir="rtl"] *)));
 /* The no-JS tier (website layer): `scripting:` styles apply only when script runs, `noscript:` only when it does not,
    so an enhanced block (a menu panel, a loader) can be the plain, complete thing without script. */
 @custom-variant scripting (@media (scripting: enabled));
@@ -337,19 +340,20 @@
     --card-pad: 1.5rem;
     --dialog-pad: 2rem;
     --gap: 1rem;
-    --group-gap: 1.5rem;
+    --group-gap: 2rem;
     --inset-content-y: 1.5rem;
     --inset-content-x: 2rem;
     --inset-header-top: 1.5rem;
     --inset-header-bottom: 1rem;
     --inset-header-x: 2rem;
-    --inset-action: 1.5rem;
+    --inset-action-y: 1.5rem;
+    --inset-action-x: 2rem;
     --inset-utility-y: 0.5rem;
     --inset-utility-x: 1rem;
     --inset-display: 2rem;
     --gap-action: 0.5rem;
     --gap-label: 0.5rem;
-    --gap-field: 1rem;
+    --gap-field: 1.5rem;
     /* Six durations and the one curve (section 10): the calm axis. */
     --duration-micro: 100ms;
     --duration-fast: 140ms;
@@ -412,7 +416,9 @@
     --ring-width: 2px;
     --ring-offset: 2px;
     --focus-duration: var(--duration-medium);
-    --focus-glow: 0 0 1rem 0.25rem color-mix(in oklab, var(--ring) 28%, transparent);
+    --focus-glow-blur: 1rem;
+    --focus-glow-spread: 0.25rem;
+    --focus-glow-strength: 28%;
     /* How far a held control gives (section 10): the theme's motionTuning.press. */
     --press-scale: 0.985;
     --title-wrap: balance;
@@ -498,13 +504,14 @@
     --card-pad: 1rem;
     --dialog-pad: 1.5rem;
     --gap: 0.5rem;
-    --group-gap: 1rem;
+    --group-gap: 1.5rem;
     --inset-content-y: 1rem;
     --inset-content-x: 1.5rem;
     --inset-header-top: 1.5rem;
     --inset-header-bottom: 0.5rem;
     --inset-header-x: 1.5rem;
-    --inset-action: 1rem;
+    --inset-action-y: 1rem;
+    --inset-action-x: 1.5rem;
     --inset-utility-y: 0.5rem;
     --inset-utility-x: 1rem;
     --inset-display: 1.5rem;
@@ -522,19 +529,20 @@
     --card-pad: 1.5rem;
     --dialog-pad: 2rem;
     --gap: 1rem;
-    --group-gap: 1.5rem;
+    --group-gap: 2rem;
     --inset-content-y: 1.5rem;
     --inset-content-x: 2rem;
     --inset-header-top: 1.5rem;
     --inset-header-bottom: 1rem;
     --inset-header-x: 2rem;
-    --inset-action: 1.5rem;
+    --inset-action-y: 1.5rem;
+    --inset-action-x: 2rem;
     --inset-utility-y: 0.5rem;
     --inset-utility-x: 1rem;
     --inset-display: 2rem;
     --gap-action: 0.5rem;
     --gap-label: 0.5rem;
-    --gap-field: 1rem;
+    --gap-field: 1.5rem;
   }
   [data-density="spacious"] {
     --control-height: 3.5rem;
@@ -546,19 +554,20 @@
     --card-pad: 2rem;
     --dialog-pad: 2.5rem;
     --gap: 1.5rem;
-    --group-gap: 2rem;
+    --group-gap: 2.5rem;
     --inset-content-y: 2rem;
     --inset-content-x: 2.5rem;
     --inset-header-top: 2rem;
     --inset-header-bottom: 1.5rem;
     --inset-header-x: 2.5rem;
-    --inset-action: 2rem;
+    --inset-action-y: 2rem;
+    --inset-action-x: 2.5rem;
     --inset-utility-y: 1rem;
     --inset-utility-x: 1.5rem;
     --inset-display: 3rem;
     --gap-action: 1rem;
     --gap-label: 0.5rem;
-    --gap-field: 1.5rem;
+    --gap-field: 2rem;
   }
   @media (min-width: 640px) {
     :root {
@@ -602,15 +611,19 @@
     outline-offset: var(--ring-offset);
     transition: outline-color var(--focus-duration) var(--ease-standard), box-shadow var(--focus-duration) var(--ease-standard);
   }
+  /* The ring's colour, resolved once for every focus mode: --ring, unless the field is in error or the surface is inverse. */
+  :where([data-surface]) {
+    --ring-now: initial;
+  }
+  :where([aria-invalid="true"]) {
+    --ring-now: var(--ring-danger);
+  }
+  :where([data-surface="inverse"], [data-surface="inverse"] [aria-invalid="true"]) {
+    --ring-now: var(--ring-inverse);
+  }
   :where(*):focus-visible {
-    outline: var(--ring-width) solid var(--ring);
+    outline: var(--ring-width) solid var(--ring-now, var(--ring));
     outline-offset: var(--ring-offset);
-  }
-  :where([aria-invalid="true"]):focus-visible {
-    outline-color: var(--ring-danger);
-  }
-  :where([data-surface="inverse"], [data-surface="inverse"] *):focus-visible {
-    outline-color: var(--ring-inverse);
   }
 }
 
@@ -771,12 +784,17 @@
   padding: var(--inset-header-top) var(--inset-header-x) var(--inset-header-bottom);
 }
 @utility inset-action {
-  padding: var(--inset-action);
+  padding-block: var(--inset-action-y);
+  padding-inline: var(--inset-action-x);
 }
 /* A header attaches to the content directly below it (section 3a): with no boundary between them, the content's top
    inset collapses, so the header's smaller bottom inset alone sets the heading-to-body distance. A divider or surface
    change between them is a boundary (data-boundary on the content), and both insets stay. */
 [data-region="header"] + [data-region="content"]:not([data-boundary]) {
+  padding-block-start: 0;
+}
+/* Actions attach the same way to the text or fields they act on, so the space above them is one inset, not two. */
+:is([data-region="header"], [data-region="content"]) + [data-region="action"]:not([data-boundary]) {
   padding-block-start: 0;
 }
 @utility inset-utility {
@@ -889,6 +907,14 @@
   font-weight: 400;
   letter-spacing: calc(0.005em * var(--script-tracking));
 }
+/* A tip under a field or a control (section 9a): the smallest text there is, so it never competes with the label or the
+   answer. Always with text-fg-tertiary. */
+@utility type-tip {
+  font-size: 0.75rem;
+  line-height: var(--line-caption);
+  font-weight: 400;
+  letter-spacing: calc(0.005em * var(--script-tracking));
+}
 @utility type-caps {
   font-size: 0.75rem;
   line-height: var(--line-caption);
@@ -897,11 +923,31 @@
   text-transform: uppercase;
 }
 
+/* A control whose label may wrap (section 3): exactly its height on one line, and one line height more for each further line.
+   Its border counts inside the 8px above and below the text, which `label-centred` applies. */
+@utility control-wrap {
+  height: auto !important;
+  min-height: var(--control-height);
+  max-width: 100%;
+  --wrap-pad: calc(0.5rem - 1px);
+  white-space: normal !important;
+}
+/* A tick box, a radio or a switch beside its words (section 9a): the mark is centred on the first line, however far the words wrap
+   and whatever the script's line height. */
+@utility choice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  line-height: var(--line-label);
+  & > :where([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"], input[type="checkbox"], input[type="radio"]) {
+    margin-block-start: calc((1lh - 1.5rem) / 2);
+  }
+}
 /* Optical centre (section 4a): a font's own ascent and descent can hold its letters off the middle of the line. A control
    that centres a label takes the font's measured offset back, and leaves its icon, which is already centred, in place. */
 @utility label-centred {
   --lift: var(--script-lift, var(--text-lift));
-  padding-block: max(0em, var(--lift) * -2) max(0em, var(--lift) * 2);
+  padding-block: calc(var(--wrap-pad, 0px) + max(0em, var(--lift) * -2)) calc(var(--wrap-pad, 0px) + max(0em, var(--lift) * 2));
   & > svg {
     position: relative;
     inset-block-start: var(--lift);
@@ -946,9 +992,17 @@
   transition-property: outline-color, box-shadow, border-color;
   transition-duration: var(--focus-duration);
   transition-timing-function: var(--ease-standard);
+  &:has([aria-invalid="true"]) {
+    --ring-now: var(--ring-danger);
+  }
+  /* A transparent outline shows in forced colours, so it rests on none there. */
+  @media (forced-colors: active) {
+    outline-style: none;
+  }
   &:has(:is(textarea, input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"]), [contenteditable="true"]):focus-visible) {
-    outline-color: var(--ring);
-    box-shadow: var(--focus-glow);
+    outline-color: var(--ring-now, var(--ring));
+    outline-style: solid;
+    box-shadow: 0 0 var(--focus-glow-blur) var(--focus-glow-spread) color-mix(in oklab, var(--ring-now, var(--ring)) var(--focus-glow-strength), transparent);
   }
 }
 /* Focus modes (section 8): each component names the one that suits how it is used. All draw the same clear 2px line, so
@@ -960,29 +1014,29 @@
    `focus-surface`: a card or a picture. The line on its outer edge, with the glow. */
 @utility focus-field {
   &:focus-visible {
-    outline: var(--ring-width) solid var(--ring);
+    outline: var(--ring-width) solid var(--ring-now, var(--ring));
     outline-offset: calc(var(--ring-width) * -1);
-    box-shadow: var(--focus-glow);
+    box-shadow: 0 0 var(--focus-glow-blur) var(--focus-glow-spread) color-mix(in oklab, var(--ring-now, var(--ring)) var(--focus-glow-strength), transparent);
   }
 }
 @utility focus-control {
   &:focus-visible {
-    outline: var(--ring-width) solid var(--ring);
+    outline: var(--ring-width) solid var(--ring-now, var(--ring));
     outline-offset: var(--ring-offset);
   }
 }
 @utility focus-item {
   &:focus-visible {
-    outline: var(--ring-width) solid var(--ring);
+    outline: var(--ring-width) solid var(--ring-now, var(--ring));
     outline-offset: calc(var(--ring-width) * -1);
     background-color: var(--surface-hover);
   }
 }
 @utility focus-surface {
   &:focus-visible {
-    outline: var(--ring-width) solid var(--ring);
+    outline: var(--ring-width) solid var(--ring-now, var(--ring));
     outline-offset: var(--ring-offset);
-    box-shadow: var(--focus-glow);
+    box-shadow: 0 0 var(--focus-glow-blur) var(--focus-glow-spread) color-mix(in oklab, var(--ring-now, var(--ring)) var(--focus-glow-strength), transparent);
   }
 }
 @utility focus-none {
@@ -1705,7 +1759,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 /* The focus axis: a 2px ring, offset 2px, in the brand's focus color. It never changes the element's box. */
 @utility focus-ring {
   &:focus-visible {
-    outline: var(--ring-width, 2px) solid var(--ring);
+    outline: var(--ring-width, 2px) solid var(--ring-now, var(--ring));
     outline-offset: var(--ring-offset, 2px);
   }
 }

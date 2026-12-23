@@ -12,8 +12,9 @@ export interface IconProps extends Omit<LucideProps, "size" | "width" | "height"
   size?: IconSize
 }
 
-/** Glyphs that point along the line (next, back, reply): they turn with the reading direction. */
-const POINTS = /^(?:(?:(?:circle|square)-)?(?:chevrons?|arrow|move|corner)-(?:[a-z]+-)*(?:left|right)|panel-(?:left|right)|reply|forward|undo|redo|log-(?:in|out)|list|text)(?:-|$)/
+/** Glyphs that point along the line (next, back, reply, send) or draw its start: they turn with the reading direction.
+ * Ones with figures or marks to read (a numbered list, a ticked list) and playback controls stay as they are. */
+export const POINTS = /^(?:(?:(?:circle|square)-)?(?:chevrons?|arrow|move|corner)-(?:[a-z]+-)*(?:left|right)(?:-[a-z-]+)?|panels?-(?:left|right)(?:-[a-z-]+)?|(?:message-(?:square|circle)-)?reply(?:-all)?|forward|(?:undo|redo)(?:-2|-dot)?|log-(?:in|out)|send(?:-horizontal)?|list|list-(?:tree|collapse|indent-(?:increase|decrease))|text|text-(?:quote|align-(?:start|end)))$/
 
 /**
  * Draws a lucide icon in a square slot and applies the optical registry (src/lib/optical.ts). The outer box is exactly the

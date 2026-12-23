@@ -65,7 +65,7 @@ function WhyDisclosure({ expandable, open, onOpenChange, forceOpen = false, clas
             toggle()
           }
         }}
-        className="group/why hit-area focus-control button-motion inline-flex min-h-10 items-center gap-2 rounded-xs px-2 type-label text-fg-primary underline-offset-4 hover:underline"
+        className="group/why hit-area focus-control button-motion -ms-2 inline-flex min-h-10 items-center gap-2 rounded-xs px-2 type-label text-fg-primary underline-offset-4 hover:underline"
       >
         Why?
         <Icon icon={ChevronDownIcon} size={16} aria-hidden className="motion-state group-aria-expanded/why:rotate-180" />

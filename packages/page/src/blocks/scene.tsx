@@ -336,7 +336,7 @@ function ModelStage({
                     setChosen(spot.id)
                     viewer.view(spot.id)
                   }}
-                  className="pointer-events-auto absolute start-0 top-0 inline-flex min-h-12 items-center rounded-full border border-line-primary bg-surface-raised px-4 type-label text-fg-primary focus-control button-motion not-disabled:hover:bg-surface-hover"
+                  className="pointer-events-auto absolute left-0 top-0 inline-flex min-h-12 items-center rounded-full border border-line-primary bg-surface-raised px-4 type-label text-fg-primary focus-control button-motion not-disabled:hover:bg-surface-hover"
                   style={{ transform: `translate(${spot.x}px, ${spot.y}px) translate(-50%, -50%)`, opacity: spot.facing ? 1 : 0.6 }}
                 >
                   {spot.label}

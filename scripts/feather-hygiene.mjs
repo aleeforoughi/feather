@@ -21,9 +21,10 @@
 //              every stylesheet import is a dependency of its package, the IR package has no dependencies,
 //              the dialog engine is pure (no DOM, no node:, no clock) and the text body imports only dialog
 //
-// Deterministic: no network, no dependencies. Exit 1 with every problem listed.
+// Deterministic: no network. TypeScript, already a build dependency, reads the JSX. Exit 1 with every problem listed.
 import fs from "node:fs"
 import path from "node:path"
+import ts from "typescript"
 import { buildTheme, CONTRAST_FLOORS, FONTS, TOKEN_SCHEMA, contrastRatio, fontImports as buildFontImports } from "../packages/tokens/src/index.mjs"
 
 const TOKENS = "packages/tokens"
@@ -317,7 +318,7 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
   // ── inputs (docs/visual-system.md section 9a) ─────────────────────────────────────────────────────────────────────
   for (const file of [...sourceFiles(at(UI)), ...sourceFiles(at("packages/manifest-web/src"))]) problems.push(...inputProblems(path.relative(root, file), stripComments(read(file))), ...tipProblems(path.relative(root, file), stripComments(read(file))))
   problems.push(...gridProblems("foundation.css", stripComments(read(at("packages/tokens/css/foundation.css")))))
-  for (const file of visualFiles(root)) problems.push(...hardCodedProblems(path.relative(root, file).split(path.sep).join("/"), stripComments(read(file))), ...nameProblems(path.relative(root, file), stripComments(read(file))), ...interactionProblems(path.relative(root, file), stripComments(read(file))), ...directionProblems(path.relative(root, file), stripComments(read(file))))
+  for (const file of visualFiles(root)) problems.push(...hardCodedProblems(path.relative(root, file).split(path.sep).join("/"), stripComments(read(file))), ...nameProblems(path.relative(root, file), stripComments(read(file))), ...interactionProblems(path.relative(root, file), stripComments(read(file)), exists(path.join(path.dirname(file), "shared.tsx")) ? read(path.join(path.dirname(file), "shared.tsx")) : ""), ...directionProblems(path.relative(root, file), stripComments(read(file))))
 
   // ── visual (Gate 1, docs/visual-system.md section 12) ─────────────────────────────────────────────────────────────
   const exceptions = loadExceptions(at(OPTICAL_EXCEPTIONS), problems)
@@ -345,14 +346,15 @@ const onGrid = (value) => value === "0" || value === "0px" || (/^-?\d*\.?\d+rem$
 /** The strict grid (section 2) in a stylesheet: sizes, gaps and line heights are rem in steps of 0.5rem; corners are 4, 8, 12 or 16px. */
 export function gridProblems(name, css) {
   const problems = []
-  for (const [, token, raw] of css.matchAll(/(--[A-Za-z0-9_-]+)\s*:\s*([^;{}]+);/g)) {
+  for (const [, token, raw] of css.matchAll(/(--[A-Za-z0-9_-]+)\s*:\s*([^;{}]+)(?=[;}])/g)) {
     const value = raw.trim()
     if (!/^--[a-z0-9]+(?:-{1,2}[a-z0-9]+)*$/.test(token)) problems.push(`${name}: ${token} is not kebab-case`)
     if (value.startsWith("var(") || value === "none" || value === "100%") continue
     if (SIZE_TOKEN.test(token) && !onGrid(value)) problems.push(`${name}: ${token}: ${value} is off the 0.5rem grid`)
     if (RADIUS_TOKEN.test(token) && !CORNERS.has(value)) problems.push(`${name}: ${token}: ${value} is not a corner of the system (4, 8, 12 or 16px in rem, 0 or full)`)
   }
-  for (const [, prop, value] of css.matchAll(/(?<=[{;\s])((?:padding|margin|gap|row-gap|column-gap|line-height)[a-z-]*)\s*:\s*([^;{}]+);/g)) {
+  for (const [, prop, value] of css.matchAll(/(?<=[{;\s])((?:padding|margin|gap|row-gap|column-gap|line-height)[a-z-]*)\s*:\s*([^;{}]+)(?=[;}])/g)) {
+    if (prop === "line-height" && /^\d*\.?\d+(?:em)?$/.test(value.trim()) && Number.parseFloat(value) !== 0) problems.push(`${name}: line-height: ${value.trim()} is off the 0.5rem grid: use a --line-* token`)
     for (const [size] of value.matchAll(/(?<![\w.-])\d*\.?\d+(?:px|rem)\b/g)) if (!onGrid(size) && !(size === "0px")) problems.push(`${name}: ${prop}: ${value.trim()} is off the 0.5rem grid`)
   }
   return problems
@@ -365,7 +367,7 @@ const RAW_VALUES = /(?:^packages\/scene\/|\/fixtures\.ts$)/
 export function hardCodedProblems(file, text) {
   if (RAW_VALUES.test(file)) return []
   return [
-    ...[...text.matchAll(/(["'`])(?:(?!\1)[^\n])*?(#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(\s*\d)/g)].map((m) => `${file} hard-codes the colour ${m[2]}: use a token`),
+    ...[...text.matchAll(/(["'`])(?:(?!\1)[^\n])*?(#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|oklch|oklab|lch|lab)\(\s*\d)/g)].map((m) => `${file} hard-codes the colour ${m[2]}: use a token`),
     ...[...text.matchAll(/\b(sideOffset|alignOffset)\s*=\s*\{?(\d+)/g)].filter((m) => Number(m[2]) % 8).map((m) => `${file} ${m[1]} ${m[2]} is off the 8px grid`),
   ]
 }
@@ -376,28 +378,74 @@ export function nameProblems(file, text) {
 }
 
 /** Focus and button motion (sections 8 and 10): each component names its focus mode, and a button drawn by hand shares the one motion. */
-export function interactionProblems(file, text) {
+/** Every JSX element in a file: its tag, its attributes, and their source with the file's own constants written in. */
+function jsxElements(text, shared) {
+  const source = ts.createSourceFile("x.tsx", text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  const constants = new Map()
+  const elements = []
+  const collect = (node) => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) constants.set(node.name.text, node.initializer.getText(source))
+    ts.forEachChild(node, collect)
+  }
+  if (shared) for (const [, name, value] of shared.matchAll(/export const (\w+)\s*=\s*("[^"]*"|`[^`]*`)/g)) constants.set(name, value)
+  collect(source)
+  const expand = (code, depth = 0) => (depth > 2 ? code : code.replace(/(?<![\w.$"'`-])[A-Za-z_$][\w$]*(?![\w$"'`-])/g, (id) => (constants.has(id) ? `${id} ${expand(constants.get(id), depth + 1)}` : id)))
+  const visit = (node) => {
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+      const attrs = new Map()
+      let spreads = false
+      for (const a of node.attributes.properties) {
+        if (ts.isJsxSpreadAttribute(a)) spreads = true
+        else attrs.set(a.name.getText(source), a.initializer ? a.initializer.getText(source) : "true")
+      }
+      const own = attrs.get("className") ?? ""
+      elements.push({ tag: node.tagName.getText(source), attrs, spreads, classes: expand(own), own })
+    }
+    // What `render` draws wears the classes of the element that renders it, which is judged itself.
+    ts.forEachChild(node, (child) => (ts.isJsxAttribute(child) && child.name.getText(source) === "render" ? undefined : visit(child)))
+  }
+  visit(source)
+  return elements
+}
+const FOCUSABLE = /^(?!(?:Accordion|NavigationMenu)Primitive\.Item$)(?:button|input|textarea|select|summary|a|\w+Primitive\.(?:Trigger|Item|CheckboxItem|RadioItem|SubmenuTrigger|Tab|Link))$/
+const FOCUS_MODE = /\bfocus-(?:field|control|item|surface|none|ring)\b|\bfield-shell\b|\bbuttonVariants\b/
+/** Each element is judged alone. One that only passes its caller's classes on is judged where they are written; `shared` is the
+ * source of the folder's shared.tsx, whose class constants its files use. */
+export function interactionProblems(file, text, shared = "") {
   const problems = []
-  const focusable = /<(?:button|input|textarea|select|summary|a)\b|<\w+Primitive\.(?:Trigger|Item|CheckboxItem|RadioItem|SubmenuTrigger|Tab|Link)\b/.test(text)
-  if (focusable && !/\bfocus-(?:field|control|item|surface|none)\b|\bfield-shell\b|<Button\b|buttonVariants|data-slot="\w+-trigger" \{\.\.\.props\}|\bCONTROL|\bBUTTON/.test(text)) problems.push(`${file} draws something focusable without a focus mode: focus-field, focus-control, focus-item, focus-surface or field-shell`)
-  for (const [tag] of text.matchAll(/<button\b(?:[^>"'`{]|"[^"]*"|'[^']*'|`[^`]*`|=>|\{(?:[^{}]|\{[^{}]*\})*\})*>/g)) {
-    if (/\bbutton-motion\b|\bpressMotion\b|className=\{(?:BUTTON|className|i === 0)|focus-(?:item|surface)/.test(tag)) continue
-    problems.push(`${file} ${/data-slot="([^"]+)"/.exec(tag)?.[1] ?? "<button>"} has no shared motion: use Button, or button-motion`)
+  for (const { tag, attrs, spreads, classes, own } of jsxElements(text, shared)) {
+    if (!FOCUSABLE.test(tag) || /^"(?:hidden)"$/.test(attrs.get("type") ?? "") || attrs.has("hidden") || /^\{-1\}$/.test(attrs.get("tabIndex") ?? "")) continue
+    const label = `${file} ${/"([^"]+)"/.exec(attrs.get("data-slot") ?? "")?.[1] ?? `<${tag}>`}`
+    const passes = (spreads && !own) || /^\{className\}$/.test(own) || /<Button\b|buttonVariants/.test(attrs.get("render") ?? "")
+    if (passes) continue
+    if (!FOCUS_MODE.test(classes)) problems.push(`${label} takes focus without a focus mode: focus-field, focus-control, focus-item, focus-surface or field-shell`)
+    if (tag === "button" && !/\bbutton-motion\b|\bbuttonVariants\b|\bfocus-(?:item|surface)\b/.test(classes)) problems.push(`${label} has no shared motion: use Button, or button-motion`)
   }
   if (/\bfocus-within:/.test(text)) problems.push(`${file} uses focus-within, which lights a container for anything inside it: use field-shell`)
   return problems
 }
 
 /** Sides that follow the reading direction (section 4a). A popup's own side (data-[side=left]) and a centred mark are physical. */
+/** Placed by the pointer's own left and top, so `left` is right in every language. */
+const PLACED = new Set(["packages/expression/src/components/magnetic.tsx", "packages/expression/src/components/pointer-trail.tsx", "packages/page/src/blocks/scene.tsx", "packages/page/src/blocks/work.tsx"])
+const FIXED_SIDE = /^-?(?:text-(?:left|right)|rounded-(?:[lr]|[tb][lr])(?:-.+)?|border-[lr](?:-.+)?|(?:scroll-)?[mp][lr]-.+|(?:left|right)-.+)$/
 export function directionProblems(file, text) {
-  return [...text.matchAll(/(?<=["'`\s])((?:[^\s"'`]*:)?)-?((?:text-(?:left|right)|rounded-[lr]|border-[lr]|[mp][lr]|left|right)(?:-(?:\d[\w./]*|px|auto|\[[^\]]+\]|card|dialog|control))?)(?=["'`\s])/g)]
-    .filter((m) => !/side=(?:left|right)/.test(m[1]) && m[2] !== "left-1/2" && !/^(?:left|right|[mp][lr])$/.test(m[2]))
-    .map((m) => `${file} ${m[1]}${m[2]} is a fixed side: use the start or end one`)
+  const problems = []
+  for (const [token] of text.matchAll(/(?<=["'`\s])[^\s"'`]+(?=["'`\s])/g)) {
+    const parts = token.split(/:(?![^\[]*\])/)
+    const core = parts.pop().replace(/^!|!$/g, "")
+    if (!FIXED_SIDE.test(core) || parts.some((v) => /side=(?:left|right)/.test(v)) || /^-?left-1\/2$/.test(core)) continue
+    if (PLACED.has(file) && /^(?:left-0|-ml-\d+)$/.test(core)) continue
+    if (/^(?:left|right)-(?:to|hand|arrow|click|aligned)\b/.test(core)) continue
+    problems.push(`${file} ${token} is a fixed side: use the start or end one`)
+  }
+  for (const [, body] of text.matchAll(/\bstyle=\{\{([^}]*)\}/g)) for (const [prop] of body.matchAll(/\b(?:left|right|(?:margin|padding|border)(?:Left|Right)\w*)(?=\s*[:,])/g)) problems.push(`${file} style ${prop} is a fixed side: use the inline start or end one`)
+  return problems
 }
 
 export function tipProblems(file, text) {
-  return [...text.matchAll(TIP_SLOT)].map((m) => m[1] ?? m[2]).filter((c) => !c.includes("sr-only") && !(c.includes("type-body-sm") && c.includes("text-fg-tertiary")))
-    .map((c) => `${file} has a tip styled "${c}": a tip is type-body-sm text-fg-tertiary (section 9a)`)
+  return [...text.matchAll(TIP_SLOT)].map((m) => m[1] ?? m[2]).filter((c) => !c.includes("sr-only") && !(c.includes("type-tip") && c.includes("text-fg-tertiary")))
+    .map((c) => `${file} has a tip styled "${c}": a tip is type-tip text-fg-tertiary (section 9a)`)
 }
 
 /** Every text field a component renders carries an example and a tip. Attributes may come from the file's `common` object. */

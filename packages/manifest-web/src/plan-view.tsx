@@ -2,9 +2,9 @@
 import * as React from "react"
 import { validateReply, type Experience, type ReplyEvent, type ReplyIssue } from "@aleeforoughi/feather-intent"
 import type { LayoutPlan, PlanNode } from "@aleeforoughi/feather-liquid"
-import { Button, Card, CardContent, DirectionProvider, MotionPreference } from "@aleeforoughi/feather-react"
+import { Button, Card, CardContent, LocaleProvider, MotionPreference } from "@aleeforoughi/feather-react"
 import { DENSITY } from "@aleeforoughi/feather-tokens"
-import { directionOf, localeAttributes } from "@aleeforoughi/feather-direction"
+import { localeAttributes } from "@aleeforoughi/feather-direction"
 import { OTHER_OPTIONS_LABEL } from "@aleeforoughi/feather-dialog"
 import { NodeView } from "./nodes"
 import { experienceCurrency, experienceOf, firstControl, nodeIndex } from "./plan-utils"
@@ -130,7 +130,7 @@ export function PlanView({ plan, onReply, experience, onRejectedReply, autoFocus
 
   const classes = ["text-fg-primary outline-none", className ?? ""].filter(Boolean).join(" ")
   return (
-    <DirectionProvider direction={directionOf(plan.locale)}>
+    <LocaleProvider locale={plan.locale}>
     <MotionPreference.Provider value={plan.motion}>
       <RenderingContext.Provider value={rendering}>
         <div
@@ -164,6 +164,6 @@ export function PlanView({ plan, onReply, experience, onRejectedReply, autoFocus
         </div>
       </RenderingContext.Provider>
     </MotionPreference.Provider>
-    </DirectionProvider>
+    </LocaleProvider>
   )
 }

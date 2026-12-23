@@ -80,7 +80,7 @@ function PredictedChoice({ intent, prompt, options, predicted, onAct, className 
               data-slot="predicted-choice-option"
               data-variant={isPredicted ? "likely" : "other"}
               data-state={option.id === selected ? "selected" : "unselected"}
-              className="flex items-start gap-2 rounded-card border border-line-secondary p-4 motion-state data-[state=selected]:border-primary"
+              className="choice-row rounded-card border border-line-secondary p-4 motion-state data-[state=selected]:border-primary"
             >
               <RadioGroupItem value={option.id} id={inputId} aria-describedby={describedBy} />
               <div data-slot="predicted-choice-body" className="flex min-w-0 flex-1 flex-col gap-2">
@@ -113,7 +113,7 @@ function PredictedChoice({ intent, prompt, options, predicted, onAct, className 
           type="button"
           data-slot="predicted-choice-action"
           data-variant={action.act}
-          className="h-auto! min-h-(--control-height) max-w-full whitespace-normal py-2"
+          className="control-wrap"
           onClick={() => (action.act === "accept" ? onAct("accept") : onAct("change", current.id))}
         >
           {action.text}

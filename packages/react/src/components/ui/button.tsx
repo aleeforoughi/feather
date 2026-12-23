@@ -10,7 +10,7 @@ import { Icon } from "./icon"
 // Micro-motion (section 10): the press scales in over `micro` and releases over `hover`; while loading, the label and its
 // icons fade to transparent (the box keeps its size) and a spinner in the variant's foreground fades in over them.
 const buttonVariants = cva(
-  "group/button hit-area inline-flex shrink-0 items-center justify-center gap-2 rounded-control border border-transparent bg-clip-padding type-label whitespace-nowrap label-centred focus-control motion-hover select-none not-disabled:not-aria-busy:active:not-aria-[haspopup]:press active:motion-press aria-busy:cursor-progress data-loading:text-transparent disabled:cursor-not-allowed disabled:opacity-disabled aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-slot",
+  "group/button hit-area inline-flex shrink-0 items-center justify-center gap-2 rounded-control border border-transparent bg-clip-padding type-label whitespace-nowrap focus-control motion-hover select-none not-disabled:not-aria-busy:active:not-aria-[haspopup]:press active:motion-press aria-busy:cursor-progress data-loading:text-transparent disabled:cursor-not-allowed disabled:opacity-disabled aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-slot",
   {
     variants: {
       variant: {
@@ -26,10 +26,10 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 not-disabled:hover:underline",
       },
       size: {
-        default: "h-control px-control",
-        xs: "h-control px-control",
-        sm: "h-control px-control",
-        lg: "h-control px-control",
+        default: "h-control px-control label-centred",
+        xs: "h-control px-control label-centred",
+        sm: "h-control px-control label-centred",
+        lg: "h-control px-control label-centred",
         icon: "size-control p-0",
         "icon-xs": "size-control p-0",
         "icon-sm": "size-control p-0",

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 import { Button } from "./button"
 import { Checkbox } from "./checkbox"
-import { FieldError } from "./field"
+import { FieldDescription, FieldError } from "./field"
 import { Label } from "./label"
 
 const meta = {
@@ -27,9 +27,22 @@ export const Invalid: Story = { args: { "aria-invalid": true, "aria-label": "Acc
 
 export const WithLabel: Story = {
   render: (args) => (
-    <div className="flex items-center gap-2">
+    <div className="choice-row">
       <Checkbox id="terms" {...args} />
       <Label htmlFor="terms">Accept terms and conditions</Label>
+    </div>
+  ),
+}
+
+/** The words wrap, and the box stays on their first line. The tip belongs to the box, so it sits right under its words. */
+export const LongLabel: Story = {
+  render: () => (
+    <div className="choice-row w-64">
+      <Checkbox id="long-terms" aria-describedby="long-terms-tip" />
+      <div className="flex flex-col gap-label">
+        <Label htmlFor="long-terms" className="block">I am at least 18 and agree to the Terms and Policies</Label>
+        <FieldDescription id="long-terms-tip">You can read them again at any time.</FieldDescription>
+      </div>
     </div>
   ),
 }
@@ -40,7 +53,7 @@ function TermsFlow() {
   const invalid = tried && !accepted
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex h-control items-center gap-2">
+      <div className="choice-row">
         <Checkbox id="states-terms" checked={accepted} onCheckedChange={setAccepted} aria-invalid={invalid || undefined} aria-describedby={invalid ? "states-terms-error" : undefined} />
         <Label htmlFor="states-terms">Accept the terms</Label>
       </div>

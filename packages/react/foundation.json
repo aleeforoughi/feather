@@ -187,6 +187,7 @@
         "approval-content",
         "approval-outcome",
         "approval-reason",
+        "approval-reason-field",
         "approval-reason-tip",
         "approval-reject",
         "approval-reject-actions",
@@ -411,6 +412,7 @@
         "Default",
         "Disabled",
         "Invalid",
+        "Long Label",
         "States",
         "With Label"
       ]
@@ -678,7 +680,8 @@
       "level": "atom",
       "file": "src/components/ui/icon.tsx",
       "exports": [
-        "Icon"
+        "Icon",
+        "POINTS"
       ],
       "slots": [
         "icon"
@@ -796,7 +799,8 @@
       "file": "src/components/ui/locale.tsx",
       "exports": [
         "DirectionProvider",
-        "Locale"
+        "Locale",
+        "LocaleProvider"
       ],
       "slots": [
         "locale"
@@ -805,6 +809,7 @@
         "Arabic",
         "English",
         "Hebrew",
+        "Nested",
         "Persian"
       ]
     },

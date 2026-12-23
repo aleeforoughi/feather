@@ -32,6 +32,7 @@ function scope(ground: string, ink: string): Vars {
     "--primary": ink,
     "--primary-foreground": ground,
     "--ring": ink,
+    "--ring-inverse": ink,
   }
 }
 

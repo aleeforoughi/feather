@@ -6,7 +6,7 @@ import { LATIN_LINES, SCRIPTS, directionOf, localeAttributes, scriptOf } from ".
 describe("direction and script", () => {
   it.each([
     ["en-US", "ltr", "latin"], ["fa", "rtl", "arabic"], ["fa-IR", "rtl", "arabic"], ["ar-AE", "rtl", "arabic"], ["ur-PK", "rtl", "arabic"],
-    ["he-IL", "rtl", "hebrew"], ["az", "ltr", "latin"], ["az-Arab", "rtl", "arabic"], ["dv", "rtl", "latin"], ["ja-JP", "ltr", "latin"], ["not a locale", "ltr", "latin"],
+    ["he-IL", "rtl", "hebrew"], ["fa-Latn", "ltr", "latin"], ["ur-Latn-PK", "ltr", "latin"], ["az", "ltr", "latin"], ["az-Arab", "rtl", "arabic"], ["dv", "rtl", "latin"], ["ja-JP", "ltr", "latin"], ["not a locale", "ltr", "latin"],
   ])("reads %s as %s, %s", (locale, direction, script) => {
     expect(directionOf(locale)).toBe(direction)
     expect(scriptOf(locale)).toBe(script)

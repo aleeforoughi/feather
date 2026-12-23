@@ -48,7 +48,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="field-group"
       className={cn(
-        "group/field-group @container/field-group flex w-full flex-col gap-field data-[slot=checkbox-group]:gap-4 *:data-[slot=field-group]:gap-field",
+        "group/field-group @container/field-group flex w-full flex-col gap-field data-[slot=checkbox-group]:gap-6 *:data-[slot=field-group]:gap-field",
         className
       )}
       {...props}
@@ -63,7 +63,7 @@ const fieldVariants = cva(
       orientation: {
         vertical: "flex-col *:w-full [&>.sr-only]:w-auto",
         horizontal:
-          "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto",
+          "flex-row items-center has-[>[data-slot=field-content]]:items-start has-[>[data-slot=checkbox]]:items-start has-[>[data-slot=radio-group-item]]:items-start *:data-[slot=field-label]:flex-auto",
         responsive:
           "flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto",
       },
@@ -138,8 +138,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="field-description"
       className={cn(
-        "text-start type-body-sm text-fg-tertiary group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-2",
-        "last:mt-0 nth-last-2:-mt-2",
+        "text-start type-tip text-fg-tertiary group-has-data-horizontal/field:text-balance",
         "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
         className
       )}

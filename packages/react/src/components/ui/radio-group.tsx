@@ -5,11 +5,13 @@ import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { cn } from "../../lib/cn"
 import { errorMotion, pressMotion } from "../../lib/micro"
 
+// Plain rows are a 24px mark each, so they sit 48px apart and their touch areas never overlap; rows drawn as cards carry
+// that room inside them, so they sit closer.
 function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   return (
     <RadioGroupPrimitive
       data-slot="radio-group"
-      className={cn("grid w-full gap-2", className)}
+      className={cn("grid w-full grid-cols-1 gap-6 has-[>.rounded-card]:gap-2", className)}
       {...props}
     />
   )

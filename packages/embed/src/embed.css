@@ -3,6 +3,7 @@
  * page that loads it. */
 @import "tailwindcss";
 @import "@aleeforoughi/feather-react/styles.css";
+@import "@aleeforoughi/feather-tokens/fonts/vazirmatn.css";
 
 @source "../../manifest-web/src";
 @source not "../../manifest-web/src/**/*.test.tsx";

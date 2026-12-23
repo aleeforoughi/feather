@@ -113,7 +113,7 @@ function TableCaption({
   return (
     <caption
       data-slot="table-caption"
-      className={cn("mt-4 type-body-sm text-fg-secondary", className)}
+      className={cn("mt-4 px-4 text-start type-body-sm text-fg-secondary", className)}
       {...props}
     />
   )

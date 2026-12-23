@@ -228,7 +228,7 @@ describe("the brand axes", () => {
     expect(row("--card-pad")).toEqual([16, 24, 32])
     expect(row("--dialog-pad")).toEqual([24, 32, 40])
     expect(row("--gap")).toEqual([8, 16, 24])
-    expect(row("--group-gap")).toEqual([16, 24, 32])
+    expect(row("--group-gap")).toEqual([24, 32, 40])
     expect(pair("--control-py", "--control-px")).toEqual([[8, 16], [8, 16], [16, 24]])
     expect(pair("--pad-y", "--pad-x")).toEqual([[8, 16], [16, 24], [24, 32]])
   })

@@ -36,7 +36,7 @@ export const PointerTrail = React.forwardRef<HTMLDivElement, PointerTrailProps>(
       {size > 0 ? (
         <div ref={layer} data-slot="pointer-trail-layer" aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           {Array.from({ length: size }, (_, i) => (
-            <img key={i} data-slot="pointer-trail-image" alt="" draggable={false} className="absolute start-0 top-0 -ms-16 -mt-16 w-32 rounded-card object-cover opacity-0" />
+            <img key={i} data-slot="pointer-trail-image" alt="" draggable={false} className="absolute left-0 top-0 -ml-16 -mt-16 w-32 rounded-card object-cover opacity-0" />
           ))}
         </div>
       ) : null}

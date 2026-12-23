@@ -81,19 +81,20 @@
   --card-pad: 1.5rem;
   --dialog-pad: 2rem;
   --gap: 1rem;
-  --group-gap: 1.5rem;
+  --group-gap: 2rem;
   --inset-content-y: 1.5rem;
   --inset-content-x: 2rem;
   --inset-header-top: 1.5rem;
   --inset-header-bottom: 1rem;
   --inset-header-x: 2rem;
-  --inset-action: 1.5rem;
+  --inset-action-y: 1.5rem;
+  --inset-action-x: 2rem;
   --inset-utility-y: 0.5rem;
   --inset-utility-x: 1rem;
   --inset-display: 2rem;
   --gap-action: 0.5rem;
   --gap-label: 0.5rem;
-  --gap-field: 1rem;
+  --gap-field: 1.5rem;
   --opacity-disabled: 0.5;
   --elevation-1: none;
   --elevation-2: none;
@@ -173,13 +174,14 @@
   --card-pad: 1rem;
   --dialog-pad: 1.5rem;
   --gap: 0.5rem;
-  --group-gap: 1rem;
+  --group-gap: 1.5rem;
   --inset-content-y: 1rem;
   --inset-content-x: 1.5rem;
   --inset-header-top: 1.5rem;
   --inset-header-bottom: 0.5rem;
   --inset-header-x: 1.5rem;
-  --inset-action: 1rem;
+  --inset-action-y: 1rem;
+  --inset-action-x: 1.5rem;
   --inset-utility-y: 0.5rem;
   --inset-utility-x: 1rem;
   --inset-display: 1.5rem;
@@ -199,19 +201,20 @@
   --card-pad: 1.5rem;
   --dialog-pad: 2rem;
   --gap: 1rem;
-  --group-gap: 1.5rem;
+  --group-gap: 2rem;
   --inset-content-y: 1.5rem;
   --inset-content-x: 2rem;
   --inset-header-top: 1.5rem;
   --inset-header-bottom: 1rem;
   --inset-header-x: 2rem;
-  --inset-action: 1.5rem;
+  --inset-action-y: 1.5rem;
+  --inset-action-x: 2rem;
   --inset-utility-y: 0.5rem;
   --inset-utility-x: 1rem;
   --inset-display: 2rem;
   --gap-action: 0.5rem;
   --gap-label: 0.5rem;
-  --gap-field: 1rem;
+  --gap-field: 1.5rem;
 }
 
 [data-density="spacious"],
@@ -225,19 +228,20 @@
   --card-pad: 2rem;
   --dialog-pad: 2.5rem;
   --gap: 1.5rem;
-  --group-gap: 2rem;
+  --group-gap: 2.5rem;
   --inset-content-y: 2rem;
   --inset-content-x: 2.5rem;
   --inset-header-top: 2rem;
   --inset-header-bottom: 1.5rem;
   --inset-header-x: 2.5rem;
-  --inset-action: 2rem;
+  --inset-action-y: 2rem;
+  --inset-action-x: 2.5rem;
   --inset-utility-y: 1rem;
   --inset-utility-x: 1.5rem;
   --inset-display: 3rem;
   --gap-action: 1rem;
   --gap-label: 0.5rem;
-  --gap-field: 1.5rem;
+  --gap-field: 2rem;
 }
 
 /* Contrast: a plan that asks for AAA (low vision) sets data-contrast="AAA" on its root. */

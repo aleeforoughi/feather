@@ -53,7 +53,7 @@ function CorrectionInput({ intent, prompt, original, onAct, className }: Correct
       }}
     >
       {original && (
-        <p id={originalId} data-slot="correction-input-original" className="break-words text-fg-secondary">
+        <p id={originalId} data-slot="correction-input-original" className="mb-2 break-words text-fg-secondary">
           Understood as: <span data-slot="correction-input-original-text" className="font-medium text-fg-primary">{original}</span>
         </p>
       )}
@@ -77,7 +77,7 @@ function CorrectionInput({ intent, prompt, original, onAct, className }: Correct
           Submit correction
         </Button>
       </div>
-      <p id={`${uid}-tip`} data-slot="correction-input-tip" className="type-body-sm text-fg-tertiary">
+      <p id={`${uid}-tip`} data-slot="correction-input-tip" className="type-tip text-fg-tertiary">
         Your answer replaces this one.
       </p>
       <p role="status" aria-live="polite" data-slot="correction-input-status" className="sr-only">

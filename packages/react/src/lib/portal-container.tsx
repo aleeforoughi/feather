@@ -1,4 +1,6 @@
 import * as React from "react"
+import { directionOf, localeAttributes } from "@aleeforoughi/feather-direction"
+import { DirectionProvider } from "@base-ui/react/direction-provider"
 
 const PortalContainerContext = React.createContext<HTMLElement | null | undefined>(undefined)
 
@@ -16,4 +18,25 @@ function usePortalContainer(): HTMLElement | null | undefined {
   return React.useContext(PortalContainerContext)
 }
 
-export { FeatherPortalProvider, usePortalContainer }
+const LocaleContext = React.createContext<string | undefined>(undefined)
+
+/**
+ * The language of what is inside, for the parts that do not read it from the page: which way menus open and arrow keys
+ * move, and the popups, which are drawn elsewhere in the document. The element itself takes `localeAttributes`.
+ */
+function LocaleProvider({ locale, children }: { locale: string; children: React.ReactNode }) {
+  return (
+    <LocaleContext.Provider value={locale}>
+      <DirectionProvider direction={directionOf(locale)}>{children}</DirectionProvider>
+    </LocaleContext.Provider>
+  )
+}
+
+/** What every popup's Portal takes: its container, and the language of the place it was opened from. */
+function usePortalProps() {
+  const container = usePortalContainer()
+  const locale = React.useContext(LocaleContext)
+  return { container, ...(locale === undefined ? {} : localeAttributes(locale)) }
+}
+
+export { FeatherPortalProvider, LocaleProvider, usePortalContainer, usePortalProps }

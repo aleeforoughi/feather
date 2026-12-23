@@ -196,7 +196,7 @@ function AlternativeRow({
           aria-expanded={alt.input ? state === "editing" : undefined}
           aria-controls={alt.input && state === "editing" ? formId : undefined}
           onClick={onChoose}
-          className="h-auto! min-h-(--control-height) max-w-full whitespace-normal py-2 text-start"
+          className="control-wrap text-start"
         >
           {state === "chosen" && <Icon icon={CheckIcon} aria-hidden="true" />}
           {label}
@@ -300,7 +300,7 @@ function AlternativeField({
       <Button type="submit" data-slot="alternative-list-submit" disabled={value === null}>
         Use this
       </Button>
-      <p data-slot="alternative-list-hint" className="w-full type-body-sm text-fg-tertiary" id={`${uid}-hint`}>
+      <p data-slot="alternative-list-hint" className="w-full type-tip text-fg-tertiary" id={`${uid}-hint`}>
         {kind === "Price" ? "Use a three-letter currency code. " : ""}Press Escape to cancel.
       </p>
     </motion.form>

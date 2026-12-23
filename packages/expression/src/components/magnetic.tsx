@@ -64,14 +64,14 @@ export const Cursor = React.forwardRef<HTMLDivElement, CursorProps>(function Cur
       data-slot="cursor"
       data-state="idle"
       aria-hidden="true"
-      className={cn("group/cursor pointer-events-none fixed start-0 top-0 -ms-4 -mt-2 size-6 opacity-0 motion-hover-out data-[state=active]:opacity-100", className)}
+      className={cn("group/cursor pointer-events-none fixed left-0 top-0 grid size-0 place-content-center opacity-0 motion-hover-out data-[state=active]:opacity-100", className)}
       {...props}
     >
       <span
         data-slot="cursor-ring"
-        className="absolute inset-0 rounded-full border border-line-primary motion-hover-out group-data-[cursor=link]/cursor:scale-200 group-data-[cursor=link]/cursor:bg-surface-inverse group-data-[cursor=drag]/cursor:scale-300 group-data-[cursor=drag]/cursor:bg-surface-inverse group-data-[cursor=play]/cursor:scale-300 group-data-[cursor=play]/cursor:bg-surface-inverse group-data-[cursor=view]/cursor:scale-300 group-data-[cursor=view]/cursor:bg-surface-inverse"
+        className="size-6 rounded-full border border-line-primary motion-hover-out group-data-[cursor=link]/cursor:scale-200 group-data-[cursor=link]/cursor:bg-surface-inverse group-data-[cursor=drag]/cursor:scale-300 group-data-[cursor=drag]/cursor:bg-surface-inverse group-data-[cursor=play]/cursor:scale-300 group-data-[cursor=play]/cursor:bg-surface-inverse group-data-[cursor=view]/cursor:scale-300 group-data-[cursor=view]/cursor:bg-surface-inverse"
       />
-      <span data-slot="cursor-label" ref={label} className="absolute inset-0 grid place-items-center whitespace-nowrap type-label text-fg-inverse" />
+      <span data-slot="cursor-label" ref={label} className="absolute inset-0 grid place-content-center whitespace-nowrap type-label text-fg-inverse" />
     </div>
   )
 })

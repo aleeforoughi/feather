@@ -117,18 +117,23 @@ describe("scanSource: the rules", () => {
 
   it("asks every focusable component for a focus mode, and every button for the shared motion", () => {
     expect(interactionProblems(FILE, '<button className="h-control">x</button>')).toHaveLength(2)
+    // Another element in the file never excuses one, however its props are nested.
+    expect(interactionProblems(FILE, '<div><Button /><summary className="hit-area">x</summary></div>')).toHaveLength(1)
+    expect(interactionProblems(FILE, '<button className="focus-control" onClick={() => { if (a) { b({ c: { d: 1 } }) } }}>x</button>')).toHaveLength(1)
+    expect(interactionProblems(FILE, "<button className={QUIET}>x</button>", 'export const QUIET = "focus-control button-motion"')).toEqual([])
     expect(interactionProblems(FILE, '<button className="focus-control button-motion">x</button>')).toEqual([])
     expect(interactionProblems(FILE, '<form className="focus-within:ring-2"><Button /></form>')).toHaveLength(1)
   })
 
   it("refuses fixed sides, and leaves a popup's own side and a centred mark alone", () => {
-    for (const bad of ["pl-4", "text-left", "-right-2", "sm:ml-auto", "rounded-l-dialog"]) expect(directionProblems(FILE, tsx(bad)), bad).toHaveLength(1)
+    for (const bad of ["pl-4", "text-left", "-right-2", "sm:ml-auto", "rounded-l-dialog", "pl-2!", "text-left!", "border-l-line-primary", "left-full", "rounded-tl-card"]) expect(directionProblems(FILE, tsx(bad)), bad).toHaveLength(1)
     for (const good of ["ps-4", "text-start", "data-[side=left]:-right-2", "left-1/2"]) expect(directionProblems(FILE, tsx(good)), good).toEqual([])
   })
 
   it("refuses hard-coded colours, offsets off the grid and names that break the convention", () => {
     expect(hardCodedProblems(FILE, 'const a = "#ff0000"')).toHaveLength(1)
     expect(hardCodedProblems(FILE, 'const a = `rgb(0 0 0 / 1)`')).toHaveLength(1)
+    expect(hardCodedProblems(FILE, 'const a = "oklch(0.7 0.1 20)"')).toHaveLength(1)
     expect(hardCodedProblems(FILE, "sideOffset = 4")).toHaveLength(1)
     expect(hardCodedProblems(FILE, 'const a = "var(--primary)"; sideOffset = 8')).toEqual([])
     expect(nameProblems(FILE, '<i data-slot="myPart" />')).toHaveLength(1)
