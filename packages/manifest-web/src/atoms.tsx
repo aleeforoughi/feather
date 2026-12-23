@@ -439,7 +439,7 @@ export function InputAtom({ ir }: { ir: InputNode }) {
           autoComplete={AUTOCOMPLETE[ir.kind] ?? "off"}
         />
       )}
-      {hint && <p id={hintId} data-slot="experience-input-hint" className="text-fg-secondary">{hint}</p>}
+      {hint && <p id={hintId} data-slot="experience-input-hint" className="type-body-sm text-fg-tertiary">{hint}</p>}
       <div className="flex flex-wrap items-center gap-action">
         <Button type="submit" data-slot="experience-input-submit" disabled={text === ""}>Send answer</Button>
         {ir.required !== true && (
@@ -573,7 +573,7 @@ function FieldPreference({ ir }: { ir: PreferenceNode }) {
         />
         <Button type="submit" data-slot="experience-preference-submit" disabled={text === ""}>Set</Button>
       </div>
-      <p id={`${id}-tip`} data-slot="experience-preference-tip" className="text-fg-secondary">You can change this later.</p>
+      <p id={`${id}-tip`} data-slot="experience-preference-tip" className="type-body-sm text-fg-tertiary">You can change this later.</p>
       <Problem id={`${id}-problem`}>{problem}</Problem>
       <p role="status" data-slot="experience-preference-status" className="sr-only">{saved ? `${ir.label} set.` : ""}</p>
     </form>

@@ -156,7 +156,7 @@ function Approval({ intent, request, requester, scope, consequence, arm, importa
         <div data-slot="approval-reject-form" className="space-y-2">
           <Label htmlFor={`${id}-reason`}>Reason for rejecting (optional)</Label>
           <Textarea ref={reasonRef} id={`${id}-reason`} data-slot="approval-reason" placeholder="What should change?" aria-describedby={`${id}-reason-tip`} value={reason} onChange={(e) => setReason(e.target.value)} />
-          <p id={`${id}-reason-tip`} data-slot="approval-reason-tip" className="type-body-sm text-fg-secondary">It is sent with your rejection.</p>
+          <p id={`${id}-reason-tip`} data-slot="approval-reason-tip" className="type-body-sm text-fg-tertiary">It is sent with your rejection.</p>
           <div data-slot="approval-reject-actions" className="flex flex-wrap gap-action">
             <Button type="button" data-slot="approval-send-rejection" variant="outline" onClick={sendRejection}>Send rejection</Button>
             <Button type="button" data-slot="approval-back" variant="outline" onClick={backOut}>Back</Button>

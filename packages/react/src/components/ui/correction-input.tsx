@@ -77,7 +77,7 @@ function CorrectionInput({ intent, prompt, original, onAct, className }: Correct
           Submit correction
         </Button>
       </div>
-      <p id={`${uid}-tip`} data-slot="correction-input-tip" className="type-body-sm text-fg-secondary">
+      <p id={`${uid}-tip`} data-slot="correction-input-tip" className="type-body-sm text-fg-tertiary">
         Your answer replaces this one.
       </p>
       <p role="status" aria-live="polite" data-slot="correction-input-status" className="sr-only">

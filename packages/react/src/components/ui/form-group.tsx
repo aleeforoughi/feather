@@ -423,7 +423,7 @@ function FormGroup({
                     <span aria-hidden data-slot="form-group-currency" className="shrink-0 type-label text-fg-secondary">{field.currency}</span>
                   )}
                 </div>
-                {hint && <p id={hintId} data-slot="form-group-hint" className="text-fg-secondary">{hint}</p>}
+                {hint && <p id={hintId} data-slot="form-group-hint" className="type-body-sm text-fg-tertiary">{hint}</p>}
                 {problem && (
                   <p id={errorId} data-slot="form-group-error" className="flex items-start gap-2 type-body-sm font-medium text-fg-primary">
                     <span data-slot="form-group-error-icon" className="flex h-5 shrink-0 items-center">

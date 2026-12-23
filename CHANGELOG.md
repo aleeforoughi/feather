@@ -14,6 +14,7 @@
 
 ### Gates
 - `pnpm hygiene` fails on a component that renders a text field without an example and a tip (docs/visual-system.md section 9a).
+- Tips are always smaller than body text and grey (`type-body-sm text-fg-tertiary`); `FieldDescription` moves from secondary to tertiary. The same gate checks it.
 - Forms are taller by one line for each field that had no tip, so their visual baselines change.
 
 ## 1.22.2 — 2026-11-25

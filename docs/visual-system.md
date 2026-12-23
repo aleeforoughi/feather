@@ -405,7 +405,8 @@ Every field people type in has three parts. `TextField` requires all three, so u
 - **Label**, above. It names the field and never disappears. A placeholder never replaces it.
 - **Example**, the placeholder. A realistic answer (`you@example.com`) or a few words on what goes there, in
   `text-fg-tertiary`. Never the only place for a rule, because it goes as soon as the person types.
-- **Tip**, below. One short sentence: what is accepted, or why it is asked. It stays when an error shows, and is
+- **Tip**, below. One short sentence: what is accepted, or why it is asked. Always smaller than body text and grey:
+  `type-body-sm text-fg-tertiary`, which stays readable in every theme (§5). It stays when an error shows, and is
   connected with `aria-describedby`.
 
 A form built from the IR gets an example and a tip for each kind of question. A caller of `FormGroup` can replace

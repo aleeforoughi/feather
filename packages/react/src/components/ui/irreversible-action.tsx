@@ -204,7 +204,7 @@ function IrreversibleAction({ intent, label, consequence, importance = "critical
             </p>
           )}
           {!done && mode === "hold" && (
-            <p id={hintId} data-slot="irreversible-action-hint" className="type-body-sm text-fg-secondary">
+            <p id={hintId} data-slot="irreversible-action-hint" className="type-body-sm text-fg-tertiary">
               Press and hold for {(holdMs / 1000).toFixed(holdMs % 1000 === 0 ? 0 : 1)} seconds, with the pointer or by holding Space or Enter. Letting go early does nothing.
             </p>
           )}

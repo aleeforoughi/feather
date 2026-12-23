@@ -315,7 +315,7 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
   notes.push(`${atoms.length} components, ${semantic.size} semantic tokens, ${themes.length} reference themes`)
 
   // ── inputs (docs/visual-system.md section 9a) ─────────────────────────────────────────────────────────────────────
-  for (const file of [...sourceFiles(at(UI)), ...sourceFiles(at("packages/manifest-web/src"))]) problems.push(...inputProblems(path.relative(root, file), stripComments(read(file))))
+  for (const file of [...sourceFiles(at(UI)), ...sourceFiles(at("packages/manifest-web/src"))]) problems.push(...inputProblems(path.relative(root, file), stripComments(read(file))), ...tipProblems(path.relative(root, file), stripComments(read(file))))
 
   // ── visual (Gate 1, docs/visual-system.md section 12) ─────────────────────────────────────────────────────────────
   const exceptions = loadExceptions(at(OPTICAL_EXCEPTIONS), problems)
@@ -330,6 +330,13 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
   }
   notes.push(`${scan.files} source files scanned for the visual rules (${scan.total} findings${v1 ? "" : ", warnings until components are normalized"})`)
   return { ok: problems.length === 0, problems, notes, warnings, visual: { total: scan.total, counts: Object.fromEntries(VISUAL_RULES.map((r) => [r, (scan.byRule.get(r) ?? []).length])), findings: scan.findings } }
+}
+
+const TIP_SLOT = /<p\b[^>]*?data-slot="[\w-]*(?:hint|tip)"[^>]*?className="([^"]*)"|<p\b[^>]*?className="([^"]*)"[^>]*?data-slot="[\w-]*(?:hint|tip)"/g
+/** A tip is always smaller than body text, and grey. */
+export function tipProblems(file, text) {
+  return [...text.matchAll(TIP_SLOT)].map((m) => m[1] ?? m[2]).filter((c) => !c.includes("sr-only") && !(c.includes("type-body-sm") && c.includes("text-fg-tertiary")))
+    .map((c) => `${file} has a tip styled "${c}": a tip is type-body-sm text-fg-tertiary (section 9a)`)
 }
 
 /** Every text field a component renders carries an example and a tip. Attributes may come from the file's `common` object. */
