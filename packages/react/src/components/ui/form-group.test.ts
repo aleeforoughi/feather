@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { autocompleteFor, checkForm, checkFormField, fieldHint, formSections, formStatusText, type FormGroupField } from "./form-group"
+import { autocompleteFor, checkForm, checkFormField, fieldHint, fieldPlaceholder, fieldTip, formSections, formStatusText, type FormGroupField } from "./form-group"
 
 const f = (over: Partial<FormGroupField> & Pick<FormGroupField, "kind">): FormGroupField => ({ id: "x", prompt: "X", ...over })
 
@@ -85,5 +85,20 @@ describe("words", () => {
   it("status", () => {
     expect(formStatusText("sent", 1)).toBe("Sent. 1 answer was sent.")
     expect(formStatusText("invalid", 2)).toBe("Not sent. 2 answers need fixing.")
+  })
+})
+
+describe("the example and the tip", () => {
+  const kinds: FormGroupField["kind"][] = ["text", "long-text", "number", "email", "phone", "url", "date", "money"]
+  it("gives every kind both, without the caller saying anything", () => {
+    for (const kind of kinds) {
+      expect(fieldPlaceholder(f({ kind })), kind).not.toBe("")
+      expect(fieldTip(f({ kind })), kind).not.toBe("")
+    }
+  })
+  it("prefers the caller's words, and keeps the limits beside them", () => {
+    const field = f({ kind: "text", placeholder: "Alex", tip: "As on your card.", maxLength: 40 })
+    expect(fieldPlaceholder(field)).toBe("Alex")
+    expect(fieldTip(field)).toBe("As on your card. Up to 40 characters.")
   })
 })

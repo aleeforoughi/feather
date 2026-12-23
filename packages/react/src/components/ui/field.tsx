@@ -1,14 +1,16 @@
 "use client"
 
-import { useMemo } from "react"
+import { useId, useMemo } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { CheckIcon } from "lucide-react"
 import { cn } from "../../lib/cn"
 
 import { Icon } from "./icon"
 
+import { Input } from "./input"
 import { Label } from "./label"
 import { Separator } from "./separator"
+import { Textarea } from "./textarea"
 
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (
@@ -245,8 +247,46 @@ function FieldSuccess({ className, children, ...props }: React.ComponentProps<"d
   )
 }
 
+type TextFieldProps = Omit<React.ComponentProps<"input">, "placeholder" | "children"> & {
+  /** What the field is. Always visible. */
+  label: string
+  /** A realistic example, shown while the field is empty. */
+  placeholder: string
+  /** One short sentence: what is accepted, or why it is asked. */
+  tip: string
+  /** What is wrong with the answer. The tip stays, so the way to fix it stays too. */
+  error?: string
+  /** Several lines instead of one. */
+  multiline?: boolean
+}
+
+/**
+ * The field to reach for first: a label, an example and a tip, all required, connected for assistive technology
+ * (docs/visual-system.md section 9a). Compose the parts above only when a field needs another shape.
+ */
+function TextField({ label, placeholder, tip, error, multiline = false, id, className, "aria-describedby": describedBy, ...props }: TextFieldProps) {
+  const uid = useId()
+  const fieldId = id ?? uid
+  const common = {
+    id: fieldId,
+    placeholder,
+    "aria-invalid": error ? true : undefined,
+    "aria-describedby": [describedBy, `${fieldId}-tip`, error ? `${fieldId}-error` : ""].filter(Boolean).join(" "),
+  }
+  return (
+    <Field data-invalid={error ? true : undefined} className={className}>
+      <FieldLabel htmlFor={fieldId}>{label}</FieldLabel>
+      {multiline ? <Textarea {...(props as React.ComponentProps<"textarea">)} {...common} /> : <Input {...props} {...common} />}
+      <FieldDescription id={`${fieldId}-tip`}>{tip}</FieldDescription>
+      <FieldError id={`${fieldId}-error`}>{error}</FieldError>
+    </Field>
+  )
+}
+
+export type { TextFieldProps }
 export {
   Field,
+  TextField,
   FieldLabel,
   FieldDescription,
   FieldError,

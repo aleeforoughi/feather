@@ -25,6 +25,10 @@ export interface FormGroupField {
   max?: number
   maxLength?: number
   currency?: string
+  /** An example shown inside the empty field; by default one that fits its kind. */
+  placeholder?: string
+  /** One short sentence under the field; by default what the field accepts. */
+  tip?: string
   /** A heading the field sits under; consecutive fields with the same group are shown together. */
   group?: string
 }
@@ -159,6 +163,37 @@ export function autocompleteFor(field: Pick<FormGroupField, "id" | "kind">): str
 }
 
 const INPUT_TYPE: Record<Exclude<FormGroupKind, "long-text">, string> = { text: "text", number: "number", email: "email", phone: "tel", url: "url", date: "date", money: "number" }
+
+const PLACEHOLDER: Record<FormGroupKind, string> = {
+  text: "Type your answer",
+  "long-text": "Write as much as you like",
+  number: "For example, 12",
+  email: "you@example.com",
+  phone: "+1 555 010 0199",
+  url: "https://example.com",
+  date: "2026-03-14",
+  money: "0.00",
+}
+const TIP: Record<FormGroupKind, string> = {
+  text: "A few words are enough.",
+  "long-text": "Use as many lines as you need.",
+  number: "Use digits only.",
+  email: "Use an address you check often.",
+  phone: "Include the country code.",
+  url: "Start with https://.",
+  date: "Pick a date, or type it.",
+  money: "Enter the amount in digits.",
+}
+
+/** The example inside an empty field (docs/visual-system.md section 9a). */
+export function fieldPlaceholder(field: Pick<FormGroupField, "kind"> & { placeholder?: string }): string {
+  return field.placeholder ?? PLACEHOLDER[field.kind]
+}
+
+/** The tip under a field: the caller's words, or else what the field accepts, or else how to answer that kind. */
+export function fieldTip(field: FormGroupField): string {
+  return [field.tip, fieldHint(field)].filter(Boolean).join(" ") || TIP[field.kind]
+}
 
 /** What the field accepts, in words: its currency, its range, its length. */
 export function fieldHint(field: FormGroupField): string {
@@ -327,7 +362,7 @@ function FormGroup({
             const hintId = `${fieldId}-hint`
             const errorId = `${fieldId}-error`
             const problem = problems[field.id]
-            const hint = fieldHint(field)
+            const hint = fieldTip(field)
             const numeric = field.kind === "number" || field.kind === "money"
             const describedBy = [markerId, hint ? hintId : "", problem ? errorId : ""].filter(Boolean).join(" ")
             const common = {
@@ -335,6 +370,7 @@ function FormGroup({
               "data-slot": "form-group-control",
               name: field.id,
               value: values[field.id] ?? "",
+              placeholder: fieldPlaceholder(field),
               required: field.required === true,
               readOnly: locked,
               "aria-required": field.required === true || undefined,

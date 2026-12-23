@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Checkbox } from "./checkbox"
 import { useState } from "react"
 import { Button } from "./button"
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet, FieldSuccess } from "./field"
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet, FieldSuccess, TextField } from "./field"
 import { Input } from "./input"
 
 const meta = {
@@ -107,3 +107,13 @@ function CheckFlow() {
 
 /** Press Check with a wrong address (the field shakes 3px once and the message fades in), then a right one (a check draws on). */
 export const States: Story = { render: () => <CheckFlow /> }
+
+export const LabelExampleTip: Story = {
+  render: () => (
+    <FieldGroup className="w-80">
+      <TextField label="Email" type="email" placeholder="you@example.com" tip="We will only use it to send receipts." />
+      <TextField label="Phone" type="tel" placeholder="+1 555 010 0199" tip="Include the country code." defaultValue="555" error="Add the country code." />
+      <TextField label="Notes" multiline placeholder="Anything we should know?" tip="Optional. Use as many lines as you need." />
+    </FieldGroup>
+  ),
+}

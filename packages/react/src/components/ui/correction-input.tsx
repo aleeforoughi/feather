@@ -67,7 +67,8 @@ function CorrectionInput({ intent, prompt, original, onAct, className }: Correct
           data-slot="correction-input-field"
           type="text"
           autoComplete="off"
-          aria-describedby={original ? originalId : undefined}
+          placeholder="Type the correct answer"
+          aria-describedby={original ? `${originalId} ${uid}-tip` : `${uid}-tip`}
           value={raw}
           onChange={(e) => setRaw(e.target.value)}
           className="min-w-32 flex-1"
@@ -76,6 +77,9 @@ function CorrectionInput({ intent, prompt, original, onAct, className }: Correct
           Submit correction
         </Button>
       </div>
+      <p id={`${uid}-tip`} data-slot="correction-input-tip" className="type-body-sm text-fg-secondary">
+        Your answer replaces this one.
+      </p>
       <p role="status" aria-live="polite" data-slot="correction-input-status" className="sr-only">
         {announcement}
       </p>

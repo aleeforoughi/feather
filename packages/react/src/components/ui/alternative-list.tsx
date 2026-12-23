@@ -78,6 +78,13 @@ function alternativeLabel(alt: Pick<AlternativeItem, "label" | "intent">): strin
   return alt.label?.trim() || alt.intent
 }
 
+const PLACEHOLDER: Record<AlternativeInput, string> = {
+  Price: "0.00",
+  Date: "2026-03-14",
+  Text: "Type your answer",
+  Location: "City or address",
+  Person: "First and last name",
+}
 const FIELD_LABEL: Record<AlternativeInput, string> = {
   Price: "Price",
   Date: "Date",
@@ -267,6 +274,7 @@ function AlternativeField({
           min={kind === "Price" ? 0 : undefined}
           step={kind === "Price" ? "any" : undefined}
           autoComplete="off"
+          placeholder={PLACEHOLDER[kind]}
           aria-describedby={`${uid}-hint`}
           value={raw}
           onChange={(e) => setRaw(e.target.value)}
@@ -278,6 +286,8 @@ function AlternativeField({
           <Input
             id={`${uid}-currency`}
             data-slot="alternative-list-currency"
+            placeholder="USD"
+            aria-describedby={`${uid}-hint`}
             type="text"
             maxLength={3}
             autoComplete="off"
@@ -290,8 +300,8 @@ function AlternativeField({
       <Button type="submit" data-slot="alternative-list-submit" disabled={value === null}>
         Use this
       </Button>
-      <p data-slot="alternative-list-hint" className="sr-only" id={`${uid}-hint`}>
-        Press Escape to cancel.
+      <p data-slot="alternative-list-hint" className="w-full type-body-sm text-fg-secondary" id={`${uid}-hint`}>
+        {kind === "Price" ? "Use a three-letter currency code. " : ""}Press Escape to cancel.
       </p>
     </motion.form>
   )

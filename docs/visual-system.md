@@ -399,6 +399,19 @@ in the registry is allowed for that.
 value, the reason and the reviewer. Static hygiene accepts a 0.5 step or a ±1/±2px nudge only when it is listed
 there. A repeated exception gets promoted into the system.
 
+## 9a. Fields: label, example, tip
+
+Every field people type in has three parts. `TextField` requires all three, so use it first.
+- **Label**, above. It names the field and never disappears. A placeholder never replaces it.
+- **Example**, the placeholder. A realistic answer (`you@example.com`) or a few words on what goes there, in
+  `text-fg-tertiary`. Never the only place for a rule, because it goes as soon as the person types.
+- **Tip**, below. One short sentence: what is accepted, or why it is asked. It stays when an error shows, and is
+  connected with `aria-describedby`.
+
+A form built from the IR gets an example and a tip for each kind of question. A caller of `FormGroup` can replace
+them with `placeholder` and `tip`. Menus need a label and a tip. Checkboxes, switches and sliders have nothing to
+type, so they need only a label. `pnpm hygiene` fails on a component that renders a text field without both.
+
 ## 10. Motion
 
 **One curve**, `--ease-standard`, for every UI transition. Brands no longer choose a curve.

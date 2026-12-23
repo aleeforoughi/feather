@@ -47,6 +47,8 @@ import {
   Textarea,
   WhyDisclosure,
   confidenceText,
+  fieldPlaceholder,
+  fieldTip,
   requesterTag,
   useThemeMotion,
   type Expandable,
@@ -396,12 +398,13 @@ export function InputAtom({ ir }: { ir: InputNode }) {
   const fieldId = `${id}-field`
   const hintId = `${id}-hint`
   const problemId = `${id}-problem`
-  const hint = [ir.kind === "money" && ir.currency ? `Amount in ${ir.currency}.` : undefined, ir.required ? undefined : "Optional.", ir.min !== undefined || ir.max !== undefined ? `Between ${ir.min ?? "any"} and ${ir.max ?? "any"}.` : undefined].filter(Boolean).join(" ")
+  const hint = [ir.kind === "money" && ir.currency ? `Amount in ${ir.currency}.` : undefined, ir.required ? undefined : "Optional.", ir.min !== undefined || ir.max !== undefined ? `Between ${ir.min ?? "any"} and ${ir.max ?? "any"}.` : undefined].filter(Boolean).join(" ") || fieldTip({ id: ir.id, prompt: ir.prompt, kind: ir.kind })
   const common = {
     id: fieldId,
     "data-slot": "experience-input-field",
     value: raw,
     required: ir.required === true,
+    placeholder: fieldPlaceholder(ir),
     "aria-required": ir.required === true || undefined,
     "aria-invalid": problem ? true : undefined,
     "aria-describedby": [hint ? hintId : "", problem ? problemId : ""].filter(Boolean).join(" ") || undefined,
@@ -560,7 +563,8 @@ function FieldPreference({ ir }: { ir: PreferenceNode }) {
           step={numeric ? "any" : undefined}
           value={raw}
           aria-invalid={problem ? true : undefined}
-          aria-describedby={problem ? `${id}-problem` : undefined}
+          placeholder={fieldPlaceholder({ kind: numeric ? "number" : "text" })}
+          aria-describedby={problem ? `${id}-tip ${id}-problem` : `${id}-tip`}
           onChange={(e) => {
             setRaw(e.target.value)
             setSaved(false)
@@ -569,6 +573,7 @@ function FieldPreference({ ir }: { ir: PreferenceNode }) {
         />
         <Button type="submit" data-slot="experience-preference-submit" disabled={text === ""}>Set</Button>
       </div>
+      <p id={`${id}-tip`} data-slot="experience-preference-tip" className="text-fg-secondary">You can change this later.</p>
       <Problem id={`${id}-problem`}>{problem}</Problem>
       <p role="status" data-slot="experience-preference-status" className="sr-only">{saved ? `${ir.label} set.` : ""}</p>
     </form>

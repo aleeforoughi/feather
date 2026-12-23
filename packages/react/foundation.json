@@ -1,6 +1,6 @@
 {
   "name": "@aleeforoughi/feather-react",
-  "version": "1.22.2",
+  "version": "1.23.0",
   "tokenSchema": "feather-tokens/3",
   "themeAxes": {
     "shape": [
@@ -187,6 +187,7 @@
         "approval-content",
         "approval-outcome",
         "approval-reason",
+        "approval-reason-tip",
         "approval-reject",
         "approval-reject-actions",
         "approval-reject-form",
@@ -448,7 +449,8 @@
         "correction-input-original-text",
         "correction-input-row",
         "correction-input-status",
-        "correction-input-submit"
+        "correction-input-submit",
+        "correction-input-tip"
       ],
       "stories": [
         "Default",
@@ -586,7 +588,8 @@
         "FieldSeparator",
         "FieldSet",
         "FieldSuccess",
-        "FieldTitle"
+        "FieldTitle",
+        "TextField"
       ],
       "slots": [
         "field",
@@ -608,6 +611,7 @@
         "Default",
         "Field Set Group",
         "Horizontal",
+        "Label Example Tip",
         "States",
         "With Error",
         "With Success"
@@ -622,6 +626,8 @@
         "checkForm",
         "checkFormField",
         "fieldHint",
+        "fieldPlaceholder",
+        "fieldTip",
         "FormGroup",
         "formSections",
         "formStatusText"

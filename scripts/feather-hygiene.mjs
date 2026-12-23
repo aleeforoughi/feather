@@ -15,6 +15,7 @@
 //              and every manifest-* package (spacing steps, arbitrary values, motion, radius, border, shadow, weight,
 //              opacity, icons, data-slot / data-variant, useThemeMotion). Since V1 normalized every component,
 //              every finding is a failure (V1 is done); FEATHER_HYGIENE_V1=0 turns them back into counted warnings.
+//   inputs     every text field a component renders has an example and a tip (section 9a)
 //   release    fonts are installed, every package / manifest / changelog agrees on the version
 //   packaging  published source has no "@/" alias imports, the package entry exports every component,
 //              every stylesheet import is a dependency of its package, the IR package has no dependencies,
@@ -313,6 +314,9 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
   }
   notes.push(`${atoms.length} components, ${semantic.size} semantic tokens, ${themes.length} reference themes`)
 
+  // ── inputs (docs/visual-system.md section 9a) ─────────────────────────────────────────────────────────────────────
+  for (const file of [...sourceFiles(at(UI)), ...sourceFiles(at("packages/manifest-web/src"))]) problems.push(...inputProblems(path.relative(root, file), stripComments(read(file))))
+
   // ── visual (Gate 1, docs/visual-system.md section 12) ─────────────────────────────────────────────────────────────
   const exceptions = loadExceptions(at(OPTICAL_EXCEPTIONS), problems)
   const scan = scanVisual(root, exceptions)
@@ -326,6 +330,14 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
   }
   notes.push(`${scan.files} source files scanned for the visual rules (${scan.total} findings${v1 ? "" : ", warnings until components are normalized"})`)
   return { ok: problems.length === 0, problems, notes, warnings, visual: { total: scan.total, counts: Object.fromEntries(VISUAL_RULES.map((r) => [r, (scan.byRule.get(r) ?? []).length])), findings: scan.findings } }
+}
+
+/** Every text field a component renders carries an example and a tip. Attributes may come from the file's `common` object. */
+export function inputProblems(file, text) {
+  return [...text.matchAll(/<(Input|Textarea)\b([\s\S]*?)\/>/g)].flatMap(([, tag, attrs]) => {
+    const spread = attrs.includes("{...common}") ? (text.match(/const common = \{[\s\S]*?\n\s*\}\n/)?.[0] ?? "") : ""
+    return ["placeholder", "aria-describedby"].filter((name) => !(attrs + spread).includes(name)).map((name) => `${file} renders a ${tag} without ${name}: every field has an example and a tip (section 9a)`)
+  })
 }
 
 /** The files in this package a font's stylesheet import points at ("fonts/inter.css"). */

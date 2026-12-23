@@ -1,5 +1,21 @@
 # Feather — changelog
 
+## 1.23.0 — 2026-12-23
+
+**Every field explains itself.** Every field people type in has a label, an example inside it and a tip below it.
+
+### `@aleeforoughi/feather-react`
+- New: `TextField`, a field whose label, `placeholder` and `tip` are required and connected for screen readers. It takes `error` and `multiline`.
+- `FormGroup`: each kind of question has an example and a tip by default. New optional `placeholder` and `tip` on a field; new `fieldPlaceholder` and `fieldTip`.
+- `CorrectionInput`, `AlternativeList` and `Approval` show an example and a tip. AlternativeList's "Press Escape to cancel" is now visible.
+
+### `@aleeforoughi/feather-manifest-web`
+- Input and Preference show an example and a tip.
+
+### Gates
+- `pnpm hygiene` fails on a component that renders a text field without an example and a tip (docs/visual-system.md section 9a).
+- Forms are taller by one line for each field that had no tip, so their visual baselines change.
+
 ## 1.22.2 — 2026-11-25
 
 **Type fits its box on every screen.** Qooler's device check found three layout bugs in 1.22 blocks at phone width on composed pages.
