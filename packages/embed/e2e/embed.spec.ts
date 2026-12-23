@@ -172,7 +172,7 @@ test("b: the ad campaign renders in the host with Feather's geometry, font and c
       const cs = getComputedStyle(el)
       return { height: cs.height, radius: cs.borderTopLeftRadius, family: cs.fontFamily, border: cs.borderTopWidth, size: cs.fontSize }
     })
-    expect(box, name).toMatchObject({ height: "44px", radius: "8px", border: "1px" })
+    expect(box, name).toMatchObject({ height: "48px", radius: "8px", border: "1px" })
     expect(box.family, name).toContain("JetBrains Mono")
     expect(box.size, name).not.toBe("16px") // Godpip's `button { font: inherit }` would give the page's size
   }
@@ -429,7 +429,7 @@ test("i: a Form in the host sends one reply with only the filled fields, and Ent
   await expect(form).toBeVisible()
   // The host's own button and input rules do not reach it: one real submit button, in Feather's geometry.
   await expect(form.locator('[data-slot="form-group-submit"]')).toHaveCount(1)
-  expect(await form.locator('[data-slot="form-group-control"]').first().evaluate((el) => getComputedStyle(el).height)).toBe("44px")
+  expect(await form.locator('[data-slot="form-group-control"]').first().evaluate((el) => getComputedStyle(el).height)).toBe("48px")
 
   await form.getByLabel("Market time").fill("Saturdays, 8am to 1pm")
   await form.getByLabel("Stall fee").fill("150")
