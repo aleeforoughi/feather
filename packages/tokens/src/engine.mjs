@@ -643,7 +643,7 @@ export function buildTheme(input) {
           "--display-metal-tail": "0.2em",
           "--display-metal-depth": darkBg
             ? `drop-shadow(0 -0.01em 0 var(--foreground)) drop-shadow(0 0.012em 0 var(--display-metal-side)) drop-shadow(0 0.02em 0.01em ${mix(expand(fill.stops[0]), bg, 30)})`
-            : `drop-shadow(0 -0.014em 0 var(--background)) drop-shadow(0 0.016em 0 var(--display-metal-side)) drop-shadow(0 0.03em 0.035em ${mix(text, "transparent", 40)})`,
+            : `drop-shadow(0 -0.014em 0 var(--background)) drop-shadow(0 0.016em 0 var(--display-metal-side)) drop-shadow(0 0.03em 0.035em ${mix(text, "transparent", 18)})`,
         }
       : {}),
   }
