@@ -178,7 +178,7 @@ describe("scanSource: the rules", () => {
   })
 
   it("names every rule it reports", () => {
-    expect(VISUAL_RULES).toEqual(["spacing-step", "arbitrary-value", "transition-all", "duration", "ease", "radius-tier", "border-width", "shadow", "font-weight", "opacity", "slash-opacity", "bare-icon", "data-slot", "data-variant", "theme-motion", "region", "scale-zero", "dpr-cap", "raf", "reduced-motion", "focus-visible", "lcp-lazy"])
+    expect(VISUAL_RULES).toEqual(["spacing-step", "arbitrary-value", "transition-all", "duration", "ease", "radius-tier", "border-width", "shadow", "font-weight", "opacity", "slash-opacity", "bare-icon", "data-slot", "data-variant", "theme-motion", "region", "scale-zero", "dpr-cap", "raf", "follow-glide", "reduced-motion", "focus-visible", "lcp-lazy"])
   })
 })
 
@@ -192,6 +192,7 @@ describe("scanSource: the website rules", () => {
     ["scale-zero", `export const k = { scale: 0 }`],
     ["scale-zero", `export const P = () => <div data-slot="p" className="scale-0 hover:scale-100" />`],
     ["raf", `export const loop = () => requestAnimationFrame(loop)`],
+    ["follow-glide", `el.addEventListener("pointermove", move); const step = () => { x = x + (tx - x) * 0.16 }`],
     ["dpr-cap", `export const r = window.devicePixelRatio`],
     ["focus-visible", `export const P = () => <button data-slot="p" className="focus:ring-2" />`],
     ["focus-visible", `export const css = "a:focus { outline: none }"`],

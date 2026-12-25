@@ -38,6 +38,8 @@ const RELEASED = [TOKENS, REACT, "packages/intent", "packages/context", "package
 const WEBSITE = ["packages/expression", "packages/living", "packages/page", "packages/scene"]
 /** The one file allowed to call requestAnimationFrame: the clock. */
 const CLOCK = "packages/expression/src/core/clock.ts"
+/** The one motion of what follows the pointer, and the scene's public `damp`, kept for sites that import it. */
+const GLIDE = ["packages/expression/src/core/glide.ts", "packages/scene/src/shared/pointer.ts"]
 /** The one file allowed to read devicePixelRatio, and only through Math.min (the cap). */
 const WORLD = "packages/expression/src/core/world.ts"
 const read = (p) => fs.readFileSync(p, "utf8")
@@ -525,6 +527,7 @@ export const VISUAL_RULES = [
   "scale-zero",
   "dpr-cap",
   "raf",
+  "follow-glide",
   "reduced-motion",
   "focus-visible",
   "lcp-lazy",
@@ -659,6 +662,9 @@ export function scanWebsite(rel, source) {
   const lineOf = (text, index) => text.slice(0, index).split("\n").length
   for (const m of plain.matchAll(/scale3?d?\(\s*0\s*[,)]|\bscale\s*:\s*["'`]?0(?![.\d])|(?:^|[\s"'`:])scale-0(?![.\d-])/g)) add("scale-zero", m[0].trim(), lineOf(plain, m.index))
   for (const m of bare.matchAll(/\brequestAnimationFrame\b/g)) if (rel !== CLOCK) add("raf", "requestAnimationFrame outside the clock", lineOf(bare, m.index))
+  // Whatever follows the pointer takes the one motion (section 14.2, Following): no hand-written `at + (target - at) * share`.
+  if (!GLIDE.includes(rel) && /\bpointermove\b|\bonPointerMove\b|\btrackPointer\b/.test(plain))
+    for (const m of bare.matchAll(/([\w.[\]]+)\s*\+\s*\([^()]+-\s*\1\s*\)\s*\*|\bdamp\(/g)) add("follow-glide", "a hand-written follow (use createGlide)", lineOf(bare, m.index))
   bare.split("\n").forEach((line, i) => {
     if (!/\bdevicePixelRatio\b/.test(line)) return
     if (rel !== WORLD) add("dpr-cap", "devicePixelRatio outside the World (use cappedPixelRatio)", i + 1)

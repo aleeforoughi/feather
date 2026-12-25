@@ -27,6 +27,7 @@ export { LENIS_OPTIONS, connectScroll, scrollProgress, scrub, supportsScrollTime
 export { DPR_CAP, LADDER_RATIO, MIN_PIXEL_RATIO, PIXEL_BUDGET, cappedPixelRatio, createWorld, deviceHints, pickQuality, type DeviceHints, type Quality, type WorldController, type WorldFrame, type WorldOptions, type WorldRenderer } from "./world"
 export { CURTAIN, PERSISTENT_SLOT, POINTER_WINDOW, arrive, createTransitions, type GoOptions, type RouteVariant, type Transitions } from "./transition"
 export { COUNTER_MS, DEFAULT_LOCALE, countTo, formatCount, type CountOptions } from "./counter"
+export { createGlide, followTime, type FollowKind, type Glide } from "./glide"
 export { MAGNETIC_STRENGTH, follow, magnetic, pointerEffectsAllowed } from "./pointer"
 export { ENTRANCE_STALL_MS, guardEntrance, isHidden, onVisibilityChange } from "./visibility"
 export { perFrame, type FrameTask, type PerFrameOptions, type PerFrameRun } from "./frames"

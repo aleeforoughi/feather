@@ -748,6 +748,17 @@ the expression roles, and product UI runs calm.
 | hover-out | `motion-hover-out` | 280ms | 250ms | 320ms | — |
 | spring | `--spring-bounce` | 0.1 | 0.2 | 0.1 | bounce 0 to 0.25, interruptible |
 
+**Following.** Everything that follows the pointer glides (`createGlide`): it eases out of rest and into place, never
+overshoots, and moves the same at any screen refresh rate. A follower names its kind, and the theme sets the time:
+
+| kind | for | settles in |
+|---|---|---|
+| `ambient` | light, depth, tilt, fields: what reacts from a distance | `--duration-scene` |
+| `attached` | the cursor label, a hover preview, a magnetic control: what must stay by the pointer | `--duration-large` |
+
+At rest it sits exactly on its target: a light under a centred pointer is centred. `pnpm hygiene` fails on a
+hand-written follow (`follow-glide`). Dragging is not following: a dragged thing tracks the pointer directly (§10).
+
 Rules:
 - Every sequence ends within 1.2s (`--sequence-cap`); a stagger compresses to fit.
 - **Reduced motion.** foundation.css still ends every transition at once. The expression runtime maps each role:

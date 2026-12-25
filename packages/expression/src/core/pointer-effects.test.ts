@@ -67,7 +67,7 @@ describe("cursorFor", () => {
 })
 
 describe("pointerTilt", () => {
-  it("tilts, springs back to nothing and frees the clock", () => {
+  it("tilts, glides back to nothing and frees the clock", () => {
     mockMedia(["pointer: fine"])
     const frames = fakeFrames()
     const clock = createClock(frames)
@@ -77,12 +77,12 @@ describe("pointerTilt", () => {
     const off = pointerTilt(el, { on: clock })
     el.dispatchEvent(pointer("pointermove", 200, 50))
     expect(clock.size).toBe(1)
-    frames.flush(0)
-    frames.flush(16)
+    // It eases out of rest: a few frames in it has started, softly.
+    for (let t = 0; t <= 128; t += 16) frames.flush(t)
     expect(parseFloat(el.style.getPropertyValue("--tilt-y"))).toBeGreaterThan(0)
     expect(parseFloat(el.style.getPropertyValue("--tilt-y"))).toBeLessThanOrEqual(TILT_MAX)
     el.dispatchEvent(pointer("pointerleave", 0, 0))
-    for (let t = 0; t < 200 && clock.size; t++) frames.flush(32 + t * 16)
+    for (let t = 0; t < 200 && clock.size; t++) frames.flush(144 + t * 16)
     expect(clock.size).toBe(0)
     expect(el.style.getPropertyValue("--tilt-y")).toBe("")
     off()

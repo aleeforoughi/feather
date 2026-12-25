@@ -76,6 +76,13 @@ The curves are house constants in foundation.css: `--ease-wipe` (.76,0,.24,1), `
 `--ease-push` (.7,.05,.13,1). The `scripting:` and `noscript:` variants make the no-script tier of an enhanced block
 (a menu panel, a loader) a plain part of the HTML.
 
+## One glide
+
+`core/glide.ts` is the one motion of what follows the pointer (visual-system §14.2, Following). `createGlide(start)`
+holds the position; `step(target, delta, followTime(kind, el), rest)` moves it one frame of the clock and says when it
+rests. `Magnetic`, `Cursor`, `PointerTilt`, `PointerField`, the page's hover preview, `depthImage` and the `flow`
+background all use it.
+
 ## One clock
 
 `core/clock.ts` is the only `requestAnimationFrame` in the website layer (the hygiene gate checks). Scroll

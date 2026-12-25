@@ -1,5 +1,20 @@
 # Feather — changelog
 
+## 1.25.0 — 2026-12-25
+
+**One glide.** Everything that follows the pointer now moves the same way: it starts softly, settles softly and never overshoots.
+
+### Changes you will see
+- `Magnetic`, `Cursor`, `PointerTilt`, `PointerField`, the page's hover-list preview, `depthImage` and the `flow` background no longer jump when the pointer first moves. They used to close 16 to 18% of the gap in their first frame, and ran faster on faster screens.
+- Light, depth, tilt and fields settle in the theme's scene duration. The cursor label, the hover preview and magnetic controls stay closer to the pointer, in its large duration.
+- The hover-list preview follows the pointer instead of being pinned to it. It still opens in place, and stays still under reduced motion.
+
+### `@aleeforoughi/feather-expression`
+- New in `/core`: `createGlide` and `followTime`. The time comes from `--duration-scene` or `--duration-large`, so a theme sets it for everything at once. No new tokens.
+
+### Gates
+- `pnpm hygiene` fails on a hand-written follow (`follow-glide`).
+
 ## 1.24.0 — 2026-12-23
 
 **One strict system.** Every measurement is on an 8px grid in rem, every corner follows its layer, and direction, focus and motion each have one rule that every component and theme takes.

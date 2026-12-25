@@ -50,7 +50,7 @@ export function trackPointer(onMove?: () => void): PointerTrack {
   }
 }
 
-/** A frame-rate independent ease toward a target: `rate` is the share covered in one 60 Hz frame. */
+/** A frame-rate independent ease toward a target. For what follows the pointer use createGlide, which also eases out of rest: `rate` is the share covered in one 60 Hz frame. */
 export function damp(current: number, target: number, rate: number, deltaMs: number): number {
   return current + (target - current) * (1 - Math.pow(1 - rate, Math.max(0, deltaMs) / (1000 / 60)))
 }

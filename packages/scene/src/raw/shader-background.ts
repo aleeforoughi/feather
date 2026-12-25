@@ -3,10 +3,10 @@
 // resolution share, in the brand's colours. Values from the award catalog (Qooler file 27, section 4 D: one
 // full-screen triangle, fbm over 3 to 5 palette stops, 0.5 to 1.0 resolution, mediump); the code is Feather's own.
 
-import type { FrameTask, WorldFrame } from "@aleeforoughi/feather-expression/core"
+import { createGlide, followTime, type FrameTask, type WorldFrame } from "@aleeforoughi/feather-expression/core"
 import { createProgram, fullScreenTriangle, FULLSCREEN_VERTEX, uniforms, type FullScreenTriangle, type GL, type Uniforms } from "../shared/gl"
 import { paletteUniform, resolvePalette } from "../shared/palette"
-import { damp, trackPointer, type PointerTrack } from "../shared/pointer"
+import { trackPointer, type PointerTrack } from "../shared/pointer"
 import { clampOption, sceneLink, type SceneHooks, type SceneRenderer } from "../shared/scene"
 import { createSurface } from "../shared/surface"
 import { createFlowmap, type Flowmap } from "./flowmap"
@@ -83,7 +83,7 @@ export function shaderBackground(options: ShaderBackgroundOptions = {}): ShaderB
   let lastStep = -1
   let dirty = true
   let pointer: PointerTrack | null = null
-  const flowState = { point: [0.5, 0.5] as [number, number], prev: null as [number, number] | null, quiet: Infinity }
+  const flowState = { point: createGlide<[number, number]>([0.5, 0.5]), settle: 0, prev: null as [number, number] | null, quiet: Infinity }
 
   const surface = createSurface({
     onLost() {
@@ -168,9 +168,9 @@ export function shaderBackground(options: ShaderBackgroundOptions = {}): ShaderB
     }
     let velocity: [number, number] = [0, 0]
     if (target) {
-      const s = flowState.point
-      s[0] = damp(s[0], target[0], 0.3, deltaMs)
-      s[1] = damp(s[1], target[1], 0.3, deltaMs)
+      flowState.settle ||= followTime("ambient", canvas)
+      flowState.point.step(target, deltaMs, flowState.settle, 1e-4)
+      const s = flowState.point.at
       if (flowState.prev) {
         const v = (d: number) => Math.max(-1, Math.min(1, (d / dt) * FLOW_GAIN))
         velocity = [v(s[0] - flowState.prev[0]), v(s[1] - flowState.prev[1])]
@@ -181,7 +181,7 @@ export function shaderBackground(options: ShaderBackgroundOptions = {}): ShaderB
     flowState.quiet = moving ? 0 : flowState.quiet + dt
     if (flowState.quiet > FLOW_SETTLE) return false
     const aspect = canvas.width / Math.max(1, canvas.height)
-    r.flow.step({ point: flowState.point, velocity, aspect })
+    r.flow.step({ point: flowState.point.at, velocity, aspect })
     return true
   }
 

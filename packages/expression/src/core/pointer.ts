@@ -1,12 +1,12 @@
 // Magnetic and Cursor (both optional): only for a fine pointer, never under reduced motion, and the native cursor
 // always stays visible. The magnetic pull is about 0.15 (Carter Ogunsola) and meant for one or two primary controls,
-// never body links. Both lerp on the one clock and stop it at rest.
+// never body links. Both glide (glide.ts) on the one clock and stop it at rest.
 import { clock, type Clock } from "./clock"
+import { createGlide, followTime } from "./glide"
 import { loudnessOf, type Loudness } from "./loudness"
 import { prefersReducedMotion } from "./motion"
 
 export const MAGNETIC_STRENGTH = 0.15
-const LERP = 0.18
 const REST = 0.05
 
 /** Whether pointer effects may run here: a fine pointer, with motion allowed. */
@@ -19,31 +19,33 @@ export function pointerEffectsAllowed(el?: Element | null): boolean {
 export function magnetic(el: HTMLElement, { strength = MAGNETIC_STRENGTH, on = clock }: { strength?: number; on?: Clock } = {}): () => void {
   if (!pointerEffectsAllowed(el)) return () => {}
   const k = Math.min(0.3, Math.max(0, strength))
-  let target = { x: 0, y: 0 }
-  let current = { x: 0, y: 0 }
+  let target: [number, number] = [0, 0]
+  const glide = createGlide(target)
+  let settle = 0
   let remove: (() => void) | null = null
   const apply = () => {
-    el.style.translate = current.x === 0 && current.y === 0 ? "" : `${current.x.toFixed(2)}px ${current.y.toFixed(2)}px`
+    const [x, y] = glide.at
+    el.style.translate = x === 0 && y === 0 ? "" : `${x.toFixed(2)}px ${y.toFixed(2)}px`
   }
-  const step = () => {
-    current = { x: current.x + (target.x - current.x) * LERP, y: current.y + (target.y - current.y) * LERP }
-    if (Math.abs(target.x - current.x) < REST && Math.abs(target.y - current.y) < REST) {
-      current = { ...target }
+  const step = (_time: number, delta: number) => {
+    if (glide.step(target, delta, settle, REST)) {
       remove?.()
       remove = null
     }
     apply()
   }
   const wake = () => {
-    if (!remove) remove = on.add(step)
+    if (remove) return
+    settle = followTime("attached", el)
+    remove = on.add(step)
   }
   const move = (e: PointerEvent) => {
     const r = el.getBoundingClientRect()
-    target = { x: (e.clientX - (r.left + r.width / 2)) * k, y: (e.clientY - (r.top + r.height / 2)) * k }
+    target = [(e.clientX - (r.left + r.width / 2)) * k, (e.clientY - (r.top + r.height / 2)) * k]
     wake()
   }
   const leave = () => {
-    target = { x: 0, y: 0 }
+    target = [0, 0]
     wake()
   }
   el.addEventListener("pointermove", move)
@@ -52,30 +54,35 @@ export function magnetic(el: HTMLElement, { strength = MAGNETIC_STRENGTH, on = c
     el.removeEventListener("pointermove", move)
     el.removeEventListener("pointerleave", leave)
     remove?.()
-    current = { x: 0, y: 0 }
+    glide.set([0, 0])
     apply()
   }
 }
 
-/** A follower that trails the pointer (lerped). It is decoration: the native cursor stays. Returns the cleanup. */
+/** A follower that trails the pointer (it glides). It is decoration: the native cursor stays. Returns the cleanup. */
 export function follow(follower: HTMLElement, { on = clock }: { on?: Clock } = {}): () => void {
   if (!pointerEffectsAllowed(follower)) return () => {}
-  let target: { x: number; y: number } | null = null
-  let current: { x: number; y: number } | null = null
+  let target: [number, number] | null = null
+  const glide = createGlide<[number, number]>([0, 0])
+  let settle = 0
   let remove: (() => void) | null = null
-  const step = () => {
+  const step = (_time: number, delta: number) => {
     if (!target) return
-    current = current ? { x: current.x + (target.x - current.x) * LERP, y: current.y + (target.y - current.y) * LERP } : { ...target }
-    follower.style.translate = `${current.x.toFixed(1)}px ${current.y.toFixed(1)}px`
-    if (Math.abs(target.x - current.x) < REST && Math.abs(target.y - current.y) < REST) {
+    const resting = glide.step(target, delta, settle, REST)
+    follower.style.translate = `${glide.at[0].toFixed(1)}px ${glide.at[1].toFixed(1)}px`
+    if (resting) {
       remove?.()
       remove = null
     }
   }
   const move = (e: PointerEvent) => {
-    target = { x: e.clientX, y: e.clientY }
+    // The first move places the follower under the pointer; from then on it glides.
+    if (!target) glide.set([e.clientX, e.clientY])
+    target = [e.clientX, e.clientY]
     follower.dataset.state = "active"
-    if (!remove) remove = on.add(step)
+    if (remove) return
+    settle = followTime("attached", follower)
+    remove = on.add(step)
   }
   const out = () => {
     follower.dataset.state = "idle"

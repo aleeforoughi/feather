@@ -1,11 +1,11 @@
 // Tilt: an element leans toward a fine pointer (6 to 12 degrees is the range winners use; 8 is the default) and
-// springs back on leave. Keyboard focus gives a small lift instead. Per-frame work rides the one clock.
+// glides back on leave. Keyboard focus gives a small lift instead. Per-frame work rides the one clock.
 import { clock, type Clock } from "./clock"
+import { createGlide, followTime } from "./glide"
 import { clamp, pointerAllowedAt } from "./pointer"
 
 export const TILT_MAX = 8
 export const TILT_LIMIT = 12
-const LERP = 0.16
 const REST = 0.02
 /** Perspective is a spacing token: 200 steps of the spacing unit (50rem). */
 export const TILT_PERSPECTIVE = "calc(var(--spacing, 0.25rem) * 200)"
@@ -22,39 +22,42 @@ export function tiltAngles(x: number, y: number, rect: { left: number; top: numb
 /** Tilts `el` toward the pointer while it is over it. Needs loudness 2. Returns the cleanup. */
 export function pointerTilt(el: HTMLElement, { max = TILT_MAX, on = clock }: { max?: number; on?: Clock } = {}): () => void {
   if (!pointerAllowedAt(el, 2)) return () => {}
-  let target = { x: 0, y: 0 }
-  let current = { x: 0, y: 0 }
+  let target: [number, number] = [0, 0]
+  const glide = createGlide(target)
+  let settle = 0
   let remove: (() => void) | null = null
   const apply = () => {
-    if (current.x === 0 && current.y === 0) {
+    const [x, y] = glide.at
+    if (x === 0 && y === 0) {
       el.style.removeProperty("--tilt-x")
       el.style.removeProperty("--tilt-y")
       el.style.transform = ""
       return
     }
-    el.style.setProperty("--tilt-x", `${current.x.toFixed(2)}deg`)
-    el.style.setProperty("--tilt-y", `${current.y.toFixed(2)}deg`)
+    el.style.setProperty("--tilt-x", `${x.toFixed(2)}deg`)
+    el.style.setProperty("--tilt-y", `${y.toFixed(2)}deg`)
     el.style.transform = `perspective(${TILT_PERSPECTIVE}) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))`
   }
-  const step = () => {
-    current = { x: current.x + (target.x - current.x) * LERP, y: current.y + (target.y - current.y) * LERP }
-    if (Math.abs(target.x - current.x) < REST && Math.abs(target.y - current.y) < REST) {
-      current = { ...target }
+  const step = (_time: number, delta: number) => {
+    if (glide.step(target, delta, settle, REST)) {
       remove?.()
       remove = null
     }
     apply()
   }
   const wake = () => {
-    if (!remove) remove = on.add(step)
+    if (remove) return
+    settle = followTime("ambient", el)
+    remove = on.add(step)
   }
   const move = (e: PointerEvent) => {
     if (e.pointerType === "touch" || e.pointerType === "pen") return
-    target = tiltAngles(e.clientX, e.clientY, el.getBoundingClientRect(), max)
+    const lean = tiltAngles(e.clientX, e.clientY, el.getBoundingClientRect(), max)
+    target = [lean.x, lean.y]
     wake()
   }
   const leave = () => {
-    target = { x: 0, y: 0 }
+    target = [0, 0]
     wake()
   }
   const focusIn = (e: FocusEvent) => {
@@ -79,7 +82,7 @@ export function pointerTilt(el: HTMLElement, { max = TILT_MAX, on = clock }: { m
     el.removeEventListener("focusin", focusIn)
     el.removeEventListener("focusout", focusOut)
     remove?.()
-    current = { x: 0, y: 0 }
+    glide.set([0, 0])
     apply()
     delete el.dataset.lift
   }

@@ -1,5 +1,6 @@
 import * as React from "react"
 import { Grid, MediaFrame, ScrollLayers, Section, useReducedMotion } from "@aleeforoughi/feather-expression"
+import { clock, createGlide, followTime } from "@aleeforoughi/feather-expression/core"
 import type { WorkItem, WorkVariant } from "../core/types"
 import { KnobBody, KnobTitle, useKnobs } from "./knobs"
 import { mediaProps, mediaSrc } from "./media"
@@ -77,6 +78,15 @@ function HoverList({ items }: { items: WorkItem[] }) {
   const preview = React.useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion(list)
   const [active, setActive] = React.useState<number | null>(null)
+  // The preview glides after the pointer like every follower; it opens in place, never flying in from its last row.
+  const motion = React.useRef({ glide: createGlide<[number, number]>([0, 0]), target: [0, 0] as [number, number], settle: 0, stop: null as (() => void) | null })
+  React.useEffect(() => {
+    const m = motion.current
+    return () => {
+      m.stop?.()
+      m.stop = null
+    }
+  }, [])
   const place = (event: React.PointerEvent<HTMLElement>) => {
     const box = list.current?.getBoundingClientRect()
     const el = preview.current
@@ -84,7 +94,25 @@ function HoverList({ items }: { items: WorkItem[] }) {
     // Beside the pointer, never over the row's text start; still (row-aligned) under reduced motion.
     const x = reduced ? box.width * 0.62 : Math.min(box.width - el.offsetWidth, Math.max(box.width * 0.45, event.clientX - box.left + 32))
     const y = event.clientY - box.top - el.offsetHeight / 2
-    el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(reduced ? (event.currentTarget.offsetTop + event.currentTarget.offsetHeight / 2 - el.offsetHeight / 2) : y)}px, 0)`
+    const m = motion.current
+    const paint = () => {
+      el.style.transform = `translate3d(${m.glide.at[0].toFixed(1)}px, ${m.glide.at[1].toFixed(1)}px, 0)`
+    }
+    m.target = [x, reduced ? event.currentTarget.offsetTop + event.currentTarget.offsetHeight / 2 - el.offsetHeight / 2 : y]
+    if (reduced || active === null) {
+      m.glide.set(m.target)
+      paint()
+      return
+    }
+    if (m.stop) return
+    m.settle = followTime("attached", el)
+    m.stop = clock.add((_time, delta) => {
+      if (m.glide.step(m.target, delta, m.settle, 0.05)) {
+        m.stop?.()
+        m.stop = null
+      }
+      paint()
+    })
   }
   const shown = active !== null ? items[active] : undefined
   return (

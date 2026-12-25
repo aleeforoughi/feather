@@ -11,6 +11,8 @@ export type Bezier = [number, number, number, number]
 export const HOUSE = {
   ease: [0.19, 1, 0.22, 1] as Bezier,
   duration: { reveal: 700, media: 800, scene: 900, hoverOut: 280 } as Record<ExpressionRole, number>,
+  /** What follows the pointer (glide.ts): the scene duration, and the large product duration. */
+  follow: { ambient: 900, attached: 420 },
   staggerWord: 40,
   staggerBlock: 100,
   revealDistance: 32,

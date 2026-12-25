@@ -4,9 +4,9 @@
 // renderer never estimates depth. Values from the award catalog (Qooler file 27, section 4 I: uv offset by depth ×
 // pointer, strength, focal depth, smoothing); the code is Feather's own.
 
-import type { FrameTask } from "@aleeforoughi/feather-expression/core"
+import { createGlide, followTime, type FrameTask } from "@aleeforoughi/feather-expression/core"
 import { createProgram, createTexture, fullScreenTriangle, FULLSCREEN_VERTEX, uniforms, type FullScreenTriangle, type GL, type Uniforms } from "../shared/gl"
-import { damp, trackPointer, type PointerTrack } from "../shared/pointer"
+import { trackPointer, type PointerTrack } from "../shared/pointer"
 import { clampOption, sceneLink, type SceneHooks, type SceneRenderer } from "../shared/scene"
 import { createSurface } from "../shared/surface"
 import { DEPTH } from "./shaders"
@@ -99,7 +99,8 @@ export function depthImage(options: DepthImageOptions): DepthImage {
   let pointer: PointerTrack | null = null
   let images: { image: Awaited<ReturnType<typeof loadImage>>; depth: Awaited<ReturnType<typeof loadImage>> } | null = null
   let loading: Promise<void> | null = null
-  const view = { x: 0, y: 0 }
+  const view = createGlide<[number, number]>([0, 0])
+  let settle = 0
   let tilt: Tilt | null = null
 
   const surface = createSurface({
@@ -216,7 +217,7 @@ export function depthImage(options: DepthImageOptions): DepthImage {
     const zoom = Math.min(1, 0.5 / (cover[0] * (0.5 + k * reach)), 0.5 / (cover[1] * (0.5 + k * reach * canvasAspect)))
     const shown: [number, number] = [cover[0] * zoom, cover[1] * zoom]
     u.vec2("u_cover", shown[0], shown[1])
-    u.vec2("u_shift", -view.x * k * shown[0], -view.y * k * canvasAspect * shown[1])
+    u.vec2("u_shift", -view.at[0] * k * shown[0], -view.at[1] * k * canvasAspect * shown[1])
     u.float("u_focus", focus)
     u.float("u_invert", options.invert ? 1 : 0)
     u.float("u_steps", DEPTH_LEVELS.steps[level])
@@ -257,12 +258,8 @@ export function depthImage(options: DepthImageOptions): DepthImage {
       if (!r || !r.image) return !!r && link.world === null && link.state !== "failed"
       fit(frame)
       wall += frame.delta / 1000
-      const [tx, ty] = target(frame.canvas)
-      const nx = damp(view.x, tx, 0.08, frame.delta)
-      const ny = damp(view.y, ty, 0.08, frame.delta)
-      const moving = Math.abs(nx - view.x) + Math.abs(ny - view.y) > 1e-5 || Math.abs(tx - nx) + Math.abs(ty - ny) > 5e-4
-      view.x = nx
-      view.y = ny
+      settle ||= followTime("ambient", frame.canvas)
+      const moving = !view.step(target(frame.canvas), frame.delta, settle, 5e-4)
       if (moving || dirty) draw(r, frame.canvas)
       // Drift and tilt are animations; a pointer settles, then rests until it moves again (it asks for a frame).
       return drifting() || !!tilt || moving || link.world === null
