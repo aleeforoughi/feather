@@ -41,8 +41,8 @@ export const Marquee = React.forwardRef<HTMLDivElement, MarqueeProps>(function M
       const width = el.scrollWidth
       if (width > 0 && speed > 0) setSeconds(width / speed)
     }
-    measure()
-    if (typeof ResizeObserver === "undefined") return
+    // The observer reports once as it starts, after layout, so nothing is measured before it.
+    if (typeof ResizeObserver === "undefined") return measure()
     const observer = new ResizeObserver(measure)
     observer.observe(el)
     return () => observer.disconnect()

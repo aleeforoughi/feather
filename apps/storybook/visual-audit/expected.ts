@@ -4,6 +4,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { buildTheme, type BrandTokens } from "@aleeforoughi/feather-tokens"
 
 export const HERE = path.dirname(fileURLToPath(import.meta.url))
 export const REPO = path.resolve(HERE, "../../..")
@@ -98,6 +99,8 @@ export interface ThemeSpec {
   /** One step of the radius hierarchy: a surface is at least this much larger than a surface it holds. */
   step: number
   durations: number[]
+  /** The theme's own curve; without one, the house curve. */
+  curve?: string
 }
 
 export interface Expected {
@@ -192,10 +195,13 @@ export function loadThemes(expected: Expected): ThemeSpec[] {
     .filter((f) => f.endsWith(".json"))
     .sort()
     .map((f) => {
-      const json = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as { name: string; tokens: { shape?: string; motion?: string } }
-      const shape = json.tokens.shape ?? "rounded"
-      const motion = json.tokens.motion ?? "calm"
-      return { name: json.name, shape, motion, radii: expected.radiusTiers[shape] ?? RADIUS_TIERS.rounded, step: RADIUS_STEP[shape] ?? 4, durations: expected.durations[motion] ?? DURATIONS.calm }
+      const json = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as { name: string; tokens: BrandTokens }
+      // The axes as the engine resolves them, the Mindset's dials included.
+      const built = buildTheme(json.tokens)
+      if (!built.ok) throw new Error(`${json.name}: ${built.problems.join("; ")}`)
+      const { shape, motion } = built.summary
+      const curve = /--ease-standard: ([^;]+);/.exec(built.css)?.[1]
+      return { name: json.name, shape, motion, radii: expected.radiusTiers[shape] ?? RADIUS_TIERS.rounded, step: RADIUS_STEP[shape] ?? 4, durations: expected.durations[motion] ?? DURATIONS.calm, curve }
     })
 }
 

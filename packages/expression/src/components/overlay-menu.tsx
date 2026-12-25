@@ -102,7 +102,8 @@ export function OverlayMenu({ items, label = "Site", openLabel = "Menu", closeLa
   // Make the panel visible in the same commit that opens it; hide it after the close motion.
   useIsoLayoutEffect(() => {
     const el = panel.current
-    if (!el) return
+    // A menu nobody has opened has no motion to cancel or read, so a page with one starts without that work.
+    if (!el || (!open && !wasOpen.current)) return
     const run = ++token.current
     el.getAnimations?.().forEach((a) => a.cancel())
     const links = Array.from(el.querySelectorAll<HTMLElement>('[data-slot="overlay-menu-link"]'))
@@ -127,7 +128,6 @@ export function OverlayMenu({ items, label = "Site", openLabel = "Menu", closeLa
       return
     }
 
-    if (!wasOpen.current) return
     wasOpen.current = false
     toggle.current?.focus()
     if (!canAnimate || motion.mode === "none") {

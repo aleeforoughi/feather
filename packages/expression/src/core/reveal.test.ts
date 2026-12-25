@@ -38,13 +38,18 @@ describe("reveal", () => {
     expect(onReveal).toHaveBeenCalled()
     expect(el.style.opacity).toBe("")
   })
-  it("hides an element that is out of view and restores it on cleanup", () => {
+  it("hides an element that is out of view before the first paint and restores it on cleanup", async () => {
     vi.stubGlobal("IntersectionObserver", class { observe() {} disconnect() {} })
     const el = document.createElement("div")
     el.getBoundingClientRect = () => ({ top: 5000, bottom: 5100, left: 0, right: 100, width: 100, height: 100, x: 0, y: 5000, toJSON() {} })
     const cleanup = reveal(el)
+    await Promise.resolve()
     expect(el.style.opacity).toBe("0")
     cleanup()
+    expect(el.style.opacity).toBe("")
+    // Taken away in the same turn, it is never hidden.
+    reveal(el)()
+    await Promise.resolve()
     expect(el.style.opacity).toBe("")
   })
 })

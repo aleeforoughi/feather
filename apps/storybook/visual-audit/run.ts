@@ -40,7 +40,6 @@ const consts = (): Consts => ({
   iconSizes: ICON_SIZES,
   borderWidths: BORDER_WIDTHS,
   focus: FOCUS,
-  curve: CURVE,
 })
 
 function sample<T>(xs: T[], cap: number): T[] {
@@ -80,7 +79,7 @@ export async function runAudit(page: Page, ctx: Ctx): Promise<Row[]> {
       rows.push({ ...f, story: ctx.story, theme: ctx.theme.name, density })
     }
   }
-  const opts = (d: Density): StaticOpts => ({ density: d, expectedHeight: heights[d], densityHeights: heights, radii: ctx.theme.radii, radiusStep: ctx.theme.step, durations: ctx.theme.durations })
+  const opts = (d: Density): StaticOpts => ({ density: d, expectedHeight: heights[d], densityHeights: heights, radii: ctx.theme.radii, radiusStep: ctx.theme.step, durations: ctx.theme.durations, curve: ctx.theme.curve ?? CURVE })
 
   await page.evaluate(install, consts())
   const a = api(page)

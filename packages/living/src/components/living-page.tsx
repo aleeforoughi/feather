@@ -137,7 +137,9 @@ export function LivingPage({ children, speaker, registry, prepared, onAsk, discl
     base.append(tail)
     made.push(tail)
     next[""] = tail
-    setSlots(next)
+    // Nothing is in a slot until a question is asked, so this does not have to block: set at once from a layout effect it
+    // makes React run every effect of the page in the same task as the first paint.
+    React.startTransition(() => setSlots(next))
     return () => made.forEach((s) => s.remove())
   }, [])
 
@@ -182,7 +184,8 @@ export function LivingPage({ children, speaker, registry, prepared, onAsk, discl
     lastBottom.current = bottom
     const now = { scrollTop: window.scrollY, viewportHeight: window.innerHeight, contentBottom: bottom }
     setShowJump(followDecision(now, streaming).showJump)
-  }, [turns, streaming, scrollOffset])
+    // `slots`: a question asked before they are in place finds its turn once they are.
+  }, [turns, streaming, scrollOffset, slots])
 
   React.useEffect(() => {
     const onScroll = () => {

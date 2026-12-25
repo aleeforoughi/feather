@@ -63,14 +63,21 @@ export function reveal(el: HTMLElement, options: RevealOptions = {}): () => void
     if (!visibleAtMount) el.style.opacity = "0"
   }
   const play = () => {
+    settled = true
     animation?.cancel()
     animation = typeof el.animate === "function" ? el.animate(frames, { duration: motion.duration, delay, easing: motion.easing, fill: "backwards" }) : null
     el.style.opacity = previous
     done()
   }
-  hide()
+  // Hidden before the first paint, but after every reveal of this commit has measured: a write between two measurements
+  // makes the browser lay the whole page out again.
+  let settled = false
+  queueMicrotask(() => {
+    if (!settled) hide()
+  })
   // No frames (a hidden tab, a capture that draws none): the end state, never content held hidden.
   const stalled = () => {
+    settled = true
     observer.disconnect()
     if (animation) animation.finish()
     else {
@@ -94,6 +101,7 @@ export function reveal(el: HTMLElement, options: RevealOptions = {}): () => void
   observer.observe(el)
   let unguard = guardEntrance(stalled)
   return () => {
+    settled = true
     unguard()
     observer.disconnect()
     animation?.cancel()

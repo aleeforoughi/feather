@@ -27,7 +27,6 @@ export interface Consts {
   iconSizes: number[]
   borderWidths: number[]
   focus: { width: number; offset: number }
-  curve: string
 }
 
 export interface StaticOpts {
@@ -39,6 +38,8 @@ export interface StaticOpts {
   densityHeights: Record<string, number>
   radii: number[]
   durations: number[]
+  /** The theme's one curve (its --ease-standard). */
+  curve: string
 }
 
 export interface Failure {
@@ -95,6 +96,11 @@ export function install(c: Consts): void {
   }
   const cs = (el: Element, pseudo?: string) => getComputedStyle(el, pseudo)
   const px = (v: string): number => parseFloat(v)
+  /** The offset label-centred takes back, in px: 0 without it. */
+  const lift = (s: CSSStyleDeclaration): number => {
+    const em = /^(-?[\d.]+)em$/.exec(s.getPropertyValue("--lift").trim())
+    return em ? Math.abs(Number(em[1]) * parseFloat(s.fontSize)) : 0
+  }
   const near = (a: number, b: number, t = 0.01) => Math.abs(a - b) <= t
   const f2 = (n: number) => String(Math.round(n * 100) / 100)
   /** A computed colour's alpha, whichever syntax the browser writes it in. */
@@ -591,8 +597,13 @@ export function install(c: Consts): void {
           if (!v || !Number.isFinite(v) || near(v / 8, Math.round(v / 8), 0.01)) continue
           // A border counts inside the space it bounds: 7px and a 1px border are 8.
           if (p.startsWith("padding") && near((v + px(s[`border${p.slice(7)}Width` as "borderTopWidth"])) / 8, Math.round((v + px(s[`border${p.slice(7)}Width` as "borderTopWidth"])) / 8), 0.01)) continue
-          // What label-centred takes back of the font's own offset (section 4a): under 2px, on the block axis.
-          if ((p === "paddingTop" || p === "paddingBottom") && v < 2.5 && s.getPropertyValue("--lift").trim() !== "") continue
+          // What label-centred takes back of the font's own offset (section 4a), on the block axis: all of it on one side,
+          // or, around words that wrap, moved from one side to the other, so the two together stay on the grid.
+          if (p === "paddingTop" || p === "paddingBottom") {
+            const taken = lift(s)
+            const both = px(s.paddingTop) + px(s.paddingBottom) + px(s.borderTopWidth) + px(s.borderBottomWidth)
+            if (taken && (near(v, 2 * taken, 0.05) || (near(Math.abs(px(s.paddingTop) - px(s.paddingBottom)), 2 * taken, 0.05) && near(both / 8, Math.round(both / 8), 0.01)))) continue
+          }
           if (p.startsWith("margin")) {
             const own = (el as HTMLElement).computedStyleMap?.().get(p.replace(/[A-Z]/, (ch) => `-${ch.toLowerCase()}`))
             if (String(own) === "auto" || el.matches('[data-slot="display-title"], [data-slot="statement-fill"]')) continue
@@ -700,7 +711,9 @@ export function install(c: Consts): void {
             vals.push(`${name}=${f2(v)}`)
           }
         }
-        chk("y", r.y)
+        // A badge in a line of text sits on its baseline, which its own optical centre moves; layout rounds to 1/64px.
+        const inline = s.display.startsWith("inline") ? lift(s) : 0
+        if (!near(r.y + inline, Math.round(r.y + inline), 0.02) && !near(r.y - inline, Math.round(r.y - inline), 0.02)) chk("y", r.y)
         chk("height", r.height)
         if (horizontal) {
           chk("x", r.x)
@@ -713,7 +726,7 @@ export function install(c: Consts): void {
 
     motion(o) {
       const out: Failure[] = []
-      const curve = c.curve.replace(/\s+/g, "")
+      const curve = o.curve.replace(/\s+/g, "")
       const targets: [Element, string | undefined][] = []
       for (const el of [document.documentElement, ...all()]) {
         targets.push([el, undefined])
@@ -734,7 +747,7 @@ export function install(c: Consts): void {
           const suffix = p ?? ""
           if (props[i] === "all") out.push(make("motion.all", "transition-property", el, "named properties, never all", `all ${f2(d)}ms`, suffix))
           const fn = fns[i % fns.length]
-          if (fn.replace(/\s+/g, "") !== curve) out.push(make("motion.curve", "transition-timing-function", el, c.curve, `${fn} (${props[i]})`, suffix))
+          if (fn.replace(/\s+/g, "") !== curve) out.push(make("motion.curve", "transition-timing-function", el, o.curve, `${fn} (${props[i]})`, suffix))
           if (!inList(d, o.durations, 0.5)) out.push(make("motion.duration", "transition-duration", el, o.durations.join(" | ") + "ms", `${f2(d)}ms (${props[i]})`, suffix))
         }
       }

@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { devices, expect, test, type Browser, type BrowserContext, type Page } from "@playwright/test"
+import { medianVitals } from "./vitals"
 
 // Wave 4's scenes on real pages: the loud reference page puts a shader behind its interactive hero and a product to turn
 // in a case (a GLB made by scripts/make-model.mjs). In every brand: the poster shows first and the canvas only once it
@@ -238,20 +239,9 @@ for (const brand of BRANDS) {
       await context.close()
     })
 
-    test("the loud page with its scenes still meets the mobile budgets: LCP, CLS and TBT", async ({ page }) => {
-      await page.addInitScript(() => {
-        const w = window as unknown as { __vitals: { lcp: number; cls: number; tbt: number } }
-        w.__vitals = { lcp: 0, cls: 0, tbt: 0 }
-        new PerformanceObserver((l) => l.getEntries().forEach((e) => (w.__vitals.lcp = e.startTime))).observe({ type: "largest-contentful-paint", buffered: true })
-        new PerformanceObserver((l) => l.getEntries().forEach((e) => (w.__vitals.cls += (e as unknown as { hadRecentInput: boolean; value: number }).hadRecentInput ? 0 : (e as unknown as { value: number }).value))).observe({ type: "layout-shift", buffered: true })
-        new PerformanceObserver((l) => l.getEntries().forEach((e) => (w.__vitals.tbt += Math.max(0, e.duration - 50)))).observe({ type: "longtask", buffered: true })
-      })
-      const cdp = await page.context().newCDPSession(page)
-      await cdp.send("Emulation.setCPUThrottlingRate", { rate: budgets.cpuThrottle })
-      await page.goto(loud(brand), { waitUntil: "networkidle" })
-      await page.waitForTimeout(1500)
-      const v = await page.evaluate(() => (window as unknown as { __vitals: { lcp: number; cls: number; tbt: number } }).__vitals)
-      test.info().annotations.push({ type: "vitals (loud with scenes, mobile)", description: JSON.stringify(v) })
+    test("the loud page with its scenes still meets the mobile budgets: LCP, CLS and TBT", async ({ browser }) => {
+      const { median: v, loads } = await medianVitals(browser, loud(brand))
+      test.info().annotations.push({ type: "vitals (loud with scenes, mobile)", description: JSON.stringify({ ...v, loads }) })
       expect(v.lcp, "LCP (ms)").toBeLessThanOrEqual(budgets.lcpMs)
       expect(v.cls, "CLS").toBeLessThanOrEqual(budgets.cls)
       expect(v.tbt, "TBT (ms)").toBeLessThan(budgets.tbtMs)

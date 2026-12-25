@@ -23,8 +23,21 @@ describe("Marquee", () => {
 
   it("measures the content width / speed", () => {
     vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(1000)
+    // A browser's observer reports once as it starts.
+    const observe = vi.spyOn(ResizeObserver.prototype, "observe")
+    const Plain = ResizeObserver
+    let report = () => {}
+    globalThis.ResizeObserver = class extends Plain {
+      constructor(callback: ResizeObserverCallback) {
+        super(callback)
+        report = () => callback([], this)
+      }
+    }
     const { container } = render(<Marquee speed={50}>Hello</Marquee>)
+    expect(observe).toHaveBeenCalled()
+    act(() => report())
     expect(container.querySelector<HTMLElement>('[data-slot="marquee-track"]')!.style.animationDuration).toBe("20s")
+    globalThis.ResizeObserver = Plain
     vi.restoreAllMocks()
   })
 

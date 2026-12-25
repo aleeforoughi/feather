@@ -64,11 +64,22 @@ const inView = (el: Element) => {
   return r.bottom > 0 && r.top < (window.innerHeight || 0) && r.right > 0 && r.left < (window.innerWidth || 0)
 }
 
+let readWidth: number | undefined
+/** The viewport width, read once for every title that mounts or resizes together: each read makes the browser lay the
+ * page out, and a page full of titles spent more time on that than on drawing them. */
+function viewportWidth(): number {
+  if (readWidth === undefined) {
+    readWidth = window.innerWidth || 0
+    queueMicrotask(() => (readWidth = undefined))
+  }
+  return readWidth
+}
+
 /** The viewport width, tracked: skew plays only from 992px up. */
 function useViewportWidth(): number {
   const [width, setWidth] = React.useState(0)
   React.useEffect(() => {
-    const read = () => setWidth(window.innerWidth || 0)
+    const read = () => setWidth(viewportWidth())
     read()
     window.addEventListener("resize", read)
     return () => window.removeEventListener("resize", read)

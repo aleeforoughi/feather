@@ -2,6 +2,7 @@ import fs from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
 import { expect, test, type Page } from "@playwright/test"
+import { medianVitals } from "./vitals"
 
 // The loud reference page (packages/page/examples/studio-of-one-loud.page.json): loudness 3, every expressive variant
 // (an interactive hero over a shader, marquee, stack, fill, pinned process, scale case, a product to turn, rail, swap,
@@ -86,20 +87,9 @@ for (const brand of BRANDS) {
   })
 }
 
-test("loud, studio: the mobile budgets (reported, and they must pass)", async ({ page }) => {
-  await page.addInitScript(() => {
-    const w = window as unknown as { __vitals: { lcp: number; cls: number; tbt: number } }
-    w.__vitals = { lcp: 0, cls: 0, tbt: 0 }
-    new PerformanceObserver((l) => l.getEntries().forEach((e) => (w.__vitals.lcp = e.startTime))).observe({ type: "largest-contentful-paint", buffered: true })
-    new PerformanceObserver((l) => l.getEntries().forEach((e) => (w.__vitals.cls += (e as unknown as { hadRecentInput: boolean; value: number }).hadRecentInput ? 0 : (e as unknown as { value: number }).value))).observe({ type: "layout-shift", buffered: true })
-    new PerformanceObserver((l) => l.getEntries().forEach((e) => (w.__vitals.tbt += Math.max(0, e.duration - 50)))).observe({ type: "longtask", buffered: true })
-  })
-  const cdp = await page.context().newCDPSession(page)
-  await cdp.send("Emulation.setCPUThrottlingRate", { rate: budgets.cpuThrottle })
-  await page.goto(url("studio"), { waitUntil: "networkidle" })
-  await page.waitForTimeout(1500)
-  const v = await page.evaluate(() => (window as unknown as { __vitals: { lcp: number; cls: number; tbt: number } }).__vitals)
-  test.info().annotations.push({ type: "vitals (loud, mobile)", description: JSON.stringify(v) })
+test("loud, studio: the mobile budgets (reported, and they must pass)", async ({ browser }) => {
+  const { median: v, loads } = await medianVitals(browser, url("studio"))
+  test.info().annotations.push({ type: "vitals (loud, mobile)", description: JSON.stringify({ ...v, loads }) })
   expect(v.lcp, "LCP (ms)").toBeLessThanOrEqual(budgets.lcpMs)
   expect(v.cls, "CLS").toBeLessThanOrEqual(budgets.cls)
   expect(v.tbt, "TBT (ms)").toBeLessThan(budgets.tbtMs)

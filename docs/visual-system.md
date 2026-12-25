@@ -277,7 +277,8 @@ together. `Icon` turns the glyphs that point along the line (arrows, chevrons, r
 
 **Optical centre.** A font's own ascent and descent can hold its letters off the middle of the line. `text-lift.mjs`
 measures every font Feather ships; the theme writes the offset as `--text-lift` (in em, so it grows with the text), and
-`label-centred` takes it back on buttons, badges and fields without moving their icons. Most fonts need none.
+`label-centred` takes it back on buttons, badges and fields without moving their icons. It moves padding from one side to the other and
+never adds any, so the control keeps its height on the grid. Most fonts need none.
 
 ## 5. Emphasis: one hierarchy for text, icons and borders
 

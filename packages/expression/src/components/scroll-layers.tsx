@@ -157,13 +157,15 @@ function Stack({ children, className, props }: VariantProps) {
         height = vh
         offsets = cards.map((card) => Number.parseFloat(getComputedStyle(card).top) || 0)
       }
+      // Every card is measured before any card changes, so one update lays the page out once.
       const rects = cards.map((card) => card.getBoundingClientRect())
+      const heights = cards.map((card) => card.offsetHeight)
       cards.forEach((card, i) => {
         // A card taller than the room under its offset is not stuck: its whole text must stay readable.
-        const tall = card.offsetHeight > vh - offsets[i]
+        const tall = heights[i] > vh - offsets[i]
         card.dataset.state = tall ? "tall" : "stuck"
         const next = rects[i + 1]
-        const amount = next && !tall ? clamp(1 - (next.top - rects[i].top) / Math.max(1, card.offsetHeight), 0, 1) : 0
+        const amount = next && !tall ? clamp(1 - (next.top - rects[i].top) / Math.max(1, heights[i]), 0, 1) : 0
         card.style.transform = amount > 0 ? `scale(${(1 - (1 - STACK_SCALE) * amount).toFixed(4)})` : ""
         const dim = dims[i]
         if (dim) dim.style.opacity = amount > 0 ? amount.toFixed(3) : "0"
