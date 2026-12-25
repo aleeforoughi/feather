@@ -1,5 +1,10 @@
 # Feather
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="packages/tokens/brand/feather-logo-on-dark.svg">
+  <img src="packages/tokens/brand/feather-logo.svg" alt="Feather" height="48">
+</picture>
+
 **Feather is a design system that products install as packages and reshape with one brand file.** It renders the next
 necessary human interaction, shaped to this person, on this device, and the websites around it, from the same tokens:
 change the brand and everything restyles, with accessibility and reduced-motion paths built in.

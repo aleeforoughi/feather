@@ -7,6 +7,7 @@ const MONO = '"JetBrains Mono Variable", ui-monospace, monospace'
 export const featherTheme = create({
   base: "light",
   brandTitle: "Feather",
+  brandImage: "./brand/feather-logo.svg",
   fontBase: SANS,
   fontCode: MONO,
   colorPrimary: "#171717",

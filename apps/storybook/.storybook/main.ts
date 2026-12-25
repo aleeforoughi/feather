@@ -25,8 +25,9 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-mcp"),
   ],
   framework: getAbsolutePath("@storybook/react-vite"),
-  staticDirs: ["outfit", "jetbrains-mono"].map((name) => ({ from: fontFiles(name), to: `/fonts/${name}` })),
+  staticDirs: [{ from: join(getAbsolutePath("@aleeforoughi/feather-tokens"), "brand"), to: "/brand" }, ...["outfit", "jetbrains-mono"].map((name) => ({ from: fontFiles(name), to: `/fonts/${name}` }))],
   managerHead: (head) => `${head}
+<link rel="icon" type="image/svg+xml" href="./brand/feather-icon.svg" />
 <style>
   @font-face {
     font-family: "Outfit Variable";

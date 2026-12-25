@@ -18,6 +18,7 @@
     "./fonts/*": "./fonts/*",
     "./themes/*": "./themes/*",
     "./schema/*": "./schema/*",
+    "./brand/*": "./brand/*",
     "./mindset.json": "./mindset/craxive-mindset.json",
     "./package.json": "./package.json"
   },
@@ -29,6 +30,7 @@
     "src",
     "bin",
     "css",
+    "brand",
     "fonts",
     "themes",
     "mindset",

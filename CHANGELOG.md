@@ -9,6 +9,9 @@
 - **Overlays** (dialog, sheet, popover, menus, select) are glass in every theme whose surface is glass, and solid under reduced transparency and forced colors.
 - **`secondary` and `outline` buttons** have no fill at rest, in every theme, and fill on hover.
 
+### Feather's logo
+- New: `@aleeforoughi/feather-tokens/brand/feather-symbol.svg` and `feather-logo.svg` (the symbol with the name), in one colour that follows the text, `feather-logo-on-dark.svg` for a plain image on a dark page, and `feather-icon.svg` for a browser tab. They are Feather's own mark: no theme and no component carries them.
+
 ### `@aleeforoughi/feather-tokens`
 - New in feather-tokens/4: `mindset`. `{ "from": "qooe" }` inherits a brand; a brand of its own names three signature dials. Dials fill the axes a theme leaves out, and what a theme writes always wins (docs/mindset.md).
 - **A `/4` theme that leaves an axis out can look different**: it now takes Feather's dials. Write the axis to keep the old value.
