@@ -57,6 +57,11 @@
     "elevation": "flat",
     "personality": "calm",
     "loudness": 1,
-    "surface": "paper"
+    "surface": "paper",
+    "components": {
+      "badge": {
+        "radius": "control"
+      }
+    }
   }
 }
