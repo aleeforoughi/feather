@@ -322,7 +322,7 @@ describe("a gradient primary", () => {
     expect(css(plain)).not.toMatch(/--primary-(fill|ink)/)
   })
   it("gives everything strong one weight, and nothing without strongWeight", () => {
-    expect(css(qooe())).toMatch(/--strong-weight: 600;/)
+    expect(css(qooe())).toMatch(/--strong-weight: 500;/)
     for (const role of ["heading", "display", "label"]) expect(css(qooe()).match(new RegExp(`--${role}-weight: [^;]+`, "g"))!.at(-1)).toBe(`--${role}-weight: var(--strong-weight)`)
     const plain = qooe()
     delete plain.typography.strongWeight
