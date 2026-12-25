@@ -637,10 +637,13 @@ export function buildTheme(input) {
       ? {
           "--display-metal": `linear-gradient(${METAL.map(([at, ink]) => `${mix(text, bg, ink)} ${at}%`).join(", ")})`,
           "--display-metal-light": metalLight((fill.ink ?? fill.stops).map(expand), darkBg),
-          "--display-metal-side": mix(expand(fill.stops[0]), bg, darkBg ? 42 : 80),
+          // On a dark page both edges catch the light and the shadow lies under them; on a light page the side below is the shadow.
+          "--display-metal-side": darkBg ? mix(text, expand(fill.stops[0]), 55) : mix(expand(fill.stops[0]), bg, 80),
           "--display-metal-fill": "transparent",
           "--display-metal-tail": "0.2em",
-          "--display-metal-depth": "drop-shadow(0 -0.006em 0 var(--foreground)) drop-shadow(0 0.026em 0 var(--display-metal-side))",
+          "--display-metal-depth": darkBg
+            ? `drop-shadow(0 -0.01em 0 var(--foreground)) drop-shadow(0 0.012em 0 var(--display-metal-side)) drop-shadow(0 0.02em 0.01em ${mix(expand(fill.stops[0]), bg, 30)})`
+            : "drop-shadow(0 -0.006em 0 var(--foreground)) drop-shadow(0 0.026em 0 var(--display-metal-side))",
         }
       : {}),
   }
