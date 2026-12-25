@@ -84,7 +84,11 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
   if (!sample.ok) problems.push(`the theme engine rejects a minimal brand: ${sample.problems.join("; ")}`)
   // A brand that sets headingWeight writes one more variable.
   const weighted = buildTheme({ colors: { primary: "#336699", background: "#ffffff", surface: "#f5f5f5", text: "#111111" }, typography: { fontFamily: { display: "Inter", body: "Inter" }, headingWeight: 600 } })
+  const strong = buildTheme({ schema: "feather-tokens/4", colors: { primary: "#336699", background: "#ffffff", surface: "#f5f5f5", text: "#111111" }, typography: { fontFamily: { display: "Inter", body: "Inter" }, strongWeight: 600 } })
+  // strongWeight needs feather-tokens/4, whose other tokens are checked by the range tests: only its weights count here.
   const written = new Set([sample, weighted].flatMap((built) => (built.ok ? [...built.css.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]) : [])))
+  if (strong.ok) for (const [, name] of strong.css.matchAll(/^\s*(--[a-z]+-weight):/gm)) written.add(name)
+  else problems.push(`the theme engine rejects strongWeight: ${strong.problems.join("; ")}`)
   const mapped = new Map()
   for (const [name, value] of scopes["@theme inline"]) {
     for (const ref of value.matchAll(/var\((--[a-z0-9-]+)/g)) {

@@ -72,6 +72,8 @@ major section. Things that belong together sit closer than things that do not (p
 - Every line height lands on the 0.5rem grid (§4), so text lines up with the controls and icons beside it.
 - The weights are 400, 500, 600 and 700. `typography.headingWeight` is limited to these four (it previously
   allowed 100 to 900).
+- `typography.strongWeight` (feather-tokens/4) makes everything strong one weight: titles, headings, buttons, labels and
+  `font-medium`, `font-semibold` and `font-bold`. Text for reading stays 400. Never write a weight as a number in a page.
 
 **Radius.** The values are 0, 0.25, 0.5, 0.75 and 1rem (4, 8, 12, 16px) and full, one for each layer (§7).
 
@@ -239,6 +241,12 @@ How the roles apply:
   `font-optical-sizing: auto`;
 - `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale`, as progressive enhancement;
 - never `scale()` on a container of persistent text, never CSS `zoom`, and never a fractional font size.
+
+**Metal titles.** With `typography.displayFinish: "metal"` (feather-tokens/4) the very large titles are brushed metal:
+the page's own ink shaded line by line, the first colours of the brand's gradient as a band of light that follows the pointer, a
+bright rim above and a side below for depth. It is for `type-display`, `type-display-xl`, `-l` and `-m` only; `text-metal` gives it to another title of
+3rem or more. Headings, controls and running text never wear it. The darkest band keeps 3:1 on the page, forced colors draw
+the words in the system's ink, and the words stay real text.
 
 ## 4a. Direction and script
 

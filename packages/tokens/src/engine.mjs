@@ -9,6 +9,27 @@ import { FOUNDATION_FALLBACKS } from "./fallbacks.mjs"
 
 /** The heading weights a brand may pick (section 2). */
 export const HEADING_WEIGHTS = [400, 500, 600, 700]
+/** How the very large titles are drawn: plain ink, or the brand's gradient in brushed metal (section 4a). */
+export const DISPLAY_FINISHES = ["plain", "metal"]
+/** The metal, top to bottom of a line: how much of the ink shows over the page. Its darkest band keeps 3:1 in both
+ * modes, and it ends where it began, so a letter that hangs into the next line shows no seam. */
+const METAL = [[0, 56], [16, 92], [34, 74], [56, 74], [80, 66], [100, 56]]
+/** The light on the metal: the first three colours of the brand's gradient, there and back, in a soft band on a layer three titles
+ * wide. */
+function metalLight(colors, vivid) {
+  const [a, b = a, c = b] = colors
+  const stops = [a, a, b, b, c, c, c, b, b, a, a]
+  return `linear-gradient(105deg, transparent 38%, ${stops
+    .map((hex, i) => {
+      const at = 40 + (20 * i) / (stops.length - 1)
+      const alpha = Math.round(86 * Math.exp(-10 * (6 * (at / 100 - 0.5)) ** 2))
+      const [r, g, b] = [1, 3, 5].map((n) => parseInt(hex.slice(n, n + 2), 16))
+      const mean = (r + g + b) / 3
+      const lit = [r, g, b].map((v) => Math.round(Math.min(255, Math.max(0, vivid ? v + (v - mean) * 0.58 : v))))
+      return `rgb(${lit.join(" ")} / ${alpha}%) ${Math.round(at * 100) / 100}%`
+    })
+    .join(", ")}, transparent 62%)`
+}
 
 const HEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/
 
@@ -384,13 +405,21 @@ export function buildTheme(input) {
   }
   if (!v3 && (fonts.mono !== undefined || tokens.typography?.voiceFace !== undefined)) problems.push(`typography.fontFamily.mono and typography.voiceFace need "schema": "${TOKEN_SCHEMA}"`)
   if (!v4) {
-    const range = [["loudness", tokens.loudness], ["colors.blocks", c.blocks], ["colors.primaryFill", c.primaryFill], ["colors.mediaScrim", c.mediaScrim], ["colors.inkOnMedia", c.inkOnMedia], ["personality", tokens.personality]]
+    const range = [["loudness", tokens.loudness], ["colors.blocks", c.blocks], ["colors.primaryFill", c.primaryFill], ["colors.mediaScrim", c.mediaScrim], ["colors.inkOnMedia", c.inkOnMedia], ["personality", tokens.personality], ["typography.strongWeight", tokens.typography?.strongWeight], ["typography.displayFinish", tokens.typography?.displayFinish]]
     for (const [field, value] of range) if (value !== undefined) problems.push(`${field} needs "schema": "${LATEST_SCHEMA}"`)
   }
   const headingWeight = tokens.typography?.headingWeight
   if (headingWeight !== undefined && !HEADING_WEIGHTS.includes(headingWeight)) {
     problems.push(`typography.headingWeight must be one of ${HEADING_WEIGHTS.join(", ")}`)
   }
+  const strongWeight = tokens.typography?.strongWeight
+  if (strongWeight !== undefined && !HEADING_WEIGHTS.includes(strongWeight)) {
+    problems.push(`typography.strongWeight must be one of ${HEADING_WEIGHTS.join(", ")}`)
+  }
+  if (strongWeight !== undefined && headingWeight !== undefined) problems.push("typography.strongWeight sets every strong weight, headings included: remove typography.headingWeight")
+  const displayFinish = tokens.typography?.displayFinish ?? "plain"
+  if (!DISPLAY_FINISHES.includes(displayFinish)) problems.push(`typography.displayFinish must be one of ${DISPLAY_FINISHES.join(", ")}`)
+  else if (displayFinish === "metal" && !c.primaryFill) problems.push('typography.displayFinish "metal" is lit by the brand\'s gradient: it needs colors.primaryFill')
   const shape = tokens.shape ?? "rounded"
   const density = tokens.density ?? "comfortable"
   const elevation = tokens.elevation ?? "soft"
@@ -602,6 +631,18 @@ export function buildTheme(input) {
     ...(headingWeight !== undefined ? { "--heading-weight": String(headingWeight) } : {}),
     ...(expression?.vars ?? {}),
     ...(range?.vars ?? {}),
+    // One weight for everything strong: titles, headings, buttons, labels and Tailwind's medium, semibold and bold.
+    ...(strongWeight !== undefined ? { "--strong-weight": String(strongWeight), "--heading-weight": "var(--strong-weight)", "--display-weight": "var(--strong-weight)", "--label-weight": "var(--strong-weight)" } : {}),
+    ...(displayFinish === "metal" && fill
+      ? {
+          "--display-metal": `linear-gradient(${METAL.map(([at, ink]) => `${mix(text, bg, ink)} ${at}%`).join(", ")})`,
+          "--display-metal-light": metalLight((fill.ink ?? fill.stops).map(expand), darkBg),
+          "--display-metal-side": mix(expand(fill.stops[0]), bg, darkBg ? 42 : 80),
+          "--display-metal-fill": "transparent",
+          "--display-metal-tail": "0.2em",
+          "--display-metal-depth": "drop-shadow(0 -0.006em 0 var(--foreground)) drop-shadow(0 0.026em 0 var(--display-metal-side))",
+        }
+      : {}),
   }
   // The AAA block redeclares every variable it changes, and every variable that refers to one of them: a custom
   // property is resolved where it is declared, so an alias set on :root would keep the AA value in the subtree.
@@ -623,7 +664,7 @@ export function buildTheme(input) {
   const densityBlocks = Object.entries(DENSITIES)
     .map(([name, set]) => `[data-density="${name}"],\n:root:root[data-density="${name}"] {\n${Object.entries(set).map(([k, v]) => `  ${k}: ${v};`).join("\n")}\n}`)
     .join("\n\n")
-  const css = `/* Generated by feather-brand (@aleeforoughi/feather-tokens) from the brand tokens — do not edit by hand. */\n:root:root {\n${Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join("\n")}\n  color-scheme: ${darkBg ? "dark" : "light"};\n}\n\n/* Density: any element with data-density overrides the density variables for its subtree. */\n${densityBlocks}\n${aaaBlock}${headingWeight !== undefined ? `\n/* Heading weight (typography.headingWeight) — component tokens below may still override one component. */\n.font-heading {\n  font-weight: ${headingWeight};\n}\n` : ""}${rules.length > 0 ? `\n/* Component tokens */\n${rules.join("\n\n")}\n` : ""}`
+  const css = `/* Generated by feather-brand (@aleeforoughi/feather-tokens) from the brand tokens — do not edit by hand. */\n:root:root {\n${Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join("\n")}\n  color-scheme: ${darkBg ? "dark" : "light"};\n}\n\n/* Density: any element with data-density overrides the density variables for its subtree. */\n${densityBlocks}\n${aaaBlock}${(headingWeight ?? strongWeight) !== undefined ? `\n/* Heading weight (typography.${strongWeight !== undefined ? "strongWeight" : "headingWeight"}) — component tokens below may still override one component. */\n.font-heading {\n  font-weight: ${strongWeight !== undefined ? "var(--strong-weight)" : headingWeight};\n}\n` : ""}${rules.length > 0 ? `\n/* Component tokens */\n${rules.join("\n\n")}\n` : ""}`
   const named = [display, body, fonts.mono, tokens.typography?.voiceFace].filter((f) => typeof f === "string")
   const imports = [...new Set(named.flatMap(fontImports))].map((pkg) => `@import "${pkg}";`).join("\n")
   const faces = expression?.faces.length ? `\n/* Open fonts (self-hosted WOFF2), each with a metric-matched fallback so the swap does not shift the layout. */\n${expression.faces.join("\n")}\n` : ""

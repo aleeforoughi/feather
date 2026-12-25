@@ -16,6 +16,10 @@
 @custom-variant noscript (@media (scripting: none));
 
 @theme inline {
+  /* Weights (section 4): a brand's strongWeight makes these one. */
+  --font-weight-medium: var(--label-weight);
+  --font-weight-semibold: var(--strong-weight, 600);
+  --font-weight-bold: var(--strong-weight, 700);
     /* Selection indicators (the active tab line, a selected rail): 2px, the weight of the focus ring
        (docs/visual-system.md section 8). Only indicators use it; borders stay 1px. */
     --spacing-indicator: 2px;
@@ -330,6 +334,13 @@
     /* The gradient primary (section 5): none unless the brand has one, with its light centred at rest. */
     --primary-fill: none;
     --primary-ink: none;
+    /* The metal of the very large titles (section 4): plain unless the brand's displayFinish is "metal". */
+    --display-metal: none;
+    --display-metal-light: none;
+    --display-metal-fill: currentcolor;
+    --display-metal-side: transparent;
+    --display-metal-tail: 0em;
+    --display-metal-depth: none;
     --fill-x: 0;
     --fill-y: 0;
     --opacity-disabled: 0.5;
@@ -372,6 +383,7 @@
        never reads these: its roles keep --ease-standard and the six durations. */
     --brand-font-voice: var(--brand-font-body, "JetBrains Mono Variable", monospace);
     --display-weight: 500;
+    --label-weight: 500;
     --display-xl-size: clamp(3rem, 1rem + 8.8889vw, 9rem);
     --display-xl-tracking: clamp(-0.45rem, 0.07rem - 0.5778vw, -0.06rem);
     --display-xl-leading: 0.9;
@@ -399,7 +411,7 @@
     /* A face's ascent and descent, in em: what a display line set under it hangs out of its box. 1.3 holds the
        reference display faces (Space Grotesk 1.29, Sora 1.28, Fraunces 1.25, measured in Chromium). */
     --display-overhang: 1.3;
-    /* Script (section 4a): what the language's letters need. These are the Latin values; @aleeforoughi/feather-direction
+    /* Script (section 4): what the language's letters need. These are the Latin values; @aleeforoughi/feather-direction
        sets a language's own wherever an element names it with lang. */
     --script-tracking: 1;
     --script-face: initial;
@@ -843,6 +855,29 @@
   max-width: calc(var(--layout-max) + 2 * var(--layout-margin));
 }
 
+/* The metal of the very large titles (section 4): the brand's ink as brushed metal, shaded line by line, with its gradient
+   as a band of light that follows the pointer (--fill-x, the same light as bg-primary) and a thin side below for depth.
+   type-display and type-display-xl, l and m wear it when the brand's displayFinish is "metal"; without that it does nothing.
+   The words stay real text: they can be selected, translated and read aloud. */
+@utility text-metal {
+  background-image: var(--display-metal-light), var(--display-metal);
+  background-size: 300% calc(100% + var(--display-metal-tail)), 100% 1lh;
+  background-position: calc(50% - var(--fill-x) * 25%) 0, 0 0;
+  background-repeat: no-repeat, repeat-y;
+  background-origin: content-box;
+  background-clip: text;
+  -webkit-text-fill-color: var(--display-metal-fill);
+  filter: var(--display-metal-depth);
+  /* Room for a letter's tail: the metal is painted inside the box, and a display line is shorter than its letters. */
+  padding-block-end: var(--display-metal-tail);
+  margin-block-end: calc(-1 * var(--display-metal-tail));
+  @media (forced-colors: active) {
+    background: none;
+    -webkit-text-fill-color: currentcolor;
+    filter: none;
+  }
+}
+
 /* Typography roles (section 4): components use roles, not sizes. Line heights are rem on the 8px grid. The heading
    roles use the brand's display font and its headingWeight when it sets one. */
 @utility type-display {
@@ -851,6 +886,7 @@
   line-height: var(--line-display);
   font-weight: var(--heading-weight, 700);
   letter-spacing: calc(-0.025em * var(--script-tracking));
+  @apply text-metal;
 }
 @utility type-heading-1 {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "JetBrains Mono Variable", monospace));
@@ -903,7 +939,7 @@
 @utility type-label {
   font-size: 0.875rem;
   line-height: var(--line-label);
-  font-weight: 500;
+  font-weight: var(--label-weight);
   letter-spacing: calc(0.005em * var(--script-tracking));
 }
 @utility type-caption {
@@ -923,7 +959,7 @@
 @utility type-caps {
   font-size: 0.75rem;
   line-height: var(--line-caption);
-  font-weight: 500;
+  font-weight: var(--label-weight);
   letter-spacing: calc(0.06em * var(--script-tracking));
   text-transform: uppercase;
 }
@@ -948,7 +984,7 @@
     margin-block-start: calc((1lh - 1.5rem) / 2);
   }
 }
-/* Optical centre (section 4a): a font's own ascent and descent can hold its letters off the middle of the line. A control
+/* Optical centre (section 4): a font's own ascent and descent can hold its letters off the middle of the line. A control
    that centres a label takes the font's measured offset back, and leaves its icon, which is already centred, in place. */
 @utility label-centred {
   --lift: var(--script-lift, var(--text-lift));
@@ -1302,6 +1338,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   font-weight: var(--display-weight);
   text-wrap: var(--title-wrap);
   overflow-wrap: anywhere;
+  @apply text-metal;
 }
 @utility type-display-l {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "JetBrains Mono Variable", monospace));
@@ -1312,6 +1349,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   font-weight: var(--display-weight);
   text-wrap: var(--title-wrap);
   overflow-wrap: anywhere;
+  @apply text-metal;
 }
 @utility type-display-m {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "JetBrains Mono Variable", monospace));
@@ -1322,6 +1360,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   font-weight: var(--display-weight);
   text-wrap: var(--title-wrap);
   overflow-wrap: anywhere;
+  @apply text-metal;
 }
 @utility type-display-s {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "JetBrains Mono Variable", monospace));

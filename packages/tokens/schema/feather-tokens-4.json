@@ -191,6 +191,20 @@
             700
           ]
         },
+        "strongWeight": {
+          "enum": [
+            400,
+            500,
+            600,
+            700
+          ]
+        },
+        "displayFinish": {
+          "enum": [
+            "plain",
+            "metal"
+          ]
+        },
         "scale": {
           "type": "object",
           "additionalProperties": {

@@ -4,6 +4,8 @@ import path from "node:path"
 import { describe, expect, it } from "vitest"
 import {
   BLOCK_COUNT,
+  DISPLAY_FINISHES,
+  HEADING_WEIGHTS,
   LAYERS,
   LOUDNESS,
   OPACITY,
@@ -291,7 +293,11 @@ describe("schema/feather-tokens-4.json", () => {
     expect(Object.keys(schema.properties.colors.properties.blocks.items.properties)).toEqual(["surface", "ink"])
     expect(schema.properties.colors.properties.mediaScrim.pattern).toBe(v3.properties.colors.properties.primary.pattern)
     // Everything /3 has, /4 has unchanged.
-    for (const [key, value] of Object.entries(v3.properties)) if (key !== "schema" && key !== "colors") expect(schema.properties[key], key).toEqual(value)
+    for (const [key, value] of Object.entries(v3.properties)) if (!["schema", "colors", "typography"].includes(key)) expect(schema.properties[key], key).toEqual(value)
+    const { strongWeight, displayFinish, ...typography } = schema.properties.typography.properties
+    expect(typography).toEqual(v3.properties.typography.properties)
+    expect(strongWeight.enum).toEqual([...HEADING_WEIGHTS])
+    expect(displayFinish.enum).toEqual([...DISPLAY_FINISHES])
     expect(schema.$defs).toEqual(v3.$defs)
   })
 })
@@ -312,7 +318,37 @@ describe("a gradient primary", () => {
     expect(css(qooe())).toMatch(/--primary-ink: linear-gradient\(63\.68deg, #2b779f/)
     const plain = qooe()
     delete plain.colors.primaryFill
+    delete plain.typography.displayFinish
     expect(css(plain)).not.toMatch(/--primary-(fill|ink)/)
+  })
+  it("gives everything strong one weight, and nothing without strongWeight", () => {
+    expect(css(qooe())).toMatch(/--strong-weight: 600;/)
+    for (const role of ["heading", "display", "label"]) expect(css(qooe()).match(new RegExp(`--${role}-weight: [^;]+`, "g"))!.at(-1)).toBe(`--${role}-weight: var(--strong-weight)`)
+    const plain = qooe()
+    delete plain.typography.strongWeight
+    expect(css(plain)).not.toMatch(/--(strong|label)-weight/)
+    expect(problems({ ...qooe(), typography: { ...qooe().typography, headingWeight: 700 } })).toMatch(/remove typography\.headingWeight/)
+    expect(problems({ ...qooe(), typography: { ...qooe().typography, strongWeight: 550 as never } })).toMatch(/strongWeight must be one of/)
+  })
+  it("draws the very large titles in metal only when asked, and lights it with the gradient", () => {
+    expect(css(qooe())).toMatch(/--display-metal-light: linear-gradient\(105deg, transparent 38%, rgb\(43 119 159 \/ /)
+    const plain = qooe()
+    delete plain.typography.displayFinish
+    expect(css(plain)).not.toMatch(/--display-metal/)
+    const unlit = qooe()
+    delete unlit.colors.primaryFill
+    expect(problems(unlit)).toMatch(/displayFinish "metal".*needs colors\.primaryFill/)
+  })
+  it("keeps the darkest band of the metal at 3:1 on the page, in both modes", () => {
+    const channel = (v: number) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4)
+    const lum = (rgb: number[]) => 0.2126 * channel(rgb[0]!) + 0.7152 * channel(rgb[1]!) + 0.0722 * channel(rgb[2]!)
+    const rgb = (hex: string) => [1, 3, 5].map((n) => parseInt(hex.slice(n, n + 2), 16))
+    for (const name of ["qooe", "qooe-dark"]) {
+      const { colors } = json(`../themes/${name}.json`).tokens
+      const [ink, page] = [rgb(colors.text), rgb(colors.background)]
+      const [a, b] = [lum(ink.map((v, i) => v * 0.56 + page[i]! * 0.44)), lum(page)].sort((x, y) => y - x)
+      expect((a! + 0.05) / (b! + 0.05), name).toBeGreaterThanOrEqual(3)
+    }
   })
   it("refuses words or marks that cannot be seen", () => {
     const white = qooe()

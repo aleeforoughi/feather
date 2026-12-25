@@ -7,7 +7,9 @@
 ### `@aleeforoughi/feather-tokens`
 - New in feather-tokens/4: `colors.primaryFill` (`stops`, `ink`, `angle`). The engine refuses a stop that the primary text cannot be read on.
 - `bg-primary` draws the gradient. New: `bg-primary-ink` for thin marks on the page and `text-primary-ink` for a logotype.
-- New themes: `themes/qooe.json` and `themes/qooe-dark.json`, Qooe's one palette. No purple.
+- New in feather-tokens/4: `typography.strongWeight`, one weight for titles, headings, buttons, labels and Tailwind's `font-medium`, `font-semibold` and `font-bold`.
+- New in feather-tokens/4: `typography.displayFinish: "metal"`. The very large titles (`type-display`, `type-display-xl`, `-l` and `-m`) become brushed metal, lit by the brand's gradient under the pointer. `text-metal` puts it on any other very large title.
+- New themes: `themes/qooe.json` and `themes/qooe-dark.json`, Qooe's one palette: the holographic gradient as the primary, no flat purple.
 
 ### `@aleeforoughi/feather-expression`
 - New in `/core`: `fillGlide`, the one moving light of the page.

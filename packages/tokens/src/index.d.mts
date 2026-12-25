@@ -36,6 +36,10 @@ export interface BrandTokens {
   typography: {
     fontFamily: { display?: FontSlot; body?: FontSlot; mono?: FontSlot }
     headingWeight?: 400 | 500 | 600 | 700
+    /** One weight for everything strong: titles, headings, buttons and labels. It replaces headingWeight. */
+    strongWeight?: 400 | 500 | 600 | 700
+    /** The very large titles: plain ink, or brushed metal lit by colors.primaryFill. */
+    displayFinish?: "plain" | "metal"
     scale?: Record<string, string>
     /** feather-tokens/3: the fluid display scale (partial values merge over the house defaults). */
     display?: Partial<Record<"xl" | "l" | "m" | "s", DisplayStep>>
@@ -147,6 +151,7 @@ export type RadiusTier = "xs" | "control" | "card" | "dialog"
 export type SemanticDensity = "tight" | "default" | "spacious"
 
 export const HEADING_WEIGHTS: readonly [400, 500, 600, 700]
+export const DISPLAY_FINISHES: readonly ["plain", "metal"]
 /** Per shape: each radius tier, plus `step`, the radius one enclosing level adds (section 7). */
 export const RADIUS_TIERS: Record<"sharp" | "soft" | "rounded" | "pill", Record<RadiusTier | "step", string>>
 export const RADIUS_PRIMITIVES: Record<"0" | "4" | "8" | "12" | "16" | "full", string>
