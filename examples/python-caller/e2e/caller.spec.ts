@@ -10,7 +10,7 @@ test("the experience renders inside the caller's page, and leaves the page's own
   // The caller's heading keeps the caller's font; Feather's text is in Feather's.
   const font = (element: ReturnType<typeof page.locator>) => element.evaluate((e) => getComputedStyle(e).fontFamily)
   expect(await font(page.locator("h1"))).toContain("system-ui")
-  expect(await font(root.getByRole("button", { name: /^Confirm spend…/ }))).toContain("JetBrains Mono")
+  expect(await font(root.getByRole("button", { name: /^Confirm spend…/ }))).toContain("Outfit")
 })
 
 test("confirming the spend sends one validated reply to the server", async ({ page, request }) => {

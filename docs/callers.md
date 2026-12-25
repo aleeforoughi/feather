@@ -123,7 +123,7 @@ exactly what it was. Limits:
 - While a modal menu or dialog is open, it locks the page's scroll, as any modal does.
 - A page's own rules for bare elements, such as `h2 { … }`, still reach unclassed elements inside Feather.
   Feather's components style everything they render.
-- A brand's fonts, other than JetBrains Mono, must be loaded by the page.
+- A brand's fonts, other than Outfit and JetBrains Mono, must be loaded by the page.
 
 **Context** says who the experience is for and where: `persona` (density, explanation depth, motion), `capability`
 (vision, motor precision, input), `device` (surface, input mode). It is passed on every render and never stored.

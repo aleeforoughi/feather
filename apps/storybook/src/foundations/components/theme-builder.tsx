@@ -65,9 +65,9 @@ interface Form {
 const START: Form = {
   schema: "feather-tokens/3",
   name: "My brand",
-  background: "#F7F7F5",
+  background: "#F7F7F7",
   surface: "#FFFFFF",
-  text: "#18181B",
+  text: "#171717",
   primary: "#3B3BF5",
   accent: "#3B3BF5",
   destructive: "",
