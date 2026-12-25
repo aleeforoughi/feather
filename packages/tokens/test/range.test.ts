@@ -326,7 +326,8 @@ describe("a gradient primary", () => {
     const bad = qooe()
     bad.colors.primaryFill = { stops: ["red"], angle: 400 }
     expect(problems(bad)).toMatch(/stops must be 2 to 16 hex colors.*angle must be 0 to 360/)
-    expect(problems({ ...qooe(), schema: "feather-tokens/2", personality: undefined, loudness: undefined, surface: undefined })).toMatch(/colors\.primaryFill needs/)
+    const { colors, typography, shape, density, elevation } = qooe()
+    expect(problems({ schema: "feather-tokens/2", name: "old", colors, typography, shape, density, elevation })).toMatch(/colors\.primaryFill needs/)
   })
   it("keeps the dark words on the light stops at AAA", () => {
     expect(css(qooe())).not.toMatch(/data-contrast="AAA"\] \{[^}]*--primary-foreground: #ffffff/i)
