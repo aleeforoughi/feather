@@ -675,6 +675,29 @@ which is also the order for resolving conflicts:
 
 Every finding is fixed by normalizing (moving onto the system), never by redesigning.
 
+## 13a. The centrepiece: one light, one form, one calm space
+
+A landing page, header or empty state that carries artwork has one centrepiece. A brand chooses the form and the
+colours; these rules stay (decided with the owner, 2026-12-25):
+
+- **Light from within.** The form glows at its edges and the glow fades slowly into the background.
+- **Colours melt.** Blends are wide and soft, with no visible step.
+- **Forms flow.** Filled shapes on smooth paths, with a clean outline. No thin strokes.
+- **Centred and symmetrical**, clear of the title and the actions.
+- **Few large layers** make the depth, never many fine ones.
+- **Slow, eased motion**, and none for reduced motion.
+- **Empty space is deliberate.** One large form, and nothing that competes with it.
+
+Three rules for what surrounds it:
+
+- **Overlays are glass**: slightly see-through and blurred behind, with a clean edge. Only a sticky top bar has no
+  edge; it fades out into the page. Reduced transparency and forced colors get a solid surface.
+- **One filled action.** A secondary button has no fill at rest and fills on hover.
+- **Inspired, never copied.** Another brand's logo or artwork is never the form.
+
+Status: Qooe's live theme layer implements these rules. The Feather components do not carry the glass and the
+unfilled secondary button yet.
+
 ## 14. Expression: the website layer (feather-tokens/3)
 
 Feather 1.18 adds a layer for award-grade websites and the Living Page. It sits beside product UI, never inside
