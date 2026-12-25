@@ -13,7 +13,7 @@ export const HEADING_WEIGHTS = [400, 500, 600, 700]
 export const DISPLAY_FINISHES = ["plain", "metal"]
 /** The metal, top to bottom of a line: how much of the ink shows over the page. Its darkest band keeps 3:1 in both
  * modes, and it ends where it began, so a letter that hangs into the next line shows no seam. */
-const METAL = [[0, 56], [16, 92], [34, 74], [56, 74], [80, 66], [100, 56]]
+const METAL = { dark: [[0, 56], [16, 92], [34, 74], [56, 74], [80, 66], [100, 56]], light: [[0, 70], [18, 60], [40, 76], [60, 84], [82, 90], [100, 70]] }
 /** The light on the metal: the first three colours of the brand's gradient, there and back, in a soft band on a layer three titles
  * wide. */
 function metalLight(colors, vivid) {
@@ -635,15 +635,15 @@ export function buildTheme(input) {
     ...(strongWeight !== undefined ? { "--strong-weight": String(strongWeight), "--heading-weight": "var(--strong-weight)", "--display-weight": "var(--strong-weight)", "--label-weight": "var(--strong-weight)" } : {}),
     ...(displayFinish === "metal" && fill
       ? {
-          "--display-metal": `linear-gradient(${METAL.map(([at, ink]) => `${mix(text, bg, ink)} ${at}%`).join(", ")})`,
+          "--display-metal": `linear-gradient(${METAL[darkBg ? "dark" : "light"].map(([at, ink]) => `${mix(text, bg, ink)} ${at}%`).join(", ")})`,
           "--display-metal-light": metalLight((fill.ink ?? fill.stops).map(expand), darkBg),
-          // On a dark page both edges catch the light and the shadow lies under them; on a light page the side below is the shadow.
-          "--display-metal-side": darkBg ? mix(text, expand(fill.stops[0]), 55) : mix(expand(fill.stops[0]), bg, 80),
+          // Both edges catch the light on any page, never a dark line; on a dark page a shadow lies under them.
+          "--display-metal-side": darkBg ? mix(text, expand(fill.stops[0]), 55) : mix(expand(fill.stops[0]), bg, 45),
           "--display-metal-fill": "transparent",
           "--display-metal-tail": "0.2em",
           "--display-metal-depth": darkBg
             ? `drop-shadow(0 -0.01em 0 var(--foreground)) drop-shadow(0 0.012em 0 var(--display-metal-side)) drop-shadow(0 0.02em 0.01em ${mix(expand(fill.stops[0]), bg, 30)})`
-            : "drop-shadow(0 -0.006em 0 var(--foreground)) drop-shadow(0 0.026em 0 var(--display-metal-side))",
+            : `drop-shadow(0 -0.014em 0 var(--background)) drop-shadow(0 0.016em 0 var(--display-metal-side)) drop-shadow(0 0.03em 0.035em ${mix(text, "transparent", 40)})`,
         }
       : {}),
   }

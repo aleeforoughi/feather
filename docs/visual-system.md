@@ -244,7 +244,7 @@ How the roles apply:
 
 **Metal titles.** With `typography.displayFinish: "metal"` (feather-tokens/4) the very large titles are brushed metal:
 the page's own ink shaded line by line, the first colours of the brand's gradient as a band of light that follows the pointer, a
-bright rim above and a side below for depth. It is for `type-display`, `type-display-xl`, `-l` and `-m` only; `text-metal` gives it to another title of
+light rim above and a light side below for depth, never a dark line. It is for `type-display`, `type-display-xl`, `-l` and `-m` only; `text-metal` gives it to another title of
 3rem or more. Headings, controls and running text never wear it. The darkest band keeps 3:1 on the page, forced colors draw
 the words in the system's ink, and the words stay real text.
 
