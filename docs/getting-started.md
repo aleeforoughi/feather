@@ -32,7 +32,7 @@ npm install @aleeforoughi/feather-page @aleeforoughi/feather-tokens @aleeforough
 ```
 
 All packages share one version. Pin them to the same one. With no brand at all, Feather renders its default theme,
-`feather`: black and white, JetBrains Mono, colour only where it carries meaning. `.dark` switches to `feather-dark`.
+`feather`: black, grey and white, Outfit, colour only where it carries meaning. `.dark` switches to `feather-dark`.
 
 ## 2. Theme it: one brand file
 

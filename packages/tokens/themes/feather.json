@@ -2,24 +2,42 @@
   "name": "feather",
   "dark": false,
   "tokens": {
-    "schema": "feather-tokens/2",
+    "schema": "feather-tokens/4",
+    "mindset": {
+      "from": "feather"
+    },
     "colors": {
-      "background": "#F7F7F5",
+      "background": "#F7F7F7",
       "surface": "#FFFFFF",
-      "text": "#18181B",
-      "primary": "#18181B",
-      "primaryText": "#FAFAF9",
-      "destructive": "#B42318"
+      "text": "#171717",
+      "primary": "#171717",
+      "primaryText": "#FAFAFA",
+      "destructive": "#B42318",
+      "primaryFill": {
+        "angle": 63.68,
+        "stops": [
+          "#141414",
+          "#171717",
+          "#202020",
+          "#2C2C2C",
+          "#3A3A3A",
+          "#444444",
+          "#484848",
+          "#444444",
+          "#3A3A3A",
+          "#2C2C2C",
+          "#202020",
+          "#171717",
+          "#141414"
+        ]
+      }
     },
     "typography": {
       "fontFamily": {
-        "display": "JetBrains Mono",
-        "body": "JetBrains Mono"
-      }
-    },
-    "shape": "rounded",
-    "density": "comfortable",
-    "elevation": "soft",
-    "motion": "calm"
+        "display": "Outfit",
+        "body": "Outfit"
+      },
+      "strongWeight": 500
+    }
   }
 }

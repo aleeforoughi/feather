@@ -1,6 +1,6 @@
 {
   "name": "@aleeforoughi/feather-direction",
-  "version": "1.26.0",
+  "version": "1.27.0",
   "description": "Direction and script: which way a language runs, what its letters need (spacing, line heights, optical centre), and the tokens that carry both to every component.",
   "license": "UNLICENSED",
   "type": "module",

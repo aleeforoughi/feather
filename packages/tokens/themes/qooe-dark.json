@@ -4,6 +4,9 @@
   "tokens": {
     "schema": "feather-tokens/4",
     "name": "Qooe",
+    "mindset": {
+      "from": "qooe"
+    },
     "colors": {
       "background": "#050506",
       "surface": "#0C0C0F",
@@ -35,15 +38,9 @@
         "display": "Outfit",
         "body": "Outfit"
       },
-      "strongWeight": 500,
-      "displayFinish": "metal"
+      "strongWeight": 500
     },
-    "shape": "rounded",
-    "density": "comfortable",
     "elevation": "flat",
-    "personality": "calm",
-    "loudness": 1,
-    "surface": "paper",
     "components": {
       "badge": {
         "radius": "control"

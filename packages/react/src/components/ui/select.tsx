@@ -89,7 +89,7 @@ function SelectContent({
         <SelectPrimitive.Popup
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
-          className={cn("relative isolate z-50 max-h-(--available-height) w-max min-w-(--anchor-width) max-w-(--available-width) overflow-x-hidden overflow-y-auto rounded-card border border-line-secondary bg-popover text-popover-foreground shadow-2 data-[align-trigger=true]:transition-none", popoverMotion, className)}
+          className={cn("relative isolate z-50 max-h-(--available-height) w-max min-w-(--anchor-width) max-w-(--available-width) overflow-x-hidden overflow-y-auto rounded-card border border-line-secondary overlay-surface text-popover-foreground shadow-2 data-[align-trigger=true]:transition-none", popoverMotion, className)}
           {...props}
         >
           <SelectScrollUpButton />
@@ -163,7 +163,7 @@ function SelectScrollUpButton({
     <SelectPrimitive.ScrollUpArrow
       data-slot="select-scroll-up-button"
       className={cn(
-        "top-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-2",
+        "top-0 z-10 flex w-full cursor-default items-center justify-center overlay-surface py-2",
         className
       )}
       {...props}
@@ -181,7 +181,7 @@ function SelectScrollDownButton({
     <SelectPrimitive.ScrollDownArrow
       data-slot="select-scroll-down-button"
       className={cn(
-        "bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-2",
+        "bottom-0 z-10 flex w-full cursor-default items-center justify-center overlay-surface py-2",
         className
       )}
       {...props}

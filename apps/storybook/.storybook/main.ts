@@ -8,8 +8,8 @@ function getAbsolutePath(value: string) {
   return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)))
 }
 
-// JetBrains Mono for Storybook's own chrome (the manager), served from the tokens package's Fontsource dependency.
-const fontFiles = join(dirname(createRequire(join(getAbsolutePath("@aleeforoughi/feather-tokens"), "package.json")).resolve("@fontsource-variable/jetbrains-mono/index.css")), "files")
+// Outfit, and JetBrains Mono for code, for Storybook's own chrome (the manager), served from the tokens package's Fontsource dependency.
+const fontFiles = (name: string) => join(dirname(createRequire(join(getAbsolutePath("@aleeforoughi/feather-tokens"), "package.json")).resolve(`@fontsource-variable/${name}/index.css`)), "files")
 
 // The stories live next to their components in packages/react, next to the renderers in packages/manifest-web, and
 // next to the website layer in packages/expression, packages/living and packages/page.
@@ -25,9 +25,16 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-mcp"),
   ],
   framework: getAbsolutePath("@storybook/react-vite"),
-  staticDirs: [{ from: fontFiles, to: "/fonts/jetbrains-mono" }],
+  staticDirs: ["outfit", "jetbrains-mono"].map((name) => ({ from: fontFiles(name), to: `/fonts/${name}` })),
   managerHead: (head) => `${head}
 <style>
+  @font-face {
+    font-family: "Outfit Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url(./fonts/outfit/outfit-latin-wght-normal.woff2) format("woff2-variations");
+  }
   @font-face {
     font-family: "JetBrains Mono Variable";
     font-style: normal;

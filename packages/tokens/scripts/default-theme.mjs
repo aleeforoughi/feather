@@ -20,26 +20,34 @@ function built(name) {
   const theme = JSON.parse(fs.readFileSync(path.join(root, "themes", `${name}.json`), "utf8"))
   const result = buildTheme(theme.tokens)
   if (!result.ok) throw new Error(`${name}: ${result.problems.join("; ")}`)
-  return result.css
+  return result
 }
 
 /** The variables of a built theme's :root:root block. */
 function variables(name) {
-  const css = built(name)
+  const { css } = built(name)
   return declarations(css.slice(css.indexOf(":root:root {"), css.indexOf("\n}\n")))
 }
 
 /** The variables of a built theme's AAA contrast block (empty when the theme already reaches AAA). */
 function contrastVariables(name) {
-  const css = built(name)
+  const { css } = built(name)
   const at = css.indexOf(':root:root[data-contrast="AAA"] {')
   return at < 0 ? {} : declarations(css.slice(at, css.indexOf("\n}", at)))
 }
 
 /** Sizes, durations, radii and elevation are the system's own (the base layer below); a theme block carries only what a
- * brand chooses here: colors, fonts and heading weight. An unlayered size here would beat [data-density] on <html>. */
-const SYSTEM = /^--(spacing|press-scale|text-lift|control-|icon-slot|pad-|card-pad|dialog-pad|inset-|gap|group-gap|opacity-|elevation-|shadow-|duration-|ease-|motion-|radius-)/
-const themed = (vars) => Object.fromEntries(Object.entries(vars).filter(([k]) => !SYSTEM.test(k)))
+ * brand chooses here: colors, fonts, weights, finish, glass and curve. An unlayered size here would beat
+ * [data-density] on <html>. The colour blocks and the media scrim stay the base layer's aliases of these roles. */
+const SYSTEM = /^--(spacing|press-scale|control-|icon-slot|pad-|card-pad|dialog-pad|inset-|gap|group-gap|opacity-|elevation-|shadow-|duration-|motion-|radius-|block-|media-scrim|ink-on-media|surface-kind$)/
+
+/** What the base layer already says. A value equal to it is left out, so an older brand can never inherit a default. */
+const base = (() => {
+  const css = fs.readFileSync(FILE, "utf8")
+  const at = css.indexOf("@layer base {\n  :root {")
+  return declarations(css.slice(at, css.indexOf("\n  }", at)))
+})()
+const themed = (vars) => Object.fromEntries(Object.entries(vars).filter(([k, v]) => !SYSTEM.test(k) && base[k] !== v))
 
 /** The generated region: every themed variable, in light and in dark (complete, so hygiene can check every pair). */
 export function defaultThemeCss() {
@@ -55,7 +63,9 @@ export function defaultThemeCss() {
     Object.keys(lightAAA).length + Object.keys(darkAAA).length === 0
       ? ""
       : `\n\n[data-contrast="AAA"] {\n${lines(lightAAA)}\n}\n\n.dark [data-contrast="AAA"],\n.dark[data-contrast="AAA"] {\n${lines(darkAAA)}\n}`
-  return `${START}\n:root {\n${lines(light)}\n}\n\n.dark {\n${lines(dark)}\n}${contrast}\n${END}`
+  // Each font's metric-matched fallback, so the swap to the real face shifts nothing.
+  const faces = [...new Set(["feather", "feather-dark"].flatMap((name) => built(name).fonts.match(/@font-face \{[^}]*\}/g) ?? []))].join("\n\n")
+  return `${START}\n${faces ? `${faces}\n\n` : ""}:root {\n${lines(light)}\n}\n\n.dark {\n${lines(dark)}\n}${contrast}\n${END}`
 }
 
 function rewrite(css) {

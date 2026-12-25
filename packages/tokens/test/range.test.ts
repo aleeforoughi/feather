@@ -33,7 +33,7 @@ const problems = (t: unknown) => {
 /** The variables /4 adds to a theme, and nothing else. */
 const NEW_VARS = ["--loudness", ...Array.from({ length: BLOCK_COUNT }, (_, i) => [`--block-${i + 1}`, `--block-${i + 1}-ink`]).flat(), "--media-scrim", "--ink-on-media"]
 const v4 = (t: BrandTokens, extra: Record<string, unknown> = {}) => ({ ...t, schema: "feather-tokens/4", ...extra }) as BrandTokens
-const base = () => v4(json("../themes/feather.json").tokens, { focus: "primary" })
+const base = () => v4(json("golden/plain-feather.json").tokens, { focus: "primary" })
 
 /** `rgb(r g b / a)` composited over a frame, per channel in sRGB, as a hex color. */
 function over(scrim: string, frame: string) {
@@ -64,8 +64,9 @@ describe("feather-tokens/4 is additive", () => {
     const v3 = json("golden/v3-brands.json")[name]
     // The one deliberate change in an existing line: /4 adds each foundation family's metric-matched fallback face to
     // the font stacks (src/fallbacks.mjs). Without it, the theme is the /3 theme plus the new variables.
-    const unmatched = (css: string) => css.replace(/, "[^"]+ Fallback"/g, "")
-    const [before, after] = [built(v3).css, unmatched(built({ ...v3, schema: "feather-tokens/4" }).css)]
+    // The shades move from the block of resets into the theme itself (test/mindset.test.ts), so both sides leave them out.
+    const unmatched = (css: string) => css.replace(/, "[^"]+ Fallback"/g, "").replace(/^ {2}--shade-.*\n/gm, "")
+    const [before, after] = [unmatched(built(v3).css), unmatched(built({ ...v3, schema: "feather-tokens/4" }).css)]
     const added = after.split("\n").filter((line) => !before.split("\n").includes(line))
     expect(added.map((l) => l.trim().split(":")[0])).toEqual(NEW_VARS)
     // Remove the new lines and the theme is the /3 theme, byte for byte.
@@ -83,13 +84,13 @@ describe("feather-tokens/4 is additive", () => {
 
   it("writes none of the new variables for a /2 or /3 brand, which keep the foundation's house defaults", () => {
     for (const schema of ["feather-tokens/2", "feather-tokens/3"]) {
-      const css = built({ ...json("../themes/feather.json").tokens, schema, focus: "primary" }).css
+      const css = built({ ...json("golden/plain-feather.json").tokens, schema, focus: "primary" }).css
       for (const name of NEW_VARS) expect(css, `${schema} ${name}`).not.toContain(`${name}:`)
     }
   })
 
   it("asks for /4 when an older document uses a /4 field, and lists every one", () => {
-    const v3 = { ...json("../themes/feather.json").tokens, schema: "feather-tokens/3", focus: "primary", loudness: 2, personality: "calm", colors: { ...json("../themes/feather.json").tokens.colors, blocks: [], mediaScrim: "#000000", inkOnMedia: "#ffffff" } }
+    const v3 = { ...json("golden/plain-feather.json").tokens, schema: "feather-tokens/3", focus: "primary", loudness: 2, personality: "calm", colors: { ...json("golden/plain-feather.json").tokens.colors, blocks: [], mediaScrim: "#000000", inkOnMedia: "#ffffff" } }
     expect(problems(v3)).toEqual(["loudness", "colors.blocks", "colors.mediaScrim", "colors.inkOnMedia", "personality"].map((f) => `${f} needs "schema": "feather-tokens/4"`))
   })
 
@@ -97,7 +98,7 @@ describe("feather-tokens/4 is additive", () => {
     const loudness = Object.fromEntries(["studio", "portrait", "seed"].map((n) => [n, built(json(`../themes/${n}.json`).tokens).summary.loudness]))
     expect(loudness).toEqual({ studio: 2, portrait: 1, seed: 2 })
     // The four product themes stay as they were written.
-    for (const n of ["feather", "feather-dark", "paper-sharp", "void-pill"]) expect(json(`../themes/${n}.json`).tokens.schema ?? "qooe-tokens/1", n).not.toBe("feather-tokens/4")
+    for (const n of ["paper-sharp", "void-pill"]) expect(json(`../themes/${n}.json`).tokens.schema ?? "qooe-tokens/1", n).not.toBe("feather-tokens/4")
   })
 })
 
@@ -226,7 +227,7 @@ describe("the media scrim", () => {
     const v = vars(built(base()).css)
     expect(v["--media-scrim"]).toBe("rgb(24 24 27 / 0.62)")
     expect(v["--ink-on-media"]).toBe(v["--text-inverse"])
-    const dark = vars(built(v4(json("../themes/feather-dark.json").tokens, { focus: "primary" })).css)
+    const dark = vars(built(v4(json("golden/plain-feather-dark.json").tokens, { focus: "primary" })).css)
     expect(dark["--media-scrim"]).toBe("rgb(237 237 239 / 0.6)")
   })
 
@@ -267,13 +268,13 @@ describe("foundation.css: the /4 house roles", () => {
   it("defaults the media scrim to at least the opacity the engine solves for the default themes", () => {
     const pct = Number(/--media-scrim: color-mix\(in oklab, var\(--surface-inverse\) (\d+)%, transparent\)/.exec(foundation)?.[1])
     for (const n of ["feather", "feather-dark"]) {
-      const alpha = Number(/\/ ([\d.]+)\)$/.exec(vars(built(v4(json(`../themes/${n}.json`).tokens, { focus: "primary" })).css)["--media-scrim"])?.[1])
+      const alpha = Number(/\/ ([\d.]+)\)$/.exec(vars(built(v4(json(`golden/plain-${n}.json`).tokens, { focus: "primary" })).css)["--media-scrim"])?.[1])
       expect(pct / 100, n).toBeGreaterThanOrEqual(alpha)
     }
   })
 
   it("matches the default theme's blocks to the engine where the palette has no separate accent", () => {
-    const engine = vars(built(base()).css)
+    const engine = vars(built(json("../themes/feather.json").tokens).css)
     const theme = vars(foundation.split("/* default-theme:start")[1].split("\n.dark {")[0])
     const resolve = (v: string): string => (v.startsWith("var(") ? resolve(theme[v.slice(4, -1)]) : v)
     for (const name of ["--block-1", "--block-1-ink", "--block-2", "--block-2-ink", "--block-3-ink", "--block-4-ink", "--ink-on-media"]) {
@@ -318,24 +319,24 @@ describe("a gradient primary", () => {
     expect(css(qooe())).toMatch(/--primary-ink: linear-gradient\(63\.68deg, #2b779f/)
     const plain = qooe()
     delete plain.colors.primaryFill
-    delete plain.typography.displayFinish
-    expect(css(plain)).not.toMatch(/--primary-(fill|ink)/)
+    expect(css(plain).match(/--primary-(fill|ink): .*;/g)).toEqual(["--primary-fill: none;", "--primary-ink: none;"])
   })
   it("gives everything strong one weight, and nothing without strongWeight", () => {
     expect(css(qooe())).toMatch(/--strong-weight: 500;/)
     for (const role of ["heading", "display", "label"]) expect(css(qooe()).match(new RegExp(`--${role}-weight: [^;]+`, "g"))!.at(-1)).toBe(`--${role}-weight: var(--strong-weight)`)
     const plain = qooe()
     delete plain.typography.strongWeight
-    expect(css(plain)).not.toMatch(/--(strong|label)-weight/)
+    expect(css(plain).match(/--(strong|label)-weight: .*;/g)).toEqual(["--strong-weight: initial;", "--label-weight: 500;"])
     expect(problems({ ...qooe(), typography: { ...qooe().typography, headingWeight: 700 } })).toMatch(/remove typography\.headingWeight/)
     expect(problems({ ...qooe(), typography: { ...qooe().typography, strongWeight: 550 as never } })).toMatch(/strongWeight must be one of/)
   })
   it("draws the very large titles in metal only when asked, and lights it with the gradient", () => {
     expect(css(qooe())).toMatch(/--display-metal-light: linear-gradient\(105deg, transparent 38%, rgb\(43 119 159 \/ /)
     const plain = qooe()
-    delete plain.typography.displayFinish
-    expect(css(plain)).not.toMatch(/--display-metal/)
+    plain.typography.displayFinish = "plain"
+    expect(css(plain)).toMatch(/--display-metal: none;/)
     const unlit = qooe()
+    unlit.typography.displayFinish = "metal"
     delete unlit.colors.primaryFill
     expect(problems(unlit)).toMatch(/displayFinish "metal".*needs colors\.primaryFill/)
   })

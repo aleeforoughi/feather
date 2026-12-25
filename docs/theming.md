@@ -29,6 +29,7 @@ Change the file, run `npx feather-brand`, and every button, field, dialog, page 
 |---|---|---|---|
 | `schema` | all | `"feather-tokens/4"` (or `/3`, `/2`) | a file with none is `qooe-tokens/1` |
 | `name` | all | A label | none |
+| `mindset` | /4 | The brand's dials, which fill every axis below that you leave out ([mindset.md](mindset.md)) | Feather's dials |
 | `colors` | all | `primary`, `background`, `surface`, `text` (required) and the optional named colours | none |
 | `colors.blocks`, `mediaScrim`, `inkOnMedia` | /4 | Colour blocks and the scrim for text on media | derived |
 | `typography` | all | Fonts, heading weight; `/3`+ adds open fonts, the fluid display scale, type features, `voiceFace` | none |
@@ -304,6 +305,9 @@ A brand never has to move: `/2` and `/3` files theme exactly as before (byte for
 ```bash
 npx feather-brand --migrate --to 4
 ```
+
+From `/4` on, an axis you leave out comes from the [Mindset](mindset.md) dials (Feather's, unless you name your own),
+so a moved file can gain glass overlays and a softer curve. Write the axis to keep what you had.
 
 This stamps the file `feather-tokens/4` in place, and only if the result still themes. A migration only adds and never
 goes down. Without `--to`, `--migrate` brings a `qooe-tokens/1` or `/2` file to `/3`. The JSON Schemas for editors are in

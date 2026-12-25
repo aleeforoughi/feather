@@ -55,8 +55,12 @@ export interface BrandTokens {
   /** The product durations axis; in feather-tokens/4 it may instead be `{ personality }`, and product durations then
    * follow pace (cinematic runs product UI calm). */
   motion?: "calm" | "snappy" | { personality?: Personality }
+  /** feather-tokens/4: the Craxive Mindset dials, which fill every axis left out here (docs/mindset.md). */
+  mindset?: MindsetTokens
   /** feather-tokens/4: the brand's default loudness (default 1); a block's data-loudness overrides it. */
   loudness?: Loudness
+  /** feather-tokens/4: one word that sets pace and signature together. */
+  personality?: Personality
   /** feather-tokens/3. Cinematic stretches only the expression roles; product UI runs calm. */
   /** The brand's own motion over the axis: speed 0.75 to 1.5, a named or custom curve, and the scale of a held control. */
   motionTuning?: { speed?: number; ease?: "standard" | "soft" | "crisp" | "glide" | [number, number, number, number]; press?: number }
@@ -113,7 +117,7 @@ export type ThemeResult =
       derived: DerivedEmphasis
       /** Preload links for display faces marked `preload` (feather-tokens/3). */
       preload: { href: string; as: "font"; type: "font/woff2"; crossorigin: "anonymous" }[]
-      summary: { shape: string; density: string; elevation: string; motion: string; display: string; body: string; pace?: string; signature?: string; contrast?: string; surface?: string; focus?: string; loudness?: Loudness; personality?: Personality }
+      summary: { shape: string; density: string; elevation: string; motion: string; display: string; body: string; pace?: string; signature?: string; contrast?: string; surface?: string; focus?: string; loudness?: Loudness; personality?: Personality; mindset?: ResolvedMindset }
     }
   | { ok: false; problems: string[] }
 
@@ -213,3 +217,38 @@ export const MEDIA_SCRIM: { start: number; step: number; max: number }
 export const LAYERS: Record<"base" | "raised" | "sticky" | "overlay" | "modal" | "toast" | "cursor", number>
 export const OPACITY: Record<"dim" | "muted" | "disabled", number>
 export const PERSONALITIES: Record<Personality, { pace: "calm" | "snappy" | "cinematic"; signature: SignatureName; overshoot?: boolean }>
+
+/** One dial of the Craxive Mindset, 1 to 10 (docs/mindset.md). */
+export type MindsetDial = "energy" | "tone" | "era" | "realism" | "density" | "composition" | "scaleContrast" | "layers" | "form" | "corners" | "edge" | "depth" | "material" | "texture" | "accentShare" | "saturation" | "range" | "light" | "type" | "motionSpeed" | "motionCharacter" | "sound" | "narrative" | "humanPresence" | "camera" | "cutPace" | "interactivity"
+export type MindsetDials = Partial<Record<MindsetDial, number>>
+export type MindsetBrand = "feather" | "qooe"
+/** `from` inherits a brand's dials; without it a brand names exactly three signature dials. */
+export interface MindsetTokens {
+  from?: MindsetBrand
+  signature?: MindsetDials
+  core?: MindsetDials
+  flex?: MindsetDials
+}
+export interface ResolvedMindset {
+  from: MindsetBrand | "own"
+  dials: Record<MindsetDial, number>
+}
+export interface MindsetAxes {
+  shape: "sharp" | "rounded" | "pill"
+  density: "compact" | "comfortable" | "spacious"
+  elevation: "flat" | "soft" | "dramatic"
+  loudness: Loudness
+  contrast: "quiet" | "bold"
+  surface: "flat" | "paper" | "glass" | "film"
+  displayFinish: "plain" | "metal"
+  motion: "calm" | "snappy"
+  ease: "standard" | "soft" | "crisp" | "glide"
+  personality: Personality
+}
+export const MINDSET_VERSION: string
+export const MINDSET_BRANDS: MindsetBrand[]
+export const MINDSET_DEFAULT: MindsetBrand
+export const SHADES: Record<number, number>
+export function resolveMindset(input: unknown, problems: string[]): ResolvedMindset | null
+export function checkCombinations(dials: Record<MindsetDial, number>): string[]
+export function axesOf(dials: Record<MindsetDial, number>): MindsetAxes

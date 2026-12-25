@@ -19,7 +19,7 @@ import {
 
 const here = import.meta.dirname
 const json = (p: string) => JSON.parse(fs.readFileSync(path.join(here, p), "utf8"))
-const base = (): BrandTokens => ({ ...json("../themes/feather.json").tokens, schema: "feather-tokens/3", focus: "primary" })
+const base = (): BrandTokens => ({ ...json("golden/plain-feather.json").tokens, schema: "feather-tokens/3", focus: "primary" })
 const v3 = (extra: Record<string, unknown> = {}) => ({ ...base(), ...extra }) as BrandTokens
 const vars = (css: string) => Object.fromEntries([...css.matchAll(/^\s*(--[a-z0-9-]+):\s*([^;]+);/gm)].map((m) => [m[1], m[2]]))
 const built = (t: unknown) => {
@@ -43,7 +43,7 @@ function evalClamp(expr: string, width: number) {
 
 describe("feather-tokens/3 is additive", () => {
   it("writes a /2 brand's theme exactly as before, and a /3 brand's as the same theme plus the expression block", () => {
-    const v2 = json("../themes/feather.json").tokens
+    const v2 = json("golden/plain-feather.json").tokens
     const before = built(v2).css
     expect(before).not.toContain("--ease-signature")
     const after = built({ ...v2, schema: "feather-tokens/3", focus: "primary" }).css
@@ -239,7 +239,7 @@ describe("type", () => {
   })
 
   it("keeps the mono slot, the voice face and open fonts for /3 documents", () => {
-    const v2 = json("../themes/feather.json").tokens
+    const v2 = json("golden/plain-feather.json").tokens
     expect(problems({ ...v2, typography: { fontFamily: { display: "Inter", body: "Inter", mono: "Geist Mono" } } }).join()).toMatch(/need "schema": "feather-tokens\/3"/)
     expect(problems({ ...v2, typography: { fontFamily: { display: brier, body: "Inter" } } }).join()).toMatch(/not in the foundation font set/)
   })

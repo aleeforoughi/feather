@@ -1,0 +1,2559 @@
+{
+  "name": "Craxive Mindset",
+  "version": "2.1.0",
+  "kind": "creative-system",
+  "philosophy": "One idea, made visible with the fewest elements, each finished to the highest level.",
+  "summary": "Strategy decides what to say, the laws make it high-end, the dials make it theirs, the disciplines make it real, and the craft check keeps it consistent.",
+  "howToUse": [
+    "Read the brand's own guidelines first. They win over every default here except the limits.",
+    "Write the strategy: audience, truth, promise and the one thing to remember.",
+    "Fill in brandTemplate: the idea, the feeling, three signature dials, about ten core dials.",
+    "Check the dials against combinationRules.",
+    "Open the deliverable you are making. Apply its context and dial adjustments, within each dial's allowed movement.",
+    "Follow the disciplines that deliverable names.",
+    "Translate every dial into the medium by its feeling, not its literal effect.",
+    "Follow the process, then ship only when the score, every craft check and the deliverable's own test pass."
+  ],
+  "priority": [
+    "limits",
+    "brand guidelines",
+    "context",
+    "signature dials",
+    "core dials",
+    "flex dials",
+    "defaults"
+  ],
+  "strategy": {
+    "questions": [
+      {
+        "id": "audience",
+        "ask": "Who is it for, and what are they doing the moment they meet it?"
+      },
+      {
+        "id": "tension",
+        "ask": "What do they want that they do not have?"
+      },
+      {
+        "id": "truth",
+        "ask": "What is true about this brand that a competitor cannot say?"
+      },
+      {
+        "id": "promise",
+        "ask": "What changes for them?"
+      },
+      {
+        "id": "remember",
+        "ask": "If they remember one thing, what is it?"
+      },
+      {
+        "id": "action",
+        "ask": "What should they do next?"
+      },
+      {
+        "id": "measure",
+        "ask": "How will we know it worked?"
+      }
+    ],
+    "singleMindedLine": "For [audience] who [tension], [brand] is the [category] that [promise], because [truth].",
+    "rule": "No visual work starts before the one thing to remember is written down."
+  },
+  "feelings": {
+    "use": "Start from the feeling, take its dials as a first draft, then fit them to the brand.",
+    "map": {
+      "calm": {
+        "energy": 2,
+        "density": 3,
+        "motionSpeed": 3,
+        "saturation": 3
+      },
+      "trust": {
+        "energy": 3,
+        "composition": 2,
+        "tone": 3,
+        "era": 5
+      },
+      "luxury": {
+        "density": 2,
+        "accentShare": 2,
+        "type": 3,
+        "motionCharacter": 2
+      },
+      "joy": {
+        "energy": 8,
+        "tone": 7,
+        "saturation": 8,
+        "motionCharacter": 8
+      },
+      "power": {
+        "scaleContrast": 9,
+        "light": 7,
+        "density": 6,
+        "edge": 2
+      },
+      "wonder": {
+        "light": 9,
+        "depth": 8,
+        "scaleContrast": 7,
+        "motionSpeed": 2
+      },
+      "warmth": {
+        "humanPresence": 8,
+        "corners": 7,
+        "saturation": 5,
+        "texture": 4
+      },
+      "precision": {
+        "form": 1,
+        "edge": 1,
+        "composition": 2,
+        "texture": 1
+      },
+      "rebellion": {
+        "composition": 10,
+        "tone": 9,
+        "texture": 8,
+        "type": 8
+      },
+      "nostalgia": {
+        "era": 2,
+        "texture": 6,
+        "saturation": 4,
+        "realism": 7
+      },
+      "urgency": {
+        "energy": 9,
+        "motionSpeed": 9,
+        "scaleContrast": 8,
+        "density": 5
+      }
+    }
+  },
+  "laws": [
+    {
+      "id": "intent",
+      "name": "Intent",
+      "rule": "One idea per piece.",
+      "test": "Can you say it in one sentence?"
+    },
+    {
+      "id": "hierarchy",
+      "name": "Hierarchy",
+      "rule": "One thing is seen first, one second, and the rest supports them.",
+      "test": "Does the order survive a squint?"
+    },
+    {
+      "id": "reduction",
+      "name": "Reduction",
+      "rule": "Remove until it breaks, then put the last thing back.",
+      "test": "Does it get worse if anything is removed?"
+    },
+    {
+      "id": "proportion",
+      "name": "Proportion",
+      "rule": "Sizes and spacing come from one scale, never from guesses.",
+      "test": "Can every size be named from the scale?"
+    },
+    {
+      "id": "balance",
+      "name": "Balance",
+      "rule": "Visual weight is resolved, symmetrical or not.",
+      "test": "Does it still feel settled when flipped?"
+    },
+    {
+      "id": "contrast",
+      "name": "Contrast",
+      "rule": "Differences are clear or absent, never almost.",
+      "test": "Does any difference look like a mistake?"
+    },
+    {
+      "id": "coherence",
+      "name": "Coherence",
+      "rule": "One light, one shape language and one motion feel throughout.",
+      "test": "Do all parts look made by the same hand?"
+    },
+    {
+      "id": "meaning",
+      "name": "Meaning",
+      "rule": "Every element has a reason from the brand or the message.",
+      "test": "Can you explain why each part is there?"
+    },
+    {
+      "id": "access",
+      "name": "Access",
+      "rule": "Everyone can read it, use it and follow it.",
+      "test": "Do all the limits pass?"
+    }
+  ],
+  "scale": {
+    "min": 1,
+    "max": 10,
+    "definedStops": [
+      1,
+      3,
+      5,
+      7,
+      10
+    ],
+    "between": "Blend the two nearest stops. Interpolate numbers; for words, lean towards the closer stop."
+  },
+  "dialUse": "Use only the dials that apply to the medium. appliesTo lists them for the story group; every other dial applies wherever the medium can show it.",
+  "dials": {
+    "energy": {
+      "group": "character",
+      "label": "Energy",
+      "asks": "How much force does it carry?",
+      "stops": {
+        "1": "Still",
+        "3": "Calm",
+        "5": "Confident",
+        "7": "Lively",
+        "10": "Explosive"
+      }
+    },
+    "tone": {
+      "group": "character",
+      "label": "Tone",
+      "asks": "How does it speak?",
+      "stops": {
+        "1": "Formal",
+        "3": "Composed",
+        "5": "Friendly",
+        "7": "Playful",
+        "10": "Irreverent"
+      }
+    },
+    "era": {
+      "group": "character",
+      "label": "Era",
+      "asks": "What time does it belong to?",
+      "stops": {
+        "1": "Heritage",
+        "3": "Classic",
+        "5": "Timeless",
+        "7": "Contemporary",
+        "10": "Futuristic"
+      }
+    },
+    "realism": {
+      "group": "character",
+      "label": "Realism",
+      "asks": "How close is it to the real world?",
+      "stops": {
+        "1": "Pure abstract",
+        "3": "Symbolic",
+        "5": "Stylised",
+        "7": "Near-real",
+        "10": "Photographic"
+      }
+    },
+    "density": {
+      "group": "structure",
+      "label": "Density",
+      "asks": "How much of the space is filled?",
+      "unit": "percent of space filled",
+      "stops": {
+        "1": 20,
+        "3": 35,
+        "5": 50,
+        "7": 65,
+        "10": 85
+      }
+    },
+    "composition": {
+      "group": "structure",
+      "label": "Composition",
+      "asks": "How is the weight arranged?",
+      "stops": {
+        "1": "Mirror symmetry",
+        "3": "Centred",
+        "5": "Balanced offset",
+        "7": "Diagonal",
+        "10": "Broken grid"
+      }
+    },
+    "scaleContrast": {
+      "group": "structure",
+      "label": "Scale contrast",
+      "asks": "How much bigger is the largest element than body size?",
+      "unit": "times body size",
+      "stops": {
+        "1": 2,
+        "3": 3,
+        "5": 5,
+        "7": 8,
+        "10": 12
+      }
+    },
+    "layers": {
+      "group": "structure",
+      "label": "Layers",
+      "asks": "How many planes make the depth?",
+      "unit": "layers",
+      "stops": {
+        "1": 1,
+        "3": 2,
+        "5": 3,
+        "7": 5,
+        "10": 7
+      }
+    },
+    "form": {
+      "group": "surface",
+      "label": "Form",
+      "asks": "How do the shapes behave?",
+      "stops": {
+        "1": "Strict geometry",
+        "3": "Softened geometry",
+        "5": "Mixed",
+        "7": "Curved",
+        "10": "Fully organic"
+      }
+    },
+    "corners": {
+      "group": "surface",
+      "label": "Corners",
+      "asks": "How round is a corner on a 48px control?",
+      "unit": "px",
+      "stops": {
+        "1": 0,
+        "3": 4,
+        "5": 8,
+        "7": 16,
+        "10": 24
+      },
+      "note": "24px on a 48px control is a full pill."
+    },
+    "edge": {
+      "group": "surface",
+      "label": "Edge",
+      "asks": "How does a shape end?",
+      "stops": {
+        "1": "Razor sharp",
+        "3": "Crisp",
+        "5": "Crisp with glow",
+        "7": "Soft",
+        "10": "Dissolved"
+      }
+    },
+    "depth": {
+      "group": "surface",
+      "label": "Depth",
+      "asks": "How much volume does it have?",
+      "stops": {
+        "1": "Flat",
+        "3": "Tonal steps",
+        "5": "Soft shadow",
+        "7": "Lit volume",
+        "10": "Full 3D"
+      }
+    },
+    "material": {
+      "group": "surface",
+      "label": "Material",
+      "asks": "What does it feel made of?",
+      "stops": {
+        "1": "Ink, paper",
+        "3": "Matte",
+        "5": "Satin",
+        "7": "Metal, ceramic",
+        "10": "Glass, light"
+      }
+    },
+    "texture": {
+      "group": "surface",
+      "label": "Texture",
+      "asks": "How much grain can you feel?",
+      "stops": {
+        "1": "None",
+        "3": "Fine grain",
+        "5": "Visible grain",
+        "7": "Tactile",
+        "10": "Raw"
+      }
+    },
+    "accentShare": {
+      "group": "colourAndLight",
+      "label": "Accent share",
+      "asks": "How much of the surface carries brand colour?",
+      "unit": "percent of surface",
+      "stops": {
+        "1": 2,
+        "3": 5,
+        "5": 10,
+        "7": 30,
+        "10": 60
+      }
+    },
+    "saturation": {
+      "group": "colourAndLight",
+      "label": "Saturation",
+      "asks": "How strong is the colour?",
+      "stops": {
+        "1": "Monochrome",
+        "3": "Muted",
+        "5": "Natural",
+        "7": "Rich",
+        "10": "Neon"
+      }
+    },
+    "range": {
+      "group": "colourAndLight",
+      "label": "Range",
+      "asks": "How many hues live together?",
+      "stops": {
+        "1": "1 hue",
+        "3": "2 close hues",
+        "5": "3 hues",
+        "7": "Broad gradient",
+        "10": "Full spectrum"
+      }
+    },
+    "light": {
+      "group": "colourAndLight",
+      "label": "Light",
+      "asks": "Where does the light come from?",
+      "stops": {
+        "1": "Even",
+        "3": "Soft single source",
+        "5": "Directional",
+        "7": "Dramatic",
+        "10": "Self-lit"
+      }
+    },
+    "type": {
+      "group": "voiceAndTime",
+      "label": "Type",
+      "asks": "How much character do the letters have?",
+      "stops": {
+        "1": "Neutral",
+        "3": "Refined",
+        "5": "Distinct",
+        "7": "Characterful",
+        "10": "Display art"
+      }
+    },
+    "motionSpeed": {
+      "group": "voiceAndTime",
+      "label": "Motion speed",
+      "asks": "How quickly does the interface move?",
+      "unit": "ms",
+      "stops": {
+        "1": 600,
+        "3": 400,
+        "5": 250,
+        "7": 180,
+        "10": 120
+      },
+      "note": "Interface transitions. Ambient artwork moves far slower."
+    },
+    "motionCharacter": {
+      "group": "voiceAndTime",
+      "label": "Motion character",
+      "asks": "How does it move?",
+      "stops": {
+        "1": "Drift",
+        "3": "Glide",
+        "5": "Ease",
+        "7": "Snap",
+        "10": "Spring, bounce"
+      }
+    },
+    "sound": {
+      "group": "voiceAndTime",
+      "label": "Sound",
+      "asks": "What does it sound like?",
+      "stops": {
+        "1": "Silent",
+        "3": "Soft tone",
+        "5": "Clear cue",
+        "7": "Rhythmic",
+        "10": "Full score"
+      }
+    },
+    "narrative": {
+      "group": "story",
+      "label": "Narrative",
+      "asks": "How much story does it tell?",
+      "appliesTo": [
+        "image",
+        "motion",
+        "film",
+        "campaign",
+        "space"
+      ],
+      "stops": {
+        "1": "A mark",
+        "3": "A moment",
+        "5": "A before and after",
+        "7": "A short story",
+        "10": "A full arc"
+      }
+    },
+    "humanPresence": {
+      "group": "story",
+      "label": "Human presence",
+      "asks": "How visible are people?",
+      "appliesTo": [
+        "image",
+        "film",
+        "illustration",
+        "campaign"
+      ],
+      "stops": {
+        "1": "None",
+        "3": "Traces",
+        "5": "Hands or silhouette",
+        "7": "A person",
+        "10": "Faces and emotion"
+      }
+    },
+    "camera": {
+      "group": "story",
+      "label": "Camera",
+      "asks": "How does the viewpoint move?",
+      "appliesTo": [
+        "motion",
+        "film",
+        "threeD"
+      ],
+      "stops": {
+        "1": "Locked",
+        "3": "Slow drift",
+        "5": "Smooth move",
+        "7": "Active",
+        "10": "Handheld, wild"
+      }
+    },
+    "cutPace": {
+      "group": "story",
+      "label": "Cut pace",
+      "asks": "How long does an average shot last?",
+      "unit": "seconds per shot",
+      "appliesTo": [
+        "motion",
+        "film"
+      ],
+      "stops": {
+        "1": 8,
+        "3": 5,
+        "5": 3,
+        "7": 1.5,
+        "10": 0.7
+      }
+    },
+    "interactivity": {
+      "group": "story",
+      "label": "Interactivity",
+      "asks": "How much does it answer the person?",
+      "appliesTo": [
+        "ui",
+        "web",
+        "installation",
+        "game"
+      ],
+      "stops": {
+        "1": "Static",
+        "3": "Hover, tap",
+        "5": "Responds to input",
+        "7": "Plays with you",
+        "10": "You shape it"
+      }
+    }
+  },
+  "dialStatus": {
+    "signature": {
+      "count": 3,
+      "allowedMovement": 0,
+      "purpose": "How people recognise the brand."
+    },
+    "core": {
+      "count": 10,
+      "allowedMovement": 1,
+      "purpose": "Holds the family together."
+    },
+    "flex": {
+      "count": "the rest",
+      "allowedMovement": 3,
+      "purpose": "Suits the campaign or the medium."
+    }
+  },
+  "combinationRules": [
+    {
+      "id": "spend-the-budget",
+      "if": {
+        "dialsAtOrAbove": 8
+      },
+      "then": {
+        "maxCount": 3
+      },
+      "why": "Too many extremes cancel each other out."
+    },
+    {
+      "id": "loud-needs-quiet",
+      "if": {
+        "eachDialAtOrAbove": 8
+      },
+      "then": {
+        "pairWithAnotherDialAtOrBelow": 3
+      },
+      "why": "An extreme needs calm around it to be noticed."
+    },
+    {
+      "id": "material-needs-light",
+      "if": {
+        "material": {
+          "min": 7
+        }
+      },
+      "then": {
+        "light": {
+          "min": 5
+        }
+      },
+      "why": "Glass and metal look grey without light."
+    },
+    {
+      "id": "density-limits-detail",
+      "if": {
+        "density": {
+          "min": 8
+        }
+      },
+      "then": {
+        "layers": {
+          "max": 4
+        },
+        "texture": {
+          "max": 3
+        }
+      },
+      "why": "A full space cannot also carry deep layers and heavy texture."
+    },
+    {
+      "id": "fast-needs-simple",
+      "if": {
+        "motionSpeed": {
+          "min": 8
+        }
+      },
+      "then": {
+        "layers": {
+          "max": 4
+        }
+      },
+      "why": "Fast movement is only readable with few moving parts."
+    },
+    {
+      "id": "one-complexity",
+      "if": {
+        "saturation": {
+          "min": 8
+        },
+        "range": {
+          "min": 8
+        }
+      },
+      "then": {
+        "layers": {
+          "max": 4
+        }
+      },
+      "why": "Rich colour needs a simple form, and a complex form needs restrained colour."
+    }
+  ],
+  "contexts": {
+    "movement": "Adjustments stay within each dial's allowed movement and the 1 to 10 scale. A context with overridesSignature may go past both signature and core locks.",
+    "launch": {
+      "adjust": {
+        "energy": 2,
+        "scaleContrast": 2
+      }
+    },
+    "dailyTool": {
+      "adjust": {
+        "energy": -2,
+        "motionSpeed": 2
+      },
+      "set": {
+        "texture": 1
+      }
+    },
+    "paymentErrorLegal": {
+      "adjust": {
+        "tone": -2
+      },
+      "set": {
+        "energy": 2
+      },
+      "also": [
+        "Remove decoration."
+      ],
+      "overridesSignature": true
+    },
+    "celebration": {
+      "adjust": {
+        "energy": 3
+      },
+      "also": [
+        "Keep it brief, then return to rest."
+      ]
+    },
+    "smallScreen": {
+      "adjust": {
+        "layers": -1,
+        "scaleContrast": -2
+      }
+    },
+    "darkMode": {
+      "adjust": {
+        "saturation": -1
+      },
+      "also": [
+        "Light replaces shadow."
+      ]
+    },
+    "anotherCultureOrScript": {
+      "adjust": {},
+      "also": [
+        "Recheck colour meaning, reading direction, line height and letter spacing."
+      ],
+      "overridesSignature": true
+    }
+  },
+  "media": {
+    "translationQuestion": "What would this dial feel like here?",
+    "ui": {
+      "laws": "One main action per screen, a shared grid, the same behaviour for the same element.",
+      "exampleMaterial10": "Blurred, see-through overlays with clean edges."
+    },
+    "illustration": {
+      "laws": "One subject, one light source, one shape family, a limited palette.",
+      "exampleMaterial10": "Overlapping translucent shapes with bright rims."
+    },
+    "motionGraphics": {
+      "laws": "One movement leads, one easing family, a clear start, peak and rest.",
+      "exampleMaterial10": "Highlights that travel as the form turns."
+    },
+    "photoAndFilm": {
+      "laws": "One focal point, motivated light, one colour grade.",
+      "exampleMaterial10": "Backlight, refraction, controlled flare."
+    },
+    "threeD": {
+      "laws": "One hero object, a believable material, controlled reflections.",
+      "exampleMaterial10": "Refraction, thickness, soft studio lamps."
+    },
+    "printAndSocial": {
+      "laws": "Understood in two seconds, rewarding up close.",
+      "exampleMaterial10": "Spot gloss, foil, translucent stock."
+    },
+    "packagingAndSpace": {
+      "laws": "One gesture seen from afar, one detail found by hand.",
+      "exampleMaterial10": "Frosted acrylic, edge lighting."
+    },
+    "sound": {
+      "laws": "One motif, room around it, a clear ending.",
+      "exampleMaterial10": "Airy, resonant, long decay."
+    }
+  },
+  "limits": {
+    "overridable": false,
+    "textContrastMin": 4.5,
+    "largeTextContrastMin": 3,
+    "interfaceContrastMin": 3,
+    "maxFlashesPerSecond": 3,
+    "rules": [
+      "Respect reduced motion, reduced transparency and high contrast.",
+      "Colour is never the only way to carry meaning.",
+      "Spacing follows one scale.",
+      "Never copy another brand's logo, artwork or signature."
+    ]
+  },
+  "disciplines": {
+    "concept": {
+      "rules": [
+        "Find the idea before the look.",
+        "Make many ideas, then choose one. Volume first, judgement second.",
+        "Join two things that are rarely seen together, and keep the link true.",
+        "If the idea needs explaining, it is not ready."
+      ],
+      "ideaTools": [
+        "Reverse it",
+        "Exaggerate the benefit",
+        "Show the absence",
+        "Change the scale",
+        "Borrow a form from another field",
+        "Make the product the hero",
+        "Turn the constraint into the idea",
+        "Say it with no words"
+      ],
+      "test": "Someone who saw it for three seconds can retell it."
+    },
+    "story": {
+      "rules": [
+        "Open with a question, a tension or a surprise.",
+        "One change drives it: something is different at the end.",
+        "Show it, then say it, never both at once.",
+        "End on the feeling, then the name."
+      ],
+      "shape": [
+        "Hook",
+        "Tension",
+        "Turn",
+        "Payoff",
+        "Name"
+      ],
+      "test": "It works with the sound off and the logo hidden."
+    },
+    "words": {
+      "rules": [
+        "Say one thing per line.",
+        "Use the words the audience uses.",
+        "Verbs and nouns carry it. Cut adjectives.",
+        "The headline and the image complete each other, never repeat each other.",
+        "A button says exactly what happens next.",
+        "An error says what happened and what to do."
+      ],
+      "headlineWords": {
+        "ideal": [
+          2,
+          6
+        ],
+        "max": 10
+      },
+      "test": "Read it aloud. Cut every word nobody misses."
+    },
+    "composition": {
+      "rules": [
+        "Choose one focal point, then lead the eye to it with size, contrast, direction or space.",
+        "Group by closeness: related things sit nearer than unrelated ones.",
+        "Align everything to something.",
+        "Crop with intent, never by accident.",
+        "Correct by eye: round and pointed shapes overshoot, and a play icon sits slightly right of centre."
+      ],
+      "structures": [
+        "Centre",
+        "Thirds",
+        "Golden section",
+        "Grid",
+        "Diagonal",
+        "Frame within a frame",
+        "Repetition with one break"
+      ],
+      "test": "Blur it, mirror it and shrink it. It still holds."
+    },
+    "grid": {
+      "baseUnit": 8,
+      "unit": "px",
+      "halfStep": 4,
+      "spacing": [
+        4,
+        8,
+        16,
+        24,
+        32,
+        48,
+        64,
+        96,
+        128
+      ],
+      "columns": {
+        "phone": 4,
+        "tablet": 8,
+        "desktop": 12
+      },
+      "rules": [
+        "Space inside a group is smaller than space around it.",
+        "Outer margins are at least as large as the gutters.",
+        "Print uses the same ratios in mm."
+      ]
+    },
+    "typography": {
+      "rules": [
+        "Two families at most, two or three weights.",
+        "Sizes come from one ratio.",
+        "Line height falls as size grows.",
+        "Large type is set tighter, small type looser. Never tighten joined scripts such as Arabic or Persian.",
+        "Line length is 45 to 75 characters for reading.",
+        "Left-align long text, or right-align it for right-to-left scripts. Centre only short lines."
+      ],
+      "ratios": {
+        "quiet": 1.2,
+        "balanced": 1.25,
+        "expressive": 1.333,
+        "dramatic": 1.5
+      },
+      "lineHeight": {
+        "body": 1.5,
+        "heading": 1.2,
+        "display": 1.05
+      },
+      "minimum": {
+        "bodyPx": 16,
+        "captionPx": 12,
+        "printBodyPt": 8
+      },
+      "roles": [
+        "Display",
+        "Heading",
+        "Body",
+        "Label",
+        "Caption",
+        "Data"
+      ],
+      "test": "Hierarchy is clear in one colour and one weight."
+    },
+    "colour": {
+      "rules": [
+        "Give every colour a job before choosing its shade.",
+        "Work in a perceptual space such as OKLCH, so steps look even.",
+        "Blend gradients through a perceptual space to avoid grey middles.",
+        "Check colour in greyscale, for colour blindness, and on a cheap screen.",
+        "Dark mode is designed, not inverted."
+      ],
+      "roles": [
+        "Primary",
+        "Surface",
+        "Text",
+        "Border",
+        "Accent",
+        "Success",
+        "Warning",
+        "Error"
+      ],
+      "balance": {
+        "dominant": 60,
+        "supporting": 30,
+        "accent": 10
+      },
+      "harmonies": [
+        "One hue",
+        "Neighbours",
+        "Opposites",
+        "Triad"
+      ],
+      "test": "Remove the logo. The palette still says who it is."
+    },
+    "light": {
+      "rules": [
+        "Choose one main light and its direction before anything else.",
+        "Highlights, shadows and reflections all agree with it.",
+        "Shadows carry a hint of the surrounding colour.",
+        "Separate the subject from the background with light before adding an outline."
+      ],
+      "setups": [
+        "Soft window",
+        "Single hard key",
+        "Rim light",
+        "Backlight",
+        "Self-lit",
+        "Even studio"
+      ],
+      "test": "Anyone can point to where the light comes from."
+    },
+    "identity": {
+      "rules": [
+        "Build the mark in one colour first.",
+        "It works at 16px and on a building.",
+        "Design the system, not only the mark: colour, type, shape, motion, sound and voice.",
+        "Define clear space and minimum size.",
+        "It must be ownable: search for similar marks before finalising."
+      ],
+      "markTypes": [
+        "Wordmark",
+        "Lettermark",
+        "Symbol",
+        "Combination",
+        "Emblem",
+        "Responsive system"
+      ],
+      "test": "A person can draw it roughly from memory."
+    },
+    "icons": {
+      "rules": [
+        "One grid, one style, one corner, one optical weight.",
+        "Draw the idea, not the detail.",
+        "Round, square and tall shapes are sized by eye to look equal.",
+        "Pair with a label unless the meaning is universal."
+      ],
+      "sizesPx": [
+        16,
+        24,
+        32
+      ],
+      "test": "Each one is named correctly by someone who has not seen it."
+    },
+    "illustration": {
+      "rules": [
+        "Fix the character, line, light, palette and level of detail in a style sheet.",
+        "Give every picture one subject and one action.",
+        "Simplify where nothing happens, detail where the eye should stop.",
+        "People are drawn with varied bodies, ages and backgrounds, without stereotype."
+      ],
+      "test": "Two pictures by two artists look like one hand."
+    },
+    "photography": {
+      "rules": [
+        "Decide the light, lens, distance, colour and moment for the whole set.",
+        "Real moments beat posed ones.",
+        "Leave space where words will go.",
+        "Retouch the picture, not the person."
+      ],
+      "test": "Any three pictures sit together as a set."
+    },
+    "interface": {
+      "rules": [
+        "One main action per screen.",
+        "The interface shows where you are, what you can do and what just happened.",
+        "Same element, same behaviour, everywhere.",
+        "Design every state, not only the perfect one.",
+        "Ask for as little as possible, as late as possible.",
+        "Prevent the mistake before explaining it. Offer undo."
+      ],
+      "states": [
+        "Default",
+        "Hover",
+        "Focus",
+        "Pressed",
+        "Selected",
+        "Disabled",
+        "Loading",
+        "Empty",
+        "Error",
+        "Success",
+        "Offline"
+      ],
+      "minimumTouchPx": 44,
+      "feedbackMs": {
+        "instant": 100,
+        "showProgressAfter": 1000
+      },
+      "layers": [
+        "Page",
+        "Raised",
+        "Sticky",
+        "Menu",
+        "Dialog",
+        "Message"
+      ],
+      "test": "A first-time visitor finishes the main task without help."
+    },
+    "dataVisualisation": {
+      "rules": [
+        "Start from the question the chart answers, and put the answer in the title.",
+        "Bars start at zero.",
+        "Label directly instead of using a legend where possible.",
+        "Highlight one thing and quieten the rest.",
+        "Never bend the scale to make the point."
+      ],
+      "test": "The point is understood in five seconds."
+    },
+    "motion": {
+      "rules": [
+        "Every movement explains, guides or delights. Otherwise it stays still.",
+        "One element leads and the rest follow slightly later.",
+        "Arrive softly. Leave faster than you arrive.",
+        "Use anticipation, follow-through and overlap in proportion to the brand's energy.",
+        "Hold still long enough to read."
+      ],
+      "interfaceMs": {
+        "micro": [
+          100,
+          200
+        ],
+        "standard": [
+          200,
+          400
+        ],
+        "large": [
+          400,
+          600
+        ]
+      },
+      "easing": {
+        "enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "move": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "leave": "cubic-bezier(0.7, 0, 0.84, 0)"
+      },
+      "staggerMs": [
+        30,
+        80
+      ],
+      "readingTime": "At least 1 second plus 0.3 seconds per word.",
+      "test": "Every paused frame is a good still."
+    },
+    "film": {
+      "rules": [
+        "Plan it as shots with a purpose, then as a rhythm.",
+        "Change size or angle clearly between shots.",
+        "Move the camera only for a reason.",
+        "Cut on action, on a look or on sound.",
+        "Keep faces, clothes, light and screen direction consistent."
+      ],
+      "shotSizes": [
+        "Wide",
+        "Full",
+        "Medium",
+        "Close",
+        "Detail"
+      ],
+      "plan": [
+        "Script",
+        "Storyboard",
+        "Moving storyboard",
+        "Shoot or generate",
+        "Edit",
+        "Grade",
+        "Sound",
+        "Versions"
+      ],
+      "test": "The story is clear with the sound off, and the feeling is clear with the picture off."
+    },
+    "sound": {
+      "rules": [
+        "Choose one signature sound and repeat it.",
+        "Leave silence around what matters.",
+        "Interface sounds are short, quiet and optional.",
+        "Voice sits above music. Music sits above effects."
+      ],
+      "signatureSeconds": [
+        1,
+        3
+      ],
+      "loudness": {
+        "broadcastEuropeLUFS": -23,
+        "broadcastUsLKFS": -24,
+        "onlineLUFS": -14
+      },
+      "test": "People recognise it with their eyes closed."
+    },
+    "threeD": {
+      "rules": [
+        "The silhouette reads before the material.",
+        "Edges are bevelled, because real edges catch light.",
+        "Materials have slight imperfection unless the brand is purely abstract.",
+        "One hero object, clean topology, realistic scale."
+      ],
+      "test": "The outline alone is recognisable."
+    },
+    "printAndMaterial": {
+      "rules": [
+        "Choose the stock and finish as part of the idea.",
+        "One special finish at most.",
+        "Proof on the real material and in the real light.",
+        "Prefer recyclable, single-material solutions."
+      ],
+      "bleedMm": 3,
+      "resolutionDpi": 300,
+      "colour": "CMYK with named spot colours",
+      "test": "It is worth keeping."
+    },
+    "spaceAndExperience": {
+      "rules": [
+        "Plan the arrival, the peak and the goodbye.",
+        "Design for the first look from afar and the last touch up close.",
+        "Guide with light and sightlines before signs.",
+        "Give people one moment they want to share.",
+        "Routes, heights and signs work for everyone."
+      ],
+      "test": "A visitor can describe the peak moment the next day."
+    },
+    "aiGeneration": {
+      "promptOrder": [
+        "Subject",
+        "Action",
+        "Setting",
+        "Composition",
+        "Light",
+        "Material",
+        "Colour",
+        "Style from the dials",
+        "Camera or medium",
+        "Format",
+        "Avoid"
+      ],
+      "rules": [
+        "Translate the dials into plain visual words.",
+        "Lock character, product and brand references, and reuse the same ones.",
+        "Change one thing at a time.",
+        "Check hands, faces, text, logos and physics at full size.",
+        "Do not ask for a living artist's style or another brand's look.",
+        "Get consent for real people, and label generated work where the law or the platform asks for it."
+      ],
+      "test": "It passes the same craft check as anything made by hand."
+    }
+  },
+  "deliverables": {
+    "note": "Formats are common starting points. Confirm the current specification with the platform, printer or broadcaster before production. attentionSeconds is how long you can count on, not how long it may last. 0 means people come with a task, so attention is given.",
+    "items": {
+      "logo": {
+        "family": "identity",
+        "job": "Be recognised.",
+        "attentionSeconds": 1,
+        "disciplines": [
+          "concept",
+          "identity",
+          "composition"
+        ],
+        "mustHave": [
+          "One-colour master",
+          "Light, dark and full-colour versions",
+          "Small-size version",
+          "Clear space and minimum size"
+        ],
+        "formats": [
+          "SVG",
+          "PDF",
+          "PNG"
+        ],
+        "adjust": {
+          "layers": -3,
+          "texture": -3
+        },
+        "avoid": [
+          "Effects that carry the idea",
+          "Trends",
+          "More than one idea"
+        ],
+        "test": "Recognisable at 16px, in one colour, in one second."
+      },
+      "brandIdentity": {
+        "family": "identity",
+        "job": "Make everything look like one voice.",
+        "attentionSeconds": 3,
+        "disciplines": [
+          "identity",
+          "colour",
+          "typography",
+          "motion",
+          "sound",
+          "words"
+        ],
+        "mustHave": [
+          "Logo set",
+          "Colour and type roles",
+          "Shape and image style",
+          "Motion and sound signature",
+          "Real examples",
+          "Do and do not"
+        ],
+        "formats": [
+          "Guideline",
+          "Token file",
+          "Templates"
+        ],
+        "test": "A new designer makes something on-brand on day one."
+      },
+      "appIcon": {
+        "family": "identity",
+        "job": "Be found and tapped.",
+        "attentionSeconds": 1,
+        "disciplines": [
+          "identity",
+          "icons"
+        ],
+        "mustHave": [
+          "One symbol",
+          "No small text",
+          "Works on any wallpaper"
+        ],
+        "formats": [
+          "1024 x 1024 px master",
+          "Android adaptive 108 dp with a 66 dp safe zone"
+        ],
+        "adjust": {
+          "scaleContrast": 2
+        },
+        "test": "Found in a full screen of icons within a second."
+      },
+      "iconSet": {
+        "family": "identity",
+        "job": "Name things without words.",
+        "attentionSeconds": 1,
+        "disciplines": [
+          "icons"
+        ],
+        "mustHave": [
+          "One grid",
+          "All sizes",
+          "Names and meanings"
+        ],
+        "formats": [
+          "SVG at 16, 24 and 32 px"
+        ],
+        "test": "All icons look equally heavy in a row."
+      },
+      "website": {
+        "family": "digital",
+        "job": "Explain, convince and lead to an action.",
+        "attentionSeconds": 5,
+        "disciplines": [
+          "words",
+          "interface",
+          "composition",
+          "typography",
+          "motion"
+        ],
+        "mustHave": [
+          "Clear promise above the fold",
+          "One main action",
+          "Proof",
+          "Fast loading",
+          "Search and share details"
+        ],
+        "formats": [
+          "Phone, tablet, desktop"
+        ],
+        "test": "A stranger can say what it is and what to do in five seconds."
+      },
+      "landingPage": {
+        "family": "digital",
+        "job": "Win one action.",
+        "attentionSeconds": 3,
+        "disciplines": [
+          "words",
+          "interface",
+          "composition"
+        ],
+        "mustHave": [
+          "One promise",
+          "One centrepiece",
+          "One repeated action",
+          "Proof near the action"
+        ],
+        "formats": [
+          "Phone first"
+        ],
+        "context": "launch",
+        "test": "Nothing on the page competes with the action."
+      },
+      "productInterface": {
+        "family": "digital",
+        "job": "Let people finish their task.",
+        "attentionSeconds": 0,
+        "disciplines": [
+          "interface",
+          "typography",
+          "colour",
+          "motion"
+        ],
+        "mustHave": [
+          "All states",
+          "Keyboard and screen reader support",
+          "Reusable components"
+        ],
+        "formats": [
+          "Component library",
+          "Screens",
+          "Prototype"
+        ],
+        "context": "dailyTool",
+        "test": "The main task is finished without help."
+      },
+      "designSystem": {
+        "family": "digital",
+        "job": "Make the right choice the easy one.",
+        "attentionSeconds": 0,
+        "disciplines": [
+          "grid",
+          "typography",
+          "colour",
+          "interface",
+          "motion"
+        ],
+        "mustHave": [
+          "Tokens",
+          "Components with every state",
+          "Usage rules",
+          "Versions and change log"
+        ],
+        "formats": [
+          "Code package",
+          "Design library",
+          "Docs"
+        ],
+        "test": "One token change updates every product."
+      },
+      "dashboard": {
+        "family": "digital",
+        "job": "Show what needs attention.",
+        "attentionSeconds": 5,
+        "disciplines": [
+          "dataVisualisation",
+          "interface"
+        ],
+        "mustHave": [
+          "The answer first",
+          "Comparison",
+          "Path to the detail"
+        ],
+        "formats": [
+          "Desktop and phone summary"
+        ],
+        "context": "dailyTool",
+        "test": "The most important change is seen first."
+      },
+      "email": {
+        "family": "digital",
+        "job": "Earn one click.",
+        "attentionSeconds": 3,
+        "disciplines": [
+          "words",
+          "composition"
+        ],
+        "mustHave": [
+          "Clear subject and preview line",
+          "One message",
+          "Works without images"
+        ],
+        "formats": [
+          "600 px wide"
+        ],
+        "test": "The point and the action are clear with images off."
+      },
+      "presentation": {
+        "family": "digital",
+        "job": "Carry a speaker's argument.",
+        "attentionSeconds": 3,
+        "disciplines": [
+          "story",
+          "words",
+          "composition",
+          "dataVisualisation"
+        ],
+        "mustHave": [
+          "One idea per slide",
+          "Titles that state the point",
+          "Appendix for detail"
+        ],
+        "formats": [
+          "16:9"
+        ],
+        "test": "The titles alone tell the story."
+      },
+      "game": {
+        "family": "digital",
+        "job": "Reward play.",
+        "attentionSeconds": 10,
+        "disciplines": [
+          "concept",
+          "interface",
+          "motion",
+          "sound",
+          "threeD"
+        ],
+        "mustHave": [
+          "Clear goal",
+          "Instant feedback",
+          "Fair difficulty",
+          "Readable action"
+        ],
+        "formats": [
+          "Per platform"
+        ],
+        "adjust": {
+          "interactivity": 3
+        },
+        "test": "A new player smiles in the first minute."
+      },
+      "socialPost": {
+        "family": "social",
+        "job": "Stop the scroll.",
+        "attentionSeconds": 1,
+        "disciplines": [
+          "concept",
+          "words",
+          "composition"
+        ],
+        "mustHave": [
+          "One focal point",
+          "Large type",
+          "Readable on a phone"
+        ],
+        "formats": [
+          "1080 x 1350 px",
+          "1080 x 1080 px"
+        ],
+        "adjust": {
+          "scaleContrast": 2
+        },
+        "test": "Understood with a thumb moving."
+      },
+      "carousel": {
+        "family": "social",
+        "job": "Earn the swipe.",
+        "attentionSeconds": 2,
+        "disciplines": [
+          "story",
+          "words"
+        ],
+        "mustHave": [
+          "Hook first",
+          "One point per card",
+          "Payoff and action last"
+        ],
+        "formats": [
+          "1080 x 1350 px"
+        ],
+        "test": "Card one makes you need card two."
+      },
+      "storyOrReel": {
+        "family": "social",
+        "job": "Hook, reward, repeat.",
+        "attentionSeconds": 2,
+        "disciplines": [
+          "story",
+          "film",
+          "motion",
+          "sound"
+        ],
+        "mustHave": [
+          "Hook in the first two seconds",
+          "Captions",
+          "Key content away from the edges"
+        ],
+        "formats": [
+          "1080 x 1920 px"
+        ],
+        "adjust": {
+          "cutPace": 2,
+          "energy": 1
+        },
+        "test": "It works muted and loops well."
+      },
+      "thumbnail": {
+        "family": "social",
+        "job": "Win the click honestly.",
+        "attentionSeconds": 1,
+        "disciplines": [
+          "composition",
+          "words"
+        ],
+        "mustHave": [
+          "One face or object",
+          "Up to four words",
+          "Strong contrast"
+        ],
+        "formats": [
+          "1280 x 720 px"
+        ],
+        "adjust": {
+          "scaleContrast": 3
+        },
+        "test": "Clear at the size of a stamp, and true to the content."
+      },
+      "adStatic": {
+        "family": "advertising",
+        "job": "Make one point and be remembered.",
+        "attentionSeconds": 2,
+        "disciplines": [
+          "concept",
+          "words",
+          "composition"
+        ],
+        "mustHave": [
+          "One idea",
+          "Brand clear within a second",
+          "One action"
+        ],
+        "formats": [
+          "1:1",
+          "4:5",
+          "9:16",
+          "16:9"
+        ],
+        "context": "launch",
+        "test": "Covering the logo, the idea still points to the brand."
+      },
+      "displayBanner": {
+        "family": "advertising",
+        "job": "Be noticed politely.",
+        "attentionSeconds": 1,
+        "disciplines": [
+          "words",
+          "motion"
+        ],
+        "mustHave": [
+          "Message readable in the final frame",
+          "Clear edge",
+          "Visible action"
+        ],
+        "formats": [
+          "300 x 250 px",
+          "728 x 90 px",
+          "970 x 250 px",
+          "160 x 600 px",
+          "320 x 50 px"
+        ],
+        "test": "The last frame alone does the job."
+      },
+      "adVideoShort": {
+        "family": "advertising",
+        "job": "One idea in a breath.",
+        "attentionSeconds": 2,
+        "disciplines": [
+          "concept",
+          "story",
+          "film",
+          "sound"
+        ],
+        "mustHave": [
+          "Brand and hook in the first two seconds",
+          "Captions",
+          "Single action"
+        ],
+        "formats": [
+          "6 s",
+          "15 s",
+          "9:16, 1:1 and 16:9"
+        ],
+        "context": "launch",
+        "adjust": {
+          "cutPace": 2
+        },
+        "test": "It is still an ad when stopped at three seconds."
+      },
+      "adFilm": {
+        "family": "advertising",
+        "job": "Make people feel, then remember who made them feel it.",
+        "attentionSeconds": 5,
+        "disciplines": [
+          "concept",
+          "story",
+          "film",
+          "light",
+          "sound"
+        ],
+        "mustHave": [
+          "One truth",
+          "One turn",
+          "Earned ending",
+          "Cut-downs planned from the start"
+        ],
+        "formats": [
+          "30 s",
+          "60 s",
+          "Longer online cut"
+        ],
+        "adjust": {
+          "narrative": 3
+        },
+        "test": "People retell the story and name the brand."
+      },
+      "billboard": {
+        "family": "advertising",
+        "job": "Land at a glance.",
+        "attentionSeconds": 3,
+        "disciplines": [
+          "concept",
+          "words",
+          "composition"
+        ],
+        "mustHave": [
+          "Up to seven words",
+          "One image",
+          "High contrast from afar"
+        ],
+        "formats": [
+          "Per site"
+        ],
+        "adjust": {
+          "scaleContrast": 3,
+          "density": -2
+        },
+        "test": "Read from a moving car."
+      },
+      "campaign": {
+        "family": "advertising",
+        "job": "One idea, many places.",
+        "attentionSeconds": 3,
+        "disciplines": [
+          "concept",
+          "story",
+          "identity"
+        ],
+        "mustHave": [
+          "Campaign line",
+          "Key visual",
+          "Role for each channel",
+          "Rollout: tease, reveal, sustain"
+        ],
+        "formats": [
+          "Toolkit"
+        ],
+        "context": "launch",
+        "test": "Every piece stands alone and belongs together."
+      },
+      "keyVisual": {
+        "family": "advertising",
+        "job": "Hold the whole campaign in one image.",
+        "attentionSeconds": 2,
+        "disciplines": [
+          "concept",
+          "composition",
+          "light"
+        ],
+        "mustHave": [
+          "One hero",
+          "Room for words",
+          "Survives every crop"
+        ],
+        "formats": [
+          "Layered master",
+          "1:1, 4:5, 9:16 and 16:9"
+        ],
+        "test": "It is chosen first from a wall of options."
+      },
+      "motionGraphic": {
+        "family": "motion",
+        "job": "Explain or excite through movement.",
+        "attentionSeconds": 3,
+        "disciplines": [
+          "motion",
+          "composition",
+          "sound"
+        ],
+        "mustHave": [
+          "Clear start, peak and rest",
+          "Readable holds",
+          "Still end frame"
+        ],
+        "formats": [
+          "1920 x 1080 px",
+          "1080 x 1920 px"
+        ],
+        "test": "Any paused frame is good design."
+      },
+      "logoAnimation": {
+        "family": "motion",
+        "job": "Bring the mark to life.",
+        "attentionSeconds": 2,
+        "disciplines": [
+          "identity",
+          "motion",
+          "sound"
+        ],
+        "mustHave": [
+          "Ends on the exact logo",
+          "Sound version and silent version"
+        ],
+        "formats": [
+          "1 to 3 s",
+          "Transparent version"
+        ],
+        "test": "It feels like the brand before the logo is complete."
+      },
+      "explainerVideo": {
+        "family": "motion",
+        "job": "Make it simple.",
+        "attentionSeconds": 5,
+        "disciplines": [
+          "story",
+          "words",
+          "motion"
+        ],
+        "mustHave": [
+          "Problem first",
+          "One example",
+          "Voice and picture in step"
+        ],
+        "formats": [
+          "60 to 90 s"
+        ],
+        "test": "A viewer can explain it to a friend."
+      },
+      "titleSequence": {
+        "family": "motion",
+        "job": "Set the world and the mood.",
+        "attentionSeconds": 5,
+        "disciplines": [
+          "concept",
+          "typography",
+          "motion",
+          "sound"
+        ],
+        "mustHave": [
+          "One visual metaphor",
+          "Readable names"
+        ],
+        "formats": [
+          "Per delivery"
+        ],
+        "test": "You know the genre without the title."
+      },
+      "musicVideo": {
+        "family": "motion",
+        "job": "Make the song visible.",
+        "attentionSeconds": 3,
+        "disciplines": [
+          "story",
+          "film",
+          "light",
+          "sound"
+        ],
+        "mustHave": [
+          "Cuts that serve the rhythm",
+          "One visual world",
+          "Accurate lip sync"
+        ],
+        "formats": [
+          "16:9 and 9:16"
+        ],
+        "test": "Muted, you can still feel the beat."
+      },
+      "filmOrShort": {
+        "family": "motion",
+        "job": "Tell a story worth the time.",
+        "attentionSeconds": 10,
+        "disciplines": [
+          "story",
+          "film",
+          "light",
+          "sound"
+        ],
+        "mustHave": [
+          "Character who wants something",
+          "Change",
+          "Consistent world"
+        ],
+        "formats": [
+          "Per delivery"
+        ],
+        "adjust": {
+          "narrative": 3
+        },
+        "test": "People ask what happens next."
+      },
+      "threeDRender": {
+        "family": "image",
+        "job": "Make it desirable and believable.",
+        "attentionSeconds": 2,
+        "disciplines": [
+          "threeD",
+          "light",
+          "composition"
+        ],
+        "mustHave": [
+          "Hero angle",
+          "Material close-up",
+          "Clean background version"
+        ],
+        "formats": [
+          "4K still",
+          "Transparent version"
+        ],
+        "test": "The hand wants to touch it."
+      },
+      "photoShoot": {
+        "family": "image",
+        "job": "Show it true and at its best.",
+        "attentionSeconds": 2,
+        "disciplines": [
+          "photography",
+          "light",
+          "composition"
+        ],
+        "mustHave": [
+          "Shot list",
+          "Hero, context and detail",
+          "Room for words"
+        ],
+        "formats": [
+          "Raw and graded",
+          "All crops"
+        ],
+        "test": "Any three pictures sit together."
+      },
+      "illustrationSet": {
+        "family": "image",
+        "job": "Say what a photo cannot.",
+        "attentionSeconds": 2,
+        "disciplines": [
+          "illustration",
+          "colour"
+        ],
+        "mustHave": [
+          "Style sheet",
+          "Consistent characters",
+          "Diverse people"
+        ],
+        "formats": [
+          "SVG or layered file"
+        ],
+        "test": "It looks like one hand made it all."
+      },
+      "infographic": {
+        "family": "image",
+        "job": "Make a fact clear.",
+        "attentionSeconds": 5,
+        "disciplines": [
+          "dataVisualisation",
+          "words"
+        ],
+        "mustHave": [
+          "One question",
+          "Named source",
+          "Honest scale"
+        ],
+        "formats": [
+          "Web and print"
+        ],
+        "test": "The answer is found in five seconds."
+      },
+      "albumCover": {
+        "family": "image",
+        "job": "Give the sound a face.",
+        "attentionSeconds": 1,
+        "disciplines": [
+          "concept",
+          "composition",
+          "typography"
+        ],
+        "mustHave": [
+          "One image",
+          "Works tiny"
+        ],
+        "formats": [
+          "3000 x 3000 px"
+        ],
+        "test": "You can guess the mood of the music."
+      },
+      "poster": {
+        "family": "print",
+        "job": "Stop someone walking past.",
+        "attentionSeconds": 3,
+        "disciplines": [
+          "concept",
+          "composition",
+          "typography"
+        ],
+        "mustHave": [
+          "One idea",
+          "Three reading distances: far, near, close"
+        ],
+        "formats": [
+          "A3",
+          "A2",
+          "24 x 36 in"
+        ],
+        "adjust": {
+          "scaleContrast": 3
+        },
+        "test": "It would be taken home."
+      },
+      "businessCard": {
+        "family": "print",
+        "job": "Be kept.",
+        "attentionSeconds": 3,
+        "disciplines": [
+          "identity",
+          "printAndMaterial"
+        ],
+        "mustHave": [
+          "Name, role, one way to reach you"
+        ],
+        "formats": [
+          "85 x 55 mm",
+          "3.5 x 2 in"
+        ],
+        "test": "It feels like the brand with eyes closed."
+      },
+      "brochureOrBook": {
+        "family": "print",
+        "job": "Reward time.",
+        "attentionSeconds": 5,
+        "disciplines": [
+          "typography",
+          "composition",
+          "printAndMaterial"
+        ],
+        "mustHave": [
+          "Pacing of loud and quiet pages",
+          "Clear navigation"
+        ],
+        "formats": [
+          "Per printer"
+        ],
+        "test": "Every spread has one reason to pause."
+      },
+      "packaging": {
+        "family": "print",
+        "job": "Win the shelf, then the unboxing.",
+        "attentionSeconds": 3,
+        "disciplines": [
+          "concept",
+          "identity",
+          "printAndMaterial"
+        ],
+        "mustHave": [
+          "Brand, product and variant in that order",
+          "Legal text and barcode",
+          "Opening moment"
+        ],
+        "formats": [
+          "Dieline from the maker"
+        ],
+        "test": "Found on the shelf from three metres."
+      },
+      "merchandise": {
+        "family": "print",
+        "job": "Be worn by choice.",
+        "attentionSeconds": 2,
+        "disciplines": [
+          "concept",
+          "identity"
+        ],
+        "mustHave": [
+          "Good without the logo"
+        ],
+        "formats": [
+          "Per item"
+        ],
+        "test": "People would pay for it."
+      },
+      "signage": {
+        "family": "space",
+        "job": "Get people there.",
+        "attentionSeconds": 2,
+        "disciplines": [
+          "spaceAndExperience",
+          "typography",
+          "icons"
+        ],
+        "mustHave": [
+          "Decision points",
+          "High contrast",
+          "Readable distance"
+        ],
+        "formats": [
+          "Per site"
+        ],
+        "test": "Nobody asks the way."
+      },
+      "eventOrStage": {
+        "family": "space",
+        "job": "Create the moment people came for.",
+        "attentionSeconds": 5,
+        "disciplines": [
+          "spaceAndExperience",
+          "light",
+          "motion",
+          "sound"
+        ],
+        "mustHave": [
+          "Arrival, peak and goodbye",
+          "Works in the room and on camera"
+        ],
+        "formats": [
+          "Per venue"
+        ],
+        "test": "The photos people take look like the brand."
+      },
+      "exhibitionOrRetail": {
+        "family": "space",
+        "job": "Draw in, slow down, remember.",
+        "attentionSeconds": 5,
+        "disciplines": [
+          "spaceAndExperience",
+          "light",
+          "printAndMaterial"
+        ],
+        "mustHave": [
+          "View from afar",
+          "A thing to touch",
+          "Clear route"
+        ],
+        "formats": [
+          "Per site"
+        ],
+        "test": "Visitors stay longer than planned."
+      },
+      "soundIdentity": {
+        "family": "sound",
+        "job": "Be recognised without a screen.",
+        "attentionSeconds": 2,
+        "disciplines": [
+          "sound",
+          "identity"
+        ],
+        "mustHave": [
+          "Signature sound",
+          "Longer theme",
+          "Interface family"
+        ],
+        "formats": [
+          "1 to 3 s signature",
+          "WAV masters"
+        ],
+        "test": "Hummed after one day."
+      },
+      "podcastOrAudioAd": {
+        "family": "sound",
+        "job": "Paint a picture in the ear.",
+        "attentionSeconds": 3,
+        "disciplines": [
+          "story",
+          "words",
+          "sound"
+        ],
+        "mustHave": [
+          "Name said early and late",
+          "One scene"
+        ],
+        "formats": [
+          "15 s",
+          "30 s"
+        ],
+        "test": "You can see it with your eyes closed."
+      },
+      "productDesign": {
+        "family": "product",
+        "job": "Make the use obvious and the object loved.",
+        "attentionSeconds": 3,
+        "disciplines": [
+          "concept",
+          "threeD",
+          "printAndMaterial"
+        ],
+        "mustHave": [
+          "Form explains use",
+          "Honest material",
+          "Repairable parts"
+        ],
+        "formats": [
+          "Drawings",
+          "Prototype"
+        ],
+        "test": "Used correctly without instructions."
+      },
+      "immersive": {
+        "family": "product",
+        "job": "Make a world that answers.",
+        "attentionSeconds": 10,
+        "disciplines": [
+          "spaceAndExperience",
+          "threeD",
+          "interface",
+          "sound"
+        ],
+        "mustHave": [
+          "Comfort first",
+          "Clear way to act",
+          "Steady frame rate"
+        ],
+        "formats": [
+          "Per device"
+        ],
+        "adjust": {
+          "interactivity": 3
+        },
+        "test": "People forget the device and feel well afterwards."
+      }
+    }
+  },
+  "process": [
+    {
+      "step": 1,
+      "name": "Read",
+      "do": "Collect the brand's rules, audience and message."
+    },
+    {
+      "step": 2,
+      "name": "Distil",
+      "do": "Write the idea in one sentence and the feeling in three words."
+    },
+    {
+      "step": 3,
+      "name": "Dial",
+      "do": "Set the spectrum and name the signature dials."
+    },
+    {
+      "step": 4,
+      "name": "Compose",
+      "do": "Solve it in greyscale first."
+    },
+    {
+      "step": 5,
+      "name": "Express",
+      "do": "Add colour, material, light and type."
+    },
+    {
+      "step": 6,
+      "name": "Animate",
+      "do": "Move only what helps the idea."
+    },
+    {
+      "step": 7,
+      "name": "Refine",
+      "do": "Align, smooth, correct by eye, and remove one more thing."
+    },
+    {
+      "step": 8,
+      "name": "Codify",
+      "do": "Save what worked as tokens and rules for the next piece."
+    }
+  ],
+  "production": {
+    "scope": "Agree the deliverables, formats, versions, rights and dates before starting.",
+    "stages": [
+      {
+        "name": "Brief",
+        "approve": "The one thing to remember"
+      },
+      {
+        "name": "Concept",
+        "approve": "One idea of three"
+      },
+      {
+        "name": "Design",
+        "approve": "The key piece, fully finished"
+      },
+      {
+        "name": "Roll-out",
+        "approve": "All formats"
+      },
+      {
+        "name": "Handover",
+        "approve": "Files, rights and rules"
+      }
+    ],
+    "files": {
+      "naming": "brand_project_piece_format_language_v01",
+      "keep": [
+        "Editable master",
+        "Exports",
+        "Fonts and licences",
+        "Colour profiles"
+      ]
+    },
+    "adaptation": [
+      "Redesign for each format, do not only resize.",
+      "Leave about 35% more room for translation from English.",
+      "Mirror layout for right-to-left scripts, but never mirror logos, numbers or clocks."
+    ],
+    "rights": [
+      "Licence every font, image, voice, track and model.",
+      "Keep written permission from people shown.",
+      "Search trademarks for names and marks."
+    ],
+    "responsibility": [
+      "Never mislead: no false claims, fake reviews or dark patterns.",
+      "Represent people with respect.",
+      "Choose lighter files, less material and longer life."
+    ]
+  },
+  "feedback": {
+    "order": [
+      "Is the idea right?",
+      "Is the hierarchy right?",
+      "Is it the brand?",
+      "Is the craft finished?"
+    ],
+    "rules": [
+      "Judge against the brief, not personal taste.",
+      "Name the problem, not the solution.",
+      "Fix the highest level first.",
+      "One person decides."
+    ]
+  },
+  "craftCheck": [
+    {
+      "id": "squint",
+      "ask": "Is the hierarchy still clear when blurred?"
+    },
+    {
+      "id": "logo-off",
+      "ask": "Would people still know whose it is?"
+    },
+    {
+      "id": "remove-one",
+      "ask": "Does it get worse if anything is taken away?"
+    },
+    {
+      "id": "zoom-in",
+      "ask": "Is it clean at 400%, in edges, blends and spacing?"
+    },
+    {
+      "id": "side-by-side",
+      "ask": "Does it belong with the brand's other work?"
+    },
+    {
+      "id": "everyone",
+      "ask": "Does it work in light and dark, on small screens and with reduced motion?"
+    },
+    {
+      "id": "original",
+      "ask": "Is it inspired by others without borrowing their signature?"
+    }
+  ],
+  "score": {
+    "criteria": [
+      "idea",
+      "hierarchy",
+      "composition",
+      "brandFit",
+      "craft",
+      "originality",
+      "access"
+    ],
+    "each": {
+      "min": 0,
+      "max": 5
+    },
+    "maxTotal": 35,
+    "results": [
+      {
+        "result": "rework",
+        "when": "total below 24, or access below 4",
+        "do": "Go back to composition."
+      },
+      {
+        "result": "refine",
+        "when": "total 24 to 29, or any criterion below 4",
+        "do": "Improve the weakest criterion."
+      },
+      {
+        "result": "ship",
+        "when": "total 30 or more, and nothing below 4"
+      }
+    ],
+    "order": "Use the first result that matches."
+  },
+  "antiPatterns": [
+    {
+      "sign": "Everything is emphasised",
+      "fix": "Choose one thing and quieten the rest."
+    },
+    {
+      "sign": "Decoration without a reason",
+      "fix": "Remove it, or give it the idea to carry."
+    },
+    {
+      "sign": "Looks like everyone else's",
+      "fix": "Go back to the truth only this brand can claim."
+    },
+    {
+      "sign": "Simple but unfinished",
+      "fix": "Refine proportion, light and edges. Do not add more."
+    },
+    {
+      "sign": "Rich but crowded",
+      "fix": "Halve the layers and enlarge what remains."
+    },
+    {
+      "sign": "Muddy or banded gradient",
+      "fix": "Fewer stops, a perceptual blend, a touch of fine grain."
+    },
+    {
+      "sign": "Almost aligned, almost the same size",
+      "fix": "Make it equal or clearly different."
+    },
+    {
+      "sign": "Movement for its own sake",
+      "fix": "Keep the one that guides the eye."
+    },
+    {
+      "sign": "Each piece looks different",
+      "fix": "Return to the signature dials."
+    }
+  ],
+  "evolution": {
+    "rules": [
+      "Review the dials yearly. Change flex first, core rarely, signature almost never.",
+      "Every new piece either follows a rule or improves it in writing.",
+      "Keep a changelog."
+    ],
+    "measure": [
+      "Recognition without the logo",
+      "Task success",
+      "Attention and recall",
+      "Consistency score",
+      "Accessibility pass rate"
+    ]
+  },
+  "brandTemplate": {
+    "brand": "",
+    "strategy": {
+      "audience": "",
+      "tension": "",
+      "truth": "",
+      "promise": "",
+      "remember": ""
+    },
+    "idea": "",
+    "feeling": [
+      "",
+      "",
+      ""
+    ],
+    "signature": {},
+    "core": {},
+    "flex": {},
+    "always": [
+      "",
+      "",
+      ""
+    ],
+    "never": [
+      "",
+      "",
+      ""
+    ],
+    "heroForm": "",
+    "light": "",
+    "colourRoles": {},
+    "typeRoles": {},
+    "motion": "",
+    "voice": {
+      "isLike": [
+        "",
+        "",
+        ""
+      ],
+      "isNever": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "imageStyle": "",
+    "soundSignature": "",
+    "mediaRules": {}
+  },
+  "brands": {
+    "feather": {
+      "brand": "Feather",
+      "idea": "Everything in its place, and nothing in the way.",
+      "feeling": [
+        "quiet",
+        "clear",
+        "refined"
+      ],
+      "signature": {
+        "saturation": 1,
+        "material": 7,
+        "light": 5
+      },
+      "core": {
+        "energy": 3,
+        "density": 5,
+        "range": 1,
+        "layers": 3,
+        "edge": 5,
+        "corners": 5,
+        "depth": 5,
+        "accentShare": 1,
+        "motionSpeed": 5,
+        "motionCharacter": 3
+      },
+      "flex": {
+        "tone": 3,
+        "era": 6,
+        "realism": 3,
+        "composition": 3,
+        "scaleContrast": 5,
+        "form": 3,
+        "texture": 1,
+        "type": 3,
+        "sound": 2,
+        "narrative": 1,
+        "humanPresence": 1,
+        "camera": 2,
+        "cutPace": 4,
+        "interactivity": 3
+      },
+      "always": [
+        "Black, grey and white in smooth, even shades",
+        "Soft light and glass",
+        "Eased movement"
+      ],
+      "never": [
+        "Colour without a meaning",
+        "Visible steps in a blend",
+        "Effects that carry no purpose"
+      ],
+      "heroForm": "One soft form in graded greys",
+      "light": "One soft source that follows the pointer, fading without an edge",
+      "colourRoles": {
+        "primary": "Graphite in light, pearl in dark",
+        "surface": "White or near-black",
+        "meaning": "Status and errors only"
+      },
+      "typeRoles": {
+        "reading": 400,
+        "emphasis": 500
+      },
+      "motion": "Soft at both ends, still for reduced motion",
+      "note": "The neutral base. A theme without its own mindset inherits these dials."
+    },
+    "qooe": {
+      "brand": "Qooe",
+      "idea": "Creative power that feels effortless.",
+      "feeling": [
+        "calm",
+        "luminous",
+        "precise"
+      ],
+      "signature": {
+        "material": 10,
+        "light": 10,
+        "form": 8
+      },
+      "core": {
+        "energy": 3,
+        "density": 5,
+        "composition": 1,
+        "layers": 5,
+        "edge": 5,
+        "corners": 5,
+        "range": 7,
+        "accentShare": 4,
+        "motionSpeed": 3,
+        "motionCharacter": 3
+      },
+      "flex": {
+        "tone": 4,
+        "era": 7,
+        "realism": 2,
+        "scaleContrast": 5,
+        "depth": 7,
+        "texture": 1,
+        "saturation": 6,
+        "type": 4,
+        "sound": 3,
+        "narrative": 3,
+        "humanPresence": 2,
+        "camera": 2,
+        "cutPace": 4,
+        "interactivity": 4
+      },
+      "always": [
+        "Holographic gradient",
+        "One centred form",
+        "Eased movement"
+      ],
+      "never": [
+        "Solid purple",
+        "Thin strokes",
+        "Crowded layers"
+      ],
+      "heroForm": "Flowing ribbons of glass, one form for each service",
+      "light": "From within, glowing at the edges and fading softly into the background",
+      "colourRoles": {
+        "primary": "Holographic gradient",
+        "flatAccent": "Ice blue",
+        "surface": "White or near-black"
+      },
+      "typeRoles": {
+        "reading": 400,
+        "emphasis": 500
+      },
+      "motion": "Slow and eased, follows the pointer, still for reduced motion",
+      "note": "The strategy, voice, image style and sound are not decided yet. Fill them in with the owner."
+    }
+  },
+  "inheritance": {
+    "rule": "A theme or branch names the brand it comes from and inherits all its dials.",
+    "movement": "It may move a dial only as far as dialStatus allows: signature never, core by 1, flex by 3.",
+    "ownBrand": "A new brand names its own three signature dials. Every dial it leaves out comes from Feather."
+  }
+}

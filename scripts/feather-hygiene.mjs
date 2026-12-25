@@ -47,6 +47,8 @@ const exists = (p) => fs.existsSync(p)
 
 /** Tokens that are not colors, so are not mapped as --color-*. */
 const NON_COLOR = new Set(["--radius"])
+/** Tokens only another token reads: the side of the metal is a part of --display-metal-depth. */
+const PART = new Set(["--display-metal-side"])
 /** Engine-written variables Tailwind v4 consumes natively (its own theme namespace). */
 const TAILWIND_NATIVE = /^--(spacing|shadow-(xs|sm|md|lg|xl)|radius-(xs|control|card|dialog))$/
 
@@ -96,7 +98,11 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
       mapped.set(ref[1], name)
     }
   }
-  for (const n of semantic) if (!mapped.has(n)) problems.push(`${n} is never mapped into Tailwind (@theme inline) — components cannot use it`)
+  // A component also reaches a token through a rule of the foundation that reads it (text-metal, overlay-surface): any
+  // use outside the generated default theme, which only declares.
+  const rules = css.replace(/\/\* default-theme:start[\s\S]*?\/\* default-theme:end \*\//, "")
+  const readByRules = new Set([...rules.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]))
+  for (const n of semantic) if (!mapped.has(n) && !readByRules.has(n) && !PART.has(n)) problems.push(`${n} is never mapped into Tailwind (@theme inline) — components cannot use it`)
   // Two utilities for the same token are an alias pair: one name too many.
   const byTarget = new Map()
   for (const [name, value] of scopes["@theme inline"]) {

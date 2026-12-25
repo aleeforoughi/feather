@@ -9,11 +9,13 @@ describe("the default theme", () => {
   it("in foundation.css is exactly themes/feather.json and themes/feather-dark.json", () => {
     expect(css).toContain(defaultThemeCss())
   })
-  it("is black and white: the primary is ink, and no accent color is set", () => {
+  it("is black, grey and white: every colour is a pure grey except the red of an error, and no accent is set", () => {
     for (const name of ["feather", "feather-dark"]) {
       const theme = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, `../themes/${name}.json`), "utf8"))
       expect(theme.tokens.colors.primary).toBe(theme.tokens.colors.text)
       expect(theme.tokens.colors.accent).toBeUndefined()
+      const { background, surface, text, primary, primaryText, primaryFill } = theme.tokens.colors
+      for (const hex of [background, surface, text, primary, primaryText, ...primaryFill.stops]) expect(hex, name).toMatch(/^#(..)\1\1$/i)
     }
   })
 })

@@ -19,7 +19,11 @@ PRINCIPLES     the review layer: hierarchy, balance, rhythm, optical balance… 
 `.dark`. The rules for it:
 - The primary is ink (black in light, near-white in dark).
 - There is no accent; color appears only where it means something (status, errors, the destructive act).
-- JetBrains Mono for headings and text, and every other axis at the system default.
+- Outfit for headings and text, one strong weight (500), and JetBrains Mono for code.
+- Every other axis comes from Feather's dials in [the Craxive Mindset](mindset.md): soft light on the primary, glass
+  overlays, metal on the very large titles, eased motion. All of it in pure greys.
+- Eleven shades (`shade-50` to `shade-950`) run evenly from the page to the ink, for artwork, charts and blends.
+  Components read roles, never shades.
 - The fallback blocks in foundation.css are generated from those two files (`pnpm --filter
   @aleeforoughi/feather-tokens theme:default`), and a test fails if they drift.
 
@@ -692,11 +696,12 @@ Three rules for what surrounds it:
 
 - **Overlays are glass**: slightly see-through and blurred behind, with a clean edge. Only a sticky top bar has no
   edge; it fades out into the page. Reduced transparency and forced colors get a solid surface.
-- **One filled action.** A secondary button has no fill at rest and fills on hover.
+- **One filled action.** A secondary button has no fill at rest and fills on hover. Only a destructive act keeps its
+  tint.
 - **Inspired, never copied.** Another brand's logo or artwork is never the form.
 
-Status: Qooe's live theme layer implements these rules. The Feather components do not carry the glass and the
-unfilled secondary button yet.
+Every overlay component wears `overlay-surface`, and `secondary` and `outline` buttons have no fill at rest. Where
+these rules come from, and how a theme sets its own: [mindset.md](mindset.md).
 
 ## 14. Expression: the website layer (feather-tokens/3)
 

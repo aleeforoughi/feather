@@ -162,9 +162,9 @@ test("b: the ad campaign renders in the host with Feather's geometry, font and c
   await mount(page, "slot-a", AD)
   await expect(page.locator("#slot-a")).toContainText("Recommended test: 7 days, purchase objective")
   const root = await computed(page, "#slot-a [data-feather]", ["background-color", "color", "font-family"])
-  expect(root["background-color"]).toBe("rgb(247, 247, 245)") // feather.json's background, not the host's #0b0d0c
-  expect(root.color).toBe("rgb(24, 24, 27)")
-  expect(root["font-family"]).toContain("JetBrains Mono")
+  expect(root["background-color"]).toBe("rgb(247, 247, 247)") // feather.json's background, not the host's #0b0d0c
+  expect(root.color).toBe("rgb(23, 23, 23)")
+  expect(root["font-family"]).toContain("Outfit")
 
   for (const name of ["Launch the recommended test", "Confirm spend…", "spend less", "set my own budget"]) {
     const button = page.locator("#slot-a [data-feather] button", { hasText: name })
@@ -173,7 +173,7 @@ test("b: the ad campaign renders in the host with Feather's geometry, font and c
       return { height: cs.height, radius: cs.borderTopLeftRadius, family: cs.fontFamily, border: cs.borderTopWidth, size: cs.fontSize }
     })
     expect(box, name).toMatchObject({ height: "48px", radius: "8px", border: "1px" })
-    expect(box.family, name).toContain("JetBrains Mono")
+    expect(box.family, name).toContain("Outfit")
     expect(box.size, name).not.toBe("16px") // Godpip's `button { font: inherit }` would give the page's size
   }
 
@@ -216,15 +216,15 @@ test("d: a popup renders in the portal host, styled by Feather and not by the br
   })
   expect(style.border).toBe("1px")
   expect(style.radius).toBe("12px")
-  expect(style.background).toBe("rgb(255, 255, 255)")
+  expect(style.background).toMatch(/^(oklab\(|color\(|rgba\().*0\.85\)$/) // glass: the default theme's overlay fill
   expect(style.shadow).not.toBe("none")
-  expect(style.family).toContain("JetBrains Mono")
+  expect(style.family).toContain("Outfit")
   expect(style.borderColor).not.toBe("rgb(0, 0, 0)") // the UA default border color
   const item = await page.locator('[data-slot="explore-more-topic"]').first().evaluate((el) => {
     const cs = getComputedStyle(el)
     return { height: cs.minHeight, family: cs.fontFamily }
   })
-  expect(item.family).toContain("JetBrains Mono")
+  expect(item.family).toContain("Outfit")
   await page.locator('[data-slot="explore-more-topic"]', { hasText: "medical research" }).click()
   await expect.poll(() => page.evaluate(() => window.__feather.replies.length)).toBe(1)
   expect((await page.evaluate(() => window.__feather.replies))[0].reply).toStrictEqual({ experience: "read_article", node: "explore", act: "expand", value: "medical research" })
@@ -246,10 +246,10 @@ test("e: feather-dark and a brand tokens object apply only inside the Feather ro
   await mount(page, "slot-b", AD, { theme: BRAND })
 
   const dark = await computed(page, "#slot-a [data-feather]", ["background-color", "color", "color-scheme"])
-  expect(dark["background-color"]).toBe("rgb(12, 12, 14)")
+  expect(dark["background-color"]).toBe("rgb(13, 13, 13)")
   expect(dark["color-scheme"]).toBe("dark")
   expect(await page.locator("#slot-a [data-feather]").getAttribute("class")).toBe("feather-root dark")
-  expect(await page.locator("#slot-a [data-slot=recommendation]").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(22, 22, 26)")
+  expect(await page.locator("#slot-a [data-slot=recommendation]").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(23, 23, 23)")
 
   const brand = await computed(page, "#slot-b [data-feather]", ["background-color", "color-scheme"])
   expect(brand["background-color"]).toBe("rgb(255, 248, 240)")

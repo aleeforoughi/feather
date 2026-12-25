@@ -674,6 +674,446 @@
         "playful",
         "cinematic"
       ]
+    },
+    "mindset": {
+      "description": "The Craxive Mindset dials this theme lives by (docs/mindset.md). They fill every axis the theme leaves out; anything set explicitly wins. Left out, the theme inherits Feather's dials.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "description": "The brand this theme or branch comes from. It inherits every dial and may move them only as far as each group allows: signature 0, core 1, flex 3.",
+          "enum": [
+            "feather",
+            "qooe"
+          ]
+        },
+        "signature": {
+          "description": "How people recognise the brand: exactly three dials for a brand of its own.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "energy": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "tone": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "era": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "realism": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "density": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "composition": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "scaleContrast": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "layers": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "form": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "corners": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "edge": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "depth": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "material": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "texture": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "accentShare": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "saturation": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "range": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "light": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "type": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "motionSpeed": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "motionCharacter": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "sound": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "narrative": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "humanPresence": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "camera": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "cutPace": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "interactivity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            }
+          }
+        },
+        "core": {
+          "description": "What holds the family together.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "energy": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "tone": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "era": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "realism": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "density": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "composition": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "scaleContrast": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "layers": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "form": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "corners": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "edge": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "depth": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "material": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "texture": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "accentShare": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "saturation": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "range": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "light": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "type": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "motionSpeed": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "motionCharacter": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "sound": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "narrative": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "humanPresence": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "camera": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "cutPace": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "interactivity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            }
+          }
+        },
+        "flex": {
+          "description": "What suits the campaign or the medium.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "energy": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "tone": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "era": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "realism": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "density": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "composition": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "scaleContrast": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "layers": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "form": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "corners": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "edge": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "depth": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "material": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "texture": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "accentShare": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "saturation": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "range": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "light": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "type": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "motionSpeed": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "motionCharacter": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "sound": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "narrative": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "humanPresence": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "camera": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "cutPace": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "interactivity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {

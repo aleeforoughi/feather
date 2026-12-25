@@ -1,5 +1,22 @@
 # Feather — changelog
 
+## 1.27.0 — 2026-12-25
+
+**The Craxive Mindset is Feather's core.** Every theme inherits one set of design dials, and the default theme is redrawn with it.
+
+### Changes you will see
+- **The default theme** is pure black, grey and white, set in Outfit instead of JetBrains Mono. Its primary has a soft light at the centre, its overlays are glass and its very large titles are metal. Code stays in JetBrains Mono.
+- **Overlays** (dialog, sheet, popover, menus, select) are glass in every theme whose surface is glass, and solid under reduced transparency and forced colors.
+- **`secondary` and `outline` buttons** have no fill at rest, in every theme, and fill on hover.
+
+### `@aleeforoughi/feather-tokens`
+- New in feather-tokens/4: `mindset`. `{ "from": "qooe" }` inherits a brand; a brand of its own names three signature dials. Dials fill the axes a theme leaves out, and what a theme writes always wins (docs/mindset.md).
+- **A `/4` theme that leaves an axis out can look different**: it now takes Feather's dials. Write the axis to keep the old value.
+- New: `shade-50` to `shade-950`, eleven even steps from the page to the ink. A brand with no hue gets five charts told apart by lightness.
+- New exports: `resolveMindset`, `checkCombinations`, `axesOf`, `SHADES`, and the file at `@aleeforoughi/feather-tokens/mindset.json`.
+- `themes/qooe.json` and `themes/qooe-dark.json` take their axes from Qooe's dials, and their overlays are glass.
+- A `/2` or `/3` theme is unchanged, followed by one new block that sets back what only the default theme has.
+
 ## 1.26.0 — 2026-12-25
 
 **A gradient primary.** A brand can draw its primary colour as a gradient, and every primary part takes it, moves with the pointer and eases on hover.

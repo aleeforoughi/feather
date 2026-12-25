@@ -33,7 +33,7 @@ Serve the `dist/` folder from any path and import the script from there; nothing
 feather/
   feather-embed.js     the module (everything bundled, no imports)
   feather-embed.css    loaded by the script, from next to itself, on the first mount
-  fonts/*.woff2        JetBrains Mono, referenced by the CSS with relative URLs
+  fonts/*.woff2        Outfit and JetBrains Mono, referenced by the CSS with relative URLs
 ```
 
 Give `.js`, `.css` and `.woff2` their usual content types. The stylesheet is added as a `<link>` by the first view and
@@ -65,7 +65,7 @@ Feather (`--border`, `--muted`, `--radius`, `--accent`…).
 object. A brand's CSS is built in the browser by Feather's theme engine and rewritten to the roots that carry its id
 (`.feather-root[data-feather-theme="…"]`): one `<style>` per brand in use, shared by the views that use it, removed with
 the last. Two views may use different themes; a popup follows the theme of the view that opened it. Brand fonts are not
-bundled: load the brand's font files in the page (the CSS names the family); JetBrains Mono is included.
+bundled: load the brand's font files in the page (the CSS names the family); Outfit and JetBrains Mono are included.
 
 ## Known limits
 

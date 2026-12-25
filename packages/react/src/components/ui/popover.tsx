@@ -41,7 +41,7 @@ function PopoverContent({
           data-slot="popover-content"
           data-region="content"
           className={cn(
-            "z-50 flex w-2xs flex-col gap-element rounded-card border border-line-secondary bg-popover inset-content type-body-sm text-popover-foreground shadow-2 outline-hidden",
+            "z-50 flex w-2xs flex-col gap-element rounded-card border border-line-secondary overlay-surface inset-content type-body-sm text-popover-foreground shadow-2 outline-hidden",
             popoverMotion,
             className
           )}

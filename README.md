@@ -25,6 +25,7 @@ npx feather-brand                                                      # brand/t
 | [The package map](docs/packages.md) | Every package, its entry points, who depends on whom |
 | [Theming](docs/theming.md) | The brand file from primitives to component tokens, loudness, and what the engine refuses |
 | [Patterns built](docs/patterns.md) | The award patterns Feather has, by release, and what is planned |
+| [The Craxive Mindset](docs/mindset.md) | The design core every theme inherits: dials, limits and what each dial sets |
 | [The visual system](docs/visual-system.md) | Every value, with its reason, and the gates that enforce it |
 | [Changelog](CHANGELOG.md) | Release by release |
 | Storybook (`pnpm storybook`) | Every component in all seven reference brands, the Foundations pages, and a theme builder |

@@ -46,7 +46,7 @@ function DropdownMenuContent({
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
-          className={cn("z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 overflow-x-hidden overflow-y-auto rounded-card border border-line-secondary bg-popover p-2 text-popover-foreground shadow-2 outline-none data-closed:overflow-hidden", popoverMotion, className)}
+          className={cn("z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 overflow-x-hidden overflow-y-auto rounded-card border border-line-secondary overlay-surface p-2 text-popover-foreground shadow-2 outline-none data-closed:overflow-hidden", popoverMotion, className)}
           {...props}
         />
       </MenuPrimitive.Positioner>

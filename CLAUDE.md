@@ -51,6 +51,8 @@ section 12.
 
 ## Rules
 
+- The Craxive Mindset (`docs/mindset.md`) is the core of every theme. Change it in
+  `packages/tokens/mindset/craxive-mindset.json`, then run `pnpm --filter @aleeforoughi/feather-tokens mindset`.
 - Every visual value comes from `docs/visual-system.md`: spacing steps, density utilities (`h-control`, `p-card`…),
   `type-*` roles, `text-fg-*`/`border-line-*`/`bg-surface-*` emphasis, radius tiers, `shadow-1|2|3`, 1px borders,
   `motion-*` roles, `Icon` for glyphs, 48px hit areas. Everything is on the 0.5rem grid (even steps only), corners are

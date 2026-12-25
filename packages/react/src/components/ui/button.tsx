@@ -8,6 +8,7 @@ import { Icon } from "./icon"
 // The control frame (docs/visual-system.md section 3): the height, padding, icon slot and gap come from the density.
 // A pinned size sets data-density on the button itself, so its own frame resolves onto tight (xs, sm) or spacious (lg).
 // An icon-only size is the square of the same height. The hit area reaches 48 x 48px through an invisible ::after.
+// Only the primary and the destructive act are filled at rest; every other variant fills on hover (docs/mindset.md).
 // Micro-motion (section 10): the press scales in over `micro` and releases over `hover`; while loading, the label and its
 // icons fade to transparent (the box keeps its size) and a spinner in the variant's foreground fades in over them.
 const buttonVariants = cva(
@@ -17,9 +18,9 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground not-disabled:hover:bg-primary/80",
         outline:
-          "border-line-primary bg-surface-base text-fg-primary not-disabled:hover:bg-surface-hover aria-expanded:bg-surface-hover",
+          "border-line-primary text-fg-primary not-disabled:hover:bg-surface-hover aria-expanded:bg-surface-hover",
         secondary:
-          "bg-secondary text-secondary-foreground not-disabled:hover:bg-surface-pressed aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "border-line-secondary text-secondary-foreground not-disabled:hover:bg-secondary aria-expanded:bg-secondary",
         ghost:
           "text-fg-primary not-disabled:hover:bg-surface-hover aria-expanded:bg-surface-hover",
         destructive:
