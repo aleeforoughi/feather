@@ -73,16 +73,26 @@ export interface BrandTokens {
   components?: Record<string, Record<string, string | number>>
 }
 
+/** A gradient primary: `stops` sit under the primary text (4.5:1 on every stop); `ink` is for thin marks on the page
+ * (3:1), when the stops are too pale for it. `angle` is in degrees. */
+export interface PrimaryFill {
+  stops: string[]
+  ink?: string[]
+  angle?: number
+}
+
 /** A brand's colours: four required roles, the optional named roles (accent, border, destructive, success, warning,
- * info, their *Text inks, primaryText, mutedForeground), and in feather-tokens/4 the colour blocks and the media scrim. */
+ * info, their *Text inks, primaryText, mutedForeground), and in feather-tokens/4 the gradient primary, the colour blocks and the media scrim. */
 export type BrandColors = { primary: string; background: string; surface: string; text: string } & {
+  /** feather-tokens/4: the primary drawn as a gradient that follows the pointer. `primary` stays the solid it stands on. */
+  primaryFill?: PrimaryFill
   /** feather-tokens/4: up to four colour blocks (block-1..block-4); the rest derive from the palette. */
   blocks?: BlockPair[]
   /** feather-tokens/4: the media scrim's colour (default the inverse surface); the engine solves its opacity. */
   mediaScrim?: string
   /** feather-tokens/4: the ink on the media scrim (4.5:1 over a white and a black frame). */
   inkOnMedia?: string
-} & Record<string, string | BlockPair[] | undefined>
+} & Record<string, string | BlockPair[] | PrimaryFill | undefined>
 
 /** A reference theme file (themes/*.json). */
 export interface ReferenceTheme {

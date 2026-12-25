@@ -2,6 +2,7 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Loader2Icon } from "lucide-react"
 import { cn } from "../../lib/cn"
+import { FillLight } from "../../lib/fill-light"
 import { Icon } from "./icon"
 
 // The control frame (docs/visual-system.md section 3): the height, padding, icon slot and gap come from the density.
@@ -95,6 +96,7 @@ function Button({
       {...props}
     >
       {children}
+      {(variant ?? "default") === "default" && <FillLight />}
       {busy && (
         <span
           data-slot="button-spinner"

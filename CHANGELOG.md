@@ -1,5 +1,23 @@
 # Feather — changelog
 
+## 1.26.0 — 2026-12-25
+
+**A gradient primary.** A brand can draw its primary colour as a gradient, and every primary part takes it, moves with the pointer and eases on hover.
+
+### `@aleeforoughi/feather-tokens`
+- New in feather-tokens/4: `colors.primaryFill` (`stops`, `ink`, `angle`). The engine refuses a stop that the primary text cannot be read on.
+- `bg-primary` draws the gradient. New: `bg-primary-ink`, the same light for thin marks on the page.
+- New themes: `themes/qooe.json` and `themes/qooe-dark.json`, Qooe's one palette. No purple.
+
+### `@aleeforoughi/feather-expression`
+- New in `/core`: `fillGlide`, the one moving light of the page.
+
+### `@aleeforoughi/feather-react`
+- A primary `Button` starts the light by itself. Progress bars, carets and working dots use the ink.
+- An urgent `AttentionCard` icon keeps its contrast when the primary text is dark.
+
+Brands without a gradient look the same as before.
+
 ## 1.25.0 — 2026-12-25
 
 **One glide.** Everything that follows the pointer now moves the same way: it starts softly, settles softly and never overshoots.

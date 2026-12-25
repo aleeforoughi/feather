@@ -1,6 +1,6 @@
 {
   "name": "@aleeforoughi/feather-react",
-  "version": "1.25.0",
+  "version": "1.26.0",
   "tokenSchema": "feather-tokens/3",
   "themeAxes": {
     "shape": [

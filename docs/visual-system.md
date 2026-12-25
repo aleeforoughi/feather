@@ -294,6 +294,19 @@ Further rules:
 - The existing names stay as aliases. `--foreground` is `--text-primary`, `--muted-foreground` is
   `--text-secondary`, `--border` is `--border-secondary`, and `--input` is `--border-primary`.
 - A label and its icon share one emphasis level.
+
+**A gradient primary.** A brand may draw its primary as a gradient (`colors.primaryFill`, feather-tokens/4). Then everything
+that is `bg-primary` takes it, with no work in the component or the product:
+
+| part | utility | from | holds |
+|---|---|---|---|
+| a surface with words on it: a button, a badge, a ticked box | `bg-primary` | `stops` | 4.5:1 under `--primary-foreground` on every stop |
+| a thin mark on the page: a progress bar, a caret, a dot | `bg-primary-ink` | `ink` | 3:1 on `--background` and `--card` |
+| words, links, borders and the focus ring | `text-primary`, `--ring` | `primary`, a solid | as any brand |
+
+One light moves every fill together: `fillGlide` follows the pointer with the `ambient` glide (§14.2) and a button starts it by
+itself. Hover eases the light further along with the control's own motion. Touch, reduced motion and a brand without a
+gradient keep it still. Never write a gradient on a control by hand.
 - No arbitrary opacity is allowed (`opacity-60`, `text-foreground/70`). The only opacities are 0 and 100 (for
   transitions) and `--opacity-disabled` (0.5), where a component cannot express disabled through color.
 

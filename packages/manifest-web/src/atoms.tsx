@@ -205,7 +205,7 @@ export function ProgressAtom({ ir }: { ir: ProgressNode }) {
         >
           <div
             data-slot="experience-progress-fill"
-            className={cx("h-full w-full origin-left rtl:origin-right bg-primary motion-state", percent === undefined && "scale-x-1/3", percent === undefined && !m.reduced && "motion-loading")}
+            className={cx("h-full w-full origin-left rtl:origin-right bg-primary-ink motion-state", percent === undefined && "scale-x-1/3", percent === undefined && !m.reduced && "motion-loading")}
             style={percent === undefined ? undefined : { transform: `scaleX(${percent / 100})` }}
           />
         </div>

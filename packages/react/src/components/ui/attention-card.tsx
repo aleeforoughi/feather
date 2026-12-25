@@ -45,7 +45,7 @@ function AttentionCard({
         {icon && (
           <span
             data-slot="attention-card-icon"
-            className={cn("flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-6", !m.reduced && "motion-wiggle", variant === "danger" ? "bg-destructive text-primary-foreground" : "bg-primary text-primary-foreground")}
+            className={cn("flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-6", !m.reduced && "motion-wiggle", variant === "danger" ? "bg-destructive text-fg-inverse" : "bg-primary text-primary-foreground")}
             aria-hidden
           >
             {icon}

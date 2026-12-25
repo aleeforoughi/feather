@@ -314,6 +314,8 @@ const COMPONENT_PROPS = {
   foreground: (v) => colorValue(v, "color"),
   borderColor: (v) => colorValue(v, "border-color"),
 }
+/** The most stops a gradient primary may have. */
+const FILL_STOPS = 16
 const ROLES = { primary: "--primary", background: "--background", surface: "--card", text: "--text-primary", accent: "--accent", muted: "--muted", border: "--border-secondary", destructive: "--destructive" }
 function colorValue(v, prop) {
   if (typeof v !== "string") return null
@@ -365,6 +367,13 @@ export function buildTheme(input) {
   for (const [role, value] of Object.entries(c)) {
     if (typeof value === "string" && !HEX.test(value)) problems.push(`colors.${role} must be a hex color, got ${value}`)
   }
+  const fill = c.primaryFill
+  if (fill !== undefined) {
+    const hexes = (list) => Array.isArray(list) && list.length >= 2 && list.length <= FILL_STOPS && list.every((stop) => typeof stop === "string" && HEX.test(stop))
+    if (!hexes(fill?.stops)) problems.push(`colors.primaryFill.stops must be 2 to ${FILL_STOPS} hex colors`)
+    if (fill?.ink !== undefined && !hexes(fill.ink)) problems.push(`colors.primaryFill.ink must be 2 to ${FILL_STOPS} hex colors`)
+    if (fill?.angle !== undefined && !(Number.isFinite(fill.angle) && fill.angle >= 0 && fill.angle <= 360)) problems.push("colors.primaryFill.angle must be 0 to 360 degrees")
+  }
   const fonts = tokens.typography?.fontFamily ?? {}
   const display = fonts.display ?? fonts.body
   const body = fonts.body ?? fonts.display
@@ -375,7 +384,7 @@ export function buildTheme(input) {
   }
   if (!v3 && (fonts.mono !== undefined || tokens.typography?.voiceFace !== undefined)) problems.push(`typography.fontFamily.mono and typography.voiceFace need "schema": "${TOKEN_SCHEMA}"`)
   if (!v4) {
-    const range = [["loudness", tokens.loudness], ["colors.blocks", c.blocks], ["colors.mediaScrim", c.mediaScrim], ["colors.inkOnMedia", c.inkOnMedia], ["personality", tokens.personality]]
+    const range = [["loudness", tokens.loudness], ["colors.blocks", c.blocks], ["colors.primaryFill", c.primaryFill], ["colors.mediaScrim", c.mediaScrim], ["colors.inkOnMedia", c.inkOnMedia], ["personality", tokens.personality]]
     for (const [field, value] of range) if (value !== undefined) problems.push(`${field} needs "schema": "${LATEST_SCHEMA}"`)
   }
   const headingWeight = tokens.typography?.headingWeight
@@ -406,6 +415,9 @@ export function buildTheme(input) {
   const surface = expand(c.surface)
   const primary = expand(c.primary)
   const accent = expand(c.accent ?? c.primary)
+  // The gradient primary (section 5): the fill sits under --primary-foreground, the ink is a thin mark on the page.
+  const primaryText = expand(c.primaryText ?? onColor(primary, text, bg))
+  const gradient = (stops) => `linear-gradient(${fill.angle ?? 90}deg, ${stops.map(expand).join(", ")})`
   // Status colors: the brand's own when it names them, otherwise defaults tuned for a light or a dark background.
   const darkBg = luminance(bg) < 0.2
   // The default red is the reference themes' own (themes/feather*.json): it reads as text on both tints.
@@ -426,6 +438,9 @@ export function buildTheme(input) {
   const secondaryGiven = c.mutedForeground ? expand(c.mutedForeground) : null
   if (worst(text) < CONTRAST_FLOORS.textPrimary) problems.push(`colors.text reaches ${ratio(text)} on colors.background and colors.surface; --text-primary needs ${CONTRAST_FLOORS.textPrimary}:1`)
   if (secondaryGiven && worst(secondaryGiven) < CONTRAST_FLOORS.textSecondary) problems.push(`colors.mutedForeground reaches ${ratio(secondaryGiven)} on colors.background and colors.surface; --text-secondary needs ${CONTRAST_FLOORS.textSecondary}:1`)
+  const lowest = (stops, against) => Math.min(...stops.flatMap((stop) => against.map((s) => contrast(expand(stop), s))))
+  if (fill && lowest(fill.stops, [primaryText]) < CONTRAST_FLOORS.onTint) problems.push(`colors.primaryText reaches ${lowest(fill.stops, [primaryText]).toFixed(2)}:1 on colors.primaryFill; every stop needs ${CONTRAST_FLOORS.onTint}:1`)
+  if (fill && lowest(fill.ink ?? fill.stops, on) < CONTRAST_FLOORS.borderPrimary) problems.push(`colors.primaryFill.ink reaches ${lowest(fill.ink ?? fill.stops, on).toFixed(2)}:1 on colors.background and colors.surface; a thin mark needs ${CONTRAST_FLOORS.borderPrimary}:1`)
   const tertiary = lightestMix(text, bg, on, CONTRAST_FLOORS.textTertiary)
   if (!tertiary) problems.push(`no mix of colors.text into colors.background reaches ${CONTRAST_FLOORS.textTertiary}:1 for --text-tertiary`)
   const borderPrimary = lightestMix(text, bg, on, CONTRAST_FLOORS.borderPrimary)
@@ -499,7 +514,8 @@ export function buildTheme(input) {
     "--popover": surface,
     "--popover-foreground": "var(--text-primary)",
     "--primary": primary,
-    "--primary-foreground": expand(c.primaryText ?? onColor(primary, text, bg)),
+    "--primary-foreground": primaryText,
+    ...(fill ? { "--primary-fill": gradient(fill.stops), "--primary-ink": gradient(fill.ink ?? fill.stops) } : {}),
     "--secondary": mix(text, surface, 10),
     "--secondary-foreground": "var(--text-primary)",
     "--muted": mix(text, bg, 8),
@@ -561,7 +577,7 @@ export function buildTheme(input) {
     "--sidebar": surface,
     "--sidebar-foreground": "var(--text-primary)",
     "--sidebar-primary": primary,
-    "--sidebar-primary-foreground": expand(c.primaryText ?? onColor(primary, text, bg)),
+    "--sidebar-primary-foreground": primaryText,
     "--sidebar-accent": mix(accent, surface, 18),
     "--sidebar-accent-foreground": "var(--text-primary)",
     "--sidebar-border": mix(text, surface, 16),
@@ -589,7 +605,8 @@ export function buildTheme(input) {
   }
   // The AAA block redeclares every variable it changes, and every variable that refers to one of them: a custom
   // property is resolved where it is declared, so an alias set on :root would keep the AA value in the subtree.
-  const primaryFg = c.primaryText && contrast(primary, expand(c.primaryText)) >= aaaFloor && aaaPrimary === primary ? expand(c.primaryText) : onColor(aaaPrimary, text, bg)
+  // On a gradient the words sit on its stops, not on the solid primary.
+  const primaryFg = fill ? (lowest(fill.stops, [primaryText]) >= aaaFloor ? primaryText : onColor(expand(fill.stops[0]), text, bg)) : c.primaryText && contrast(primary, expand(c.primaryText)) >= aaaFloor && aaaPrimary === primary ? expand(c.primaryText) : onColor(aaaPrimary, text, bg)
   const aaaChanged = Object.fromEntries(
     Object.entries({ "--text-secondary": aaaSecondary.hex, "--text-tertiary": aaaSecondary.hex, "--destructive": aaaDestructive, "--primary": aaaPrimary, "--primary-foreground": primaryFg }).filter(([k, v]) => vars[k] !== v)
   )

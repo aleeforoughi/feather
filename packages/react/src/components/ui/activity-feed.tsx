@@ -138,14 +138,14 @@ function TypedText({ text }: { text: string }) {
   return (
     <>
       {text.slice(0, shown)}
-      {shown < text.length && <span data-slot="typed-text-caret" className="motion-loading ms-2 inline-block h-4 w-indicator bg-primary align-middle" aria-hidden />}
+      {shown < text.length && <span data-slot="typed-text-caret" className="motion-loading ms-2 inline-block h-4 w-indicator bg-primary-ink align-middle" aria-hidden />}
     </>
   )
 }
 
 /** A status dot: pulsing while something is live, the tone's color otherwise. */
 function LiveDot({ live = false, tone = "good", className }: { live?: boolean; tone?: Exclude<ActivityTone, "warn" | "ask"> | "ask"; className?: string }) {
-  const color = tone === "bad" ? "bg-destructive" : tone === "info" ? "bg-fg-secondary" : "bg-primary"
+  const color = tone === "bad" ? "bg-destructive" : tone === "info" ? "bg-fg-secondary" : "bg-primary-ink"
   return (
     <span data-slot="live-dot" data-variant={tone} className={cn("relative flex size-2", className)} aria-hidden>
       {live && <span data-slot="live-dot-ping" className={cn("motion-ping absolute inline-flex size-full rounded-full", color)} />}
@@ -160,7 +160,7 @@ function WorkingDots({ className }: { className?: string }) {
   return (
     <span data-slot="working-dots" className={cn("flex gap-2", className)} aria-hidden>
       {[0, 1, 2].map((i) => (
-        <motion.span key={i} data-slot="working-dot" className="size-2 rounded-full bg-primary" animate={m.reduced ? {} : { opacity: [0.2, 1, 0.2] }} transition={{ duration: 1.6, ease: m.ease, repeat: Infinity, delay: i * 0.2 }} />
+        <motion.span key={i} data-slot="working-dot" className="size-2 rounded-full bg-primary-ink" animate={m.reduced ? {} : { opacity: [0.2, 1, 0.2] }} transition={{ duration: 1.6, ease: m.ease, repeat: Infinity, delay: i * 0.2 }} />
       ))}
     </span>
   )

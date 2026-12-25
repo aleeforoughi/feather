@@ -295,7 +295,13 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
     const raw = Object.fromEntries([...built.css.matchAll(/^\s*(--[a-z0-9-]+):\s*([^;]+);/gm)].map((m) => [m[1], m[2]]))
     // Aliases (--foreground: var(--text-primary)) are followed to the color they name.
     const v = (name) => follow(raw, name)
-    const pairs = [["--foreground", "--background", 4.5], ["--card-foreground", "--card", 4.5], ["--primary-foreground", "--primary", 4.5]]
+    const pairs = [["--foreground", "--background", 4.5], ["--card-foreground", "--card", 4.5]]
+    // On a gradient primary the words sit on its stops, so each stop is measured; the solid is then only for words and lines.
+    const stops = raw["--primary-fill"]?.match(/#[0-9a-f]{6}/gi) ?? [v("--primary")]
+    for (const stop of stops) {
+      const ratio = contrastRatio(v("--primary-foreground"), stop)
+      if (ratio !== null && ratio < 4.5) problems.push(`reference theme ${file}: --primary-foreground on ${stop} of the primary is ${ratio.toFixed(2)}:1, below WCAG AA 4.5:1`)
+    }
     for (const [fg, bg, min] of pairs) {
       const ratio = contrastRatio(v(fg), v(bg))
       if (ratio !== null && ratio < min) problems.push(`reference theme ${file}: ${fg} on ${bg} is ${ratio.toFixed(2)}:1, below WCAG AA ${min}:1`)

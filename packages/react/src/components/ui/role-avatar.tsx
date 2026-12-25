@@ -14,7 +14,7 @@ const STATE_DOT: Record<RoleState, string> = {
   idle: "bg-fg-tertiary",
   working: "bg-success motion-loading",
   waiting: "bg-warning",
-  done: "bg-primary",
+  done: "bg-primary-ink",
 }
 
 /** Up to two initials from a title ("Brand designer" -> "BD"). */

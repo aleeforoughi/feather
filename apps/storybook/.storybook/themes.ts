@@ -8,6 +8,8 @@ import feather from "@aleeforoughi/feather-tokens/themes/feather.json"
 import featherDark from "@aleeforoughi/feather-tokens/themes/feather-dark.json"
 import studio from "@aleeforoughi/feather-tokens/themes/studio.json"
 import portrait from "@aleeforoughi/feather-tokens/themes/portrait.json"
+import qooe from "@aleeforoughi/feather-tokens/themes/qooe.json"
+import qooeDark from "@aleeforoughi/feather-tokens/themes/qooe-dark.json"
 import seed from "@aleeforoughi/feather-tokens/themes/seed.json"
 
 export interface ReferenceBrand {
@@ -26,6 +28,9 @@ export const THEMES: Record<string, ReferenceBrand> = {
   studio: studio as ReferenceBrand,
   portrait: portrait as ReferenceBrand,
   seed: seed as ReferenceBrand,
+  // A gradient primary that follows the pointer.
+  qooe: qooe as ReferenceBrand,
+  "qooe-dark": qooeDark as ReferenceBrand,
 }
 
 /** The toolbar's entries, in the order the sidebar and the docs name the brands. */
@@ -37,6 +42,8 @@ export const THEME_ITEMS = [
   { value: "studio", title: "Studio (/4, dark, cinematic)" },
   { value: "portrait", title: "Portrait (/4, paper)" },
   { value: "seed", title: "Seed (/4, glass)" },
+  { value: "qooe", title: "Qooe (/4, holographic)" },
+  { value: "qooe-dark", title: "Qooe dark (/4, holographic)" },
 ]
 
 export const STYLE_ID = "feather-storybook-theme"

@@ -43,7 +43,7 @@ function over(scrim: string, frame: string) {
 }
 
 /** Every reference theme, and a hostile brand (yellow on white), as /4. */
-const REFERENCES = ["feather", "feather-dark", "paper-sharp", "void-pill", "studio", "portrait", "seed"]
+const REFERENCES = ["feather", "feather-dark", "paper-sharp", "void-pill", "studio", "portrait", "seed", "qooe", "qooe-dark"]
 // A yellow primary on white. Its focus ring is the darker accent: a yellow ring cannot reach 3:1 on white.
 const hostile = (): BrandTokens => ({
   schema: "feather-tokens/4",
@@ -293,5 +293,42 @@ describe("schema/feather-tokens-4.json", () => {
     // Everything /3 has, /4 has unchanged.
     for (const [key, value] of Object.entries(v3.properties)) if (key !== "schema" && key !== "colors") expect(schema.properties[key], key).toEqual(value)
     expect(schema.$defs).toEqual(v3.$defs)
+  })
+})
+
+describe("a gradient primary", () => {
+  const qooe = (): BrandTokens => structuredClone(json("../themes/qooe.json").tokens)
+  const css = (t: BrandTokens) => {
+    const built = buildTheme(t)
+    if (!built.ok) throw new Error(built.problems.join("; "))
+    return built.css
+  }
+  const problems = (t: BrandTokens) => {
+    const built = buildTheme(t)
+    return built.ok ? "" : built.problems.join("; ")
+  }
+  it("writes the fill and the ink, and nothing without one", () => {
+    expect(css(qooe())).toMatch(/--primary-fill: linear-gradient\(63\.68deg, #98c5dd/)
+    expect(css(qooe())).toMatch(/--primary-ink: linear-gradient\(63\.68deg, #2b779f/)
+    const plain = qooe()
+    delete plain.colors.primaryFill
+    expect(css(plain)).not.toMatch(/--primary-(fill|ink)/)
+  })
+  it("refuses words or marks that cannot be seen", () => {
+    const white = qooe()
+    white.colors.primaryText = "#FFFFFF"
+    expect(problems(white)).toMatch(/primaryText reaches .* on colors\.primaryFill/)
+    const pale = qooe()
+    pale.colors.primaryFill = { stops: pale.colors.primaryFill!.stops }
+    expect(problems(pale)).toMatch(/primaryFill\.ink reaches/)
+  })
+  it("refuses a malformed fill and an older schema", () => {
+    const bad = qooe()
+    bad.colors.primaryFill = { stops: ["red"], angle: 400 }
+    expect(problems(bad)).toMatch(/stops must be 2 to 16 hex colors.*angle must be 0 to 360/)
+    expect(problems({ ...qooe(), schema: "feather-tokens/2", personality: undefined, loudness: undefined, surface: undefined })).toMatch(/colors\.primaryFill needs/)
+  })
+  it("keeps the dark words on the light stops at AAA", () => {
+    expect(css(qooe())).not.toMatch(/data-contrast="AAA"\] \{[^}]*--primary-foreground: #ffffff/i)
   })
 })

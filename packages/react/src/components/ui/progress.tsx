@@ -59,7 +59,7 @@ function ProgressIndicator({
   return (
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
-      className={cn("motion-state h-full origin-left rtl:origin-right bg-primary", className)}
+      className={cn("motion-state h-full origin-left rtl:origin-right bg-primary-ink", className)}
       style={fill === null || typeof style === "function" ? style : { ...style, width: "100%", transform: `scaleX(${fill})` }}
       {...props}
     />

@@ -831,6 +831,9 @@ importers:
       '@aleeforoughi/feather-direction':
         specifier: workspace:^
         version: link:../direction
+      '@aleeforoughi/feather-expression':
+        specifier: workspace:^
+        version: link:../expression
       '@aleeforoughi/feather-tokens':
         specifier: workspace:^
         version: link:../tokens

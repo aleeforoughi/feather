@@ -327,6 +327,11 @@
    :root:root, and any element with data-density="tight|default|spacious" overrides them for its subtree. */
 @layer base {
   :root {
+    /* The gradient primary (section 5): none unless the brand has one, with its light centred at rest. */
+    --primary-fill: none;
+    --primary-ink: none;
+    --fill-x: 0;
+    --fill-y: 0;
     --opacity-disabled: 0.5;
     --elevation-1: 0 1px 2px rgb(0 0 0 / 0.06);
     --elevation-2: 0 4px 12px rgb(0 0 0 / 0.08);
@@ -954,6 +959,40 @@
   }
 }
 
+/* The gradient primary (section 5). A theme with `colors.primaryFill` draws everything that is `bg-primary` as its gradient;
+   any other theme keeps the solid colour. The light is one for the whole page: --fill-x and --fill-y (-1 to 1) are set on
+   the root by `fillGlide`, so every fill moves together, and --fill-lift eases in on hover through the control's own motion.
+   `bg-primary-ink` is the same light for thin marks on the page (a progress bar, a caret, a dot). */
+@property --fill-x {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --fill-y {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --fill-lift {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@utility bg-primary {
+  background-image: var(--primary-fill);
+  background-size: max(200%, 12rem) max(200%, 6rem);
+  background-position: calc(50% + (var(--fill-x) + var(--fill-lift)) * 25%) calc(50% + var(--fill-y) * 50%);
+  &:is(button, a, summary, [role="button"]):hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+    --fill-lift: 1;
+  }
+}
+@utility bg-primary-ink {
+  background-color: var(--primary);
+  background-image: var(--primary-ink);
+  background-size: max(200%, 12rem) max(200%, 6rem);
+  background-position: calc(50% + var(--fill-x) * 50%) calc(50% + var(--fill-y) * 50%);
+}
+
 /* Motion roles (section 10): a component picks a role, never milliseconds. Each lists the properties it transitions
    (never all), its duration primitive and the one curve. Distances are the component's, from the same section. */
 @utility motion-press {
@@ -967,7 +1006,7 @@
   transition-timing-function: var(--ease-standard);
 }
 @utility motion-hover {
-  transition-property: color, background-color, border-color, box-shadow, transform, translate, scale, opacity, outline-color;
+  transition-property: color, background-color, border-color, box-shadow, transform, translate, scale, opacity, outline-color, --fill-lift;
   transition-duration: var(--duration-base);
   transition-timing-function: var(--ease-standard);
 }
@@ -975,7 +1014,7 @@
    has it built in; a button drawn any other way takes it, so none is still and none moves its own way. The theme sets
    the time, the curve and the give. */
 @utility button-motion {
-  transition-property: color, background-color, border-color, box-shadow, transform, translate, scale, opacity, outline-color;
+  transition-property: color, background-color, border-color, box-shadow, transform, translate, scale, opacity, outline-color, --fill-lift;
   transition-duration: var(--duration-base);
   transition-timing-function: var(--ease-standard);
   &:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {

@@ -1,0 +1,62 @@
+{
+  "name": "qooe",
+  "dark": false,
+  "tokens": {
+    "schema": "feather-tokens/4",
+    "name": "Qooe",
+    "colors": {
+      "background": "#FFFFFF",
+      "surface": "#FAFAFB",
+      "text": "#141414",
+      "primary": "#161619",
+      "primaryText": "#111111",
+      "primaryFill": {
+        "angle": 63.68,
+        "stops": [
+          "#98c5dd",
+          "#9fbdde",
+          "#a8b4e0",
+          "#b3b2df",
+          "#c2bfdc",
+          "#d1d0d8",
+          "#d8ddd5",
+          "#cbdbd6",
+          "#b3d3d9",
+          "#a1c9dc",
+          "#9fbede",
+          "#a6b4e0",
+          "#adace1"
+        ],
+        "ink": [
+          "#2b779f",
+          "#2f73a7",
+          "#3b6eae",
+          "#4668b2",
+          "#3b6eae",
+          "#2f73a7",
+          "#2b779f",
+          "#23778f",
+          "#1f7780",
+          "#27756f",
+          "#1f7780",
+          "#23778f",
+          "#2b779f"
+        ]
+      },
+      "accent": "#171717"
+    },
+    "typography": {
+      "fontFamily": {
+        "display": "Outfit",
+        "body": "Outfit"
+      },
+      "headingWeight": 400
+    },
+    "shape": "rounded",
+    "density": "comfortable",
+    "elevation": "flat",
+    "personality": "calm",
+    "loudness": 1,
+    "surface": "paper"
+  }
+}
