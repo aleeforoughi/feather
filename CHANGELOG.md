@@ -6,7 +6,7 @@
 
 ### `@aleeforoughi/feather-tokens`
 - New in feather-tokens/4: `colors.primaryFill` (`stops`, `ink`, `angle`). The engine refuses a stop that the primary text cannot be read on.
-- `bg-primary` draws the gradient. New: `bg-primary-ink`, the same light for thin marks on the page.
+- `bg-primary` draws the gradient. New: `bg-primary-ink` for thin marks on the page and `text-primary-ink` for a logotype.
 - New themes: `themes/qooe.json` and `themes/qooe-dark.json`, Qooe's one palette. No purple.
 
 ### `@aleeforoughi/feather-expression`

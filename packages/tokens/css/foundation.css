@@ -992,6 +992,19 @@
   background-size: max(200%, 12rem) max(200%, 6rem);
   background-position: calc(50% + var(--fill-x) * 50%) calc(50% + var(--fill-y) * 50%);
 }
+/* The same light in words: a logotype or one short headline, never running text. */
+@utility text-primary-ink {
+  background-color: var(--primary);
+  background-image: var(--primary-ink);
+  background-size: max(200%, 12rem) max(200%, 6rem);
+  background-position: calc(50% + var(--fill-x) * 50%) calc(50% + var(--fill-y) * 50%);
+  background-clip: text;
+  color: transparent;
+  @media (forced-colors: active) {
+    background: none;
+    color: CanvasText;
+  }
+}
 
 /* Motion roles (section 10): a component picks a role, never milliseconds. Each lists the properties it transitions
    (never all), its duration primitive and the one curve. Distances are the component's, from the same section. */
@@ -1007,7 +1020,7 @@
 }
 @utility motion-hover {
   transition-property: color, background-color, border-color, box-shadow, transform, translate, scale, opacity, outline-color, --fill-lift;
-  transition-duration: var(--duration-base);
+  transition-duration: var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-large);
   transition-timing-function: var(--ease-standard);
 }
 /* The one motion every button shares (section 10): its colours ease on hover, it gives while held and eases back. Button
@@ -1015,7 +1028,7 @@
    the time, the curve and the give. */
 @utility button-motion {
   transition-property: color, background-color, border-color, box-shadow, transform, translate, scale, opacity, outline-color, --fill-lift;
-  transition-duration: var(--duration-base);
+  transition-duration: var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-base), var(--duration-large);
   transition-timing-function: var(--ease-standard);
   &:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
     scale: var(--press-scale);

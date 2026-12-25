@@ -302,6 +302,7 @@ that is `bg-primary` takes it, with no work in the component or the product:
 |---|---|---|---|
 | a surface with words on it: a button, a badge, a ticked box | `bg-primary` | `stops` | 4.5:1 under `--primary-foreground` on every stop |
 | a thin mark on the page: a progress bar, a caret, a dot | `bg-primary-ink` | `ink` | 3:1 on `--background` and `--card` |
+| a logotype or one short headline | `text-primary-ink` | `ink` | 3:1 on `--background` and `--card` |
 | words, links, borders and the focus ring | `text-primary`, `--ring` | `primary`, a solid | as any brand |
 
 One light moves every fill together: `fillGlide` follows the pointer with the `ambient` glide (§14.2) and a button starts it by
