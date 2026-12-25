@@ -711,10 +711,9 @@ export function install(c: Consts): void {
             vals.push(`${name}=${f2(v)}`)
           }
         }
-        // A badge in a line of text sits on its baseline, which its own optical centre moves; layout rounds to 1/64px.
-        const inline = s.display.startsWith("inline") ? lift(s) : 0
-        if (!near(r.y + inline, Math.round(r.y + inline), 0.02) && !near(r.y - inline, Math.round(r.y - inline), 0.02)) chk("y", r.y)
-        chk("height", r.height)
+        // Layout rounds to 1/64px.
+        if (!near(r.y, Math.round(r.y), 0.02)) chk("y", r.y)
+        if (!near(r.height, Math.round(r.height), 0.02)) chk("height", r.height)
         if (horizontal) {
           chk("x", r.x)
           chk("width", r.width)

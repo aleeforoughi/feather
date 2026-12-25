@@ -18,6 +18,9 @@
 - A `/2` or `/3` theme is unchanged, followed by one new block that sets back what only the default theme has.
 - A label's optical centre moves padding from one side to the other instead of adding to it, so a button that wraps keeps a whole height on the 8px grid.
 
+### `@aleeforoughi/feather-react`
+- A badge in a line of text fills the 24px line, so a table row with a badge keeps a whole height.
+
 ### `@aleeforoughi/feather-expression`, `feather-living`, `feather-page`
 - A page starts faster: on a throttled phone the longest block of work on the expressive reference page is about a third shorter. Titles share one read of the viewport, reveals and stacked cards measure before they write, a closed overlay menu does nothing, and the chat layer no longer makes every effect run with the first paint.
 - `reveal()` hides an element at the end of the same turn, before the first paint, not inside the call.
