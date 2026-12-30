@@ -35,10 +35,40 @@
     },
     "typography": {
       "fontFamily": {
-        "display": "Outfit",
-        "body": "Outfit"
+        "display": "Familjen Grotesk",
+        "body": "Schibsted Grotesk"
       },
-      "strongWeight": 500
+      "strongWeight": 500,
+      "display": {
+        "xl": {
+          "tracking": {
+            "min": -0.035,
+            "max": -0.04
+          },
+          "leading": 1.05
+        },
+        "l": {
+          "tracking": {
+            "min": -0.035,
+            "max": -0.04
+          },
+          "leading": 1.05
+        },
+        "m": {
+          "tracking": {
+            "min": -0.035,
+            "max": -0.04
+          },
+          "leading": 1.05
+        },
+        "s": {
+          "tracking": {
+            "min": -0.035,
+            "max": -0.04
+          },
+          "leading": 1.05
+        }
+      }
     },
     "elevation": "flat",
     "components": {

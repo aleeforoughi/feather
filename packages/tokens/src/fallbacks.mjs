@@ -51,6 +51,20 @@ export const FOUNDATION_FALLBACKS = {
     "descentOverride": 26.27,
     "lineGapOverride": 0
   },
+  "Familjen Grotesk": {
+    "family": "Arial",
+    "sizeAdjust": 94.59,
+    "ascentOverride": 108.36,
+    "descentOverride": 23.79,
+    "lineGapOverride": 0
+  },
+  "Schibsted Grotesk": {
+    "family": "Arial",
+    "sizeAdjust": 104.95,
+    "ascentOverride": 93.05,
+    "descentOverride": 24.57,
+    "lineGapOverride": 0
+  },
   "Fraunces": {
     "family": "Times New Roman",
     "sizeAdjust": 127.04,

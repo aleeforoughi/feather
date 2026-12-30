@@ -43,6 +43,8 @@ export const FONTS = {
   "DM Sans": "@fontsource-variable/dm-sans",
   "Plus Jakarta Sans": "@fontsource-variable/plus-jakarta-sans",
   Outfit: "@fontsource-variable/outfit",
+  "Familjen Grotesk": "@fontsource-variable/familjen-grotesk",
+  "Schibsted Grotesk": "@fontsource-variable/schibsted-grotesk",
   Fraunces: "@fontsource-variable/fraunces",
   Manrope: "@fontsource-variable/manrope",
   Nunito: "@fontsource-variable/nunito",
@@ -223,7 +225,7 @@ function tunedMotion(axis, tuning, problems) {
  * How far each shipped font's capitals sit under the middle of its line, in em, from its own ascent, descent and cap
  * height (scripts/text-lift.mjs measures them and checks this table). Under 0.01em is nothing at any size a label has.
  */
-export const TEXT_LIFT = { "Fraunces": 0.012, "Manrope": 0.023, "Nunito": -0.023, "Outfit": 0.032, "Playfair Display": 0.062, "Plus Jakarta Sans": 0.036, "Sora": -0.025 }
+export const TEXT_LIFT = { "Familjen Grotesk": 0.075, "Fraunces": 0.012, "Manrope": 0.023, "Nunito": -0.023, "Outfit": 0.032, "Playfair Display": 0.062, "Plus Jakarta Sans": 0.036, "Sora": -0.025 }
 export const EASE_STANDARD = "cubic-bezier(0.4, 0, 0.2, 1)"
 
 /** The contrast floors the engine derives colors to (section 5), against both `--background` and `--card`. */
