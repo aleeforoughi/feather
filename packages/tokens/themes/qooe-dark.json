@@ -40,6 +40,9 @@
       "q-status-working-1": "#178bff",
       "q-status-working-2": "#8654ff",
       "q-status-working-3": "#1937cc",
+      "q-status-generating-1": "#a339ff",
+      "q-status-generating-2": "#ff3dbb",
+      "q-status-generating-3": "#711cff",
       "accent": "#CBE0E4"
     },
     "typography": {

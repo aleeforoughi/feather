@@ -124,7 +124,12 @@ describe("scanSource: the rules", () => {
   })
 
   it("keeps Qooe status gradients in sync with their WebGL stops", () => {
-    const roles = { success: ["#35f48a", "#10d9bf", "#3395ff"], error: ["#ff343f", "#ff559d", "#ff8b32"], working: ["#178bff", "#8654ff", "#1937cc"] }
+    const roles = {
+      success: ["#35f48a", "#10d9bf", "#3395ff"],
+      error: ["#ff343f", "#ff559d", "#ff8b32"],
+      working: ["#178bff", "#8654ff", "#1937cc"],
+      generating: ["#a339ff", "#ff3dbb", "#711cff"],
+    }
     for (const name of ["qooe", "qooe-dark"]) {
       const { tokens } = JSON.parse(fs.readFileSync(new URL(`../themes/${name}.json`, import.meta.url), "utf8"))
       const built = buildTheme(tokens)
