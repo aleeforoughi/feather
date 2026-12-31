@@ -134,7 +134,7 @@ describe("scanSource: the rules", () => {
     for (const name of ["qooe", "qooe-dark"]) {
       const { tokens } = JSON.parse(fs.readFileSync(new URL(`../themes/${name}.json`, import.meta.url), "utf8"))
       const built = buildTheme(tokens)
-      if (!built.ok) throw new Error(built.problems.join("; "))
+      if (!built.ok) throw new Error(built.problems?.join("; ") || `Could not build ${name}`)
       for (const [role, stops] of Object.entries(roles)) {
         const [a, b, c] = stops
         expect(built.css).toContain(`--q-status-${role}: linear-gradient(63.68deg, ${a} 0% 40%, ${b} 73%, ${c} 100%);`)
