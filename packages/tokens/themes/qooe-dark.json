@@ -31,6 +31,15 @@
           "#adace1"
         ]
       },
+      "q-status-success-1": "#35f48a",
+      "q-status-success-2": "#10d9bf",
+      "q-status-success-3": "#3395ff",
+      "q-status-error-1": "#ff343f",
+      "q-status-error-2": "#ff559d",
+      "q-status-error-3": "#ff8b32",
+      "q-status-working-1": "#178bff",
+      "q-status-working-2": "#8654ff",
+      "q-status-working-3": "#1937cc",
       "accent": "#CBE0E4"
     },
     "typography": {

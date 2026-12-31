@@ -107,11 +107,35 @@ describe("scanSource: the rules", () => {
     const dir = new URL("../themes/", import.meta.url)
     const known = new Set(["--spacing", ...(fs.readFileSync(new URL("../css/foundation.css", import.meta.url), "utf8").match(/--[\w-]+(?=[:,])/g) ?? [])])
     for (const file of fs.readdirSync(dir)) {
-      const built = buildTheme(JSON.parse(fs.readFileSync(new URL(file, dir), "utf8")).tokens)
+      const { tokens } = JSON.parse(fs.readFileSync(new URL(file, dir), "utf8"))
+      const built = buildTheme(tokens)
+      // Only custom stops explicitly provided by this theme can introduce status tokens.
+      const allowed = new Set(known)
+      for (const key of Object.keys(tokens.colors)) {
+        if (!/^q-status-[a-z]+(?:-[a-z]+)*-[123]$/.test(key)) continue
+        allowed.add(`--${key}`)
+        allowed.add(`--${key.slice(0, -2)}`)
+      }
       expect(built.ok, file).toBe(true)
       if (!built.ok) continue
       expect(gridProblems(file, built.css), file).toEqual([])
-      expect([...new Set((built.css ?? "").match(/--[\w-]+(?=:)/g))].filter((name) => !known.has(name) && name !== "--brand-font-mono"), file).toEqual([])
+      expect([...new Set((built.css ?? "").match(/--[\w-]+(?=:)/g))].filter((name) => !allowed.has(name) && name !== "--brand-font-mono"), file).toEqual([])
+    }
+  })
+
+  it("keeps Qooe status gradients in sync with their WebGL stops", () => {
+    const roles = { success: ["#35f48a", "#10d9bf", "#3395ff"], error: ["#ff343f", "#ff559d", "#ff8b32"], working: ["#178bff", "#8654ff", "#1937cc"] }
+    for (const name of ["qooe", "qooe-dark"]) {
+      const { tokens } = JSON.parse(fs.readFileSync(new URL(`../themes/${name}.json`, import.meta.url), "utf8"))
+      const built = buildTheme(tokens)
+      if (!built.ok) throw new Error(built.problems.join("; "))
+      for (const [role, stops] of Object.entries(roles)) {
+        const [a, b, c] = stops
+        expect(built.css).toContain(`--q-status-${role}: linear-gradient(63.68deg, ${a} 0% 40%, ${b} 73%, ${c} 100%);`)
+        stops.forEach((stop, i) => expect(built.css).toContain(`--q-status-${role}-${i + 1}: ${stop};`))
+      }
+      delete tokens.colors["q-status-success-2"]
+      expect(buildTheme(tokens).ok).toBe(false)
     }
   })
 

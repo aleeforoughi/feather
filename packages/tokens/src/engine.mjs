@@ -393,6 +393,27 @@ export function buildTheme(input) {
   for (const [role, value] of Object.entries(c)) {
     if (typeof value === "string" && !HEX.test(value)) problems.push(`colors.${role} must be a hex color, got ${value}`)
   }
+  // Optional decorative gradients. Custom hex roles are already legal in the colour schema.
+  // Keep these separate from foregrounds, controls and the contrast-tested semantic inks.
+  const statusFills = {}
+  const names = Object.keys(c).filter((key) => key.startsWith("q-status-"))
+  const groups = new Set()
+  for (const name of names) {
+    const match = /^(q-status-[a-z]+(?:-[a-z]+)*)-[123]$/.exec(name)
+    if (match) groups.add(match[1])
+    else problems.push("Expected colors.q-status-<role>-1, -2 and -3")
+  }
+  for (const group of groups) {
+    const stops = [1, 2, 3].map((n) => c[`${group}-${n}`])
+    if (!stops.every((value) => typeof value === "string" && HEX.test(value))) {
+      problems.push(`colors.${group} needs three hex colors (-1, -2 and -3)`)
+      continue
+    }
+    const [a, b, d] = stops.map(expand)
+    const key = `--${group}`
+    statusFills[key] = `linear-gradient(${c.primaryFill?.angle ?? 90}deg, ${a} 0% 40%, ${b} 73%, ${d} 100%)`
+    stops.forEach((stop, i) => { statusFills[`${key}-${i + 1}`] = expand(stop) })
+  }
   const fill = c.primaryFill
   if (fill !== undefined) {
     const hexes = (list) => Array.isArray(list) && list.length >= 2 && list.length <= FILL_STOPS && list.every((stop) => typeof stop === "string" && HEX.test(stop))
@@ -551,6 +572,7 @@ export function buildTheme(input) {
     "--primary": primary,
     "--primary-foreground": primaryText,
     ...(fill ? { "--primary-fill": gradient(fill.stops), "--primary-ink": gradient(fill.ink ?? fill.stops) } : {}),
+    ...statusFills,
     "--secondary": mix(text, surface, 10),
     "--secondary-foreground": "var(--text-primary)",
     "--muted": mix(text, bg, 8),
