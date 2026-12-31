@@ -128,7 +128,8 @@ describe("scanSource: the rules", () => {
       success: ["#35f48a", "#10d9bf", "#3395ff"],
       error: ["#ff343f", "#ff559d", "#ff8b32"],
       working: ["#178bff", "#8654ff", "#1937cc"],
-      generating: ["#a339ff", "#ff3dbb", "#711cff"],
+      alert: ["#ffdf38", "#ffad1e", "#ff7417"],
+      generating: ["#9435ff", "#e45cff", "#651aff"],
     }
     for (const name of ["qooe", "qooe-dark"]) {
       const { tokens } = JSON.parse(fs.readFileSync(new URL(`../themes/${name}.json`, import.meta.url), "utf8"))
