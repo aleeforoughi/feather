@@ -54,32 +54,33 @@
         "body": "Schibsted Grotesk"
       },
       "strongWeight": 500,
+      "displayFinish": "plain",
       "display": {
         "xl": {
           "tracking": {
-            "min": -0.035,
-            "max": -0.04
+            "min": -0.025,
+            "max": -0.025
           },
           "leading": 1.05
         },
         "l": {
           "tracking": {
-            "min": -0.035,
-            "max": -0.04
+            "min": -0.025,
+            "max": -0.025
           },
           "leading": 1.05
         },
         "m": {
           "tracking": {
-            "min": -0.035,
-            "max": -0.04
+            "min": -0.025,
+            "max": -0.025
           },
           "leading": 1.05
         },
         "s": {
           "tracking": {
-            "min": -0.035,
-            "max": -0.04
+            "min": -0.025,
+            "max": -0.025
           },
           "leading": 1.05
         }

@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest"
 import {
   BLOCK_COUNT,
   DISPLAY_FINISHES,
+  DISPLAY_STEPS,
   HEADING_WEIGHTS,
   LAYERS,
   LOUDNESS,
@@ -330,8 +331,22 @@ describe("a gradient primary", () => {
     expect(problems({ ...qooe(), typography: { ...qooe().typography, headingWeight: 700 } })).toMatch(/remove typography\.headingWeight/)
     expect(problems({ ...qooe(), typography: { ...qooe().typography, strongWeight: 550 as never } })).toMatch(/strongWeight must be one of/)
   })
+  it.each(["qooe", "qooe-dark"])("keeps %s titles flat and consistently spaced at every display size", (name) => {
+    const theme: BrandTokens = json(`../themes/${name}.json`).tokens
+    const output = vars(css(theme))
+    expect(output["--display-metal"]).toBe("none")
+    expect(output["--display-metal-depth"]).toBe("none")
+    expect(output["--brand-font-display"]).toContain("Familjen Grotesk")
+    expect(output["--brand-font-body"]).toContain("Schibsted Grotesk")
+    expect(output["--strong-weight"]).toBe("500")
+    for (const step of DISPLAY_STEPS) {
+      expect(theme.typography.display?.[step]?.tracking).toEqual({ min: -0.025, max: -0.025 })
+    }
+  })
   it("draws the very large titles in metal only when asked, and lights it with the gradient", () => {
-    expect(css(qooe())).toMatch(/--display-metal-light: linear-gradient\(105deg, transparent 38%, rgb\(43 119 159 \/ /)
+    const metal = qooe()
+    metal.typography.displayFinish = "metal"
+    expect(css(metal)).toMatch(/--display-metal-light: linear-gradient\(105deg, transparent 38%, rgb\(43 119 159 \/ /)
     const plain = qooe()
     plain.typography.displayFinish = "plain"
     expect(css(plain)).toMatch(/--display-metal: none;/)
