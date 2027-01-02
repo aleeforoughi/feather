@@ -1,11 +1,30 @@
 /* Qooe service introduction. The shared bar and controls use the Qooe theme. */
 .product-page.home {
-  --site-gutter: max(var(--feather-gap-group), 6vw);
+  /* Share the same grid-snapped edge across the bar, media and guide. */
+  --site-gutter: var(--feather-gap-group);
   --site-edge: var(--site-gutter);
   --hero-ink: var(--foreground);
   font-family: var(--brand-font-body);
   background: var(--background);
   color: var(--foreground);
+}
+@supports (width: round(6vw, 1rem)) {
+  .product-page.home {
+    --site-gutter: max(
+      var(--feather-gap-group),
+      round(6vw, var(--feather-grid))
+    );
+    --feather-gap-section: clamp(
+      var(--feather-gap-panel),
+      var(--site-gutter),
+      var(--feather-gap-chapter)
+    );
+    --feather-type-display: clamp(
+      var(--feather-type-heading-1),
+      round(6.35vw, var(--feather-grid)),
+      calc(14 * var(--feather-grid))
+    );
+  }
 }
 .product-page main {
   --feather-edge-gap: var(--site-edge);
@@ -17,7 +36,7 @@
 }
 .product-page main :is(h1, h2, h3, blockquote) {
   font-family: var(--brand-font-display);
-  letter-spacing: -0.035em;
+  letter-spacing: var(--feather-tracking);
   font-weight: var(--strong-weight);
   text-wrap: balance;
 }
@@ -25,16 +44,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(
-    var(--feather-gap-panel),
-    6vw,
-    var(--feather-gap-chapter)
-  );
-  padding-block-end: clamp(
-    var(--feather-gap-panel),
-    6vw,
-    var(--feather-gap-chapter)
-  );
+  gap: var(--feather-gap-section);
+  padding-block-end: var(--feather-gap-section);
 }
 .product-copy {
   display: grid;
@@ -45,14 +56,18 @@
   color: var(--text-secondary);
   font-weight: var(--strong-weight);
 }
-html:root:root body.product-page.home h1 {
-  font-size: clamp(2.5rem, 6.35vw, 7rem);
+html:root:root .product-page.home h1 {
+  font-size: var(--feather-type-display);
   line-height: 1;
   text-wrap: balance;
 }
 .product-page.home h1 span {
   display: inline;
+  background-color: var(--foreground);
   background-image: var(--primary-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 .product-lead,
 .product-guide li p {
@@ -62,20 +77,52 @@ html:root:root body.product-page.home h1 {
 }
 .product-lead {
   max-inline-size: calc(54 * var(--feather-grid));
-  font-size: 1.125rem;
+  font-size: var(--feather-type-body-lg);
+  line-height: max(var(--feather-reading-leading), var(--feather-space-8));
 }
 .product-note {
-  font-size: 0.875rem;
+  font-size: var(--feather-type-body-sm);
+  line-height: var(--feather-space-6);
   color: var(--text-secondary);
 }
 .product-note:empty {
   display: none;
+}
+.product-page main :is(.btn.primary, .detail-link) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--feather-atom-gap-regular);
+  min-block-size: max(var(--control-height), var(--feather-space-12));
+  max-inline-size: 100%;
+}
+.product-copy .btn.primary {
+  border-radius: var(--feather-control-radius);
+  background-color: var(--primary);
+  background-image: var(--primary-fill);
+  color: var(--primary-foreground);
+  font-weight: var(--strong-weight);
+  text-decoration: none;
+}
+.product-page main a:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+.product-page main svg[data-slot="icon"] {
+  flex: none;
+  inline-size: var(--feather-icon-body);
+  block-size: var(--feather-icon-body);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--feather-stroke-secondary);
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .product-media {
   position: relative;
   margin: 0;
   overflow: hidden;
   inline-size: min(100%, 58svh);
+  inline-size: round(down, min(100%, 58svh), var(--feather-grid));
   justify-self: center;
   aspect-ratio: 4/5;
   border-radius: var(--feather-card-radius);
@@ -87,6 +134,7 @@ html:root:root body.product-page.home h1 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: inherit;
 }
 .product-media video:not([data-ready]) {
   visibility: hidden;
@@ -102,24 +150,25 @@ html:root:root body.product-page.home h1 {
 }
 .product-guide {
   border-block-start: var(--feather-stroke-secondary) solid var(--border);
-  padding-block-start: clamp(
-    var(--feather-gap-panel),
-    6vw,
-    var(--feather-gap-chapter)
-  );
+  padding-block-start: var(--feather-gap-section);
   display: grid;
   gap: var(--feather-gap-region);
 }
 .product-guide ol {
   --feather-item-min: calc(24 * var(--feather-grid));
-  --feather-flow-gap: clamp(
-    var(--feather-gap-group),
-    4vw,
-    var(--feather-gap-region)
-  );
+  --feather-flow-gap: var(--feather-gap-region);
   list-style: none;
   padding: 0;
   counter-reset: instruction;
+}
+@supports (width: round(4vw, 1rem)) {
+  .product-guide ol {
+    --feather-flow-gap: clamp(
+      var(--feather-gap-group),
+      round(4vw, var(--feather-grid)),
+      var(--feather-gap-region)
+    );
+  }
 }
 .product-guide li {
   display: grid;
@@ -132,17 +181,24 @@ html:root:root body.product-page.home h1 {
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
 }
+.product-guide h2 {
+  font-size: var(--feather-type-heading-2);
+  line-height: var(--feather-space-10);
+}
 .product-guide h3 {
-  font-size: 1.5rem;
+  font-size: var(--feather-type-heading-3);
+  line-height: var(--feather-space-8);
 }
 .product-guide blockquote {
   margin: 0;
   max-width: 32ch;
-  font-size: clamp(2rem, 4.5vw, 4rem);
-  line-height: 1.12;
+  font-size: var(--feather-type-heading-1);
+  line-height: calc(1em + var(--feather-grid));
 }
 .product-guide .detail-link {
   justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: var(--feather-atom-gap-tight);
 }
 @media (max-width: 49rem) {
   .product-intro {
@@ -157,8 +213,21 @@ html:root:root body.product-page.home h1 {
   .product-media {
     inline-size: min(100%, calc(60 * var(--feather-grid)));
   }
-  html:root:root body.product-page.home h1 {
-    font-size: clamp(2rem, 11.25vw, 4.5rem);
+  .product-page.home {
+    --feather-type-display: var(--feather-type-heading-1);
+    --feather-gap-section: var(--feather-gap-panel);
+  }
+  .product-guide blockquote {
+    font-size: var(--feather-type-heading-2);
+  }
+  @supports (width: round(6vw, 1rem)) {
+    .product-page.home {
+      --feather-type-display: clamp(
+        var(--feather-type-heading-2),
+        round(11.25vw, var(--feather-grid)),
+        var(--feather-space-16)
+      );
+    }
   }
 }
 @media (max-width: 23rem) {
@@ -167,7 +236,11 @@ html:root:root body.product-page.home h1 {
   }
 }
 @media (forced-colors: active) {
+  .product-page main a:focus-visible {
+    outline-color: Highlight;
+  }
   .product-page.home h1 span {
+    background: none;
     color: CanvasText;
   }
 }

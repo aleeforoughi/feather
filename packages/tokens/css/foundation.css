@@ -2891,12 +2891,32 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 }
 @media print { [data-feather-hint] { display: none; } }
 
+/* Keep a single type scale for the service name beside either mark.
+   The wordmark stays optically larger than the glyphs of the descriptor. */
+:root, :host {
+  --q-service-name: var(--feather-type-heading-3);
+  --q-service-leading: max(var(--feather-space-8), var(--q-service-name));
+  --q-service-gap: var(--feather-atom-gap-tight);
+}
+@supports (font-size: round(nearest, 1rem, .25rem)) {
+  :root, :host {
+    --q-service-name: round(nearest, var(--q-logo) / var(--q-logo-ratio), var(--feather-atom-gap-tight));
+  }
+  @media (width < 48rem) {
+    :root, :host {
+      --q-service-name: round(nearest, var(--q-logo-mobile) / var(--q-logo-ratio), var(--feather-atom-gap-tight));
+    }
+  }
+  @media (max-width: 22rem) {
+    :root, :host { --q-service-name: var(--feather-type-heading-3); }
+  }
+}
+
 /* Qookie. One launcher with three placements. Button geometry is shared
    with the rest of Feather. The product adapter positions the live rig. */
 :root, :host {
   --q-help-inset: var(--feather-grid);
   --q-help-dock: calc(7 * var(--feather-grid));
-  --q-help-compact: calc(5 * var(--feather-grid));
   --q-help-radius: calc(var(--feather-control-radius) + var(--q-help-inset));
   --q-help-hole: var(--feather-guide-dark);
   --q-help-mark: var(--feather-guide-light);
@@ -2911,6 +2931,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   --q-help-ink: linear-gradient(105deg, var(--q-help-lilac), var(--q-help-ice), var(--q-help-mint), var(--q-help-lilac));
 }
 :where([data-qookie-launcher]) {
+  --q-help-compact: var(--control-height, var(--feather-space-12));
   --feather-guide-luminance: var(--q-help-luminance);
   display: inline-flex;
   align-items: center;
@@ -2928,7 +2949,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 [data-qookie-launcher="desktop"] [data-qookie-caption] {
   padding-inline-start: var(--q-help-label-inset);
   font-size: var(--feather-type-label);
-  line-height: var(--feather-reading-leading);
+  line-height: var(--feather-icon-frame);
   white-space: nowrap;
   user-select: none;
 }
@@ -2967,6 +2988,25 @@ html:root body button[data-qookie-launcher="mobile"] {
   border-radius: var(--feather-control-radius);
   --feather-guide-softness: var(--feather-atom-gap-regular);
   --feather-guide-falloff: var(--feather-guide-softness);
+}
+/* On a React button ::after belongs to the glass. Keep the extra
+   tap area independent of the mask, including at tight density. */
+html:root body button[data-qookie-launcher].hit-area::after {
+  width: auto;
+  height: auto;
+  translate: none;
+}
+html:root body button[data-qookie-launcher].hit-area::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, var(--feather-space-12));
+  height: max(100%, var(--feather-space-12));
+  translate: -50% -50%;
+}
+html:root body button[data-qookie-launcher="desktop"] {
+  border-radius: var(--feather-control-radius);
 }
 /* Keep glass on a separate layer. The rig, text and hit box stay sharp. */
 [data-qookie-launcher="desktop"], html:root body button[data-qookie-launcher] {
@@ -3012,8 +3052,8 @@ html:root body button[data-qookie-launcher="mobile"] {
   :host [data-qookie-launcher="desktop"]::after { content: none; }
 }
 html:root body button[data-qookie-launcher]:focus-visible {
-  outline: var(--feather-stroke-primary) solid var(--q-help-mark);
-  outline-offset: var(--feather-ring-edge);
+  outline: var(--ring-width, .125rem) solid var(--q-help-mark);
+  outline-offset: var(--ring-offset, .125rem);
   box-shadow: 0 0 0 calc(2 * var(--feather-stroke-primary)) var(--q-help-hole);
 }
 html:root body button[data-qookie-launcher="mobile"] svg {

@@ -34,6 +34,7 @@ function LauncherExamples() {
         data-feather-example=""
         data-qookie-launcher="mobile"
         variant="ghost"
+        size="icon"
         aria-label="Open Qookie"
         {...props}
       >

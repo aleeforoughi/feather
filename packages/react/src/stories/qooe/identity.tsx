@@ -28,6 +28,7 @@ export function QooeLogo({
       aria-hidden="true"
       dir="ltr"
       lang="en"
+      data-feather-atom-gap="tight"
       className={cn("q-logo", className)}
     >
       {service && (

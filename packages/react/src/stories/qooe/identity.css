@@ -4,12 +4,12 @@
   display: inline-flex;
   align-items: baseline;
   flex: none;
-  gap: calc(var(--site-logo) * 0.06);
+  gap: var(--q-service-gap);
   color: var(--foreground);
   font-family: var(--brand-font-display);
-  font-size: calc(var(--site-logo) / var(--q-logo-ratio));
+  font-size: var(--q-service-name);
   font-weight: var(--strong-weight);
-  line-height: 1;
+  line-height: var(--q-service-leading);
   letter-spacing: -0.05em;
   white-space: nowrap;
   text-transform: none;
@@ -19,14 +19,9 @@
   block-size: var(--site-logo);
   inline-size: auto;
 }
-.q-logo > span {
-  padding: 0 0.06em 0.22em 0;
-  margin-block-end: -0.22em;
-}
 @media (max-width: 47.99rem) {
   .q-logo {
     --site-logo: var(--q-logo-mobile);
-    gap: 0.25rem;
   }
 }
 @media (max-width: 22rem) {
