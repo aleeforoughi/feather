@@ -8,6 +8,10 @@ connect to it later through one public contract: the **Experience IR**.
 
 ---
 
+## Current rule for agents
+
+Read the [UI delivery contract](ui-delivery.md) before using this architecture. Start with the product's goals and user personas. Compose molecules, organisms and layouts from Feather atoms, semantic tokens and features. Neutral compositions are optional examples. Document and test each product master on its theme branch in Storybook. Use one shared pattern per purpose across every page and service. Use `feather_sdk.spectrum.analyze` to suggest optional feature order from actual tasks and preserve required workflow steps.
+
 ## 1. Mission
 
 > **Feather renders the next necessary human interaction, shaped to this person, on this device, right now, and dissolves it when its purpose is done.**

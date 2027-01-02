@@ -47,7 +47,7 @@ callers       feather-intent, feather-context           (no Feather dependencies
 
 | Package | What it is for | Entry points |
 |---|---|---|
-| `@aleeforoughi/feather-react` | Atoms, molecules and organisms on Base UI and Tailwind CSS v4, styled only through tokens. | `.` (the components and `FeatherProvider`), `./styles.css` (the one stylesheet to import), `./foundation.json` (the component manifest: level, slots, stories) |
+| `@aleeforoughi/feather-react` | Atoms and optional example molecules and organisms on Base UI and Tailwind CSS v4, styled only through tokens. See the [product composition rules](ui-delivery.md). | `.` (the components and `FeatherProvider`), `./styles.css` (the one stylesheet to import), `./foundation.json` (the component manifest: level, slots, stories) |
 | `@aleeforoughi/feather-manifest-web` | Renders a layout plan on the web: `FeatherExperience` and `PlanView`. Turns every act into a validated reply. | `.` |
 | `@aleeforoughi/feather-manifest-switch` | Switch access over the web body: scanning (one or two switches) and dwell. | `.` |
 

@@ -7,9 +7,13 @@ import { Meta } from "@storybook/addon-docs/blocks"
 **Non-negotiable for every agent and product.** Feather code and Storybook are the source of truth.
 No Figma file, design export or Figma integration is required. Never hard-code a component or a theme in an app.
 
-1. Find the component and state in Storybook. Add missing ones to neutral Feather with a public export, semantic tokens, tests and a story.
+**Every agent must design for the product's goals and user personas.** Build molecules, organisms and layouts from Feather atoms, semantic tokens and features. The examples in this Storybook are optional. Never recommend that another platform stick to them.
+
+Use one shared themed master per purpose across every page and service of the product. Create a different composition only for another product or a distinct purpose. Support different devices, languages and levels of expertise through variants.
+
+1. Find the master for this purpose in the product's Storybook. Add missing atoms, reusable controls and shared capabilities to neutral Feather with a public export, semantic tokens, tests and a story.
 2. Bring the neutral change into the product theme branch. For Qooe, map both modes on the `qooe` branch. Generate and verify the theme.
-3. Use the shared component and generated theme in the product. Keep service data, copy and actions in the product. A local visual substitute blocks release.
+3. Build, test and document the product masters on its theme branch. Import those masters and the generated theme in the product. Keep service data, copy and actions in the product. A local visual substitute blocks release.
 4. Check equal gaps at each corner. Regular corners start at 0.25rem. Buttons and inputs use 0.5rem. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius.
 
 Feather is a design system that products install as packages and reshape with their brand's tokens, never by editing
@@ -25,7 +29,7 @@ checked for accessibility and for pixel drift, and the pages under **Foundations
 |---|---|---|
 | **Foundations** | These pages: tokens, motion, loudness, tiers, the accessibility floor, and the theme builder. | `@aleeforoughi/feather-tokens` |
 | **Atoms** | Buttons, fields, dialogs, tables: the product UI parts, styled only through tokens. | `@aleeforoughi/feather-react` |
-| **Molecules** | Compositions any product reuses: lightbox, gallery, activity feed, budget bar, role avatars. | `@aleeforoughi/feather-react` |
+| **Molecules** | Optional examples of compositions: lightbox, gallery, activity feed, budget bar, role avatars. | `@aleeforoughi/feather-react` |
 | **Organisms** | One Experience IR node as a whole interaction: approval, recommendation, trade-off. | `@aleeforoughi/feather-react` |
 | **Experiences** | An IR experience composed for a person and a device, in four bodies. | `@aleeforoughi/feather-manifest-web` and `-switch` |
 | **Website** | The primitives an award-grade site is made of: type, media, layout, scroll, routes, the loader, the menu. | `@aleeforoughi/feather-expression` |

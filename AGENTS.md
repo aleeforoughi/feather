@@ -10,12 +10,20 @@ No Figma file, design export or Figma integration is required. Never hard-code a
 
 These rules apply to every agent, every product, and every theme. Read this file and the README before changing any UI.
 
-1. **Feather owns every reusable component.** Search the React exports and Storybook first. Compose existing components. When a component or variant is missing, implement it here in neutral Feather with accessible semantics, interaction states, tests, a public export, and a Storybook story. Do this before integrating it in a product. Keep product logic, copy, data, and permissions in the product.
-2. **All appearance comes through tokens.** Define neutral defaults, then map semantic roles in the product theme. A brand may change tokens, density, direction, contrast, motion and preferences. A brand must not fork component implementations. No product-local copies, visual literals, ad hoc CSS fixes, or edits to generated CSS. A runtime measurement such as playhead time is data.
+## Design for the product
+
+**Every agent must start with the product's goals and the needs of its users.** Use Feather's atoms, semantic tokens and features to compose molecules, organisms and layouts that fit those goals and user personas. Feather's own compositions are optional examples. Never recommend that another product stick to them.
+
+**One product, one shared pattern per purpose.** The product's design system branch owns, documents and tests its reusable compositions as themed Storybook masters. Reuse each master across all pages and services. Different products or genuinely different purposes may need different compositions. Screen size, language and user preferences use the same master's supported variants.
+
+## Before changing a screen
+
+1. **Find the master for this purpose.** Read the product's branch instructions and Storybook first. If the pattern exists, import it. If it needs a new state, extend it for every consumer. For a new purpose, compose and document a shared master on the product branch before using it in the app. Add any missing atom, reusable control or shared capability in neutral Feather first, with accessible semantics, interaction states, tests, a public export and a Storybook story. Keep product logic, copy, data and permissions in the app.
+2. **All appearance comes through tokens.** Define neutral defaults, then map semantic roles in the product theme. A brand may change tokens, density, direction, contrast, motion and preferences. Keep neutral behavior intact when composing product masters. No app-local copies, visual literals, ad hoc CSS fixes, or edits to generated CSS. A runtime measurement such as playhead time is data.
 3. **Keep corners balanced.** At each corner the two adjacent gaps must be equal. Regular corners start at 0.25rem. Buttons and inputs use 0.5rem. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius. Verify all four corners, both reading directions, compact and spacious layouts and keyboard focus.
-4. **Qooe inherits Feather.** Merge neutral component work into the Qooe theme branch, then change the Qooe light and dark tokens there. Regenerate the distributed theme and update consumers from the same revision. Qooe Chat is the shared application template. Storybook and the Feather source are the component authority.
+4. **Qooe inherits Feather.** Merge neutral component work into the Qooe theme branch. Maintain shared Qooe masters and both light and dark mappings there. Regenerate the distributed theme and update consumers from the same revision. Qooe Chat is the shared application template. Storybook and the Feather source are the component authority.
 5. **Enforce the handoff.** Run type checks, component and token tests, Storybook build and visual checks. Confirm consumers are using the new artifacts. Report any gap. Never ship a one-off substitute while waiting for a component.
 
-See [the UI delivery contract](docs/ui-delivery.md) for the checks and ownership boundaries.
+Pass the [UI delivery contract](docs/ui-delivery.md) and the product's Storybook references to any agent you delegate to. For Storybook access through MCP, read **Foundations → Introduction** and **Foundations → Adaptive experiences**.
 
-Before designing an adaptive experience, map real services and user goals to Task entries and Feather masters. Run feather_sdk.spectrum.analyze and review its starting layouts in Storybook. Block missing masters and keep every mandatory step outside personalizable slots. See docs/interaction-rules.md.
+Before designing an adaptive experience, map real services and user goals to `Task` entries and reviewed masters. Run `feather_sdk.spectrum.analyze` and review its starting layouts in Storybook. These suggestions rank available optional features. The product owns the composition. Block missing masters and keep every mandatory step outside personalizable slots. See [interaction rules](docs/interaction-rules.md).

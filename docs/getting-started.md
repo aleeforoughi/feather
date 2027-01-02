@@ -11,6 +11,14 @@ install, then the part you need. The package map is [packages.md](packages.md); 
 | To ask Feather for an interface from a service | **Python callers** |
 | To see it first | `pnpm storybook` in this repository: every component, in every brand, and a theme builder under Foundations |
 
+## Before choosing a component
+
+Start with the job the user needs to finish and the amount of help they expect. Every agent must read [the delivery contract](ui-delivery.md). Use Feather atoms, semantic tokens and features to compose molecules, organisms and layouts for the product and its user personas. The neutral examples are optional. Never recommend that another platform stick to them.
+
+Look up the purpose in the product's Storybook. Reuse one shared themed master for that purpose across every page and service. Different products or distinct purposes may call for different designs. Extend the same master for device, language and preference changes. If a building block is missing, add it to neutral Feather first. Create, test and document product compositions on the product theme branch before importing them into the app. Keep all styling in tokens.
+
+For adaptive interfaces, map real service goals and available controls to `Task` entries and masters. Review the optional feature order from `feather_sdk.spectrum.analyze` in **Foundations → Adaptive experiences**. Keep mandatory steps fixed.
+
 ## 1. Install
 
 Feather is published to GitHub Packages under the `@aleeforoughi` scope. Point the scope at the registry, with a

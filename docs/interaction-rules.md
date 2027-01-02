@@ -8,6 +8,10 @@ Describe the person's goal in one sentence. Verify the route from the first scre
 
 Adapt the path to the person's purpose and preferences. A newcomer can use an automatic edit while a returning editor can open the same trim control directly. Offer advanced controls when they help. Always let the person change the level of detail.
 
+## One shared pattern per purpose
+
+Use Feather atoms, semantic tokens and features to compose molecules, organisms and layouts around the product's goals and user personas. The neutral examples are optional. Never require another platform to follow their structure. The product branch owns and documents its masters in Storybook. Reuse one themed master for each purpose across every page and service. Offer different levels of help and device layouts as variants of the same master. Reserve separate compositions for different products or genuinely different purposes.
+
 ## Adapt to the person
 
 Start in plain, nontechnical language with one clear action. Adapt layout, content, navigation priority, chat language and tone, widget detail and tool selection only after sign-in and a profile exists. Use the person’s own settings first. Learn gradually from repeated choices and their requests. Do not infer sensitive traits, send raw chat to analytics, change permissions or make a paid choice. Let the person undo a preference, switch detail or start over. Guests always get the beginner path. Qooe carries preferences across services via Qooe Center.

@@ -10,11 +10,18 @@
 **Non-negotiable for every agent and product.** Feather code and Storybook are the source of truth.
 No Figma file, design export or Figma integration is required. Never hard-code a component or a theme in an app.
 
-Every UI control starts as a reusable, themeable Feather component documented in Storybook.
-Add missing controls and variants to neutral Feather first. Apply brand tokens on the theme branch,
-then use those components and generated tokens in the product. Product-local copies and hard-coded
-visual overrides are forbidden. Regular corners start at 0.25rem. Buttons and inputs use 0.5rem. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius. Follow [AGENTS.md](AGENTS.md) and the
+Add missing atoms, reusable controls and shared capabilities in neutral Feather first. Publish the neutral Storybook story, export and tests. Apply brand tokens and build the product's shared masters on its theme branch. Apps import the reviewed masters and generated tokens. Never copy a control or override its appearance in a screen.
+
+## Design for the product
+
+**Every agent must start with the product's goals and the needs of its users.** Use Feather's atoms, semantic tokens and features to compose molecules, organisms and layouts that fit those goals and user personas. Feather's own compositions are optional examples. Never recommend that another product stick to them.
+
+**One product, one shared pattern per purpose.** The product's design system branch owns, documents and tests its reusable compositions as themed Storybook masters. Reuse each master across all pages and services. Different products or genuinely different purposes may need different compositions. Screen size, language and user preferences use the same master's supported variants.
+
+Regular corners start at 0.25rem. Buttons and inputs use 0.5rem. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius. Follow [AGENTS.md](AGENTS.md) and the
 [delivery contract](docs/ui-delivery.md) before changing UI.
+
+Give every delegated agent the same composition rule and links to the product masters. For adaptive interfaces, map real service goals to `Task` entries, use `feather_sdk.spectrum.analyze` for optional feature suggestions and review them in Storybook.
 
 Feather is becoming the first liquid design system: semantics in, the right experience out. Read
 `docs/PLAN.md` before planning work. It holds the mission, the principles (section 3), the architecture,

@@ -3,7 +3,7 @@
 An organism renders one Experience IR node (see [`ir/nodes.md`](ir/nodes.md)) as a complete, accessible
 interaction. The composer (L3) will map nodes to organisms. Products may also use organisms directly.
 
-This page is the contract every organism follows. Stories, tests and review check each organism against it.
+These examples are optional. Products can build their own organisms from Feather atoms, tokens and features. The product branch documents one themed Storybook master per purpose and reuses it across all pages and services. This page describes the interaction contract for any organism rendering a decision node. Stories, tests and review check its semantics regardless of layout.
 
 ## Rules for every organism
 
