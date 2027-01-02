@@ -225,6 +225,33 @@ const guideCode = () => ["cursor-guide", "gestures"].map(file => stripTypeScript
   window.releaseGuides = () => { stopGestures(); stopCursor() }
 `
 
+test("cursor eases between solid surfaces and transparent gradient actions with permanent edges", async ({ page }) => {
+  await page.setContent(`<!doctype html><style>${await foundation()}
+    body { margin: 0; background: #111; min-height: 100vh }
+    button { color: #111; background: linear-gradient(90deg, #cff, #fff); padding: 2rem }
+    .reverse button { color: white; background: linear-gradient(90deg, #111, #222) }
+  </style><button><span>Start</span></button><button data-feather-options>More</button>`)
+  await page.addScriptTag({ content: guideCode() })
+  const ring = page.locator("[data-feather-ring]")
+  await page.mouse.move(300, 300)
+  await expect(ring).toHaveAttribute("data-surface", "dark")
+  const edge = () => ring.evaluate(el => {
+    const style = getComputedStyle(el, "::before")
+    return [style.borderTopColor, style.boxShadow]
+  })
+  const [bright, outline] = await edge()
+  expect(outline).not.toBe("none")
+  await page.locator("button span").hover()
+  await expect(ring).toHaveAttribute("data-surface", "light")
+  await expect.poll(edge).toEqual(["rgb(17, 17, 20)", outline])
+  await page.evaluate(() => document.documentElement.classList.add("reverse"))
+  await expect(ring).toHaveAttribute("data-surface", "dark")
+  await expect.poll(edge).toEqual([bright, outline])
+  const timing = await ring.evaluate(el => getComputedStyle(el, "::before").transitionDuration)
+  expect(parseFloat(timing)).toBeGreaterThan(0)
+  await page.evaluate("releaseGuides()")
+})
+
 test("cursor stays at the hit point through press and release, preserving native input and contrast preferences", async ({ page }) => {
   await page.setContent(`<!doctype html><style>${await foundation()}</style>${guideFixture}`)
   await page.addScriptTag({ content: guideCode() })
