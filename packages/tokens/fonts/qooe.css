@@ -1,0 +1,65 @@
+/* IBM Plex Sans Arabic · Fontsource 6.0.0 · SIL OFL 1.1 (plex/OFL.txt). Latin stays in the host typeface. */
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("./plex/plex-arabic-300.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./plex/plex-arabic-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./plex/plex-arabic-500.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./plex/plex-arabic-600.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./plex/plex-arabic-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+html:root:root, html:root:root.dark, html:root:root.light {
+  /* Fallback for joining scripts. */
+  --font-fa: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+}
+:lang(fa), :lang(ar), [dir="rtl"] { font-family: var(--brand-font-body); }
+
+/* Only the joining-script face leads the generated Latin roles. */
+html:root:root:root, html:root:root:root:is(.dark,.light,[data-theme]), .dark.dark.dark.dark {
+  --brand-font-body: "IBM Plex Sans Arabic", "Schibsted Grotesk Variable", "Schibsted Grotesk Variable Fallback", sans-serif;
+  --brand-font-display: "IBM Plex Sans Arabic", "Familjen Grotesk Variable", "Familjen Grotesk Variable Fallback", sans-serif;
+  --font-sans: var(--brand-font-body);
+  --q-title-tracking: -.025em;
+}
+html:root body {font-family:var(--brand-font-body);font-size:1rem;font-weight:400}
+html:root body :is(button,input,textarea,select,.type-body,.type-body-sm,.type-caption,.type-label):not([data-user-content],[data-user-content] *) {font-family:var(--brand-font-body)}
+html:root body :is(h1,h2,h3,h4,h5,h6,[role="heading"],.type-title,.type-headline,.font-heading,[class^="type-heading-"],[class*=" type-heading-"],[class^="type-display-"],[class*=" type-display-"],.qooe-display-metal):not([data-user-content],[data-user-content] *) {
+  font-family:var(--brand-font-display);
+  font-weight:var(--heading-weight);
+  letter-spacing:var(--q-title-tracking);
+  text-transform:none;
+  text-shadow:none;
+  -webkit-text-stroke-width:0;
+}
+html:root body :is(:lang(fa),:lang(ar),:lang(ur)) {--q-title-tracking:normal}

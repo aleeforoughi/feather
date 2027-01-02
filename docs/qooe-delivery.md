@@ -17,3 +17,7 @@ The only supported order is **neutral Feather → Qooe branch → generated app 
 | Navigation identity | Brand mark artwork and service name | Logo, descriptor ratio, small and responsive measurements |
 
 Qooe's visual contract makes the work easy to understand. Describe the current task in everyday language. Keep controls in one place, show what changed and give people a clear way to correct it.
+
+## Type
+
+Import `@aleeforoughi/feather-tokens/fonts/qooe.css` after the generated brand styles in the Qooe Chat template. It supplies IBM Plex Sans Arabic for joining scripts. The generated fonts supply Schibsted Grotesk for text and Familjen Grotesk at 500 for titles. Preserve casing, avoid outlines and embossing, and keep joining scripts at normal letter spacing. The token tests check both themes against this one stylesheet.
