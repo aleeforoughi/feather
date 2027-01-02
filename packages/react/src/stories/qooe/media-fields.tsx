@@ -97,7 +97,7 @@ export function MediaPrompt({
         onChange={(e) => change(e.currentTarget.value)}
         disabled={disabled}
         placeholder={placeholder}
-        className="max-h-40 resize-y overflow-auto"
+        className="max-h-32 resize-y overflow-auto"
       />
     </div>
   )
