@@ -13,10 +13,16 @@ The only supported order is **neutral Feather → Qooe branch → generated app 
 | Song preview | AudioPlayer | Text, control, primary fill and playback labels |
 | Music and video timing | MediaTrim, MediaWaveform | Media rail, selection, playhead and track height |
 | Timeline video action | MediaClip | Control radius, primary and surface contrast |
-| Waiting for an answer | Badge, attention variant | Badge inset, vertical padding, widget inset and extra small radius |
+| Waiting for an answer | Badge, attention variant | Badge inset, vertical padding, widget inset and control radius |
 | Navigation identity | Brand mark artwork and service name | Logo, descriptor ratio, small and responsive measurements |
 
 Qooe's visual contract makes the work easy to understand. Describe the current task in everyday language. Keep controls in one place, show what changed and give people a clear way to correct it.
+
+## Corners
+
+Use `@aleeforoughi/feather-tokens/qooe-geometry.css` once in the shared chat template. For standalone pages, the theme build includes `qooe-controls.css`. Keep these mappings here. Leave product styles free of geometry overrides.
+
+Rounded corners have a 4px minimum. Buttons and inputs always use 8px. At each corner match the two adjacent gaps. Add the gap, including the border, to the child radius to size the parent. An 8px control with 4px padding and a 1px border needs a 13px frame. An 8px badge with 16px padding needs a 24px card. Measure each level at the rendered density and font size.
 
 ## Type
 

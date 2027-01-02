@@ -1,0 +1,7 @@
+/* Keep native controls, icon buttons and the corresponding Feather slots in sync.
+   Range tracks, radio dots and switches use their own indicator geometry. */
+html:root body :is(button, [role="button"], [data-slot="button"], .btn,
+  input:not([type="range"], [type="radio"], [type="hidden"]), textarea, select,
+  [data-slot="input"], [data-slot="select-trigger"]):not(:where([data-user-content] *)) {
+  border-radius: var(--radius-control);
+}

@@ -107,7 +107,7 @@
         "radius": "control"
       },
       "badge.attention": {
-        "radius": "xs"
+        "radius": "control"
       },
       "media-rail": {
         "radius": "control",
@@ -168,7 +168,7 @@
       },
       "q-badge-inset": {
         "unit": "rem",
-        "value": 0.5
+        "value": 1
       },
       "q-badge-padding-y": {
         "unit": "rem",

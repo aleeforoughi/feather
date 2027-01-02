@@ -20,6 +20,22 @@ describe("Qooe derives both themes from the same controls", () => {
       expect(readFileSync(new URL(`../fonts/plex/${file}`, import.meta.url)).toString("ascii", 0, 4)).toBe("wOF2")
     }
   })
+  it("fits the outer corner to the control without changing the control", () => {
+    const css = readFileSync(new URL("../css/qooe-geometry.css", import.meta.url), "utf8")
+    const native = readFileSync(new URL("../css/qooe-controls.css", import.meta.url), "utf8")
+    expect(css).toContain('import "./qooe-controls.css"')
+    expect(css).toContain("calc(var(--radius-control) + var(--frame-inset) + var(--frame-stroke))")
+    expect(native).toContain("border-radius: var(--radius-control)")
+    for (const theme of [light, dark]) {
+      const output = buildTheme(theme.tokens as BrandTokens)
+      expect(output.ok).toBe(true)
+      if (!output.ok) continue
+      expect(output.css).toContain("--radius-control: 8px;")
+      expect(output.css).toContain("--radius-xs: 4px;")
+      expect(theme.tokens.dimensions["q-badge-inset"]).toEqual(theme.tokens.dimensions["q-widget-inset"])
+      expect(theme.tokens.components["badge.attention"].radius).toBe("control")
+    }
+  })
   it("uses identical geometry and neutral component slots in both modes", () => {
     expect(light.tokens.dimensions).toEqual(dark.tokens.dimensions)
     expect(light.tokens.components).toEqual(dark.tokens.components)

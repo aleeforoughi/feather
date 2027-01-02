@@ -15,6 +15,8 @@
       "default": "./src/index.mjs"
     },
     "./foundation.css": "./css/foundation.css",
+    "./qooe-geometry.css": "./css/qooe-geometry.css",
+    "./qooe-controls.css": "./css/qooe-controls.css",
     "./fonts/*": "./fonts/*",
     "./themes/*": "./themes/*",
     "./schema/*": "./schema/*",
