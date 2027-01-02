@@ -482,39 +482,39 @@ test("safe spacing, first-line alignment and source order survive resizing and e
     await page.setViewportSize({ width, height: 840 })
     await page.evaluate(large => document.documentElement.style.setProperty("--feather-text-scale", large ? "200%" : "100%"), width < 700)
     const row = page.locator("[data-feather-row]")
-    // A resize can still expose the previous frame's line count until
-    // ResizeObserver and the row reader have both run. Assert the new state.
-    await expect(row).toHaveAttribute("data-feather-lines", width < 400 ? "many" : "one")
-    await page.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))))
-    // Border calibration has its own ResizeObserver. At a new text scale
-    // the previous frame's rem correction can still be in the root style.
-    await expect.poll(() => row.evaluate(el => {
-      const root = getComputedStyle(document.documentElement)
-      const painted = parseFloat(root.getPropertyValue("--feather-painted-stroke"))
-      const actual = parseFloat(getComputedStyle(el.parentElement!).borderInlineStartWidth)
-      return painted * parseFloat(root.fontSize) - actual
-    })).toBeCloseTo(0, 3)
-    const state = await row.evaluate(el => {
-      const box = el.parentElement!.getBoundingClientRect()
-      const face = el.getBoundingClientRect()
-      const icon = el.firstElementChild!.getBoundingClientRect()
-      const label = el.lastElementChild!.getBoundingClientRect()
-      const size = parseFloat(getComputedStyle(document.documentElement).fontSize)
-      const outer = getComputedStyle(document.querySelector("main")!)
-      return {
-        overflow: document.documentElement.scrollWidth > innerWidth,
-        // Account for the measured font lift. Compare the icon to the
-        // first line frame, including its optical correction.
-        centre: icon.top + icon.height / 2 - label.top + parseFloat(getComputedStyle(el.lastElementChild!).marginBlockStart) - parseFloat(getComputedStyle(el).lineHeight) / 2,
-        inner: [face.left - box.left, box.right - face.right, face.top - box.top].map(v => v / size),
-        edges: [outer.paddingTop, outer.paddingRight, outer.paddingBottom, outer.paddingLeft].map(v => parseFloat(v) / size),
-        moves: document.getAnimations().filter(a => Number(a.effect?.getComputedTiming().activeDuration ?? 0) > 0.01).length,
-      }
-    })
-    expect(state.overflow).toBe(false)
-    expect(state.moves).toBe(0)
-    expect(Math.abs(state.centre)).toBeLessThan(1)
-    for (const gap of state.inner) expect(gap).toBeCloseTo(1, 2)
-    expect(state.edges).toEqual([2,2,2,2])
+    // Border calibration and the row reader run in separate observers.
+    // Check the applied padding, actual stroke and root scale in one layout
+    // snapshot. A correct root token alone can precede the card's reflow.
+    await expect(async () => {
+      const state = await row.evaluate(el => {
+        const root = getComputedStyle(document.documentElement)
+        const painted = parseFloat(root.getPropertyValue("--feather-painted-stroke"))
+        const actual = parseFloat(getComputedStyle(el.parentElement!).borderInlineStartWidth)
+        const box = el.parentElement!.getBoundingClientRect()
+        const face = el.getBoundingClientRect()
+        const icon = el.firstElementChild!.getBoundingClientRect()
+        const label = el.lastElementChild!.getBoundingClientRect()
+        const size = parseFloat(root.fontSize)
+        const outer = getComputedStyle(document.querySelector("main")!)
+        return {
+          size, lines: el.getAttribute("data-feather-lines"), strokeError: painted * size - actual,
+          overflow: document.documentElement.scrollWidth > innerWidth,
+          // Account for the measured font lift. Compare the icon to the
+          // first line frame, including its optical correction.
+          centre: icon.top + icon.height / 2 - label.top + parseFloat(getComputedStyle(el.lastElementChild!).marginBlockStart) - parseFloat(getComputedStyle(el).lineHeight) / 2,
+          inner: [face.left - box.left, box.right - face.right, face.top - box.top].map(v => v / size),
+          edges: [outer.paddingTop, outer.paddingRight, outer.paddingBottom, outer.paddingLeft].map(v => parseFloat(v) / size),
+          moves: document.getAnimations().filter(a => Number(a.effect?.getComputedTiming().activeDuration ?? 0) > 0.01).length,
+        }
+      })
+      expect(state.size).toBe(width < 700 ? 32 : 16)
+      expect(state.lines).toBe(width < 400 ? "many" : "one")
+      expect(state.strokeError).toBeCloseTo(0, 3)
+      expect(state.overflow).toBe(false)
+      expect(state.moves).toBe(0)
+      expect(Math.abs(state.centre)).toBeLessThan(1)
+      for (const gap of state.inner) expect(gap).toBeCloseTo(1, 2)
+      expect(state.edges).toEqual([2,2,2,2])
+    }).toPass({ timeout: 3000, intervals: [50, 100, 250] })
   }
 })

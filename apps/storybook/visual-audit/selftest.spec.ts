@@ -225,15 +225,22 @@ test("Feather CSS keeps each nested frame concentric across density, direction a
           bands: [...document.querySelectorAll("#attention, #attention .absolute, #card, #card > div")].map(el => getComputedStyle(el).borderRadius),
           divider: getComputedStyle(document.querySelector("#card .border-t")!, "::before").borderTopWidth,
           footer: gaps("#card .border-t"),
+          lineHeight: parseFloat(getComputedStyle(document.querySelector("button.h-control")!).lineHeight),
+          height: document.querySelector("button.h-control")!.getBoundingClientRect().height,
           button: gaps("button.h-control"), badge: gaps("span"), badgeHeight: document.querySelector("span")!.getBoundingClientRect().height,
         }
       })
       const inset = gap * 2 + 1
+      // Density sets frame height. The single-line label now shares the
+      // 1rem icon frame, so its centered inset differs from the card gap.
+      const height = { tight: 40, default: 48, spacious: 56 }[density]
+      const vertical = (height - actual.lineHeight) / 2
       expect(actual, `${dir}, ${density}`).toEqual({
         radii: ["21px", "13px", "8px", "4px", "24px", "8px", `${8 + 2 * inset}px`, `${8 + inset}px`, "8px", "8px", "8px"],
         bands: [`${8 + inset}px`, `${7 + inset}px`, `${8 + inset}px`, `${7 + inset}px ${7 + inset}px 0px 0px`, `0px 0px ${7 + inset}px ${7 + inset}px`],
         divider: "1px", footer: Array(4).fill(inset - 1),
-        button: [gap, gap + 8, gap, gap + 8], badge: [4, 4, 4, 4], badgeHeight: 24,
+        lineHeight: 16, height,
+        button: [vertical, vertical + 8, vertical, vertical + 8], badge: [4, 4, 4, 4], badgeHeight: 24,
       })
     }
   }
