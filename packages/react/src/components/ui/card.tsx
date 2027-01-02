@@ -87,7 +87,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
       data-region="action"
       data-boundary=""
       className={cn(
-        "flex items-center gap-action rounded-b-card border-t border-line-tertiary bg-surface-subtle inset-action",
+        "flex flex-wrap items-center gap-action rounded-b-card border-t border-line-tertiary bg-surface-subtle inset-action",
         className
       )}
       {...props}

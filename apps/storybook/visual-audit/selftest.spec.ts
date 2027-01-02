@@ -107,6 +107,10 @@ const violating: Case[] = [
   { name: "align.choice: a box below its words", body: '<div style="display:flex;gap:8px;line-height:24px"><span id="q" class="cb" role="checkbox" tabindex="0" aria-checked="false" style="margin-top:16px"></span><label for="q">Agree</label></div>', only: ["align.choice"], fires: ["align.choice"] },
   { name: "align.icon: an icon above its words", body: '<div style="display:flex;align-items:flex-start;gap:8px;line-height:32px"><svg class="lucide" width="16" height="16" viewBox="0 0 24 24"></svg><span>Text</span></div>', only: ["align.icon"], fires: ["align.icon"] },
   { name: "type.tip: a tip as large as the text", body: '<p data-slot="x-tip" style="margin:0;font-size:14px;line-height:24px">Tip</p>', only: ["type.tip"], fires: ["type.tip"] },
+  { name: "spacing.grid: relaxed atoms need a half step", body: '<div class="row" data-feather-atom-gap="relaxed" style="gap:8px">A</div>', only: ["spacing.grid"], fires: ["spacing.grid"] },
+  { name: "spacing.grid: atoms cannot touch", body: '<div class="row" data-feather-atom-gap="tight" style="gap:0">A</div>', only: ["spacing.grid"], fires: ["spacing.grid"] },
+  { name: "regions.inset: a card stroke counts once", body: '<div data-slot="card" style="border:1px solid"><div data-region="header" style="padding:16px">Title</div></div>', only: ["regions.inset"], fires: ["regions.inset"] },
+  { name: "corners.gap: actions need wide balanced sides", body: '<div class="row"><button data-slot="tabs-trigger" class="btn">Overview</button></div>', only: ["corners.gap"], fires: ["corners.gap"] },
   { name: "spacing.grid: 12px padding", body: '<div class="row"><div style="padding:12px;width:200px">Text</div></div>', only: ["spacing.grid"], fires: ["spacing.grid"] },
   { name: "focus.single: a field and its container both ringed", body: '<div class="row"><form class="shell"><input class="btn fld" data-slot="input" value=""></form></div>', css: ".shell:focus-within{outline:2px solid #111;outline-offset:2px}", only: ["focus.single"], fires: ["focus.single"] },
   { name: "focus.single: a ring at offset 0 and a lit container", body: '<div class="row"><form class="shell"><input class="btn fld" data-slot="input" value=""></form></div>', css: ".shell:focus-within{outline:2px solid #111;outline-offset:2px} .fld:focus-visible{outline-offset:0}", only: ["focus.single"], fires: ["focus.single"] },
@@ -129,6 +133,7 @@ const violating: Case[] = [
 ]
 
 const clean: Case[] = [
+  { name: "clean: relaxed atom gap and card edge including its stroke", body: '<div data-slot="card" style="border:1px solid"><div data-region="header" data-feather-atom-gap="relaxed" style="display:flex;gap:12px;padding:15px"><span>First</span><span>Second</span></div></div>' },
   { name: "clean: a 13px parent hugs a fixed button and its 4px gap plus border", body: '<div class="row"><div class="rounded-card" style="display:flex;border:1px solid #222;border-radius:13px;padding:4px"><button class="btn" style="width:64px">Play</button></div></div>' },
   { name: "clean: transparent header and a square inner seam between two bands", body: '<div class="row"><div class="rounded-card" style="border-radius:24px;width:240px"><div class="rounded-t-card" style="border-radius:24px 24px 0 0;height:64px">Title</div><div class="rounded-b-card" style="display:flex;background:#eee;padding:16px;border-radius:0 0 24px 24px"><button class="btn">Cancel</button></div></div></div>' },
   { name: "clean: a header and content both own a complete perimeter", body: '<div class="row"><div style="padding:0;width:400px;border:1px solid #767676"><div data-region="header" style="padding:24px">Title</div><div data-region="content" style="padding:24px">Body</div></div></div>' },

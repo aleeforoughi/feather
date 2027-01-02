@@ -47,7 +47,7 @@ function Lightbox({
   }, [index, many, step])
   return (
     <Dialog open={image !== undefined} onOpenChange={(open) => !open && onIndexChange(null)}>
-      <DialogContent data-slot="lightbox" className={cn("max-h-[92vh] sm:max-w-4xl", className)}>
+      <DialogContent data-slot="lightbox" className={cn("sm:max-w-4xl", className)}>
         <DialogHeader>
           <DialogTitle className="break-all">{image?.alt}</DialogTitle>
           <DialogDescription data-slot="lightbox-caption" className="break-all">

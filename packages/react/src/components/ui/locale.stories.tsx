@@ -80,8 +80,8 @@ function Sample({ locale }: { locale: keyof typeof WORDS }) {
           </Progress>
           <div className="flex items-center gap-2">
             <Button>{w.next}<Icon icon={ArrowRightIcon} /></Button>
-            <Button variant="outline">{w.back}</Button>
-            <Badge className="ms-auto">{w.status}</Badge>
+            <Badge>{w.status}</Badge>
+            <Button variant="outline" className="ms-auto">{w.back}</Button>
           </div>
         </CardContent>
       </Card>

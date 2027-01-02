@@ -134,7 +134,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "flex items-center gap-2 rounded-control min-h-control focus-item px-2 py-2 type-body-sm text-fg-primary motion-hover hover:bg-surface-hover focus:bg-surface-hover active:bg-surface-pressed data-active:bg-surface-selected [&_svg:not([class*='size-'])]:size-4",
+        "flex items-center gap-2 rounded-control min-h-control focus-item px-4 py-2 type-body-sm text-fg-primary motion-hover hover:bg-surface-hover focus:bg-surface-hover active:bg-surface-pressed data-active:bg-surface-selected [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

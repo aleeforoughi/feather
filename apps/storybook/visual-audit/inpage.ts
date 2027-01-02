@@ -103,6 +103,11 @@ export function install(c: Consts): void {
   }
   const near = (a: number, b: number, t = 0.01) => Math.abs(a - b) <= t
   const f2 = (n: number) => String(Math.round(n * 100) / 100)
+  // Feather's card inset is measured from the outer edge, including
+  // the stroke. Other regions retain their own density contract.
+  const cardOwner = (el: Element) => el.matches('[data-slot="attention-card"]') ? el :
+    el.hasAttribute("data-region") && el.parentElement?.matches('[data-slot="card"], [data-slot="form-group"], .group\\/card') ? el.parentElement : null
+  const atomGap = { tight: 4, regular: 8, relaxed: 12, wide: 16 } as const
   /** A computed colour's alpha, whichever syntax the browser writes it in. */
   const alpha = (v: string) => {
     if (v === "transparent") return 0
@@ -398,14 +403,13 @@ export function install(c: Consts): void {
       if (el.getClientRects().length === 0) continue
       let sx = 0
       let sy = 0
-      // A fixed-position element (or one inside a fixed container) does not move when its ancestors scroll, so it gets
-      // no scroll compensation: adding it would invent a shift.
-      let fixed = false
-      for (let p: Element | null = el; p && !fixed; p = p.parentElement) fixed = cs(p).position === "fixed"
-      if (!fixed) {
+      // Scroll inside a fixed dialog still moves its contents. Only scrolling
+      // above the fixed ancestor leaves the element in the same place.
+      if (cs(el).position !== "fixed") {
         for (let p: Element | null = el.parentElement; p; p = p.parentElement) {
           sx += p.scrollLeft
           sy += p.scrollTop
+          if (cs(p).position === "fixed") break
         }
       }
       out.set(el, [r.x + sx, r.y + sy, r.width, r.height])
@@ -593,7 +597,27 @@ export function install(c: Consts): void {
         const props = ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "marginTop", "marginRight", "marginBottom", "marginLeft", ...(/flex|grid/.test(s.display) ? ["rowGap", "columnGap"] : [])] as const
         for (const p of props) {
           const v = px(s[p as "paddingTop"])
+          const atom = el.getAttribute("data-feather-atom-gap")
+          if (atom !== null && (p === "rowGap" || p === "columnGap")) {
+            const want = atomGap[atom as keyof typeof atomGap] ?? atomGap.regular
+            if (!near(v, want)) out.push(make("spacing.grid", p, el, `${want}px (${atom})`, s[p]))
+            continue
+          }
           if (!v || !Number.isFinite(v) || near(v / 8, Math.round(v / 8), 0.01)) continue
+          if (p.startsWith("padding")) {
+            const owner = cardOwner(el)
+            const border = `border${p.slice(7)}Width` as "borderTopWidth"
+            if (owner && near(v + px(cs(owner)[border]), 16)) continue
+            // Labeled actions add a grid step on both sides of their centred line.
+            if ((p === "paddingLeft" || p === "paddingRight") && el.matches(":is(button,a).h-control.px-control.label-centred") &&
+                near(v + px(s[border]), (r.height - px(s.lineHeight)) / 2 + 8, 0.05)) continue
+            if (el.matches('.group\\/badge, [data-slot="role-chip"]') && near(v + px(s[border]), 4)) continue
+            if (el.matches(".choice-row.rounded-card") && near(v + px(s[border]), 20)) continue
+          }
+          if (p === "marginTop" && el.matches('[data-feather-lines="many"] > svg') &&
+              near(v, (px(s.lineHeight) - r.height) / 2, 0.05)) continue
+          if ((p === "marginTop" || p === "marginBottom") && el.matches("[data-feather-row] > [data-feather-label-text]") &&
+              near(px(s.marginTop), -px(s.marginBottom)) && Math.abs(v) <= px(s.fontSize) / 8) continue
           // A shell can meet an 8px child at a 4px padding step.
           if (p.startsWith("padding") && el.matches(".rounded-card, .rounded-dialog, [data-feather-frame]") && near(v / 4, Math.round(v / 4), 0.01)) continue
           // A border counts inside the space it bounds: 7px and a 1px border are 8.
@@ -626,7 +650,10 @@ export function install(c: Consts): void {
           out.push(make("regions.inset", "data-region", el, Object.keys(c.regionInsets).join(" | "), role))
           continue
         }
-        const want = table[densityOf(el, o).name] ?? table.default
+        const card = cardOwner(el)
+        const want = card
+          ? [cs(card).borderTopWidth, cs(card).borderRightWidth, cs(card).borderBottomWidth, cs(card).borderLeftWidth].map(width => 16 - px(width))
+          : table[densityOf(el, o).name] ?? table.default
         const s = cs(el)
         const got = [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].map(px)
         if (!got.every((g, i) => near(g, want[i], 0.5))) out.push(make("regions.inset", "padding", el, `${role}: ${want.join(" ")}px (${densityOf(el, o).name})`, `${got.map(f2).join(" ")}px`))
@@ -662,9 +689,11 @@ export function install(c: Consts): void {
         if (ks.some(k => !isFull(k) && (k.pct !== null || (k.px > 0 && k.px < 4) || (frame && k.px === 0)))) {
           out.push(make("radius.minimum", "border-radius", el, "at least 4px", ks.map(fmtCorner).join(" ")))
         }
-        if (el.matches('button.label-centred:not([data-size^="icon"]), [data-feather-label]')) {
+        if (el.matches(':is(a,button,[data-slot="button"]).label-centred:not([data-size^="icon"]), [data-feather-label], [data-slot="tabs-trigger"], [data-slot="navigation-menu-trigger"], [data-slot="navigation-menu-link"], [data-slot="accordion-trigger"]')) {
           const inline = px(style.paddingInlineStart), block = px(style.paddingBlockStart)
-          if (inline <= block || !near(inline, px(style.paddingInlineEnd), 0.5) || !near(block, px(style.paddingBlockEnd), 0.5))
+          const end = px(style.paddingBlockEnd)
+          const balanced = near(block, end, 0.5) || (el.matches(".control-wrap") && near(Math.abs(block - end), 2 * lift(style), 0.05))
+          if (inline <= Math.max(block, end) || !near(inline, px(style.paddingInlineEnd), 0.5) || !balanced)
             out.push(make("corners.gap", "button", el, "balanced sides wider than top and bottom", f2(inline) + " / " + f2(block)))
         } else if (el.matches('[data-slot="badge"], [data-feather-frame], [data-region]') ||
             (surface && ks.some(k => k.px > 0 && !isFull(k)))) {
