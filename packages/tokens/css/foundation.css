@@ -2202,6 +2202,25 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   --media-selection-stroke: 0.0625rem;
 }
 
+/* Qooe public page defaults for isolated component renders. The host
+   rebinds these roles within its layout and light/dark themes. */
+@layer base {
+  :where(:root, :host) {
+    --q-logo: clamp(1.15625rem, 1.54vw, 1.4375rem);
+    --q-logo-ratio: .8;
+    --q-logo-mobile: 1.375rem;
+    --q-logo-small: 1.25rem;
+    --site-logo: var(--q-logo);
+    --page-edge: var(--feather-edge-gap);
+    --site-edge: var(--page-edge);
+    --site-gutter: var(--page-edge);
+    --site-bar: calc(11 * var(--feather-grid));
+    --hero-surface: var(--block-4);
+    --bar-scrim: color-mix(in srgb, var(--hero-surface) 76%, transparent);
+    --title-scrim: color-mix(in srgb, var(--hero-surface) 78%, transparent);
+  }
+}
+
 /* Feather semantic geometry. Override the inputs on the root or theme scope.
    Percentages preserve the reader's default text size. */
 :root, :host {
