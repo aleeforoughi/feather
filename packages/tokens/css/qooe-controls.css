@@ -395,6 +395,11 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 :root, :host {
   --feather-guide-light: #fff;
   --feather-guide-dark: #111114;
+  --feather-guide-glass: color-mix(in srgb, var(--feather-guide-dark) 83%, transparent);
+  --feather-guide-blur: calc(2 * var(--feather-grid));
+  --feather-guide-softness: var(--feather-grid);
+  --feather-guide-beat: 1.35s;
+  --feather-guide-pulses: 3;
   --feather-guide-layer: 2147483646;
   --feather-guide-time: 145ms;
   --feather-guide-ease: cubic-bezier(.22,.7,.25,1);
@@ -414,16 +419,68 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   inset: auto;
   margin: max(var(--feather-guide-offset), var(--feather-safe-top), var(--feather-safe-right), var(--feather-safe-left), var(--feather-safe-bottom));
   padding: var(--feather-grid) calc(1.5 * var(--feather-grid));
-  border: var(--feather-ring-edge) solid var(--feather-guide-light);
-  border-radius: var(--feather-min-radius);
+  display: flex;
+  align-items: center;
+  gap: var(--feather-grid);
+  border: 0;
+  border-radius: var(--feather-control-radius);
   color: var(--feather-guide-light);
   background: var(--feather-guide-dark);
+  background: var(--feather-guide-glass);
+  box-shadow: 0 0 var(--feather-guide-softness) var(--feather-guide-glass);
+  -webkit-backdrop-filter: blur(var(--feather-guide-blur));
+  backdrop-filter: blur(var(--feather-guide-blur));
   font-family: var(--brand-font-body, system-ui, sans-serif);
   font-size: var(--feather-type-label);
   line-height: var(--feather-reading-leading);
   text-wrap-style: balance;
   max-inline-size: min(32ch, 80vw);
   overflow-wrap: anywhere;
+}
+/* An unfiltered foreground keeps instructions legible over images. */
+[data-feather-hint] > svg[data-feather-gesture] {
+  flex: none;
+  inline-size: var(--feather-icon-title);
+  block-size: var(--feather-icon-title);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--feather-stroke-secondary);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-feather-gesture] > path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-feather-gesture="swipe"] { --gesture-y: -18%; }
+[data-feather-gesture="drag"] { --gesture-x: 22%; }
+[data-feather-gesture="pinch"] { --gesture-scale: 1.14; }
+[data-feather-gesture="hold"] { --gesture-scale: .93; }
+@keyframes feather-touch-guide {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(var(--gesture-x, 0), var(--gesture-y, 0)) scale(var(--gesture-scale, .88)); }
+}
+@keyframes feather-touch-cue {
+  0%, 100% { opacity: .76; scale: .94; }
+  50% { opacity: 1; scale: 1.08; }
+}
+@keyframes feather-guide-exit { to { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-feather-hint] [data-feather-gesture] > path {
+    animation: feather-touch-guide var(--feather-guide-beat) ease-in-out var(--feather-guide-pulses);
+  }
+  [data-feather-hint] [data-feather-gesture] > path:first-child {
+    animation-name: feather-touch-cue;
+  }
+  [data-feather-hint][data-leaving] {
+    animation: feather-guide-exit var(--feather-guide-time) var(--feather-guide-ease) forwards;
+  }
+}
+[data-motion="reduced"] [data-feather-hint] [data-feather-gesture] > path,
+[data-motion="reduced"] [data-feather-hint][data-leaving] { animation: none; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  [data-feather-hint] { background: var(--feather-guide-dark); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
 }
 [data-feather-ring] {
   top: 0;
