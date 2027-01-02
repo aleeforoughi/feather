@@ -1053,6 +1053,26 @@ function installCursor(doc          ) {
   if (doc.body) mount()
   else doc.addEventListener("DOMContentLoaded", mount, { ...opts, once: true })
 
+  // Use a control's contrasting ink over gradients, including transparent
+  // backgrounds and inset washes. SVG descendants share the action's tone.
+  const isDark = (value        ) => {
+    const rgb = value.match(/^rgba?\((.+)\)$/)?.[1]?.split(",").map(Number)
+    if (!rgb || (rgb.length > 3 && rgb[3]  <= 0.8)) return undefined
+    return 0.2126 * rgb[0]  + 0.7152 * rgb[1]  + 0.0722 * rgb[2]  < 140
+  }
+  const surface = (item         , target                ) => {
+    for (let el                 = target ?? item; el; el = el.parentElement) {
+      const style = win.getComputedStyle(el)
+      if (style.backgroundImage.includes("gradient(") ||
+          el.hasAttribute("data-feather-emphasis")) {
+        const ink = isDark(style.color)
+        if (ink !== undefined) return ink ? "light" : "dark"
+      }
+      const dark = isDark(style.backgroundColor)
+      if (dark !== undefined) return dark ? "dark" : "light"
+    }
+    return "dark"
+  }
   const paint = () => {
     frame = 0
     if (
@@ -1104,19 +1124,7 @@ function installCursor(doc          ) {
       ring.dataset.intent = shape
       // Blend only the inner tone. A permanent double keyline preserves
       // contrast through every frame, even over a moving background.
-      let dark = true
-      for (let el                 = item; el; el = el.parentElement) {
-        const color = win
-          .getComputedStyle(el)
-          .backgroundColor.match(/^rgba?\((.+)\)$/)?.[1]
-          ?.split(",")
-          .map(Number)
-        if (color && (color.length === 3 || color[3] > 0.8)) {
-          dark = 0.2126 * color[0] + 0.7152 * color[1] + 0.0722 * color[2] < 140
-          break
-        }
-      }
-      ring.dataset.surface = dark ? "dark" : "light"
+      ring.dataset.surface = surface(item, target)
       ring.hidden = false
       owner = item
       owner.setAttribute("data-feather-point", "")
@@ -1129,6 +1137,21 @@ function installCursor(doc          ) {
   function schedule() {
     if (!frame) frame = win .requestAnimationFrame(paint)
   }
+  const refreshTone = () => {
+    if (over && !ring.hidden) ring.dataset.surface = surface(over, over.closest(action))
+  }
+  const theme = new win.MutationObserver(refreshTone)
+  for (const el of [root, doc.body]) {
+    if (el) theme.observe(el, {
+      attributes: true,
+      attributeFilter: ["class", "data-theme", "data-mode", "data-scheme"],
+    })
+  }
+  win.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", refreshTone, opts)
+  doc.addEventListener("transitionend", (event) => {
+    if (event.target instanceof win.Element && over && event.target.contains(over) &&
+        ["color", "background-color"].includes(event.propertyName)) refreshTone()
+  }, opts)
   doc.addEventListener(
     "pointermove",
     (e) => {
@@ -1198,6 +1221,7 @@ function installCursor(doc          ) {
   )
   win.addEventListener("load", mobileHint, opts)
   return () => {
+    theme.disconnect()
     scope.abort()
     reset()
     ring.remove()
