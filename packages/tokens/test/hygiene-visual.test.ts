@@ -111,6 +111,8 @@ describe("scanSource: the rules", () => {
       const built = buildTheme(tokens)
       // Only custom stops explicitly provided by this theme can introduce status tokens.
       const allowed = new Set(known)
+      // The engine validates component dimension names, units and bounds. Only declared roles may add variables.
+      for (const name of Object.keys(tokens.dimensions ?? {})) allowed.add(`--${name}`)
       for (const key of Object.keys(tokens.colors)) {
         if (!/^q-status-[a-z]+(?:-[a-z]+)*-[123]$/.test(key)) continue
         allowed.add(`--${key}`)
