@@ -108,25 +108,37 @@ function track(doc          ) {
   const changes = new MutationObserver(() => { refresh = true; schedule() })
   changes.observe(doc.documentElement, { subtree: true, childList: true, attributes: true,
     attributeFilter: ["disabled","hidden","class","open","inert","aria-hidden","aria-disabled","aria-busy","aria-modal","data-focus","data-needs-answer","data-feather-priority","data-feather-primary","data-variant"] })
-  const events = new AbortController()
-  const options = { capture: true, passive: true, signal: events.signal }
+  const options = { capture: true, passive: true }
   const pointer = (event              ) => {
     mode = event.pointerType === "touch" ? "touch" : "mouse"
     point = mode === "mouse" && event.target instanceof Element ? event.target : null
     schedule()
   }
+  const leave = (event              ) => { if (!event.relatedTarget) { point = null; schedule() } }
+  const keyboard = () => { mode = "keyboard"; schedule() }
+  const focus = () => { if (doc.activeElement?.matches(":focus-visible")) mode = "keyboard"; schedule() }
   doc.addEventListener("pointerover", pointer, options)
   doc.addEventListener("pointerdown", pointer, options)
-  doc.addEventListener("pointerout", event => { if (!event.relatedTarget) { point = null; schedule() } }, options)
-  doc.addEventListener("keydown", () => { mode = "keyboard"; schedule() }, options)
-  doc.addEventListener("focusin", () => { if (doc.activeElement?.matches(":focus-visible")) mode = "keyboard"; schedule() }, options)
+  doc.addEventListener("pointerout", leave, options)
+  doc.addEventListener("keydown", keyboard, options)
+  doc.addEventListener("focusin", focus, options)
   doc.addEventListener("focusout", schedule, options)
   doc.addEventListener("scroll", schedule, options)
   win.addEventListener("resize", schedule, options)
   win.addEventListener("pageshow", schedule, options)
   update()
   return () => {
-    events.abort()
+    // Embedding pages can wrap event registration. Explicit removal lets the
+    // host release its records as well as the browser's native listeners.
+    doc.removeEventListener("pointerover", pointer, options)
+    doc.removeEventListener("pointerdown", pointer, options)
+    doc.removeEventListener("pointerout", leave, options)
+    doc.removeEventListener("keydown", keyboard, options)
+    doc.removeEventListener("focusin", focus, options)
+    doc.removeEventListener("focusout", schedule, options)
+    doc.removeEventListener("scroll", schedule, options)
+    win.removeEventListener("resize", schedule, options)
+    win.removeEventListener("pageshow", schedule, options)
     changes.disconnect()
     if (frame) win.cancelAnimationFrame(frame)
     for (const item of owned) item.removeAttribute("data-feather-emphasis")
