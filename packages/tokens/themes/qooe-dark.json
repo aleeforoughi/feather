@@ -90,6 +90,86 @@
     "components": {
       "badge": {
         "radius": "control"
+      },
+      "badge.attention": {
+        "radius": "xs"
+      },
+      "media-rail": {
+        "radius": "control",
+        "background": "muted"
+      },
+      "media-selection": {
+        "borderColor": "primary"
+      },
+      "media-playhead": {
+        "background": "text"
+      },
+      "media-clip": {
+        "radius": "control"
+      }
+    },
+    "dimensions": {
+      "q-logo": {
+        "unit": "fluid",
+        "min": 1.15625,
+        "vw": 1.54,
+        "max": 1.4375
+      },
+      "q-logo-home": {
+        "unit": "fluid",
+        "min": 1.3125,
+        "vw": 1.85,
+        "max": 1.75
+      },
+      "q-logo-360": {
+        "unit": "fluid",
+        "min": 6.15625,
+        "vw": 8.3,
+        "max": 7.8125
+      },
+      "q-logo-mobile": {
+        "unit": "rem",
+        "value": 1.375
+      },
+      "q-logo-small": {
+        "unit": "rem",
+        "value": 1.25
+      },
+      "q-logo-quick": {
+        "unit": "rem",
+        "value": 1.59375
+      },
+      "q-logo-ratio": {
+        "unit": "ratio",
+        "value": 0.8
+      },
+      "q-logo-descriptor": {
+        "unit": "ratio",
+        "value": 0.8636363636363636
+      },
+      "q-widget-inset": {
+        "unit": "rem",
+        "value": 1
+      },
+      "q-badge-inset": {
+        "unit": "rem",
+        "value": 0.5
+      },
+      "q-badge-padding-y": {
+        "unit": "rem",
+        "value": 0.25
+      },
+      "q-composer-inset": {
+        "unit": "rem",
+        "value": 0.25
+      },
+      "q-frame-border": {
+        "unit": "px",
+        "value": 1
+      },
+      "media-track-height": {
+        "unit": "rem",
+        "value": 4
       }
     }
   }

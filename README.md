@@ -106,3 +106,7 @@ first commit here imports that release unchanged; `git log --follow` traces ever
 handoff and its file manifest are in [`docs/history`](docs/history).
 
 Proprietary; see [`LICENSE`](LICENSE).
+
+## Qooe design system
+
+The `qooe` branch maps neutral Feather components to Qooe. Read the [Qooe delivery contract](docs/qooe-delivery.md) before changing a theme or consuming it in an app.

@@ -9,3 +9,7 @@ These rules apply to every agent, every product, and every theme. Read this file
 5. **Enforce the handoff.** Run type checks, component and token tests, Storybook build and visual checks. Confirm consumers are using the new artifacts. Report any gap. Never ship a one-off substitute while waiting for a component.
 
 See [the UI delivery contract](docs/ui-delivery.md) for the checks and ownership boundaries.
+
+## Qooe branch
+
+This branch is the Qooe theme source. Bring component behavior and geometry forward from neutral Feather before mapping both Qooe themes. Keep the theme independent of any product. Every app, including Qooe Cut, uses the same component contracts. No local styling exceptions. See [Qooe delivery](docs/qooe-delivery.md).
