@@ -2348,13 +2348,15 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) :is(path, circle, line, el
 /* A quiet action is still operable. Interpolate a coating over the original
    gradient so switching focus never swaps an image or moves a label. */
 :root, :host {
+  --feather-motion-rest: 0s;
+  --feather-wash-spread: 100rem;
   --feather-quiet-fill: color-mix(in oklab, var(--text-primary, CanvasText) 10%, var(--surface-base, Canvas));
   --feather-quiet-ink: var(--text-primary, CanvasText);
   --feather-emphasis-time: var(--duration-medium, 280ms);
 }
 [data-feather-emphasis] {
   --action-wash: transparent;
-  box-shadow: inset 0 0 0 100rem var(--action-wash);
+  box-shadow: inset 0 0 0 var(--feather-wash-spread) var(--action-wash);
   transition-property: box-shadow, color, background-color, border-color, scale, transform, opacity;
   transition-duration: var(--feather-emphasis-time);
   transition-timing-function: var(--ease-standard, ease-in-out);
@@ -2364,7 +2366,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) :is(path, circle, line, el
   color: var(--feather-quiet-ink);
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-feather-emphasis] { transition-duration: 0s; }
+  [data-feather-emphasis] { transition-duration: var(--feather-motion-rest); }
 }
 @media (forced-colors: active) {
   [data-feather-emphasis="primary"] { outline: var(--feather-stroke-primary) solid Highlight; }

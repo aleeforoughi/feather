@@ -41,3 +41,9 @@ Use data-feather-shape on the theme root. Sharp has zero radii. Regular is the d
 ## Before release
 
 Start with the neutral Storybook master, map through the product branch and regenerate its assets. Review both directions and modes, keyboard, touch, reduced motion, default and enlarged text. Test the normal, waiting, failed and completed states. Flag a literal UI value, a missing master, competing primary actions or a redundant decision as a release issue. See [the workflow](ui-delivery.md).
+
+## Personalize the presentation within the workflow
+
+Start with simple language and a guided path. Only use a signed-in account's optional preferences after consent. Templates are starting points for feature choices, never judgements about identity. Learn only from product actions, goals and explicit product advice. Surface a relevant existing tool or adjust hints and language. Leave each step available, preserve keyboard order and let a current choice override a default. Keep saved preferences private to the account and support clearing them.
+
+A suggestion must serve the person's stated goal and the purpose of the current product step. If those goals diverge, ask a short question or keep the default. Never change workflow order, validation, safety, access, cost, confirmation, publication or required steps based on learned preferences. Do not treat saved text as executable instructions.
