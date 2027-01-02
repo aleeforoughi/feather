@@ -113,3 +113,5 @@ first commit here imports that release unchanged; `git log --follow` traces ever
 handoff and its file manifest are in [`docs/history`](docs/history).
 
 Proprietary; see [`LICENSE`](LICENSE).
+
+[Adaptive experiences](packages/python/README.md#adaptive-interfaces) use the server-side Spectrum module and the product's own templates. The Storybook guide is under Foundations. Keep workflow and access checks independent.
