@@ -17,3 +17,5 @@ These rules apply to every agent, every product, and every theme. Read this file
 5. **Enforce the handoff.** Run type checks, component and token tests, Storybook build and visual checks. Confirm consumers are using the new artifacts. Report any gap. Never ship a one-off substitute while waiting for a component.
 
 See [the UI delivery contract](docs/ui-delivery.md) for the checks and ownership boundaries.
+
+Before designing an adaptive experience, map real services and user goals to Task entries and Feather masters. Run feather_sdk.spectrum.analyze and review its starting layouts in Storybook. Block missing masters and keep every mandatory step outside personalizable slots. See docs/interaction-rules.md.
