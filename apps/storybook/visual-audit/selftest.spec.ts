@@ -1,8 +1,12 @@
 // The proof that the gate is not vacuous. Each fixture is a small page rendered with setContent and run through the
 // same runAudit as a story: one fixture per rule that violates it (and, where it matters, a way of faking compliance
 // that must still be caught), and clean fixtures that must pass every rule.
+import { readFileSync } from "node:fs"
+import { createRequire } from "node:module"
+import path from "node:path"
 import { expect, test } from "@playwright/test"
-import { DURATIONS, RADIUS_TIERS } from "./expected"
+import { compile } from "tailwindcss"
+import { DURATIONS, RADIUS_TIERS, REPO } from "./expected"
 import type { Density, ThemeSpec } from "./expected"
 import { runAudit } from "./run"
 
@@ -53,10 +57,18 @@ interface Case {
 }
 
 const violating: Case[] = [
-  { name: "regions.inset: content under a header keeps its top inset (32px heading to body)", body: '<div class="row"><div style="padding:0;width:400px;border:1px solid #767676"><div data-region="header" style="padding:24px 32px 16px">Title</div><div data-region="content" style="padding:24px 32px">Body</div></div></div>', only: ["regions.inset"], fires: ["regions.inset"] },
-  { name: "regions.inset: an action region whose buttons miss the text's edge", body: '<div class="row"><div data-region="action" style="padding:24px;width:300px"><button class="btn" data-slot="button">Save</button></div></div>', only: ["regions.inset"], fires: ["regions.inset"] },
-  { name: "regions.inset: actions two insets below their text", body: '<div class="row"><div style="padding:0;width:360px"><div data-region="content" style="padding:24px 32px">Body</div><div data-region="action" style="padding:24px 32px"><button class="btn" data-slot="button">Save</button></div></div></div>', only: ["regions.inset"], fires: ["regions.inset"] },
-  { name: "regions.shell: a dialog shell padded around its regions", body: '<div class="row"><div style="padding:24px;width:360px"><div data-region="content" style="padding:24px 32px">Body</div><div data-region="action" data-boundary style="padding:24px 32px"><button class="btn" data-slot="button">Save</button></div></div></div>', only: ["regions.shell"], fires: ["regions.shell"] },
+  { name: "regions.inset: a header with too much padding", body: '<div class="row"><div data-region="header" style="padding:32px">Title</div></div>', only: ["regions.inset"], fires: ["regions.inset"] },
+  { name: "regions.inset: actions miss the content edge", body: '<div class="row"><div data-region="action" style="padding:16px;width:300px"><button class="btn" data-slot="button">Save</button></div></div>', only: ["regions.inset"], fires: ["regions.inset"] },
+  { name: "regions.inset: a region cannot drop its top gap", body: '<div class="row"><div data-region="content" style="padding:0 24px 24px">Body</div></div>', only: ["regions.inset","corners.gap"], fires: ["regions.inset","corners.gap"] },
+  { name: "regions.shell: a dialog shell padded around its regions", body: '<div class="row"><div style="padding:24px;width:360px"><div data-region="content" style="padding:24px">Body</div><div data-region="action" data-boundary style="padding:24px"><button class="btn" data-slot="button">Save</button></div></div></div>', only: ["regions.shell"], fires: ["regions.shell"] },
+  ...["8px 8px 8px 16px","8px 16px 8px 8px","16px 8px 8px 8px","8px 8px 16px 8px"].map(padding => ({
+    name: "corners.gap: detects unequal gaps on every side " + padding,
+    body: `<div class="row"><div style="background:#fff;border-radius:12px;padding:${padding};width:240px"><div style="background:#eee;height:48px"></div></div></div>`,
+    theme: rounded, fires: ["corners.gap"],
+  })),
+  { name: "corners.gap: a badge with only horizontal space", body: '<div class="row"><span data-slot="badge" style="padding:0 8px">New</span></div>', only: ["corners.gap"], fires: ["corners.gap"] },
+  { name: "radius.nesting: a single wrong bottom corner among three correct ones", body: '<div class="row"><div style="background:#fff;border-radius:12px;padding:8px;width:200px"><div style="background:#eee;border-radius:4px 4px 8px 4px;height:40px"></div></div></div>', theme: rounded, only: ["radius.nesting"], fires: ["radius.nesting"] },
+  { name: "radius.nesting: a grandchild must use its direct parent", body: '<div class="row"><div style="background:#fff;border-radius:16px;padding:8px;width:200px"><div style="background:#eee;border-radius:8px;padding:8px"><div style="background:#ddd;border-radius:8px;height:40px"></div></div></div></div>', theme: rounded, only: ["radius.nesting"], fires: ["radius.nesting"] },
   { name: "radius.nesting: a 12px card inside a 12px card (no step between the curves)", body: '<div class="row"><div style="border:1px solid #767676;border-radius:12px;padding:24px;width:240px"><div style="border:1px solid #767676;border-radius:12px;padding:24px">Inner</div></div></div>', theme: rounded, only: ["radius.nesting"], fires: ["radius.nesting"] },
   { name: "radius.nesting: an 8px item inset in an 8px list", body: '<div class="row"><div style="border:1px solid #767676;border-radius:8px;padding:8px;width:200px"><div style="background:#eee;border-radius:8px;height:40px"></div></div></div>', theme: rounded, only: ["radius.nesting"], fires: ["radius.nesting"] },
   { name: "targets.size: a small control next to (not behind) a modal is still a target", body: '<div class="row"><span class="cb nofx" role="checkbox" tabindex="0" aria-checked="false"></span></div><div role="dialog" aria-modal="false" style="position:absolute;left:200px;top:0;width:100px;height:40px">Panel</div>', css: ".nofx::after{content:none}", fires: ["targets.size"] },
@@ -112,11 +124,13 @@ const violating: Case[] = [
 ]
 
 const clean: Case[] = [
-  { name: "clean: content directly under a header attaches to it (top inset 0)", body: '<div class="row"><div style="padding:0;width:400px;border:1px solid #767676"><div data-region="header" style="padding:24px 32px 16px">Title</div><div data-region="content" style="padding:0 32px 24px">Body</div></div></div>' },
-  { name: "clean: a dialog with header, content and action regions owning their insets", body: '<div class="row"><div style="padding:0;width:400px;border:1px solid #767676"><div data-region="header" style="padding:24px 32px 16px">Title</div><div data-region="content" style="padding:0 32px 24px">Body</div><div data-region="action" data-boundary style="padding:24px 32px;display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-slot="button">Cancel</button><button class="btn" data-slot="button">Save</button></div></div></div>' },
-  { name: "clean: a 12px card holding an 8px control, inside a 16px card", body: '<div class="row"><div style="border:1px solid #767676;border-radius:16px;padding:24px;width:280px"><div style="border:1px solid #767676;border-radius:12px;padding:24px"><div style="background:#eee;border-radius:8px;height:48px"></div></div></div></div>', theme: rounded },
-  { name: "clean: an 8px item inset 8px in a 12px list is concentric", body: '<div class="row"><div style="border:1px solid #767676;border-radius:12px;padding:8px;width:200px"><div style="background:#eee;border-radius:8px;height:40px"></div></div></div>', theme: rounded },
-  { name: "clean: a flush child matches its parent's corner", body: '<div class="row"><div style="border:1px solid #767676;border-radius:12px;overflow:hidden;width:200px"><div style="background:#eee;border-radius:12px;height:80px"></div></div></div>', theme: rounded },
+  { name: "clean: a header and content both own a complete perimeter", body: '<div class="row"><div style="padding:0;width:400px;border:1px solid #767676"><div data-region="header" style="padding:24px">Title</div><div data-region="content" style="padding:24px">Body</div></div></div>' },
+  { name: "clean: a dialog with header, content and action regions owning their insets", body: '<div class="row"><div style="padding:0;width:400px;border:1px solid #767676"><div data-region="header" style="padding:24px">Title</div><div data-region="content" style="padding:24px">Body</div><div data-region="action" data-boundary style="padding:24px;display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-slot="button">Cancel</button><button class="btn" data-slot="button">Save</button></div></div></div>' },
+  { name: "clean: 16px, 8px, then square across three layers", body: '<div class="row" dir="rtl"><div style="background:#fff;border-radius:16px;padding:8px;width:280px"><div style="background:#eee;border-radius:8px;padding:8px"><div style="background:#ddd;height:48px"></div></div></div></div>', theme: rounded },
+  { name: "clean: a 4px item inset 8px in a 12px list is concentric", body: '<div class="row"><div style="background:#fff;border-radius:12px;padding:8px;width:200px"><div style="background:#eee;border-radius:4px;height:40px"></div></div></div>', theme: rounded },
+  { name: "clean: the stroke counts inside the inset", body: '<div class="row"><div style="border:1px solid #767676;border-radius:12px;overflow:hidden;width:200px"><div style="background:#eee;border-radius:11px;height:80px"></div></div></div>', theme: rounded },
+  { name: "clean: a flush child matches its parent", body: '<div class="row"><div style="background:#fff;border-radius:12px;overflow:hidden;width:200px"><div style="background:#eee;border-radius:12px;height:80px"></div></div></div>', theme: rounded },
+  { name: "clean: a badge has equal gaps around its caption", body: '<div class="row"><span data-slot="badge" style="font:12px/16px Arial;padding:3px;border:1px solid #777">New</span></div>' },
   { name: "clean: a fixed-position element in a scrolled story is not a hover shift", body: '<div class="row"><button class="btn" data-slot="button">Save</button></div><div style="height:1400px"></div><input type="radio" aria-hidden="true" tabindex="-1" style="position:fixed;top:0;left:0;width:20px;height:20px;opacity:0;pointer-events:none"><div class="row"><button class="btn" data-slot="button">Lower</button></div>' },
   { name: "clean: a small control behind an open modal dialog is not a target", body: '<div class="row"><span class="cb nofx" role="checkbox" tabindex="-1" aria-checked="false"></span></div><div role="dialog" aria-modal="true" style="position:absolute;inset:40px;background:#fff"><p>Dialog</p></div>', css: ".nofx::after{content:none}" },
   { name: "clean: a box inside a hidden ancestor never counts as a hover shift", body: '<div class="row"><button class="btn" data-slot="button">Save</button></div><div style="height:1400px"></div><div style="display:none"><div class="sb-loader" style="height:20px"></div></div>' },
@@ -124,13 +138,13 @@ const clean: Case[] = [
   { name: "clean: a plan's own data-density overrides the page's", body: '<div class="row" data-density="default"><button class="btn" data-slot="button">Save</button></div>', densities: ["tight"] },
   { name: "clean: a display:none element is not a shift, even after scroll", body: '<div class="row"><button class="btn" data-slot="button">Save</button></div><div style="height:1400px"></div><div style="display:none" class="sb-preparing-story"></div>' },
   { name: "clean: every control, default density, sharp theme", body: CLEAN_ROW },
-  { name: "clean: every control, default density, pill theme (snappy)", body: CLEAN_ROW, theme: pill, css: ".btn{border-radius:16px}" },
+  { name: "clean: every control, default density, pill theme (snappy)", body: CLEAN_ROW, theme: pill, css: ".btn{border-radius:16px;padding:8px}.sq{padding:0}" },
   { name: "clean: 40px controls with a 4px extended hit area, tight density", body: TIGHT_ROW, css: TIGHT_CSS, densities: ["tight"] },
   { name: "clean: a 40px text field is its own target at tight density", body: '<div class="row"><input class="btn fld t" data-slot="input" value=""></div>', css: TIGHT_CSS, densities: ["tight"] },
   { name: "clean: 56px controls, spacious density", body: CLEAN_ROW.replaceAll('class="btn', 'class="btn s').replace('class="cb', 'class="cb'), css: ".s{height:56px}.sq.s{width:56px}", densities: ["spacious"] },
   { name: "clean: a 2px box-shadow ring is an equivalent focus ring", body: CLEAN_ROW, css: ":focus-visible{outline:none;box-shadow:0 0 0 2px #06f}" },
   { name: "clean: a gapped ring (2px gap, 2px ring) is equivalent", body: CLEAN_ROW, css: ":focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #06f}" },
-  { name: "clean: nested radius, 4px child inside a 16px parent (pill)", body: '<div class="row"><div style="border:1px solid #111;border-radius:16px;width:100px;height:100px"><div style="width:100%;height:100%;border-radius:4px;background:#ddd"></div></div></div>', theme: pill },
+  { name: "clean: nested radius includes a 1px stroke in a 16px parent (pill)", body: '<div class="row"><div style="border:1px solid #111;border-radius:16px;width:100px;height:100px"><div style="width:100%;height:100%;border-radius:15px;background:#ddd"></div></div></div>', theme: pill },
   { name: "clean: full radius is allowed everywhere", body: '<div class="row"><div style="border:1px solid #111;border-radius:9999px;width:40px;height:40px"></div><div style="border:1px solid #111;border-radius:50%;width:40px;height:40px"></div></div>' },
 ]
 
@@ -148,3 +162,50 @@ for (const c of [...violating, ...clean]) {
     if (c.only) expect(rules, `only ${c.only.join(", ")} may fire:\n${detail}`).toEqual([...c.only].sort())
   })
 }
+
+// Check the actual CSS too. The audit fixtures above deliberately supply their own styles.
+test("Feather CSS keeps each nested frame concentric across density, direction and focus", async ({ page }) => {
+  const require = createRequire(import.meta.url)
+  const tailwind = readFileSync(require.resolve("tailwindcss/index.css"), "utf8")
+  const foundation = readFileSync(path.join(REPO, "packages/tokens/css/foundation.css"), "utf8")
+    .replace(/^@import .*$/gm, "") // Font files have no bearing on these frame measurements.
+  const compiler = await compile(tailwind + "\n" + foundation)
+  const css = compiler.build(["rounded-card", "rounded-control", "p-1", "p-2", "border", "inset-content", "px-control", "h-control", "label-centred"])
+  await page.setContent(`<!doctype html><style>${css}</style>
+    <main>
+      <div class="rounded-card p-1" id="top">
+        <div class="rounded-card p-1"><div class="rounded-control p-1">
+          <div data-feather-frame class="border"><div class="rounded-control">Finish</div></div>
+        </div></div>
+      </div>
+      <div class="rounded-card p-2 border"><div class="rounded-control" id="inset">Music</div></div>
+      <div class="rounded-card"><div data-region="content" class="inset-content">
+        <button class="rounded-control border h-control px-control label-centred">Play</button>
+      </div></div>
+      <span data-slot="badge" class="border" style="display:inline-flex;line-height:var(--line-caption)">Draft</span>
+    </main>`)
+  for (const dir of ["ltr", "rtl"]) {
+    for (const [density, gap] of [["tight", 8], ["default", 12], ["spacious", 16]] as const) {
+      await page.locator("main").evaluate((el, attrs) => {
+        el.setAttribute("dir", attrs.dir)
+        el.setAttribute("data-density", attrs.density)
+      }, { dir, density })
+      await page.locator("button").focus()
+      const actual = await page.evaluate(() => {
+        const frames = [...document.querySelectorAll("#top, #top *, #inset, button")]
+        const gaps = (selector: string) => {
+          const s = getComputedStyle(document.querySelector(selector)!)
+          return [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].map(p => parseFloat(p) + parseFloat(s.borderTopWidth))
+        }
+        return {
+          radii: frames.map(el => getComputedStyle(el).borderRadius),
+          button: gaps("button"), badge: gaps("span"), badgeHeight: document.querySelector("span")!.getBoundingClientRect().height,
+        }
+      })
+      expect(actual, `${dir}, ${density}`).toEqual({
+        radii: ["12px", "8px", "4px", "0px", "0px", "3px", "0px"],
+        button: [gap, gap, gap, gap], badge: [4, 4, 4, 4], badgeHeight: 24,
+      })
+    }
+  }
+})

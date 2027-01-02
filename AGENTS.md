@@ -1,5 +1,8 @@
 # Feather UI rules
 
+**Non-negotiable for every agent and product.** Feather code and Storybook are the source of truth.
+No Figma file, design export or Figma integration is required. Never hard-code a component or a theme in an app.
+
 These rules apply to every agent, every product, and every theme. Read this file and the README before changing any UI.
 
 1. **Feather owns every reusable component.** Search the React exports and Storybook first. Compose existing components. When a component or variant is missing, implement it here in neutral Feather with accessible semantics, interaction states, tests, a public export, and a Storybook story. Do this before integrating it in a product. Keep product logic, copy, data, and permissions in the product.

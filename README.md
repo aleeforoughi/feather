@@ -2,6 +2,9 @@
 
 ## Mandatory UI workflow
 
+**Non-negotiable for every agent and product.** Feather code and Storybook are the source of truth.
+No Figma file, design export or Figma integration is required. Never hard-code a component or a theme in an app.
+
 Every UI control starts as a reusable, themeable Feather component documented in Storybook.
 Add missing controls and variants to neutral Feather first. Apply brand tokens on the theme branch,
 then use those components and generated tokens in the product. Product-local copies and hard-coded
