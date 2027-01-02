@@ -102,3 +102,14 @@ html:root:root body.home qooe-bar .q-in.btn {
     );
   }
 }
+
+/* Reserve the real header control while the assistant loads. The invisible
+   button stays out of the accessibility tree and cannot take focus. */
+@media (width < 48rem) {
+  html:root:root:root body.home:not(:has(#qookie-assistant[data-ready]))
+    qooe-bar button[data-qookie-launcher="mobile"]:not([hidden]) {
+    display: inline-flex !important;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
