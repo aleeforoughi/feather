@@ -369,11 +369,13 @@
       "file": "src/components/ui/button.tsx",
       "exports": [
         "Button",
+        "ButtonSurface",
         "buttonVariants"
       ],
       "slots": [
         "button",
-        "button-spinner"
+        "button-spinner",
+        "button-surface"
       ],
       "stories": [
         "Default",
@@ -383,6 +385,7 @@
         "Icon Only",
         "Large",
         "Link",
+        "Native Action",
         "Outline",
         "Secondary",
         "Small",
@@ -702,8 +705,11 @@
       "level": "atom",
       "file": "src/components/ui/icon.tsx",
       "exports": [
+        "FileIcon",
+        "fileKind",
         "Icon",
-        "POINTS"
+        "POINTS",
+        "type FileIconProps"
       ],
       "slots": [
         "icon"
@@ -712,6 +718,7 @@
         "Default",
         "Density Slot",
         "Emphasis",
+        "File Formats",
         "Optical Registry",
         "Sizes"
       ]
