@@ -27,3 +27,7 @@ These rules apply to every agent, every product, and every theme. Read this file
 Pass the [UI delivery contract](docs/ui-delivery.md) and the product's Storybook references to any agent you delegate to. For Storybook access through MCP, read **Foundations → Introduction** and **Foundations → Adaptive experiences**.
 
 Before designing an adaptive experience, map real services and user goals to `Task` entries and reviewed masters. Run `feather_sdk.spectrum.analyze` and review its starting layouts in Storybook. These suggestions rank available optional features. The product owns the composition. Block missing masters and keep every mandatory step outside personalizable slots. See [interaction rules](docs/interaction-rules.md).
+
+### Required for every theme and branch
+
+[Accessibility and adaptive layout](docs/interaction-rules.md#non-negotiable-accessibility-and-layout-rules) are release requirements for every Feather consumer. Check screen-reader and keyboard operation, contrast, readable type, safe equal insets, balanced responsive space, continuous resizing and reduced motion. Build in Storybook from semantic roles. Fix failures in the shared component or product theme.

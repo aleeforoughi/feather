@@ -122,3 +122,7 @@ handoff and its file manifest are in [`docs/history`](docs/history).
 Proprietary; see [`LICENSE`](LICENSE).
 
 [Adaptive experiences](packages/python/README.md#adaptive-interfaces) use the server-side Spectrum module and the product's own templates. The Storybook guide is under Foundations. Keep workflow and access checks independent.
+
+### Required for every theme and branch
+
+[Accessibility and adaptive layout](docs/interaction-rules.md#non-negotiable-accessibility-and-layout-rules) are release requirements for every Feather consumer. Check screen-reader and keyboard operation, contrast, readable type, safe equal insets, balanced responsive space, continuous resizing and reduced motion. Build in Storybook from semantic roles. Fix failures in the shared component or product theme.

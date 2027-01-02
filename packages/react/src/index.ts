@@ -61,3 +61,5 @@ export * from "./lib/portal-container"
 export * from "./lib/utils"
 
 export { followPrimary } from "./lib/primary-action"
+export { observeTextRows } from "./lib/text-rows"
+export { observeLayout } from "./lib/adaptive-layout"
