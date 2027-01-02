@@ -16,6 +16,14 @@ These rules apply to every agent, every product, and every theme. Read this file
 
 **One product, one shared pattern per purpose.** The product's design system branch owns, documents and tests its reusable compositions as themed Storybook masters. Reuse each master across all pages and services. Different products or genuinely different purposes may need different compositions. Screen size, language and user preferences use the same master's supported variants.
 
+## Required handoff for every change
+
+Read the [adoption guide](docs/adoption.md) and the target branch instructions. Use the [starter prompts](docs/agent-prompts.md) for a focused brief. Record the goal, the shortest safe path, protected decisions, affected consumers, existing Storybook master and missing capabilities before editing. Give any delegated agent the same requirements.
+
+For interaction changes, read the [gesture guide contract](docs/interaction-rules.md#gesture-guides). Use the shared observer and semantic roles. Never introduce another cursor, a recurring scroll prompt, an app-local animation, or a hover-only way to finish a task. Test guidance with mouse, keyboard, touch, reduced motion and after navigation.
+
+Before handoff, publish the story and its supported states with the shared source. Follow the [verification checklist](docs/adoption.md#verify-the-release). Report neutral and themed revisions, consumer pins, regeneration commands, the stories reviewed, tests run, known failures and unverified devices. Separate branch publication from package release and staging verification. Never approve changed snapshots solely to clear CI.
+
 ## Before changing a screen
 
 1. **Find the master for this purpose.** Read the product's branch instructions and Storybook first. If the pattern exists, import it. If it needs a new state, extend it for every consumer. For a new purpose, compose and document a shared master on the product branch before using it in the app. Add any missing atom, reusable control or shared capability in neutral Feather first, with accessible semantics, interaction states, tests, a public export and a Storybook story. Keep product logic, copy, data and permissions in the app.

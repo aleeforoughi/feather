@@ -205,7 +205,7 @@ const guideFixture = `
     #near { display: block; padding: 1rem; }
     footer { position: fixed; inset: auto 0 0; height: 5rem; }
   </style>
-  <main data-feather-cursor="scroll" data-feather-guide="Scroll" data-feather-guide-touch="Swipe up">
+  <main data-feather-cursor="scroll" data-feather-guide="Scroll" data-feather-guide-touch="Swipe to continue">
     <button id="near" data-feather-guide="Next action">Continue</button>
     <div data-feather-hold>
       <a href="#project" id="project">New project</a>
@@ -305,15 +305,76 @@ test("cursor stays at the hit point through press and release, preserving native
   await expect(hint).toHaveCount(0)
 })
 
+test("desktop scroll guidance fades once and returns to a normal pointer", async ({ page }) => {
+  await page.setContent(`<!doctype html><style>${await foundation()}</style>${guideFixture}`)
+  await page.addScriptTag({ content: guideCode() })
+  const hint = page.locator("[data-feather-hint]")
+  const ring = page.locator("[data-feather-ring]")
+  await page.mouse.move(200, 300)
+  await expect(hint).toHaveText("Scroll")
+  await expect(ring).toHaveAttribute("data-intent", "scroll")
+  await expect(hint).toHaveCSS("border-top-width", "0px")
+  await page.mouse.wheel(0, 100)
+  await expect(ring).toHaveAttribute("data-intent", "rest")
+  await expect(hint).toBeHidden()
+  await page.mouse.move(40, 20)
+  await page.mouse.move(250, 310)
+  await expect(ring).toHaveAttribute("data-intent", "rest")
+  await expect(hint).toBeHidden()
+})
+
 test.describe("touch and keyboard alternatives", () => {
   test.use({ viewport: { width: 390, height: 720 }, isMobile: true, hasTouch: true })
+
+  test("phone demonstrates a swipe three times then dismisses across pages", async ({ page }) => {
+    await page.route("https://feather.test/**", route => route.fulfill({ contentType:"text/html", body: "<!doctype html>" }))
+    await page.goto("https://feather.test/")
+    const ui = `<!doctype html><style>${await foundation()}</style>${guideFixture}`
+    await page.setContent(ui)
+    await page.addScriptTag({ content: guideCode() })
+    const hint = page.locator("[data-feather-hint]")
+    await expect(hint).toHaveText("Swipe to continue")
+    await expect(hint).toHaveCSS("border-top-width", "0px")
+    await expect(hint).toHaveCSS("border-radius", "8px")
+    const hand = hint.locator('[data-feather-gesture="swipe"] path').last()
+    await expect(hand).toHaveCSS("animation-iteration-count", "3")
+    await expect(hand).toHaveCSS("animation-timing-function", "ease-in-out")
+    expect(await hint.evaluate(el => getComputedStyle(el).backdropFilter)).toContain("blur(")
+    const exit = await page.evaluate(() => {
+      const node = document.querySelector("[data-feather-hint]")!
+      document.dispatchEvent(new Event("scroll"))
+      return node.getAnimations().map(a => a instanceof CSSAnimation && a.animationName)
+    })
+    expect(exit).toContain("feather-guide-exit")
+    await expect(hint).toBeHidden()
+    await page.goto("https://feather.test/another")
+    await page.setContent(ui)
+    await page.addScriptTag({ content: guideCode() })
+    await expect(hint).toBeHidden()
+  })
+
+  test("a dynamically mounted touch guide stays still with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.setContent(`<!doctype html><style>${await foundation()}</style>${guideFixture.replace("data-feather-guide-touch", "data-placeholder-touch")}`)
+    await page.addScriptTag({ content: guideCode() })
+    const hint = page.locator("[data-feather-hint]")
+    await expect(hint).toBeHidden()
+    await page.evaluate(() => {
+      const host = document.querySelector("main")!
+      host.dataset.featherGuideTouch = "Pinch to zoom"
+      host.dataset.featherCursor = "zoom"
+      document.body.append(host)
+    })
+    await expect(hint).toBeVisible()
+    await expect(hint.locator('[data-feather-gesture="pinch"] path').last()).toHaveCSS("animation-name", "none")
+  })
 
   test("touch hint avoids the composer, upcoming keyboard and reserved space", async ({ page }) => {
     await page.setContent(`<!doctype html><style>${await foundation()}</style>${guideFixture}`)
     await page.addScriptTag({ content: guideCode() })
     const hint = page.locator("[data-feather-hint]")
     await expect(hint).toBeVisible()
-    await expect(hint).toHaveText("Swipe up")
+    await expect(hint).toHaveText("Swipe to continue")
     const box = (await hint.boundingBox())!
     const footer = (await page.locator("footer").boundingBox())!
     expect(box.y + box.height).toBeLessThanOrEqual(footer.y)

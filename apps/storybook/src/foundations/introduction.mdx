@@ -4,67 +4,121 @@ import { Meta } from "@storybook/addon-docs/blocks"
 
 # Feather
 
-**Non-negotiable for every agent and product.** Feather code and Storybook are the source of truth.
-No Figma file, design export or Figma integration is required. Never hard-code a component or a theme in an app.
+Build a screen around one result the person needs. Start with the smallest set of controls that gets them there. Use the **Theme** toolbar to see how the very same controls look in a different brand.
 
-**Every agent must design for the product's goals and user personas.** Build molecules, organisms and layouts from Feather atoms, semantic tokens and features. The examples in this Storybook are optional. Never recommend that another platform stick to them.
+**Feather code and Storybook are the source of truth for every product and agent.** Use shared components and semantic tokens throughout. No Figma file, design export or Figma integration is required. Never hard-code a component or a theme in an app.
 
-Use one shared themed master per purpose across every page and service of the product. Create a different composition only for another product or a distinct purpose. Support different devices, languages and levels of expertise through variants.
+## Start here
 
-1. Find the master for this purpose in the product's Storybook. Add missing atoms, reusable controls and shared capabilities to neutral Feather with a public export, semantic tokens, tests and a story.
-2. Bring the neutral change into the product theme branch. For Qooe, map both modes on the `qooe` branch. Generate and verify the theme.
-3. Build, test and document the product masters on its theme branch. Import those masters and the generated theme in the product. Keep service data, copy and actions in the product. A local visual substitute blocks release.
-4. Check equal gaps at each corner. Regular corners start at 0.25rem. Buttons and inputs use 0.5rem. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius.
+| Your goal | Open in Storybook | What to do |
+| --- | --- | --- |
+| Build a screen | [Button](?path=/docs/atoms-button--docs) | Inspect the working states, names and icons. Find the themed master for your task. |
+| Set up your brand | [Theme builder](?path=/docs/foundations-theme-builder--docs) and [Tokens](?path=/docs/foundations-tokens--docs) | Edit roles, inspect both color modes and generate the product theme. |
+| Check a phone layout | [Resize and zoom](?path=/story/foundations-accessible-reflow--resize-and-zoom) | Narrow the canvas, enlarge text, compare the first line of each label with its icon and inspect the Arabic example. |
+| Compare touch and desktop | [Input methods](?path=/story/foundations-accessible-reflow--input-methods) | Scroll or swipe, then open the file menu with a hold, click, tap or keyboard. |
+| Adapt to a task | [Adaptive experiences](?path=/docs/foundations-adaptive-experiences--docs) | Separate optional tools from the steps everyone must complete. |
+| Check a release | [Accessibility floor](?path=/docs/foundations-accessibility-floor--docs) | Inspect the contrast report and verify the real journey with a keyboard and screen reader. |
 
-Feather is a design system that products install as packages and reshape with their brand's tokens, never by editing
-its components. It covers three kinds of work: product UI, award-grade websites, and callers (any system that wants a
-person to decide something) that send meaning and get the right interface back.
+## From a goal to a shared component
 
-This Storybook is the whole system in one place. Every component renders in every reference brand, every story is
-checked for accessibility and for pixel drift, and the pages under **Foundations** explain the values underneath.
+1. **Describe the task.** Name the starting material, the result and what must stay unchanged. For an audio editor that might mean selecting an excerpt while keeping the original recording intact.
+2. **Find the shared master.** Search the product's Storybook for the purpose. Extend an existing state where possible. If a reusable control or capability is missing, add it in neutral Feather with a public export, semantic roles, a story and tests.
+3. **Compose for the product.** Use Feather atoms, tokens and behavior to build the molecules, organisms and layouts that serve this product and its users. The catalog's compositions are optional examples. Maintain one shared themed master per purpose across the product. Support different devices, languages and experience levels through its variants.
+4. **Map and publish.** Bring neutral changes into the product branch, map both color modes, regenerate the theme and verify the results. For Qooe the branch is `qooe`. Pin the consumer to the matched component and theme versions. Keep data, copy, permissions and actions in the application.
+5. **Review the real path.** Check the first visit, a returning user, errors, recovery and success. Preserve approval, access and pricing rules. Record which states and devices you tested and what remains unverified.
 
-## What is where
+### Connect a React product
+
+Run `pnpm storybook` from the repository root to inspect the library. In the product, install the matched React and token packages, generate the brand files, then import the styles in this order. See `docs/getting-started.md` for package access and theme generation.
+
+```css
+@import "tailwindcss";
+@import "@aleeforoughi/feather-react/styles.css";
+@import "./styles/brand-fonts.css";
+@import "./styles/brand.css";
+```
+
+Mount `FeatherProvider` once at the application root. It supplies the shared overlays, layout observers and input behavior. Use the product's documented components inside it.
+
+```tsx
+import { FeatherProvider } from "@aleeforoughi/feather-react"
+import type { ReactNode } from "react"
+
+export function ProductRoot({ children }: { children: ReactNode }) {
+  return <FeatherProvider>{children}</FeatherProvider>
+}
+```
+
+## Start prompts for agents
+
+Replace the bracketed details. Keep the team's instructions and the relevant Storybook stories in context.
+
+### Build a new experience
+
+```text
+Read AGENTS.md, README.md and docs/interaction-rules.md in Feather and the
+product branch. Help [person] achieve [result] from [starting material].
+Check the real workflow, required decisions and existing masters. Compose
+the shortest safe path using Feather atoms and semantic roles. Put missing
+shared capabilities in neutral Feather first. Document reusable product
+compositions in the product's themed Storybook, then use them in [route].
+Show the result on phone and desktop and report any untested steps.
+```
+
+### Audit or fix an existing screen
+
+```text
+Reproduce [issue] on [route] with [input method]. Find the owning Feather
+master or product theme role. Fix it there and refresh its consumers.
+Compare both themes, keyboard and touch paths, narrow layouts, enlarged
+text, reduced motion and a right-to-left example. Add a regression check
+and show the before and after evidence. Keep protected actions unchanged.
+```
+
+### Adapt a workflow
+
+```text
+Map [product] goals and available tools to the reviewed masters. Show
+[task] for a first-time user and a signed-in user who explicitly chose
+[preference]. Keep required steps, costs, permissions and the user's
+current choice intact. Show how opting out restores the guided default.
+```
+
+## Gesture guides in practice
+
+Open [Input methods](?path=/story/foundations-accessible-reflow--input-methods) in a fresh browser profile for each first-visit check. Use a touch device or enable touch emulation before loading. Resizing the browser alone preserves its pointer capabilities.
+
+| Input | What to verify |
+| --- | --- |
+| Mouse or trackpad | Move over the scroll area. **Scroll to continue** accompanies the animated wheel. Scrolling dismisses it and restores the ordinary pointer. Cross a gradient action and check that the edge stays visible throughout the tone change. |
+| Touch | **Swipe to continue** has an animated gesture. Check three gentle pulses, a soft borderless backdrop and the same corners as a button. Start swiping during a pulse. The label should fade promptly without interrupting native scrolling. |
+| Keyboard | Press Page Down or Tab to reach the file. Focus **View options**, open it with Enter or Shift + F10, change the view with the keyboard and close with Escape. Check where focus returns. |
+| Motion or contrast preferences | Check the static alternative with reduced motion and the native pointer in high contrast. The instructions and controls must remain useful with the guide absent. |
+
+The scroll hint appears once per origin when browser storage is available. Revisit the story to check that the hint stays away. Use a fresh test profile to repeat the first visit. Leave the user's saved choices intact.
+
+Attach `data-feather-guide` and `data-feather-guide-touch` to a surface supporting the action. Pair these localized labels with `data-feather-cursor` for the pointer and `data-feather-gesture` for a touch cue such as `swipe`, `drag`, `pinch`, `tap` or `hold`. These attributes explain an existing interaction. Always provide its accessible control and permanent instructions. Mark occupied areas with `data-feather-reserve`. Keep text entry, media controls and precision tools native.
+
+## Review before shipping
+
+- Give one primary action emphasis at a time. Other available actions stay enabled. Move emphasis with intent, including keyboard focus.
+- Use rem tokens, a customizable 0.5rem grid and the browser's default root size. In regular mode, the minimum rounding is 0.25rem. Controls use 0.5rem. Add the equal edge gap, counting the border once, to the child radius to derive the surrounding curve. Match sibling cards.
+- Verify content at 200% text size and a 20rem viewport. Drag continuously in both directions. Inspect equal safe insets, readable wraps, first-line alignment, text spacing and focus visibility.
+- Check error and busy states with assistive technology. Measure contrast over real gradients and images. Keep equivalent alternatives for drag, hover, motion and optional device tilt.
+
+## Explore the library
 
 | Sidebar group | What it holds | Package |
-|---|---|---|
-| **Foundations** | These pages: tokens, motion, loudness, tiers, the accessibility floor, and the theme builder. | `@aleeforoughi/feather-tokens` |
-| **Atoms** | Buttons, fields, dialogs, tables: the product UI parts, styled only through tokens. | `@aleeforoughi/feather-react` |
-| **Molecules** | Optional examples of compositions: lightbox, gallery, activity feed, budget bar, role avatars. | `@aleeforoughi/feather-react` |
-| **Organisms** | One Experience IR node as a whole interaction: approval, recommendation, trade-off. | `@aleeforoughi/feather-react` |
-| **Experiences** | An IR experience composed for a person and a device, in four bodies. | `@aleeforoughi/feather-manifest-web` and `-switch` |
-| **Website** | The primitives an award-grade site is made of: type, media, layout, scroll, routes, the loader, the menu. | `@aleeforoughi/feather-expression` |
-| **Living** | The Living Page: a full site that an agent expands in place. | `@aleeforoughi/feather-living` |
-| **Pages** | `feather.page` blocks, the page edges, and whole pages from one JSON document. | `@aleeforoughi/feather-page` |
+| --- | --- | --- |
+| Foundations | Tokens, motion, loudness, accessibility, adaptation and the theme builder | `@aleeforoughi/feather-tokens` |
+| Atoms | Buttons, fields, dialogs and tables | `@aleeforoughi/feather-react` |
+| Molecules | Example galleries, feeds and budget bars | `@aleeforoughi/feather-react` |
+| Organisms | Approvals, recommendations and trade-offs | `@aleeforoughi/feather-react` |
+| Experiences | Compositions adapted to a person and device | `@aleeforoughi/feather-manifest-web` and `-switch` |
+| Website | Type, media, layout, scrolling, routes and navigation | `@aleeforoughi/feather-expression` |
+| Living | Pages an agent can expand in place | `@aleeforoughi/feather-living` |
+| Pages | Document blocks and complete pages | `@aleeforoughi/feather-page` |
 
-## Switch brands
+Compare the nine reference themes with the paintbrush menu. Start with **Feather** and **Feather dark**. Compare **Paper Sharp** and **Void Pill** for the range of corners, **Studio**, **Portrait** and **Seed** for different typography and motion, and **Qooe** and **Qooe dark** for holographic actions.
 
-Use the paintbrush **Theme** control in the toolbar. It builds the brand with the production theme engine, so what
-you see here is what a product gets. Every story and every swatch on these pages follows it.
-
-| Brand | Schema | Character |
-|---|---|---|
-| `feather` | `/2` | The default: black and white, JetBrains Mono, color only where it means something. |
-| `feather-dark` | `/2` | The same, dark. |
-| `paper-sharp` | `/2` | Light, sharp corners, flat. |
-| `void-pill` | `/2` | Dark, pill controls, dramatic shadows, snappy. |
-| `studio` | `/4` | Dark and cinematic: film grain, a bold display face, the `scout` curve. |
-| `portrait` | `/4` | Warm paper, a serif display face, quiet. |
-| `seed` | `/4` | Glass overlays, pill shapes, a spring with overshoot. |
-
-The three `/4` brands carry the website layer's expression axes (pace, signature curve, surface, contrast) and the range
-layer (loudness, colour blocks, the media scrim, a motion personality). The `/2` brands get the house defaults, so they
-work with every website component too.
-
-## Where to go next
-
-- **Tokens** shows every role as a live swatch or scale.
-- **Motion** and **Loudness** show how a brand moves, and how much.
-- **Three tiers** and **Accessibility floor** show what every component promises.
-- **Theme builder** writes a brand file and shows it on real components in seconds.
-
-The written guides are in the repository: `docs/getting-started.md`, `docs/theming.md`, `docs/packages.md`,
-`docs/patterns.md` and `docs/visual-system.md`.
-
-## Less is more
-
-**Non-negotiable on every branch.** Use the shortest safe path to the person's goal. Adapt complexity to the task and the person's preferences. Allow one emphasized primary action at a time, with an enabled neutral version for every other primary. All screens, layouts, components and atoms inherit Feather's adjustable rem tokens, 0.5rem grid and 100% root default. No fixed pixel dimensions or local UI overrides. Use the same card curve across siblings and the same minimum radius for badges, choice controls, slider handles and progress. [Read the semantic rules](https://github.com/aleeforoughi/feather/blob/codex/balanced-corners/docs/interaction-rules.md) before making UI changes.
+The repository includes `docs/interaction-rules.md`, `docs/ui-delivery.md`, `docs/theming.md`, `docs/packages.md`, `docs/patterns.md` and `docs/visual-system.md`.

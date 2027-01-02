@@ -1,5 +1,21 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { ArrowRight, Check, FileAudio, Languages, Music } from "lucide-react"
+import { useState } from "react"
+import {
+  ArrowRight,
+  Check,
+  Ellipsis,
+  FileAudio,
+  Languages,
+  Music,
+  Smartphone,
+} from "lucide-react"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "../components/ui/dropdown-menu"
 import { Button } from "../components/ui/button"
 import { Icon } from "../components/ui/icon"
 import { Input } from "../components/ui/input"
@@ -59,24 +75,87 @@ export const ResizeAndZoom: StoryObj<typeof meta> = {
   ),
 }
 
+function ProjectOptions() {
+  const [view, setView] = useState("Summary")
+  return (
+    <section className="grid gap-3" aria-labelledby="project-options">
+      <h2 className="type-heading-2" id="project-options">
+        Choose a view
+      </h2>
+      <p className="type-body">
+        Hold the file and release to open its options. You can also tap the menu
+        or focus it and press Shift + F10.
+      </p>
+      <div
+        data-feather-card=""
+        data-feather-hold=""
+        className="grid gap-2 border border-line-secondary bg-card"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 data-feather-row="" className="type-title">
+            <Icon icon={FileAudio} size={24} aria-hidden="true" />
+            <span data-feather-label-text="">Morning light.wav</span>
+          </h3>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              data-feather-options=""
+              render={<Button variant="outline" actionIcon={Ellipsis} />}
+            >
+              View options
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuRadioGroup value={view} onValueChange={setView}>
+                <DropdownMenuRadioItem value="Summary">
+                  Summary
+                </DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="Details">
+                  Details
+                </DropdownMenuRadioItem>
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+        <p className="type-body" role="status">
+          {view === "Summary"
+            ? "Audio · 2 min 48 sec"
+            : "WAV · Stereo · 48 kHz · 2 min 48 sec"}
+        </p>
+        <p className="type-label" data-feather-peek="">
+          Choose Summary or Details.
+        </p>
+      </div>
+    </section>
+  )
+}
+
 export const InputMethods: StoryObj<typeof meta> = {
   render: () => (
     <main data-feather-safe="" className="grid gap-4">
       <section
         data-feather-cursor="scroll"
         data-feather-guide="Scroll to continue"
-        data-feather-guide-touch="Swipe up to continue"
-        className="min-h-dvh"
+        data-feather-guide-touch="Swipe to continue"
+        data-feather-gesture="swipe"
+        className="grid min-h-dvh content-start justify-items-start gap-3"
       >
         <h1 className="type-heading-2">See how the controls respond</h1>
-        <p className="type-body">Scroll or swipe up for the next section.</p>
-        <Button variant="outline" data-feather-tilt="" aria-pressed="false">
+        <p className="type-body">
+          Scroll, swipe or press Page Down to reach the file options.
+        </p>
+        <Button
+          variant="outline"
+          actionIcon={Smartphone}
+          data-feather-tilt=""
+          aria-pressed="false"
+        >
           Tilt to move the light
         </Button>
+        <p className="type-label">
+          Tilt is optional. On a supported phone, allow motion to move the light
+          in a theme with a gradient, such as Qooe.
+        </p>
       </section>
-      <p className="type-body">
-        Your browser controls sensor access. You can leave tilt off.
-      </p>
+      <ProjectOptions />
     </main>
   ),
 }
