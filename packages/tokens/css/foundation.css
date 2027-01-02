@@ -2377,7 +2377,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   border-radius: var(--feather-control-radius);
 }
 [data-slot="role-chip"] {
-  padding: max(0rem, var(--feather-atom-gap-tight) - var(--frame-stroke));
+  padding: max(var(--feather-zero), var(--feather-atom-gap-tight) - var(--frame-stroke));
 }
 :is([data-slot="attention-card"], .choice-row.rounded-card, [data-slot="alternative-list-item"], [data-feather-card]:not([data-bleed])),
 :is([data-slot="card"], .group\/card, [data-slot="form-group"]) > [data-region] {
@@ -2414,16 +2414,16 @@ html[data-route-transition="circle"]::view-transition-new(root) {
    the actions that define the outside curve. */
 [data-slot="lightbox"] {
   --frame-child-radius: var(--feather-control-radius);
-  --frame-region: var(--frame-tool-pad);
+  --frame-region: var(--frame-tool-pad, var(--feather-atom-gap-wide));
   max-block-size: round(down, 92dvh, var(--feather-grid));
 }
 [data-slot="lightbox"] > [data-slot="dialog-close"] {
-  inset-block-start: var(--frame-tool-pad);
-  inset-inline-end: var(--frame-tool-pad);
+  inset-block-start: var(--frame-tool-pad, var(--feather-atom-gap-wide));
+  inset-inline-end: var(--frame-tool-pad, var(--feather-atom-gap-wide));
 }
 [data-slot="dialog-content"] > [data-slot="dialog-close"] {
-  inset-block-start: var(--frame-action-pad);
-  inset-inline-end: var(--frame-action-pad);
+  inset-block-start: var(--frame-action-pad, var(--feather-atom-gap-wide));
+  inset-inline-end: var(--frame-action-pad, var(--feather-atom-gap-wide));
 }
 [data-slot="scroll-area"].rounded-card {
   --feather-curve: var(--feather-card-radius);
@@ -3005,7 +3005,8 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 [data-qookie-launcher="desktop"] [data-qookie-caption] {
   padding-inline-start: var(--q-help-label-inset);
   font-size: var(--feather-type-label);
-  line-height: var(--feather-icon-frame);
+  --line-label: var(--feather-icon-frame);
+  line-height: var(--line-label);
   white-space: nowrap;
   user-select: none;
 }
@@ -3110,8 +3111,8 @@ html:root body button[data-qookie-launcher="desktop"] {
   :host [data-qookie-launcher="desktop"]::after { content: none; }
 }
 html:root body button[data-qookie-launcher]:focus-visible {
-  outline: var(--ring-width, .125rem) solid var(--q-help-mark);
-  outline-offset: var(--ring-offset, .125rem);
+  outline: var(--ring-width) solid var(--q-help-mark);
+  outline-offset: var(--ring-offset);
   box-shadow: 0 0 0 calc(2 * var(--feather-stroke-primary)) var(--q-help-hole);
 }
 html:root body button[data-qookie-launcher="mobile"] svg {
