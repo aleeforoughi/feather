@@ -358,7 +358,7 @@ const TIP_SLOT = /<p\b[^>]*?data-slot="[\w-]*(?:hint|tip)"[^>]*?className="([^"]
 /** Tokens that hold a size, and the ones that hold a corner (sections 2 and 7). */
 const SIZE_TOKEN = /^--(?:control-(?:height|px|py)|icon-slot|pad-[xy]|card-pad|dialog-pad|gap(?:-\w+)?|group-gap|inset-[\w-]+|layout-(?:gutter|margin|max)|line-[a-z0-9-]+|text-\w+--line-height)$/
 const RADIUS_TOKEN = /^--radius-(?:xs|control|card|dialog)$/
-const CORNERS = new Set(["4px", "8px", "0px", "0", "0.25rem", "0.5rem", "0.75rem", "1rem", "9999px"])
+const CORNERS = new Set(["4px", "8px", "0.75rem", "1rem"])
 const onGrid = (value) => value === "0" || value === "0px" || (/^-?\d*\.?\d+rem$/.test(value) && Number.isInteger(parseFloat(value) * 2))
 
 /** The strict grid (section 2) in a stylesheet: sizes, gaps and line heights are rem in steps of 0.5rem; corners are 4, 8, 12 or 16px. */
@@ -369,7 +369,9 @@ export function gridProblems(name, css) {
     if (!/^--[a-z0-9]+(?:-{1,2}[a-z0-9]+)*$/.test(token)) problems.push(`${name}: ${token} is not kebab-case`)
     if (value.startsWith("var(") || value === "none" || value === "100%") continue
     if (SIZE_TOKEN.test(token) && !onGrid(value)) problems.push(`${name}: ${token}: ${value} is off the 0.5rem grid`)
-    if (RADIUS_TOKEN.test(token) && !CORNERS.has(value)) problems.push(`${name}: ${token}: ${value} is not a corner of the system (4, 8, 12 or 16px in rem, 0 or full)`)
+    if (RADIUS_TOKEN.test(token) && (!CORNERS.has(value) ||
+        (token === "--radius-control" && value !== "8px") || (token === "--radius-xs" && value !== "4px")))
+      problems.push(`${name}: ${token}: ${value} violates the 4px minimum, fixed 8px controls or standalone shell scale`)
   }
   for (const [, prop, value] of css.matchAll(/(?<=[{;\s])((?:padding|margin|gap|row-gap|column-gap|line-height)[a-z-]*)\s*:\s*([^;{}]+)(?=[;}])/g)) {
     if (prop === "line-height" && /^\d*\.?\d+(?:em)?$/.test(value.trim()) && Number.parseFloat(value) !== 0) problems.push(`${name}: line-height: ${value.trim()} is off the 0.5rem grid: use a --line-* token`)

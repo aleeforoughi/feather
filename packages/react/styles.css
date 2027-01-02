@@ -75,11 +75,12 @@
 }
 [data-slot="media-rail"] {
   background: var(--muted);
-  padding: var(--gap-label) calc(2 * var(--media-grip));
+  padding: var(--gap-label);
   border-radius: var(--radius-control);
 }
 [data-slot="media-track"] {
   position: relative;
+  margin-inline: var(--media-grip);
   block-size: var(--media-track-height);
   touch-action: pan-y;
   user-select: none;
@@ -99,7 +100,7 @@
 [data-slot="media-selection"] {
   position: absolute;
   inset-block: 0;
-  border-block: var(--media-edge) solid var(--media-accent);
+  border-block: var(--media-selection-stroke) solid var(--media-accent);
   background: color-mix(in oklab, var(--media-accent) 10%, transparent);
   cursor: grab;
 }

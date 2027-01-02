@@ -262,7 +262,10 @@ export function MediaTrim(props: MediaTrimProps) {
   }
   return (
     <div data-slot="media-trim" data-variant={kind} dir="ltr">
-      <div data-slot="media-rail">
+      <div
+        data-slot="media-rail"
+        className="relative field-shell"
+      >
         <div
           ref={track}
           data-slot="media-track"
@@ -349,20 +352,22 @@ export function MediaTrim(props: MediaTrimProps) {
             style={{ insetInlineStart: percent(position, duration) }}
           />
         </div>
+        {/* The track and playhead already show this value. The rail owns the
+            keyboard focus ring so a second visible slider never shifts the page. */}
+        <input
+          type="range"
+          data-slot="media-seek"
+          aria-label={labels?.seek ?? "Preview position"}
+          aria-valuetext={formatTime(position)}
+          min={a}
+          max={b}
+          step="any"
+          value={Math.max(a, Math.min(b, position))}
+          onChange={(e) => seek(e.currentTarget.valueAsNumber)}
+          disabled={disabled}
+          className="sr-only focus-none"
+        />
       </div>
-      <input
-        type="range"
-        data-slot="media-seek"
-        aria-label={labels?.seek ?? "Preview position"}
-        aria-valuetext={formatTime(position)}
-        min={a}
-        max={b}
-        step="any"
-        value={Math.max(a, Math.min(b, position))}
-        onChange={(e) => seek(e.currentTarget.valueAsNumber)}
-        disabled={disabled}
-        className="sr-only focus-control focus-visible:not-sr-only focus-visible:w-full"
-      />
       {onChange && (
         <p
           data-slot="media-hint"

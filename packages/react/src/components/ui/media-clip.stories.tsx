@@ -76,7 +76,7 @@ function Interactive(props: MediaClipProps) {
           drag.current = null
         }}
       >
-        <span className="flex size-full">
+        <span className="flex size-full [&>span:first-child]:rounded-s-control [&>span:last-child]:rounded-e-control">
           {Array.from({ length: 8 }, (_, i) => (
             <span
               key={i}
