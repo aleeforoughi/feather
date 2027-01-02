@@ -213,7 +213,7 @@ describe("the brand axes", () => {
   })
 
   it.each(Object.entries(DENSITY))("density %s (%s) writes the density variables on :root and every data-density block", (density, semantic) => {
-    const css = theme({ density }).css
+    const css = theme({ schema: "feather-tokens/4", density }).css
     const vars = declarations(css)
     for (const [name, value] of Object.entries(DENSITIES[semantic as keyof typeof DENSITIES])) expect(vars[name]).toBe(value)
     for (const other of Object.keys(DENSITIES)) {
@@ -226,12 +226,18 @@ describe("the brand axes", () => {
     const pair = (a: string, b: string) => (["tight", "default", "spacious"] as const).map((d) => [px(DENSITIES[d][a]), px(DENSITIES[d][b])])
     expect(row("--control-height")).toEqual([40, 48, 56])
     expect(row("--icon-slot")).toEqual([16, 24, 24])
+    for (const role of ["content", "action", "utility"]) {
+      expect(row(`--inset-${role}-x`)).toEqual(row(`--inset-${role}-y`))
+    }
+    for (const side of ["top", "bottom", "x"]) {
+      expect(row(`--inset-header-${side}`)).toEqual(row("--inset-content-y"))
+    }
     expect(row("--card-pad")).toEqual([16, 24, 32])
     expect(row("--dialog-pad")).toEqual([24, 32, 40])
     expect(row("--gap")).toEqual([8, 16, 24])
     expect(row("--group-gap")).toEqual([24, 32, 40])
-    expect(pair("--control-py", "--control-px")).toEqual([[8, 16], [8, 16], [16, 24]])
-    expect(pair("--pad-y", "--pad-x")).toEqual([[8, 16], [16, 24], [24, 32]])
+    expect(pair("--control-py", "--control-px")).toEqual([[8, 8], [8, 8], [16, 16]])
+    expect(pair("--pad-y", "--pad-x")).toEqual([[8, 8], [16, 16], [24, 24]])
   })
 
   it("keeps foundation.css's density defaults and blocks identical to the engine's", () => {
