@@ -134,3 +134,10 @@ Proprietary; see [`LICENSE`](LICENSE).
 ### Required for every theme and branch
 
 [Accessibility and adaptive layout](docs/interaction-rules.md#non-negotiable-accessibility-and-layout-rules) are release requirements for every Feather consumer. Check screen-reader and keyboard operation, contrast, readable type, safe equal insets, balanced responsive space, continuous resizing and reduced motion. Build in Storybook from semantic roles. Fix failures in the shared component or product theme.
+
+
+## Required light and dark mode behavior
+
+Pair each surface with its foreground from the active Feather palette. In light mode, dark panels, floating layers, guides, navigation and blurred backdrops become light. White labels and icons become dark. Reverse those roles in dark mode. Follow the user's selected mode, with the system preference as the default. Never force a dark class on a feature or invert the pixels of photos, video or art. Use the shared glass surface, ink, tint and veil roles and currentColor for icons. Keep the browser chrome, forms and shadow roots in sync.
+
+Check the rendered result in both modes, including live switches with dialogs open. Require WCAG AA contrast of 4.5 to 1 for body text, 3 to 1 for large text and meaningful graphics, controls and focus indicators. Measure translucent surfaces over both bright and dark content. Support forced colors, increased contrast, reduced transparency and reduced motion. Apply this rule to every derived theme and review it in Storybook.

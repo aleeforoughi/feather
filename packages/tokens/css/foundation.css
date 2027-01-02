@@ -2706,13 +2706,35 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   outline-offset: calc(-1 * var(--feather-stroke-secondary));
 }
 
+/* Pair the tinted surface with the same palette's foreground. Keep the
+   responsive contrast ring independent of the underlying photograph. */
+@layer base {
+  :root, .light, [data-theme="light"] { color-scheme: light; }
+  .dark, [data-theme="dark"] { color-scheme: dark; }
+}
+:root, :host, .light, .dark, [data-theme] {
+  --feather-glass-surface: var(--surface-overlay, var(--background, Canvas));
+  --feather-glass-ink: var(--text-primary, var(--foreground, CanvasText));
+  --feather-glass-tint: color-mix(in srgb, var(--feather-glass-surface) 88%, transparent);
+  --feather-glass-veil: color-mix(in srgb, var(--background, Canvas) 50%, transparent);
+}
+:is([data-slot="dialog-overlay"], [data-slot="sheet-overlay"], [data-feather-veil]) {
+  background-color: var(--feather-glass-veil);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root, :host, .light, .dark, [data-theme] {
+    --feather-glass-tint: var(--feather-glass-surface);
+    --feather-glass-veil: var(--background, Canvas);
+  }
+}
+
 /* The cursor is an interaction overlay, not a control. Two fixed opposing
    edges keep it visible while the tone inside them moves between surfaces. */
 :root, :host {
   --feather-guide-light: #fff;
   --feather-guide-dark: #111114;
-  --feather-guide-glass: color-mix(in srgb, var(--feather-guide-dark) 40%, transparent);
-  --feather-guide-luminance: 70%;
+  --feather-guide-glass: var(--feather-glass-tint);
+  --feather-guide-luminance: 100%;
   --feather-guide-blur: calc(4 * var(--feather-grid));
   --feather-navigation-glass: blur(var(--feather-guide-blur)) saturate(170%);
   --feather-guide-filter: var(--feather-navigation-glass);
@@ -2737,6 +2759,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 }
 [data-feather-hint][hidden], [data-feather-ring][hidden] { display: none !important; }
 [data-feather-hint] {
+  --feather-guide-glass: var(--feather-glass-tint);
   inset: auto;
   margin: max(var(--feather-guide-offset), var(--feather-safe-top), var(--feather-safe-right), var(--feather-safe-left), var(--feather-safe-bottom));
   padding: var(--feather-grid) calc(1.5 * var(--feather-grid));
@@ -2745,8 +2768,8 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   gap: var(--feather-atom-gap-regular);
   border: 0;
   border-radius: var(--feather-control-radius);
-  color: var(--feather-guide-light);
-  background: var(--feather-guide-dark);
+  color: var(--feather-glass-ink);
+  background: var(--feather-glass-surface);
   isolation: isolate;
   font-family: var(--brand-font-body, system-ui, sans-serif);
   font-size: var(--feather-type-label);
@@ -2827,7 +2850,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 [data-motion="reduced"] [data-feather-hint] [data-feather-gesture] > path,
 [data-motion="reduced"] [data-feather-hint][data-leaving] { animation: none; }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  [data-feather-hint] { background: var(--feather-guide-dark); }
+  [data-feather-hint] { background: var(--feather-glass-surface); }
   [data-feather-hint]::before { content: none; }
 }
 [data-feather-ring] {

@@ -559,3 +559,26 @@ test("spacing follows proximity inside narrow and wide containers", async ({ pag
   await page.locator("main").evaluate(el => el.style.inlineSize = "48rem")
   expect(await gaps()).toEqual([20, 24, 32, 40, 64, 96])
 })
+
+
+test("guide ink and glass follow light and dark palette changes", async ({ page }) => {
+  await page.setContent(`<!doctype html><style>${await foundation()}</style><span data-feather-hint>Swipe</span>`)
+  for (const mode of ["light", "dark", "light"]) {
+    const result = await page.evaluate(mode => {
+      document.documentElement.className = mode
+      const hint = document.querySelector("[data-feather-hint]")!
+      const layer = getComputedStyle(hint, "::before")
+      const ctx = document.createElement("canvas").getContext("2d")!
+      const sample = (color: string, base: string) => {
+        ctx.fillStyle = base
+        ctx.fillRect(0, 0, 1, 1)
+        ctx.fillStyle = color
+        ctx.fillRect(0, 0, 1, 1)
+        return ctx.getImageData(0, 0, 1, 1).data[0]
+      }
+      return { ink: sample(getComputedStyle(hint).color, "white"), min: sample(layer.backgroundColor, "black"), max: sample(layer.backgroundColor, "white") }
+    }, mode)
+    if (mode === "light") expect(result.min - result.ink).toBeGreaterThan(140)
+    else expect(result.ink - result.max).toBeGreaterThan(140)
+  }
+})
