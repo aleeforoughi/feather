@@ -425,6 +425,14 @@ test("safe spacing, first-line alignment and source order survive resizing and e
     // ResizeObserver and the row reader have both run. Assert the new state.
     await expect(row).toHaveAttribute("data-feather-lines", width < 400 ? "many" : "one")
     await page.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))))
+    // Border calibration has its own ResizeObserver. At a new text scale
+    // the previous frame's rem correction can still be in the root style.
+    await expect.poll(() => row.evaluate(el => {
+      const root = getComputedStyle(document.documentElement)
+      const painted = parseFloat(root.getPropertyValue("--feather-painted-stroke"))
+      const actual = parseFloat(getComputedStyle(el.parentElement!).borderInlineStartWidth)
+      return painted * parseFloat(root.fontSize) - actual
+    })).toBeCloseTo(0, 3)
     const state = await row.evaluate(el => {
       const box = el.parentElement!.getBoundingClientRect()
       const face = el.getBoundingClientRect()
