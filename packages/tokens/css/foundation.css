@@ -2619,7 +2619,9 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   --feather-guide-dark: #111114;
   --feather-guide-glass: color-mix(in srgb, var(--feather-guide-dark) 64%, transparent);
   --feather-guide-blur: calc(4 * var(--feather-grid));
-  --feather-guide-filter: var(--overlay-glass, blur(var(--feather-guide-blur)) saturate(170%));
+  --feather-navigation-glass: blur(var(--feather-guide-blur)) saturate(170%);
+  --feather-guide-filter: var(--feather-navigation-glass);
+  --feather-guide-outer-radius: calc(var(--feather-control-radius) + var(--feather-guide-softness));
   --feather-guide-softness: calc(1.5 * var(--feather-grid));
   --feather-guide-beat: 1.35s;
   --feather-guide-pulses: 3;
@@ -2667,7 +2669,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
     pointer-events: none;
     z-index: -1;
     inset: calc(-1 * var(--feather-guide-softness));
-    border-radius: calc(var(--feather-control-radius) + var(--feather-guide-softness));
+    border-radius: var(--feather-guide-outer-radius);
     background: var(--feather-guide-glass);
     -webkit-backdrop-filter: var(--feather-guide-filter);
     backdrop-filter: var(--feather-guide-filter);
