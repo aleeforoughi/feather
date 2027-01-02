@@ -55,7 +55,7 @@ function RoleAvatar({ title, icon: Glyph, emphasis, size = "default", className 
 /** A compact pill: avatar and title, with an optional tag (e.g. "advisory"). */
 function RoleChip({ title, icon, emphasis, tag, className }: RoleBase & { tag?: React.ReactNode }) {
   return (
-    <span data-slot="role-chip" data-variant="chip" className={cn("inline-flex min-w-0 items-center gap-2 rounded-xs border border-line-secondary bg-surface-base pe-4 type-label text-fg-primary", className)}>
+    <span data-slot="role-chip" data-variant="chip" className={cn("inline-flex min-w-0 items-center gap-2 rounded-control border border-line-secondary bg-surface-base type-label text-fg-primary", className)}>
       <RoleAvatar title={title} icon={icon} emphasis={emphasis} size="sm" />
       <span data-slot="role-chip-title" className="truncate">{title}</span>
       {tag && <span data-slot="role-chip-tag" className="type-caption text-fg-secondary">{tag}</span>}

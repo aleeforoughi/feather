@@ -32,7 +32,7 @@ function StepItem({
   const m = useThemeMotion("state")
   const marker = {
     pending: "border border-line-secondary text-fg-secondary",
-    active: "border border-primary bg-surface-selected text-fg-primary",
+    active: "ring-1 ring-inset ring-primary bg-surface-selected text-fg-primary",
     done: "bg-primary text-primary-foreground",
     blocked: "bg-destructive text-primary-foreground",
   }[status]

@@ -78,7 +78,7 @@ export const ResizeAndZoom: StoryObj<typeof meta> = {
 function ProjectOptions() {
   const [view, setView] = useState("Summary")
   return (
-    <section className="grid gap-3" aria-labelledby="project-options">
+    <section className="grid" data-feather-atom-gap="relaxed" aria-labelledby="project-options">
       <h2 className="type-heading-2" id="project-options">
         Choose a view
       </h2>
@@ -136,7 +136,8 @@ export const InputMethods: StoryObj<typeof meta> = {
         data-feather-guide="Scroll to continue"
         data-feather-guide-touch="Swipe to continue"
         data-feather-gesture="swipe"
-        className="grid min-h-dvh content-start justify-items-start gap-3"
+        className="grid min-h-dvh content-start justify-items-start"
+        data-feather-atom-gap="relaxed"
       >
         <h1 className="type-heading-2">See how the controls respond</h1>
         <p className="type-body">

@@ -118,7 +118,7 @@ function DialogFooter({
       data-region="action"
       data-boundary=""
       className={cn(
-        "relative flex flex-col-reverse gap-action rounded-b-dialog bg-surface-subtle inset-action before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-line-tertiary sm:flex-row sm:justify-end",
+        "relative flex flex-wrap flex-col-reverse gap-action rounded-b-dialog bg-surface-subtle inset-action before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-line-tertiary sm:flex-row sm:justify-end",
         className
       )}
       {...props}

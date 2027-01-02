@@ -858,7 +858,7 @@
   padding: min(var(--inset-content-y), var(--inset-content-x));
 }
 @utility inset-header {
-  padding: min(var(--inset-header-top), var(--inset-header-bottom), var(--inset-header-x));
+  padding: min(var(--inset-content-y), var(--inset-content-x));
 }
 @utility inset-action {
   padding: min(var(--inset-action-y), var(--inset-action-x));
@@ -904,7 +904,7 @@
 :where(.px-container, .py-container) { --frame-inset: min(var(--pad-y), var(--pad-x)); }
 :where(.px-control, .py-control) { --frame-inset: min(var(--control-py), var(--control-px)); }
 :where(.inset-content) { --frame-inset: min(var(--inset-content-y), var(--inset-content-x)); }
-:where(.inset-header) { --frame-inset: min(var(--inset-header-top), var(--inset-header-bottom), var(--inset-header-x)); }
+:where(.inset-header) { --frame-inset: min(var(--inset-content-y), var(--inset-content-x)); }
 :where(.inset-action) { --frame-inset: min(var(--inset-action-y), var(--inset-action-x)); }
 :where(.inset-display) { --frame-inset: var(--inset-display); }
 :where(.inset-utility) { --frame-inset: min(var(--inset-utility-y), var(--inset-utility-x)); }
@@ -919,10 +919,10 @@
 }
 /* Equal padding already centers the line and icon. The optical correction
    for asymmetric, wrapping labels would displace these icons a second time. */
-:where([data-slot="badge"], .h-control.px-control.label-centred:not(.control-wrap)) > svg {
+:where([data-slot="badge"], .group\/badge, .h-control.px-control.label-centred:not(.control-wrap)) > svg {
   inset-block-start: 0;
 }
-[data-slot="badge"] {
+:is([data-slot="badge"], .group\/badge) {
   --frame-inset: calc(var(--spacing, 0.25rem) - 0.0625rem);
   padding: var(--frame-inset);
   min-block-size: calc(var(--line-caption) + 2 * var(--spacing, 0.25rem));
@@ -955,7 +955,7 @@
   --frame-content-pad: min(var(--inset-content-y), var(--inset-content-x));
   --frame-action-pad: min(var(--inset-action-y), var(--inset-action-x));
   --frame-tool-pad: min(var(--inset-utility-y), var(--inset-utility-x));
-  --frame-head-pad: min(var(--inset-header-top), var(--inset-header-bottom), var(--inset-header-x));
+  --frame-head-pad: min(var(--inset-content-y), var(--inset-content-x));
   /* One region around a component. A region on the shell itself is already
      included in --frame-inset. */
   &:where(:has(> .inset-header)) { --frame-region: var(--frame-head-pad); }
@@ -2227,7 +2227,10 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   --feather-type-base: 1rem;
   --feather-tracking-limit: -0.025em;
   --feather-tracking: calc(clamp(var(--feather-tracking-limit), (var(--feather-type-base) - 1em) * .06, 0em) * var(--script-tracking, 1));
-  --feather-heading-leading: max(var(--script-display-leading, 0) * 1em, clamp(1.15em, .8em + .55 * var(--feather-type-base), 1.4em));
+  /* Snap the line box, not the glyph size. Round script minimums up so
+     accents and combining marks remain clear even at larger user scales. */
+  --feather-heading-leading: max(round(up, calc(var(--script-display-leading, 0) * 1em), var(--feather-grid)),
+    round(nearest, clamp(1.15em, .8em + .55 * var(--feather-type-base), 1.4em), var(--feather-grid)));
   --feather-reading-leading: 1.5em;
   --feather-measure: 65ch;
   --feather-icon-frame: calc(2 * var(--feather-grid));
@@ -2349,18 +2352,35 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   --radius-control: var(--feather-control-radius);
   --radius-card: var(--feather-card-radius);
 }
-:is([data-slot="card"], [data-slot="attention-card"], [data-feather-card]) {
+:is([data-slot="card"], .group\/card, [data-slot="form-group"], [data-slot="attention-card"], [data-feather-card], .choice-row.rounded-card, [data-slot="alternative-list-item"]) {
   --feather-curve: var(--feather-card-radius);
   --feather-frame-border: 0rem;
   border-radius: var(--feather-card-radius);
 }
-:is([data-slot="card"], [data-slot="attention-card"], [data-feather-card]).border {
+:is([data-slot="card"], .group\/card, [data-slot="form-group"], [data-slot="attention-card"], [data-feather-card], .choice-row.rounded-card, [data-slot="alternative-list-item"]).border {
   --feather-frame-border: var(--feather-painted-stroke, var(--feather-stroke-secondary));
-  --frame-stroke: var(--feather-stroke-secondary);
-  border-width: var(--frame-stroke);
+  --frame-stroke: var(--feather-frame-border);
+  border-width: var(--feather-stroke-secondary);
 }
-:is([data-slot="attention-card"], [data-feather-card]:not([data-bleed])),
-[data-slot="card"] > [data-region] {
+.choice-row.rounded-card { --feather-inner-radius: var(--feather-min-radius); }
+/* Expand an experience shell only when a card reaches an exposed
+   corner. A card surrounded by title and action rows is not its edge.
+   Keep the inner card radius local, even through nested regions. */
+[data-slot="experience-card"]:has(
+  [data-slot="experience-region"]:first-child > [data-slot="experience-node"]:first-child > .group\/card,
+  [data-slot="experience-region"]:last-child > [data-slot="experience-node"]:last-child :is([data-slot="attention-card"], [data-slot="alternative-list-item"])
+) {
+  --feather-curve: calc(var(--feather-card-radius) + var(--feather-card-gap));
+  border-radius: var(--feather-curve);
+}
+:is([data-slot="attention-card-icon"], [data-slot="role-chip"], [data-slot="step-marker"], [data-slot="step-marker-pulse"]) {
+  border-radius: var(--feather-control-radius);
+}
+[data-slot="role-chip"] {
+  padding: max(0rem, var(--feather-atom-gap-tight) - var(--frame-stroke));
+}
+:is([data-slot="attention-card"], .choice-row.rounded-card, [data-slot="alternative-list-item"], [data-feather-card]:not([data-bleed])),
+:is([data-slot="card"], .group\/card, [data-slot="form-group"]) > [data-region] {
   /* Leave the inner tangent on the same centre as the outer curve.
      A square label needs at least r * (1 - 1/sqrt(2)) clear at a corner. */
   --feather-clearance: max(var(--feather-card-gap), .293 * var(--feather-card-radius),
@@ -2368,7 +2388,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   --frame-inset: max(0rem, var(--feather-clearance) - var(--feather-frame-border, 0rem));
   padding: var(--frame-inset);
 }
-[data-slot="card"] > [data-region] {
+:is([data-slot="card"], .group\/card, [data-slot="form-group"]) > [data-region] {
   --feather-curve: max(0rem, var(--feather-card-radius) - var(--feather-frame-border, 0rem));
 }
 :is([data-slot="button"], [data-slot="button-surface"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
@@ -2377,20 +2397,55 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 :is([data-slot="button"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]).border,
 [data-feather-border="secondary"] {
   --feather-frame-border: var(--feather-painted-stroke, var(--feather-stroke-secondary));
-  --frame-stroke: var(--feather-stroke-secondary);
-  border-width: var(--frame-stroke);
+  --frame-stroke: var(--feather-frame-border);
+  border-width: var(--feather-stroke-secondary);
 }
 [data-feather-border="primary"] {
   --frame-stroke: var(--feather-stroke-primary);
   border-width: var(--frame-stroke);
 }
 :is([data-slot="button"], [data-slot="button-surface"])[data-variant="default"]:focus-visible {
-  outline-width: var(--feather-stroke-primary);
+  outline-width: var(--ring-width);
 }
 :is(button, [data-slot="button"]).h-control.px-control.label-centred:not(.control-wrap) {
   padding-inline: calc(var(--frame-inset) + var(--feather-action-extra));
 }
+/* Fixed dialogs use the same padding for the close affordance as for
+   the actions that define the outside curve. */
+[data-slot="lightbox"] {
+  --frame-child-radius: var(--feather-control-radius);
+  --frame-region: var(--frame-tool-pad);
+  max-block-size: round(down, 92dvh, var(--feather-grid));
+}
+[data-slot="lightbox"] > [data-slot="dialog-close"] {
+  inset-block-start: var(--frame-tool-pad);
+  inset-inline-end: var(--frame-tool-pad);
+}
+[data-slot="dialog-content"] > [data-slot="dialog-close"] {
+  inset-block-start: var(--frame-action-pad);
+  inset-inline-end: var(--frame-action-pad);
+}
+[data-slot="scroll-area"].rounded-card {
+  --feather-curve: var(--feather-card-radius);
+  overflow: hidden;
+}
+[data-slot="scroll-area-scrollbar"][data-orientation="vertical"] {
+  margin-block: var(--feather-card-radius);
+  height: auto;
+}
+[data-slot="scroll-area-scrollbar"][data-orientation="horizontal"] {
+  margin-inline: var(--feather-card-radius);
+  width: auto;
+}
+[data-slot="navigation-menu-link"].h-control {
+  padding-inline: calc(var(--feather-grid) + var(--feather-action-extra));
+}
+[data-slot="tabs-trigger"] { min-inline-size: max(var(--control-height), var(--feather-space-12)); }
+:is(button, [data-slot="button"]).control-wrap.label-centred {
+  padding-inline: calc(var(--feather-grid) + var(--feather-action-extra));
+}
 [data-feather-label] {
+  min-block-size: max(var(--control-height), var(--feather-space-12));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2401,6 +2456,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 :is([data-slot="badge"], [data-slot="checkbox"], [data-slot="checkbox-indicator"], [data-slot^="radio-group-"],
     [data-slot="switch"], [data-slot="switch-thumb"], [data-slot="slider-thumb"], [data-slot="slider-track"],
     [data-slot="progress"], [data-slot="progress-track"], [data-slot="progress-indicator"], [data-slot="media-handle"],
+    [data-slot="experience-progress-fill"], [data-slot="budget-bar-fill"],
     [data-slot="avatar"], [data-slot="avatar-fallback"], [data-slot="scroll-area-thumb"],
     [role="checkbox"], [role="radio"], [role="progressbar"], [role="slider"], .rounded-full, progress) {
   border-radius: var(--feather-min-radius);
@@ -2477,7 +2533,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 }
 :where([data-feather-label-text]) { min-inline-size: 0; }
 :is([data-feather-lines="one"],.h-control.label-centred:not(.control-wrap),[data-feather-label]):not(textarea) {
-  --feather-row-leading: max(1em, var(--feather-icon-frame));
+  --feather-row-leading: max(round(up, 1em, var(--feather-grid)), var(--feather-icon-frame));
   --line-label: var(--feather-row-leading);
   line-height: var(--line-label);
 }
@@ -2685,8 +2741,8 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   --feather-guide-beat: 1.35s;
   --feather-guide-pulses: 3;
   --feather-guide-layer: 2147483646;
-  --feather-guide-time: 145ms;
-  --feather-guide-ease: cubic-bezier(.22,.7,.25,1);
+  --feather-guide-time: var(--duration-fast);
+  --feather-guide-ease: var(--ease-standard);
   --feather-guide-offset: calc(2 * var(--feather-grid));
   --feather-ring-size: calc(2 * var(--feather-grid));
   --feather-ring-edge: calc(var(--feather-grid) / 8);
