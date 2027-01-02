@@ -2212,6 +2212,14 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   --feather-reading-leading: 1.5em;
   --feather-measure: 65ch;
   --feather-icon-frame: calc(2 * var(--feather-grid));
+  --feather-zero: 0rem;
+  --feather-painted-stroke: var(--feather-stroke-secondary);
+  --feather-font-correction: initial;
+  --feather-inner-radius: initial;
+  --feather-safe-radius: var(--feather-zero);
+  --feather-ring-radius: 50%;
+  --feather-wheel-radius: 50% / 33%;
+  --feather-wheel-time: 1.35s;
   --feather-edge-gap: calc(2 * var(--feather-grid));
   --feather-item-min: calc(32 * var(--feather-grid));
   --feather-flow-gap: calc(2 * var(--feather-grid));
@@ -2409,18 +2417,20 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 }
 :where([data-feather-label-text]) { min-inline-size: 0; }
 :is([data-feather-lines="one"],.h-control.label-centred:not(.control-wrap),[data-feather-label]):not(textarea) {
-  --line-label: max(1em, var(--feather-icon-frame));
+  --feather-row-leading: max(1em, var(--feather-icon-frame));
+  --line-label: var(--feather-row-leading);
   line-height: var(--line-label);
 }
 [data-feather-lines="many"] {
-  line-height: max(var(--feather-reading-leading), var(--feather-icon-frame));
+  --feather-row-leading: max(var(--feather-reading-leading), var(--feather-icon-frame));
+  line-height: var(--feather-row-leading);
   align-items: flex-start;
   white-space: normal;
 }
 [data-feather-lines="many"] > :is(svg, [data-feather-icon-frame]) {
   flex-shrink: 0;
   line-height: inherit;
-  margin-block-start: max(0rem, (1lh - var(--glyph-box, var(--feather-icon-frame))) / 2);
+  margin-block-start: max(var(--feather-zero), (1lh - var(--glyph-box, var(--feather-icon-frame))) / 2);
 }
 [data-feather-row]:not(.label-centred) > [data-feather-label-text] {
   --row-lift: var(--feather-font-correction, var(--script-lift, var(--text-lift, 0em)));
@@ -2434,14 +2444,14 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 }
 [data-feather-safe] {
   box-sizing: border-box;
-  padding: max(var(--feather-window-inset), var(--frame-inset, 0rem), var(--feather-safe-radius, 0rem) * .293);
+  padding: max(var(--feather-window-inset), var(--frame-inset, var(--feather-zero)), var(--feather-safe-radius) * .293);
 }
 [data-slot="dialog-content"] > [data-region] { min-inline-size: 0; }
 [data-slot="dialog-content"] {
   grid-template-columns: minmax(0, 1fr);
   overflow-wrap: anywhere;
   inset: var(--feather-window-inset);
-  max-block-size: max(0rem, 100dvh - 2 * var(--feather-window-inset));
+  max-block-size: max(var(--feather-zero), 100dvh - 2 * var(--feather-window-inset));
 }
 /* Non-dense packing keeps keyboard and speech order. Grid fills the row
    when there are fewer items than tracks. Fill mode also grows a short
@@ -2528,7 +2538,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
       input, textarea, select, [data-slot="checkbox"], [data-slot="radio-group-item"]):not(:disabled, [data-disabled], [aria-disabled="true"], [aria-invalid="true"], [data-invalid]) {
     border-color: var(--text-primary);
   }
-  :focus-visible { outline-width: max(var(--ring-width), 0.1875rem); }
+  :focus-visible { outline-width: max(var(--ring-width), var(--feather-stroke-primary)); }
 }
 @media (forced-colors: active) {
   /* A system colour, rather than a shadow or transparent outline, marks focus. */
@@ -2538,7 +2548,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   }
   :is(a, button, input, textarea, select, summary, [tabindex], [role]):focus-visible {
     outline-color: Highlight;
-    outline-width: max(var(--ring-width), 0.1875rem);
+    outline-width: max(var(--ring-width), var(--feather-stroke-primary));
   }
   .text-primary-ink {
     background-image: none;
@@ -2641,7 +2651,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 [data-feather-ring]::before {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: var(--feather-ring-radius);
   border: var(--feather-stroke-secondary) solid var(--ring-tone);
   background: var(--ring-fill);
   box-shadow: 0 0 0 var(--feather-ring-edge) var(--feather-guide-light),
@@ -2649,11 +2659,11 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 }
 [data-feather-ring][data-intent="action"]::before { width: 125%; height: 125%; }
 [data-feather-ring][data-intent="action"]::after {
-  width: 25%; height: 25%; background: var(--ring-tone); border-radius: 50%;
+  width: 25%; height: 25%; background: var(--ring-tone); border-radius: var(--feather-ring-radius);
 }
 [data-feather-ring][data-intent="scroll"]::before {
   height: 155%;
-  border-radius: 50% / 33%;
+  border-radius: var(--feather-wheel-radius);
   background: var(--feather-guide-dark);
 }
 [data-feather-ring][data-intent="scroll"]::after {
@@ -2661,7 +2671,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   height: 35%;
   border-radius: var(--feather-min-radius);
   background: var(--feather-guide-light);
-  animation: feather-wheel 1.35s ease-in-out infinite;
+  animation: feather-wheel var(--feather-wheel-time) ease-in-out infinite;
 }
 @keyframes feather-wheel {
   0%, 100% { translate: -50% -120%; }
