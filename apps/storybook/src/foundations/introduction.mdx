@@ -10,7 +10,7 @@ No Figma file, design export or Figma integration is required. Never hard-code a
 1. Find the component and state in Storybook. Add missing ones to neutral Feather with a public export, semantic tokens, tests and a story.
 2. Bring the neutral change into the product theme branch. For Qooe, map both modes on the `qooe` branch. Generate and verify the theme.
 3. Use the shared component and generated theme in the product. Keep service data, copy and actions in the product. A local visual substitute blocks release.
-4. Check equal gaps at each corner. Rounded corners have a 4px minimum. Buttons and inputs always use 8px. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius.
+4. Check equal gaps at each corner. Regular corners start at 0.25rem. Buttons and inputs use 0.5rem. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius.
 
 Feather is a design system that products install as packages and reshape with their brand's tokens, never by editing
 its components. It covers three kinds of work: product UI, award-grade websites, and callers (any system that wants a
@@ -60,3 +60,7 @@ work with every website component too.
 
 The written guides are in the repository: `docs/getting-started.md`, `docs/theming.md`, `docs/packages.md`,
 `docs/patterns.md` and `docs/visual-system.md`.
+
+## Less is more
+
+**Non-negotiable on every branch.** Use the shortest safe path to the person's goal. Adapt complexity to the task and the person's preferences. Allow one emphasized primary action at a time, with an enabled neutral version for every other primary. All screens, layouts, components and atoms inherit Feather's adjustable rem tokens, 0.5rem grid and 100% root default. No fixed pixel dimensions or local UI overrides. Use the same card curve across siblings and the same minimum radius for badges, choice controls, slider handles and progress. [Read the semantic rules](https://github.com/aleeforoughi/feather/blob/codex/balanced-corners/docs/interaction-rules.md) before making UI changes.

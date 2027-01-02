@@ -27,7 +27,7 @@ function Switch({
       data-slot="switch"
       data-size={size}
       className={cn(
-        "peer group/switch hit-area focus-control inline-flex shrink-0 items-center rounded-full motion-switch aria-invalid:bg-destructive data-[size=default]:h-6 data-[size=default]:w-10 data-[size=sm]:h-4 data-[size=sm]:w-8 data-checked:bg-primary data-unchecked:bg-line-primary data-disabled:cursor-not-allowed data-disabled:opacity-disabled",
+        "peer group/switch hit-area focus-control inline-flex shrink-0 items-center rounded-xs motion-switch aria-invalid:bg-destructive data-[size=default]:h-6 data-[size=default]:w-10 data-[size=sm]:h-4 data-[size=sm]:w-8 data-checked:bg-primary data-unchecked:bg-line-primary data-disabled:cursor-not-allowed data-disabled:opacity-disabled",
         pressMotion,
         errorMotion,
         className
@@ -36,7 +36,7 @@ function Switch({
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
-        className="pointer-events-none block rtl:-scale-x-100 rounded-full bg-surface-base motion-switch-tone ring-2 ring-line-primary ring-inset group-data-invalid/switch:ring-destructive group-aria-invalid/switch:ring-destructive data-checked:ring-primary group-data-[size=default]/switch:size-6 group-data-[size=sm]/switch:size-4 data-checked:bg-primary-foreground"
+        className="pointer-events-none block rtl:-scale-x-100 rounded-xs bg-surface-base motion-switch-tone ring-2 ring-line-primary ring-inset group-data-invalid/switch:ring-destructive group-aria-invalid/switch:ring-destructive data-checked:ring-primary group-data-[size=default]/switch:size-6 group-data-[size=sm]/switch:size-4 data-checked:bg-primary-foreground"
         render={(thumbProps, state) => (
           <motion.span
             {...(thumbProps as HTMLMotionProps<"span">)}

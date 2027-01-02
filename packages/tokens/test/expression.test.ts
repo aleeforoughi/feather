@@ -76,7 +76,7 @@ describe("feather-tokens/3 is additive", () => {
     const foundation = vars(fs.readFileSync(path.join(here, "../css/foundation.css"), "utf8").split("@layer base")[1] ?? "")
     const engine = vars(built(base()).css)
     for (const k of Object.keys(engine).filter((k) => /^--(display|title|body-wrap|numeric|ease-signature|ease-overshoot|duration-(reveal|media|scene|hover-out|reduced)|stagger|distance|scale-media|spring|sequence|reduced|surface-kind|expression|overlay|grain|ring-width|ring-offset)/.test(k))) {
-      expect([k, foundation[k]]).toEqual([k, engine[k]])
+      expect([k, foundation[k]]).toEqual([k, engine[k].replace(/(-?[0-9.]+)px/g, (_, n) => String(Number(n) / 16) + "rem")])
     }
   })
 })

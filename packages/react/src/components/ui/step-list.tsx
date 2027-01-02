@@ -45,8 +45,8 @@ function StepItem({
       transition={{ duration: m.duration, ease: m.ease, delay: m.reduced ? 0 : index * 0.04 }}
       className={cn("flex gap-element", className)}
     >
-      <span data-slot="step-marker" className={cn("relative flex size-8 shrink-0 items-center justify-center rounded-full type-label", marker)} aria-hidden>
-        {status === "active" && !m.reduced && <span data-slot="step-marker-pulse" className="motion-ping absolute inset-0 rounded-full border border-primary" />}
+      <span data-slot="step-marker" className={cn("relative flex size-8 shrink-0 items-center justify-center rounded-xs type-label", marker)} aria-hidden>
+        {status === "active" && !m.reduced && <span data-slot="step-marker-pulse" className="motion-ping absolute inset-0 rounded-xs border border-primary" />}
         <span data-slot="step-marker-index">{index}</span>
       </span>
       <div data-slot="step-item-body" className="min-w-0 flex-1 space-y-2">

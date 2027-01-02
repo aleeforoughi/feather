@@ -1,3 +1,5 @@
+import { followPrimary } from "./primary-action"
+import { FillLight } from "./fill-light"
 import * as React from "react"
 import { directionOf, localeAttributes } from "@aleeforoughi/feather-direction"
 import { DirectionProvider } from "@base-ui/react/direction-provider"
@@ -10,7 +12,8 @@ const PortalContainerContext = React.createContext<HTMLElement | null | undefine
  * not own passes its own element, so the popups stay inside the styles it scoped.
  */
 function FeatherPortalProvider({ container, children }: { container: HTMLElement | null | undefined; children: React.ReactNode }) {
-  return <PortalContainerContext.Provider value={container}>{children}</PortalContainerContext.Provider>
+  React.useEffect(() => followPrimary(container?.ownerDocument ?? document), [container])
+  return <PortalContainerContext.Provider value={container}><FillLight />{children}</PortalContainerContext.Provider>
 }
 
 /** The portal container to pass as `container` to a Base UI Portal. `undefined` means the default. */

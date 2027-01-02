@@ -60,7 +60,7 @@ export const TARGET = 48
 export const TYPE_SIZES = [12, 14, 16, 18, 20, 24, 28, 32, 40, 48, 64]
 export const WEIGHTS = [400, 500, 600, 700]
 export const LINE_GRID = 8
-export const ICON_SIZES = [16, 24, 32]
+export const ICON_SIZES = [12, 16, 24, 40]
 export const BORDER_WIDTHS = [0, 1]
 export const FOCUS = { width: 2, offset: 2 }
 export const CURVE = "cubic-bezier(0.4, 0, 0.2, 1)"
@@ -231,7 +231,7 @@ export const RULES: Record<string, string> = {
   "radius.minimum": "rounded surfaces have at least 4px corners",
   "corners.gap": "each corner has equal adjacent gaps",
   "radius.nesting": "a frame equals the child radius plus the inset, stroke included",
-  "icons.size": "icon box is 16/20/24/32",
+  "icons.size": "icon follows badge, body, title or large size",
   "pixels.whole": "borders, icons and control frames sit on whole pixels",
   "motion.all": "no transition-property all on a running transition",
   "motion.curve": "non-zero transitions use the standard curve",

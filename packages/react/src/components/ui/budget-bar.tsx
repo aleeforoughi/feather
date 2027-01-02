@@ -96,9 +96,9 @@ function BudgetBar({ spent, cap, target = null, reserved = 0, size = "default", 
         aria-valuemax={cap}
         aria-valuenow={spent}
         aria-valuetext={`${caption}, ${ZONE_LABEL[zone]}`}
-        className={"relative h-2 w-full rounded-full bg-surface-pressed"}
+        className={"relative h-2 w-full rounded-xs bg-surface-pressed"}
       >
-        <div data-slot="budget-bar-clip" className="absolute inset-0 overflow-hidden rounded-full">
+        <div data-slot="budget-bar-clip" className="absolute inset-0 overflow-hidden rounded-xs">
           <div data-slot="budget-bar-fill" className={cn("motion-state absolute inset-y-0 start-0 w-full origin-left rtl:origin-right", ZONE_FILL[zone])} style={{ transform: `scaleX(${g.fill / 100})` }} />
           {zone === "over" && g.overshoot > 0 && (
             <div data-slot="budget-bar-overshoot" className="absolute inset-y-0 bg-destructive" style={{ insetInlineStart: `${g.cap}%`, width: `${g.overshoot}%`, backgroundImage: STRIPES(4) }} />

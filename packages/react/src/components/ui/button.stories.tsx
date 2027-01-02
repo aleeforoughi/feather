@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
-import { ArrowRight, Mail } from "lucide-react"
-import { Button } from "./button"
+import { ArrowRight, Mail, Save, Trash2, Check, ArrowUpRight } from "lucide-react"
+import { Button, ButtonSurface } from "./button"
 import { FieldSuccess } from "./field"
 
 const meta = {
@@ -15,7 +15,7 @@ const meta = {
     variant: { control: "select", options: ["default", "secondary", "outline", "ghost", "destructive", "link"] },
     size: { control: "select", options: ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"] },
   },
-  args: { children: "Button" },
+  args: { children: <><Check /> Confirm</> },
 } satisfies Meta<typeof Button>
 
 export default meta
@@ -25,7 +25,7 @@ export const Default: Story = {}
 export const Secondary: Story = { args: { variant: "secondary" } }
 export const Outline: Story = { args: { variant: "outline" } }
 export const Ghost: Story = { args: { variant: "ghost" } }
-export const Destructive: Story = { args: { variant: "destructive", children: "Delete" } }
+export const Destructive: Story = { args: { variant: "destructive", children: <><Trash2 /> Delete</> } }
 export const Link: Story = { args: { variant: "link" } }
 export const Small: Story = { args: { size: "sm" } }
 export const Large: Story = {
@@ -60,7 +60,7 @@ function SaveFlow() {
   return (
     <div className="flex items-center gap-4">
       <Button loading={state === "loading"} onClick={save}>
-        Save changes
+        <Save /> Save changes
       </Button>
       <FieldSuccess>{state === "saved" ? "Saved" : null}</FieldSuccess>
     </div>
@@ -76,23 +76,27 @@ export const States: Story = {
   render: () => (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center gap-2">
-        <Button>Default</Button>
-        <Button variant="secondary">Secondary</Button>
-        <Button variant="outline">Outline</Button>
-        <Button variant="ghost">Ghost</Button>
-        <Button variant="destructive">Delete</Button>
+        <Button><Check /> Confirm</Button>
+        <Button variant="secondary"><ArrowRight /> Continue</Button>
+        <Button variant="outline"><Mail /> Email</Button>
+        <Button variant="ghost"><ArrowUpRight /> Open</Button>
+        <Button variant="destructive"><Trash2 /> Delete</Button>
         <Button size="icon" variant="outline" aria-label="Send email">
           <Mail />
         </Button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <Button loading>Default</Button>
+        <Button loading><Check /> Confirm</Button>
         <Button loading variant="outline">
           <Mail /> Outline
         </Button>
-        <Button loading variant="ghost">Ghost</Button>
+        <Button loading variant="ghost"><ArrowUpRight /> Open</Button>
       </div>
       <SaveFlow />
     </div>
   ),
+}
+
+export const NativeAction: Story = {
+  render: () => <ButtonSurface data-feather-label=""><Mail />Send email</ButtonSurface>,
 }

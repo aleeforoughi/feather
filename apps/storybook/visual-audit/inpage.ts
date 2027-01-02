@@ -662,7 +662,11 @@ export function install(c: Consts): void {
         if (ks.some(k => !isFull(k) && (k.pct !== null || (k.px > 0 && k.px < 4) || (frame && k.px === 0)))) {
           out.push(make("radius.minimum", "border-radius", el, "at least 4px", ks.map(fmtCorner).join(" ")))
         }
-        if (el.matches('[data-slot="badge"], .h-control.px-control.label-centred, [data-feather-frame], [data-region]') ||
+        if (el.matches('button.label-centred:not([data-size^="icon"]), [data-feather-label]')) {
+          const inline = px(style.paddingInlineStart), block = px(style.paddingBlockStart)
+          if (inline <= block || !near(inline, px(style.paddingInlineEnd), 0.5) || !near(block, px(style.paddingBlockEnd), 0.5))
+            out.push(make("corners.gap", "button", el, "balanced sides wider than top and bottom", f2(inline) + " / " + f2(block)))
+        } else if (el.matches('[data-slot="badge"], [data-feather-frame], [data-region]') ||
             (surface && ks.some(k => k.px > 0 && !isFull(k)))) {
           const padding = [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft].map(px)
           for (const [i, value] of padding.entries()) {

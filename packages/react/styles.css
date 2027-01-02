@@ -51,16 +51,16 @@
     transform: none;
   }
   20% {
-    transform: translateX(-3px);
+    transform: translateX(-0.1875rem);
   }
   40% {
-    transform: translateX(3px);
+    transform: translateX(0.1875rem);
   }
   60% {
-    transform: translateX(-2px);
+    transform: translateX(-0.125rem);
   }
   80% {
-    transform: translateX(2px);
+    transform: translateX(0.125rem);
   }
 }
 @utility motion-shake {

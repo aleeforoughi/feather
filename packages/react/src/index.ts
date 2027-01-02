@@ -59,3 +59,5 @@ export * from "./lib/motion"
 export * from "./lib/optical"
 export * from "./lib/portal-container"
 export * from "./lib/utils"
+
+export { followPrimary } from "./lib/primary-action"

@@ -55,7 +55,7 @@ function RoleAvatar({ title, icon: Glyph, emphasis, size = "default", className 
 /** A compact pill: avatar and title, with an optional tag (e.g. "advisory"). */
 function RoleChip({ title, icon, emphasis, tag, className }: RoleBase & { tag?: React.ReactNode }) {
   return (
-    <span data-slot="role-chip" data-variant="chip" className={cn("inline-flex min-w-0 items-center gap-2 rounded-full border border-line-secondary bg-surface-base pe-4 type-label text-fg-primary", className)}>
+    <span data-slot="role-chip" data-variant="chip" className={cn("inline-flex min-w-0 items-center gap-2 rounded-xs border border-line-secondary bg-surface-base pe-4 type-label text-fg-primary", className)}>
       <RoleAvatar title={title} icon={icon} emphasis={emphasis} size="sm" />
       <span data-slot="role-chip-title" className="truncate">{title}</span>
       {tag && <span data-slot="role-chip-tag" className="type-caption text-fg-secondary">{tag}</span>}
@@ -84,7 +84,7 @@ function RoleCard({ title, icon, emphasis, kind, state, meta, metrics, className
         </div>
         {state && (
           <p data-slot="role-state" data-variant={state} className="flex items-center gap-2 type-caption text-fg-secondary">
-            <span data-slot="role-state-dot" aria-hidden className={cn("size-2 rounded-full", STATE_DOT[state])} />
+            <span data-slot="role-state-dot" aria-hidden className={cn("size-2 rounded-xs", STATE_DOT[state])} />
             {STATE_LABEL[state]}
           </p>
         )}
