@@ -395,12 +395,14 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 :root, :host {
   --feather-guide-light: #fff;
   --feather-guide-dark: #111114;
-  --feather-guide-glass: color-mix(in srgb, var(--feather-guide-dark) 64%, transparent);
+  --feather-guide-glass: color-mix(in srgb, var(--feather-guide-dark) 40%, transparent);
+  --feather-guide-luminance: 70%;
   --feather-guide-blur: calc(4 * var(--feather-grid));
   --feather-navigation-glass: blur(var(--feather-guide-blur)) saturate(170%);
   --feather-guide-filter: var(--feather-navigation-glass);
   --feather-guide-outer-radius: calc(var(--feather-control-radius) + var(--feather-guide-softness));
-  --feather-guide-softness: calc(1.5 * var(--feather-grid));
+  --feather-guide-softness: calc(2 * var(--feather-grid));
+  --feather-guide-falloff: calc(var(--feather-guide-softness) + .5 * var(--feather-grid));
   --feather-guide-beat: 1.35s;
   --feather-guide-pulses: 3;
   --feather-guide-layer: 2147483646;
@@ -438,8 +440,10 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   overflow-wrap: anywhere;
 }
 /* The same glass as navigation, feathered on all four sides. Keep the
-   full-strength tint behind the ink. Only the extra perimeter dissolves. */
-@supports ((mask-composite: intersect) or (-webkit-mask-composite: source-in)) and (background: color-mix(in srgb, black, transparent)) {
+   full-strength tint behind the ink. Dim the blurred image before applying
+   a light tint to preserve contrast on white without a heavy solid fill. */
+@supports ((mask-composite: intersect) or (-webkit-mask-composite: source-in)) and (background: color-mix(in srgb, black, transparent))
+  and ((backdrop-filter: blur(1rem)) or (-webkit-backdrop-filter: blur(1rem))) {
   [data-feather-hint] { background: transparent; }
   [data-feather-hint]::before {
     content: "";
@@ -449,9 +453,9 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
     inset: calc(-1 * var(--feather-guide-softness));
     border-radius: var(--feather-guide-outer-radius);
     background: var(--feather-guide-glass);
-    -webkit-backdrop-filter: var(--feather-guide-filter);
-    backdrop-filter: var(--feather-guide-filter);
-    --fade: var(--feather-guide-softness);
+    -webkit-backdrop-filter: var(--feather-guide-filter) brightness(var(--feather-guide-luminance));
+    backdrop-filter: var(--feather-guide-filter) brightness(var(--feather-guide-luminance));
+    --fade: var(--feather-guide-falloff);
     --ramp: transparent, rgb(0 0 0 / 10%) calc(.2 * var(--fade)),
       rgb(0 0 0 / 50%) calc(.5 * var(--fade)), rgb(0 0 0 / 90%) calc(.8 * var(--fade)),
       black var(--fade), black calc(100% - var(--fade)),
