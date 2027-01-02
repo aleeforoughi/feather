@@ -63,3 +63,23 @@ Apply these checks to every new or changed component, template, theme and branch
 * Apply data-feather-safe at the viewport edge once. Use the largest safe inset plus equal breathing room. Use data-feather-card for padded surfaces. Respect the curve clearance on all four sides. Full-bleed artwork must keep its interactive content in an inset region.
 * Make continuous changes fluid. Use data-feather-flow for equal tracks, fill for an expanding final row, or data-feather-reflow on a product layout. Keep intentional whitespace, adapt to available space and preserve source order. No dense packing. Animate position changes on wrapping without scaling text. Honor reduced motion immediately. Native adapters mount observeLayout and observeTextRows once per document and release both on teardown.
 * Drag between wide and narrow widths in both directions. Test orientation, zoom, text at 200%, reflow at a 20rem viewport, enlarged user text spacing, RTL, long translations and safe areas. Check for cutoffs, obscured focus, unexpected scrolling, overlaps, jumps and empty tracks. Run Storybook accessibility and visual audits. Snapshots alone cannot establish conformance.
+
+### Pointer, touch and keyboard parity
+
+Every desktop capability needs an equally direct touch path. Choose based on the active input and capabilities, including hybrid devices. Preserve platform shortcuts and browser zoom.
+
+| Intent | Pointer | Keyboard or assistive control | Touch |
+| --- | --- | --- | --- |
+| Activate | Click | Native button or link activation | Tap |
+| Read more | Hover | Focus or a labelled disclosure | Brief hold or tap disclosure |
+| Open options | Options button | Activate button, context key or Shift+F10 | Tap options or hold and release |
+| Move through content | Wheel or trackpad | Arrows and page navigation | Native swipe and momentum |
+| Magnify inside a viewer | Zoom wheel | Zoom buttons or slider | Pinch or the same controls |
+| Change a position or selection | Drag | Step controls or numeric fields | Direct manipulation or step controls |
+| Move light | Pointer position | Static equivalent | Optional device tilt |
+
+Use data-feather-hold with a visible data-feather-options menu trigger. Cancel a hold on movement, scroll, interruption or a second touch. Never use hold alone for confirmation, payment or deletion. Reserve custom gestures for bounded views. Keep native scroll, text selection and browser magnification elsewhere. Haptics are an optional enhancement when supported. No simulated vibration, hidden switches or dependency on feedback. Sensor access requires an explicit choice on a secure page and a usable alternative on denial. Do not collect sensor data. Honor reduced motion.
+
+### Cursor and mobile hints
+
+Mount observeCursor once in each document. FeatherPortalProvider handles this. The cursor follows the actual point, shrinks and fills on press, and has permanent light and dark edges beneath the animated tone. Reserve data-feather-cursor="scroll", "zoom" and "drag" for surfaces supporting those actions. Attach short localized data-feather-guide and data-feather-guide-touch hints only when helpful. Label the original control and expose equivalent instructions in the page. Hints are supplementary and never announced twice. Mark reserved UI with data-feather-reserve. Use data-feather-cursor="native" on a surface or document for native precision, custom system pointers or accessibility preferences. User preferences take priority.

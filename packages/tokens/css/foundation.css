@@ -2436,7 +2436,10 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   box-sizing: border-box;
   padding: max(var(--feather-window-inset), var(--frame-inset, 0rem), var(--feather-safe-radius, 0rem) * .293);
 }
+[data-slot="dialog-content"] > [data-region] { min-inline-size: 0; }
 [data-slot="dialog-content"] {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   inset: var(--feather-window-inset);
   max-block-size: max(0rem, 100dvh - 2 * var(--feather-window-inset));
 }
@@ -2490,3 +2493,206 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 @media (forced-colors: active) {
   [data-feather-emphasis="primary"] { outline: var(--feather-stroke-primary) solid Highlight; }
 }
+
+/* A divider may be quiet. An active control needs an identifiable edge on
+   the page, a card and a tinted field. Leave invalid and selected cues intact. */
+:is(
+  [data-slot="button"][data-variant="secondary"], [data-slot="button"][data-variant="outline"],
+  [data-slot="button-surface"][data-variant="secondary"], [data-slot="button-surface"][data-variant="outline"],
+  [data-feather-emphasis="neutral"], .btn.secondary,
+  [data-slot="select-trigger"], [data-slot="input"], [data-slot="combobox-input"], [data-slot="textarea"],
+  [data-slot="checkbox"], [data-slot="radio-group-item"],
+  :where(input, select, textarea).border-line-primary
+):not(:disabled, [data-disabled], [aria-disabled="true"], [aria-invalid="true"], [data-invalid], [data-checked], [aria-checked="true"], [aria-pressed="true"]) {
+  border-color: color-mix(in oklab, var(--border-primary) 80%, var(--text-primary));
+}
+:is(input, textarea):not(:disabled, [aria-disabled="true"])::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+[data-slot="select-trigger"][data-placeholder]:not([data-disabled]),
+:is(.bg-surface-subtle, .bg-surface-hover, .bg-surface-selected, .bg-muted, .bg-secondary) .text-fg-tertiary,
+:is(.bg-surface-subtle, .bg-surface-hover, .bg-surface-selected, .bg-muted, .bg-secondary).text-fg-tertiary {
+  color: var(--text-secondary);
+}
+
+/* Increased contrast changes paint only. Reuse the focus outline on the
+   element that owns it so grouped fields keep their single focus indicator. */
+@media (prefers-contrast: more) {
+  :is(html, :host) :is(.text-fg-tertiary, .text-fg-secondary, .text-muted-foreground),
+  [data-slot="select-trigger"][data-placeholder]:not([data-disabled]),
+  :is(input, textarea):not(:disabled, [aria-disabled="true"])::placeholder {
+    color: var(--text-primary);
+  }
+  :is(html, :host) :is([data-slot="button"], [data-slot="button-surface"], [data-feather-emphasis], [data-slot="select-trigger"],
+      input, textarea, select, [data-slot="checkbox"], [data-slot="radio-group-item"]):not(:disabled, [data-disabled], [aria-disabled="true"], [aria-invalid="true"], [data-invalid]) {
+    border-color: var(--text-primary);
+  }
+  :focus-visible { outline-width: max(var(--ring-width), 0.1875rem); }
+}
+@media (forced-colors: active) {
+  /* A system colour, rather than a shadow or transparent outline, marks focus. */
+  [data-feather-emphasis]:not(:focus-visible) { outline-style: none; }
+  :is(button, input, textarea, select, [data-feather-emphasis], [role="checkbox"], [role="radio"], [role="switch"]):not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    border-color: ButtonText;
+  }
+  :is(a, button, input, textarea, select, summary, [tabindex], [role]):focus-visible {
+    outline-color: Highlight;
+    outline-width: max(var(--ring-width), 0.1875rem);
+  }
+  .text-primary-ink {
+    background-image: none;
+    color: CanvasText;
+    -webkit-text-fill-color: currentColor;
+  }
+  [data-slot="switch"] {
+    forced-color-adjust: none;
+    background: Canvas;
+    box-shadow: inset 0 0 0 var(--ring-width) ButtonText;
+  }
+  [data-slot="switch-thumb"] {
+    background: ButtonText;
+    box-shadow: none;
+  }
+}
+
+/* A pointer-tracked gradient moves even when transition-duration is zero. */
+:is([data-motion="reduced"], [data-motion="reduced"] *):is(.bg-primary, .bg-primary-ink, .text-primary-ink, [data-feather-fill], [data-feather-primary]) {
+  background-position: center !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.bg-primary, .bg-primary-ink, .text-primary-ink, [data-feather-fill], [data-feather-primary]) {
+    background-position: center !important;
+  }
+}
+
+/* Actions stay discoverable without hover. Only the secondary preview is
+   optional. Finger movement can always turn into a native scroll. */
+[data-feather-hold] { touch-action: auto; }
+[data-feather-hold] [data-feather-peek] { visibility: hidden; }
+[data-feather-hold]:is(:focus-within, [data-feather-held]) [data-feather-peek] { visibility: visible; }
+@media (any-hover: hover) {
+  [data-feather-hold]:hover [data-feather-peek] { visibility: visible; }
+}
+[data-feather-hold][data-feather-held] :is([data-feather-options], [aria-haspopup="menu"]) {
+  background-color: var(--surface-hover);
+  color: var(--text-primary);
+}
+[data-feather-hold][data-feather-held="ready"] [data-feather-options] {
+  outline: var(--feather-stroke-secondary) solid currentColor;
+  outline-offset: calc(-1 * var(--feather-stroke-secondary));
+}
+
+/* The cursor is an interaction overlay, not a control. Two fixed opposing
+   edges keep it visible while the tone inside them moves between surfaces. */
+:root, :host {
+  --feather-guide-light: #fff;
+  --feather-guide-dark: #111114;
+  --feather-guide-layer: 2147483646;
+  --feather-guide-time: 145ms;
+  --feather-guide-ease: cubic-bezier(.22,.7,.25,1);
+  --feather-guide-offset: calc(2 * var(--feather-grid));
+  --feather-ring-size: calc(2 * var(--feather-grid));
+  --feather-ring-edge: calc(var(--feather-grid) / 8);
+}
+[data-feather-hint], [data-feather-ring] {
+  position: fixed;
+  z-index: var(--feather-guide-layer);
+  pointer-events: none;
+  user-select: none;
+  box-sizing: border-box;
+}
+[data-feather-hint][hidden], [data-feather-ring][hidden] { display: none !important; }
+[data-feather-hint] {
+  inset: auto;
+  margin: max(var(--feather-guide-offset), var(--feather-safe-top), var(--feather-safe-right), var(--feather-safe-left), var(--feather-safe-bottom));
+  padding: var(--feather-grid) calc(1.5 * var(--feather-grid));
+  border: var(--feather-ring-edge) solid var(--feather-guide-light);
+  border-radius: var(--feather-min-radius);
+  color: var(--feather-guide-light);
+  background: var(--feather-guide-dark);
+  font-family: var(--brand-font-body, system-ui, sans-serif);
+  font-size: var(--feather-type-label);
+  line-height: var(--feather-reading-leading);
+  text-wrap-style: balance;
+  max-inline-size: min(32ch, 80vw);
+  overflow-wrap: anywhere;
+}
+[data-feather-ring] {
+  top: 0;
+  left: 0;
+  width: var(--feather-ring-size);
+  height: var(--feather-ring-size);
+  --ring-tone: var(--feather-guide-light);
+  --ring-fill: transparent;
+}
+[data-feather-ring][data-surface="light"] { --ring-tone: var(--feather-guide-dark); }
+[data-feather-ring]::before, [data-feather-ring]::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  transition-property: color, background-color, border-color, width, height, border-radius, scale, rotate;
+  transition-duration: var(--feather-guide-time);
+  transition-timing-function: var(--feather-guide-ease);
+}
+[data-feather-ring]::before {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: var(--feather-stroke-secondary) solid var(--ring-tone);
+  background: var(--ring-fill);
+  box-shadow: 0 0 0 var(--feather-ring-edge) var(--feather-guide-light),
+              0 0 0 calc(2 * var(--feather-ring-edge)) var(--feather-guide-dark);
+}
+[data-feather-ring][data-intent="action"]::before { width: 125%; height: 125%; }
+[data-feather-ring][data-intent="action"]::after {
+  width: 25%; height: 25%; background: var(--ring-tone); border-radius: 50%;
+}
+[data-feather-ring][data-intent="scroll"]::before {
+  height: 155%;
+  border-radius: 50% / 33%;
+  background: var(--feather-guide-dark);
+}
+[data-feather-ring][data-intent="scroll"]::after {
+  width: var(--feather-stroke-primary);
+  height: 35%;
+  border-radius: var(--feather-min-radius);
+  background: var(--feather-guide-light);
+  animation: feather-wheel 1.35s ease-in-out infinite;
+}
+@keyframes feather-wheel {
+  0%, 100% { translate: -50% -120%; }
+  50% { translate: -50% 20%; }
+}
+[data-feather-ring][data-intent="drag"]::before {
+  width: 150%; height: 80%; border-radius: var(--feather-min-radius);
+}
+[data-feather-ring][data-intent="drag"]::after {
+  width: 45%; height: 45%;
+  border-inline: var(--feather-stroke-secondary) solid var(--ring-tone);
+}
+[data-feather-ring][data-intent="zoom"]::after {
+  width: 55%; height: var(--feather-stroke-primary);
+  background: var(--ring-tone); transform-origin: left; rotate: 45deg;
+  translate: 35% 30%; box-shadow: 0 0 0 var(--feather-ring-edge) var(--feather-guide-dark);
+}
+[data-feather-ring][data-pressed]::before {
+  scale: .72;
+  background: var(--ring-tone);
+}
+[data-feather-ring][data-pressed]::after { scale: 0; }
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-feather-point] { cursor: none !important; }
+}
+@media (prefers-contrast: more), (forced-colors: active), (prefers-reduced-motion: reduce), print {
+  [data-feather-ring] { display: none; }
+  [data-feather-point] { cursor: revert !important; }
+  [data-feather-ring]::after { animation: none; }
+}
+@media (forced-colors: active) {
+  [data-feather-hint] { background: Canvas; color: CanvasText; border-color: CanvasText; }
+}
+@media print { [data-feather-hint] { display: none; } }
