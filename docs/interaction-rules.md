@@ -22,6 +22,24 @@ Register a primary via Button, data-feather-primary or a primary variant. Put re
 
 At most one visible action is emphasized. An open dialog owns the interaction. Within it or the current page prefer the action under the pointer, then the nearest active region, then the waiting widget and the main task. Navigation is secondary while work is waiting. Touch has no hover prerequisite. Focus and pointer movement change emphasis with a smooth transition, never focus or permission. Support reduced motion.
 
+## Proximity and balance
+
+Make related controls look related. Space increases with the change in purpose. Distances are measured between visible edges. Reuse one gap across a row of peers, balance all four corners against their parent and preserve touch and focus clearances. Avoid combining margins with a parent gap. A label sits closer to its field than to the next field. A card heading belongs closer to its content than to a neighboring card.
+
+| Relationship | Default gap | Example |
+| --- | --- | --- |
+| Atoms | 0.25, 0.5, 0.75 or 1rem | Icon and label, field and submit |
+| Cluster | 1.25rem | Closely related sets of controls |
+| Group | 1.5rem | Lead copy and its actions |
+| Panel | 2rem | Sibling cards |
+| Region | 2.5rem | Intro and its walkthrough |
+| Section | 4rem | Two distinct goals |
+| Chapter | 6rem | Major change of topic on a large page |
+
+Use a grid or flex container with `data-feather-proximity` set to the lowercase relationship. For an atom row use `data-feather-atom-gap` instead. Place the group inside `data-feather-balance` to respond to its available width. At widths under 32rem large gaps step down while related controls keep their positive distances. Keep keyboard order as the composition wraps. Check visual weight in RTL, with enlarged text and after translations.
+
+Spacing steps count half units of `--feather-grid`. Components consume semantic roles. Themes can remap them with `--feather-space-1`, `-2`, `-3`, `-4`, `-5`, `-6`, `-8`, `-10`, `-12`, `-14`, `-16`, `-20`, `-24` and `-32`. At the default grid these equal 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6 and 8rem. Reserve the largest distances for intentional breaks in the reading flow. Never use a gap of zero between separate atoms.
+
 ## Adjustable measurements
 
 **Spacing between atoms is mandatory.** Keep a positive gap between separate atoms, buttons and inputs. Use `data-feather-atom-gap` on a flex or grid group. The choices are `tight`, `regular`, `relaxed` and `wide`, respectively half, one, one and a half and two grid units. At the default scale these equal 0.25rem, 0.5rem, 0.75rem and 1rem. Never use a zero gap or a negative margin to join controls. Wrap or reflow when space is limited. Keep hit areas and card insets intact.

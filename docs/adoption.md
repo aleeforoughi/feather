@@ -108,3 +108,5 @@ Record the goal, affected consumers, story names, semantic roles, revisions, dev
 ## Atom spacing
 
 **Spacing between atoms is mandatory.** Keep a positive gap between separate atoms, buttons and inputs. Use `data-feather-atom-gap` on a flex or grid group. The choices are `tight`, `regular`, `relaxed` and `wide`, respectively half, one, one and a half and two grid units. At the default scale these equal 0.25rem, 0.5rem, 0.75rem and 1rem. Never use a zero gap or a negative margin to join controls. Wrap or reflow when space is limited. Keep hit areas and card insets intact.
+
+**Choose gaps by proximity and visual balance.** Use the smallest gap within a task, a larger gap between related groups and the largest gap at a change of subject. Align peer groups and balance the outer insets. Remove empty space by reflowing items before adding a larger gap. Use [Feather spacing roles](interaction-rules.md#proximity-and-balance) and verify narrow, wide and zoomed layouts.
