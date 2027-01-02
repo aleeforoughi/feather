@@ -2358,7 +2358,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   border-radius: var(--feather-control-radius);
 }
 [data-slot="role-chip"] {
-  padding: max(0rem, var(--feather-atom-gap-tight) - var(--frame-stroke));
+  padding: max(var(--feather-zero), var(--feather-atom-gap-tight) - var(--frame-stroke));
 }
 :is([data-slot="attention-card"], .choice-row.rounded-card, [data-slot="alternative-list-item"], [data-feather-card]:not([data-bleed])),
 :is([data-slot="card"], .group\/card, [data-slot="form-group"]) > [data-region] {
@@ -2395,16 +2395,16 @@ html[data-route-transition="circle"]::view-transition-new(root) {
    the actions that define the outside curve. */
 [data-slot="lightbox"] {
   --frame-child-radius: var(--feather-control-radius);
-  --frame-region: var(--frame-tool-pad);
+  --frame-region: var(--frame-tool-pad, var(--feather-atom-gap-wide));
   max-block-size: round(down, 92dvh, var(--feather-grid));
 }
 [data-slot="lightbox"] > [data-slot="dialog-close"] {
-  inset-block-start: var(--frame-tool-pad);
-  inset-inline-end: var(--frame-tool-pad);
+  inset-block-start: var(--frame-tool-pad, var(--feather-atom-gap-wide));
+  inset-inline-end: var(--frame-tool-pad, var(--feather-atom-gap-wide));
 }
 [data-slot="dialog-content"] > [data-slot="dialog-close"] {
-  inset-block-start: var(--frame-action-pad);
-  inset-inline-end: var(--frame-action-pad);
+  inset-block-start: var(--frame-action-pad, var(--feather-atom-gap-wide));
+  inset-inline-end: var(--frame-action-pad, var(--feather-atom-gap-wide));
 }
 [data-slot="scroll-area"].rounded-card {
   --feather-curve: var(--feather-card-radius);
