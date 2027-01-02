@@ -117,3 +117,5 @@ Proprietary; see [`LICENSE`](LICENSE).
 ## Qooe design system
 
 The `qooe` branch maps neutral Feather components to Qooe. Read the [Qooe delivery contract](docs/qooe-delivery.md) before changing a theme or consuming it in an app.
+
+[Adaptive experiences](packages/python/README.md#adaptive-interfaces) use the server-side Spectrum module and the product's own templates. The Storybook guide is under Foundations. Keep workflow and access checks independent.

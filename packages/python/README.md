@@ -89,3 +89,15 @@ validator, holds thousands of documents and replies with the answers Python must
 ```sh
 python3 -m unittest discover -s tests
 ```
+
+### Adaptive interfaces
+
+Use `from feather_sdk.spectrum import Spectrum` on the server. Pass only optional tool IDs available at the current workflow step. Authenticate and check current consent on each request. Persist the returned scores per account in insertion order. On withdrawal delete the branch. The host, independently, enforces all required steps.
+
+```python
+tools = Spectrum({"explore": ["examples", "variants"], "detail": ["type", "color"]})
+scores = tools.learn(previous_scores, selected_tool, allowed=opted_in)
+surface = tools.project(scores, allowed_tools, allowed=opted_in, template="detail", limit=2)
+```
+
+Use the leading and more groups to render the same controls in their preferred order. Keep scoring, templates and profile data on the server. See Storybook under Foundations, Adaptive experiences.
