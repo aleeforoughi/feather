@@ -1,5 +1,14 @@
 # What belongs in Feather
 
+## Mandatory UI workflow
+
+Every UI control starts as a reusable, themeable Feather component documented in Storybook.
+Add missing controls and variants to neutral Feather first. Apply brand tokens on the theme branch,
+then use those components and generated tokens in the product. Product-local copies and hard-coded
+visual overrides are forbidden. At every corner, match both adjacent gaps and derive the nested
+radius from the parent and the actual gap. Follow [AGENTS.md](AGENTS.md) and the
+[delivery contract](docs/ui-delivery.md) before changing UI.
+
 Feather is a design system that products install as packages and reshape with their brand's tokens, never by
 editing its components. Feather owns its releases; callers such as QOOE ask for
 upgrades as issues (a gap, the proposal, the owner's go-ahead). Every upgrade must leave Feather clean, mapped,

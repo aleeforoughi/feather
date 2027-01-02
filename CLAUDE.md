@@ -1,5 +1,14 @@
 # Feather
 
+## Mandatory UI workflow
+
+Every UI control starts as a reusable, themeable Feather component documented in Storybook.
+Add missing controls and variants to neutral Feather first. Apply brand tokens on the theme branch,
+then use those components and generated tokens in the product. Product-local copies and hard-coded
+visual overrides are forbidden. At every corner, match both adjacent gaps and derive the nested
+radius from the parent and the actual gap. Follow [AGENTS.md](AGENTS.md) and the
+[delivery contract](docs/ui-delivery.md) before changing UI.
+
 Feather is becoming the first liquid design system: semantics in, the right experience out. Read
 `docs/PLAN.md` before planning work. It holds the mission, the principles (section 3), the architecture,
 the Experience IR, the composer rules and the milestones L0–L7. The owner decided the open questions in its

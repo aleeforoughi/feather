@@ -346,6 +346,68 @@
         }
       }
     },
+    "dimensions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]{0,14}-[a-z][a-z0-9-]{0,48}$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "enum": [
+                  "rem",
+                  "px",
+                  "ratio"
+                ]
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4096
+              }
+            },
+            "required": [
+              "unit",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "const": "fluid"
+              },
+              "min": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4096
+              },
+              "vw": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4096
+              },
+              "max": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4096
+              }
+            },
+            "required": [
+              "unit",
+              "min",
+              "vw",
+              "max"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
     "components": {
       "description": "Component tokens: per data-slot (\"button\") or per variant (\"button.outline\").",
       "type": "object",

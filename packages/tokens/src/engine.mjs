@@ -461,6 +461,22 @@ export function buildTheme(input) {
   if (!ELEVATION[elevation]) problems.push(`elevation must be one of ${Object.keys(ELEVATION).join(", ")}`)
   if (!DURATIONS[motion] && !(v4 && typeof motion === "object")) problems.push(`motion must be one of ${Object.keys(DURATIONS).join(", ")}`)
   const tuned = tunedMotion(typeof motion === "string" ? motion : "calm", tokens.motionTuning, problems)
+  const dimensions = {}
+  // An extension is always namespaced and numeric. Raw CSS and base token overrides are disallowed.
+  if (tokens.dimensions !== undefined) {
+    if (!v4 || !tokens.dimensions || Array.isArray(tokens.dimensions) || typeof tokens.dimensions !== "object") {
+      problems.push("dimensions must be a feather-tokens/4 map")
+    } else for (const [name, dim] of Object.entries(tokens.dimensions)) {
+      const valid = (v) => Number.isFinite(v) && v >= 0 && v <= 4096
+      if (!/^[a-z][a-z0-9]{0,14}-[a-z][a-z0-9-]{0,48}$/.test(name) || !dim || typeof dim !== "object") {
+        problems.push("Invalid dimension name or type")
+      } else if (["rem", "px", "ratio"].includes(dim.unit) && valid(dim.value)) {
+        dimensions["--" + name] = String(dim.value) + (dim.unit === "ratio" ? "" : dim.unit)
+      } else if (dim.unit === "fluid" && valid(dim.min) && valid(dim.vw) && valid(dim.max) && dim.min <= dim.max) {
+        dimensions["--" + name] = `clamp(${dim.min}rem, ${dim.vw}vw, ${dim.max}rem)`
+      } else problems.push("Invalid dimension " + name)
+    }
+  }
   const rules = componentRules(tokens.components, problems)
   if (problems.length > 0) return { ok: false, problems }
   const familyStack = (name) => (typeof name === "string" ? `"${fontFamilyName(name)}", ${fallback(name)}` : "sans-serif")
@@ -563,6 +579,7 @@ export function buildTheme(input) {
   const semanticDensity = DENSITY[density]
   const shades = Object.fromEntries(Object.entries(SHADES).map(([name, pct]) => [`--shade-${name}`, oklabMix(text, bg, pct)]))
   const vars = {
+    ...dimensions,
     "--background": bg,
     "--foreground": "var(--text-primary)",
     "--card": surface,

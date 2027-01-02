@@ -11,6 +11,7 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
+        attention: "h-auto min-h-6 rounded-inset bg-primary text-primary-foreground",
         default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
         secondary:
           "bg-secondary text-secondary-foreground [a]:hover:bg-surface-pressed",

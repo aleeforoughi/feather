@@ -77,6 +77,8 @@ export interface BrandTokens {
   grain?: number
   focus?: "accent" | "primary"
   voice?: string[]
+  /** Additional, namespaced dimensions for brand components. */
+  dimensions?: Record<string, { unit: "rem" | "px" | "ratio"; value: number } | { unit: "fluid"; min: number; vw: number; max: number }>
   /** Component tokens, keyed "slot" or "slot.variant". */
   components?: Record<string, Record<string, string | number>>
 }

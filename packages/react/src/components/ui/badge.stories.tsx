@@ -31,3 +31,5 @@ export const WithIcon: Story = {
     ),
   },
 }
+
+export const Attention: Story = { args: { variant: "attention", children: "Needs your answer" } }
