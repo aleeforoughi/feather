@@ -177,11 +177,19 @@ test("b: the ad campaign renders in the host with Feather's geometry, font and c
     expect(box.size, name).not.toBe("16px") // Godpip's `button { font: inherit }` would give the page's size
   }
 
-  // The radius hierarchy: a card is the card tier (12px), and the experience card holding cards is one step more (16px).
-  const radius = (selector: string) => computed(page, selector, ["border-top-left-radius"]).then((s) => s["border-top-left-radius"])
-  expect(await radius('#slot-a [data-slot="recommendation"]')).toBe("12px")
-  expect(await radius('#slot-a [data-slot="irreversible-action"]')).toBe("12px")
-  expect(await radius('#slot-a [data-slot="experience-card"]')).toBe("16px")
+  // Start at the fixed control and add the rendered edge distance once per shell.
+  const frames = await page.locator('#slot-a [data-slot="experience-card"]').evaluate((outer) => {
+    const value = (el: Element) => parseFloat(getComputedStyle(el).borderTopLeftRadius)
+    const gap = (el: Element, region: string) =>
+      parseFloat(getComputedStyle(el).borderLeftWidth) + parseFloat(getComputedStyle(el.querySelector(region)!).paddingLeft)
+    const cards = ["recommendation", "irreversible-action"].map((slot) => {
+      const card = outer.querySelector(`[data-slot="${slot}"]`)!
+      return { radius: value(card), inset: gap(card, ':scope > [data-region="action"]') }
+    })
+    return { cards, radius: value(outer), inset: gap(outer, ':scope > [data-region="content"]') }
+  })
+  for (const card of frames.cards) expect(card.radius).toBe(8 + card.inset)
+  expect(frames.radius).toBe(Math.max(...frames.cards.map((card) => card.radius)) + frames.inset)
 
   expect((await computed(page, '#slot-a [data-slot="recommendation"]', ["background-color"]))["background-color"]).toBe("rgb(255, 255, 255)")
   // Only the destructive act is red (semantic color), and it is Feather's, not the host's --danger (#ffb4ab).
@@ -212,19 +220,22 @@ test("d: a popup renders in the portal host, styled by Feather and not by the br
   expect(await page.locator('#slot-b [data-slot="explore-more-menu"]').count()).toBe(0)
   const style = await menu.evaluate((el) => {
     const cs = getComputedStyle(el)
-    return { border: cs.borderTopWidth, borderColor: cs.borderTopColor, radius: cs.borderTopLeftRadius, background: cs.backgroundColor, shadow: cs.boxShadow, family: cs.fontFamily, z: cs.zIndex }
+    return { border: cs.borderTopWidth, borderColor: cs.borderTopColor, radius: cs.borderTopLeftRadius, padding: cs.paddingLeft, background: cs.backgroundColor, shadow: cs.boxShadow, family: cs.fontFamily, z: cs.zIndex }
   })
   expect(style.border).toBe("1px")
-  expect(style.radius).toBe("12px")
+  // The portal has the same inside-out geometry as the mounted experience.
+  expect(style.padding).toBe("8px")
+  expect(parseFloat(style.radius)).toBe(8 + parseFloat(style.padding) + parseFloat(style.border))
   expect(style.background).toMatch(/^(oklab\(|color\(|rgba\().*0\.85\)$/) // glass: the default theme's overlay fill
   expect(style.shadow).not.toBe("none")
   expect(style.family).toContain("Outfit")
   expect(style.borderColor).not.toBe("rgb(0, 0, 0)") // the UA default border color
   const item = await page.locator('[data-slot="explore-more-topic"]').first().evaluate((el) => {
     const cs = getComputedStyle(el)
-    return { height: cs.minHeight, family: cs.fontFamily }
+    return { height: cs.minHeight, family: cs.fontFamily, radius: cs.borderTopLeftRadius }
   })
   expect(item.family).toContain("Outfit")
+  expect(item.radius).toBe("8px")
   await page.locator('[data-slot="explore-more-topic"]', { hasText: "medical research" }).click()
   await expect.poll(() => page.evaluate(() => window.__feather.replies.length)).toBe(1)
   expect((await page.evaluate(() => window.__feather.replies))[0].reply).toStrictEqual({ experience: "read_article", node: "explore", act: "expand", value: "medical research" })
@@ -254,8 +265,8 @@ test("e: feather-dark and a brand tokens object apply only inside the Feather ro
   const brand = await computed(page, "#slot-b [data-feather]", ["background-color", "color-scheme"])
   expect(brand["background-color"]).toBe("rgb(255, 248, 240)")
   expect(brand["color-scheme"]).toBe("light")
-  // Sharp shape: the button radius is 0, where the default (rounded) is 8px.
-  expect((await computed(page, '#slot-b [data-slot="irreversible-action-arm"]', ["border-top-left-radius", "height"]))["border-top-left-radius"]).toBe("0px")
+  // The host theme may change, but both control frames remain 8px.
+  expect((await computed(page, '#slot-b [data-slot="irreversible-action-arm"]', ["border-top-left-radius", "height"]))["border-top-left-radius"]).toBe("8px")
   expect((await computed(page, '#slot-a [data-slot="irreversible-action-arm"]', ["border-top-left-radius"]))["border-top-left-radius"]).toBe("8px")
 
   // One <style> for the brand, every selector of it tied to that brand's roots.

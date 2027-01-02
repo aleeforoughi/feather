@@ -24,6 +24,15 @@ describe("scopeBundleCss", () => {
     expect(scoped(".rounded-card:has(.rounded-card){--surface-extra:1}")).toBe(".rounded-card:has(.rounded-card){--surface-extra:1}")
   })
 
+  it("keeps unlayered frame geometry above flattened utilities without strengthening preflight", () => {
+    const css = "@layer base{:where(button){margin:0}}@layer utilities{.rounded-card{border-radius:1rem}}" +
+      "@container style(--turn:a){:where(.rounded-card){border-radius:var(--curve)}}"
+    expect(scoped(css)).toBe(
+      ":where(.feather-root) :where(button), .feather-root:where(button){margin:0}.rounded-card{border-radius:1rem}" +
+      "@container style(--turn:a){.feather-root :where(.rounded-card), .feather-root:where(.rounded-card){border-radius:var(--curve)}}",
+    )
+  })
+
   it("makes .dark mean a dark Feather root, including the dark: variant", () => {
     expect(scoped(".dark{--a:1}")).toBe(".feather-root.dark{--a:1}")
     expect(scoped(".dark\\:bg-card:is(.dark *){color:red}")).toBe(".dark\\:bg-card:is(.feather-root.dark *){color:red}")

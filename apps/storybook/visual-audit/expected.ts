@@ -66,15 +66,15 @@ export const FOCUS = { width: 2, offset: 2 }
 export const CURVE = "cubic-bezier(0.4, 0, 0.2, 1)"
 
 /** Radius values by brand shape (section 7): xs, the control base, the card (12px, around atoms) and the
- * dialog (16px, around containers, the largest). 0 and "full" are always allowed. */
+ * dialog (16px standalone). Interior seams can be square. A child can expand either shell. */
 export const RADIUS_TIERS: Record<string, number[]> = {
-  sharp: [0],
+  sharp: [0, 4, 8, 12, 16],
   soft: [0, 4, 8, 12, 16],
   rounded: [0, 4, 8, 12, 16],
-  pill: [0, 4, 12, 16],
+  pill: [0, 4, 8, 12, 16],
 }
-/** The radius step per brand shape: a surface is at least one step larger than a rounded surface inside it. */
-export const RADIUS_STEP: Record<string, number> = { sharp: 0, soft: 4, rounded: 4, pill: 4 }
+/** The radius step per brand shape: rounded surfaces never fall below this value. */
+export const RADIUS_STEP: Record<string, number> = { sharp: 4, soft: 4, rounded: 4, pill: 4 }
 
 /** Region insets per density, in px (section 3a): [top, right, bottom, left]. */
 export const REGION_INSETS: Record<string, Record<string, [number, number, number, number]>> = {
@@ -96,7 +96,7 @@ export interface ThemeSpec {
   shape: string
   motion: string
   radii: number[]
-  /** One step of the radius hierarchy: a surface is at least this much larger than a surface it holds. */
+  /** Minimum rounded corner in CSS pixels. */
   step: number
   durations: number[]
   /** The theme's own curve; without one, the house curve. */
@@ -226,9 +226,11 @@ export const RULES: Record<string, string> = {
   "spacing.grid": "padding, margin and gap are multiples of 8px",
   "regions.inset": "a data-region uses its role's inset for its density (section 3a)",
   "regions.shell": "a shell divided into regions has no padding of its own",
-  "radius.tier": "border-radius is in the theme's tier set",
+  "radius.tier": "standalone shapes use the theme tiers and shells can expand around a child",
+  "radius.control": "buttons and input fields always have 8px corners",
+  "radius.minimum": "rounded surfaces have at least 4px corners",
   "corners.gap": "each corner has equal adjacent gaps",
-  "radius.nesting": "each inner radius equals its parent radius less the inset, clamped to zero",
+  "radius.nesting": "a frame equals the child radius plus the inset, stroke included",
   "icons.size": "icon box is 16/20/24/32",
   "pixels.whole": "borders, icons and control frames sit on whole pixels",
   "motion.all": "no transition-property all on a running transition",

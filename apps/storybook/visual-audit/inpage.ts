@@ -32,7 +32,7 @@ export interface Consts {
 export interface StaticOpts {
   density: string
   expectedHeight: number
-  /** One step of the radius hierarchy (0 in the sharp shape). */
+  /** Minimum rounded corner in CSS pixels. */
   radiusStep: number
   /** The control height of each density: an element inside a nearer [data-density] (a plan's own) follows it. */
   densityHeights: Record<string, number>
@@ -594,6 +594,8 @@ export function install(c: Consts): void {
         for (const p of props) {
           const v = px(s[p as "paddingTop"])
           if (!v || !Number.isFinite(v) || near(v / 8, Math.round(v / 8), 0.01)) continue
+          // A shell can meet an 8px child at a 4px padding step.
+          if (p.startsWith("padding") && el.matches(".rounded-card, .rounded-dialog, [data-feather-frame]") && near(v / 4, Math.round(v / 4), 0.01)) continue
           // A border counts inside the space it bounds: 7px and a 1px border are 8.
           if (p.startsWith("padding") && near((v + px(s[`border${p.slice(7)}Width` as "borderTopWidth"])) / 8, Math.round((v + px(s[`border${p.slice(7)}Width` as "borderTopWidth"])) / 8), 0.01)) continue
           // Inside a 24px badge or a fixed-height control, the gap is the
@@ -639,13 +641,24 @@ export function install(c: Consts): void {
 
       // 5. A frame's four corners are independent. Compare the actual border
       // boxes (including the stroke), not CSS declarations or the largest
-      // radius. A transparent layout wrapper never starts a new radius budget.
+      // radius. Children can also justify an outer radius outside the standalone tiers.
+      const derived = new Map<Element, Set<number>>()
+      function acceptCurve(el: Element, n: number) {
+        if (!derived.has(el)) derived.set(el, new Set())
+        derived.get(el)!.add(n)
+      }
       for (const el of els) {
         const ks = corners(el)
         const style = cs(el)
-        const derived = new Set<number>()
         const frame = el.matches("[data-feather-frame], .rounded-card, .rounded-dialog, .rounded-control, .rounded-inset")
         const surface = frame || isSurface(el) || el.tagName === "IMG"
+        const fixedControl = isControl(el) || el.matches("textarea, .rounded-control")
+        if (fixedControl && ks.some(k => k.pct !== null || !near(k.px, 8, 0.01))) {
+          out.push(make("radius.control", "border-radius", el, "8px", ks.map(fmtCorner).join(" ")))
+        }
+        if (ks.some(k => !isFull(k) && (k.pct !== null || (k.px > 0 && k.px < 4) || (frame && k.px === 0)))) {
+          out.push(make("radius.minimum", "border-radius", el, "at least 4px", ks.map(fmtCorner).join(" ")))
+        }
         if (el.matches('[data-slot="badge"], .h-control.px-control.label-centred, [data-feather-frame], [data-region]') ||
             (surface && ks.some(k => k.px > 0 && !isFull(k)))) {
           const padding = [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft].map(px)
@@ -679,15 +692,22 @@ export function install(c: Consts): void {
                 out.push(make("corners.gap", CORNERS[i], el, `equal gaps to ${slotOf(anc)}`, `${f2(a)}px / ${f2(b)}px`))
                 continue
               }
-              const want = Math.max(0, parent[i].px - a)
-              if (k.pct !== null || !near(k.px, want, 0.5)) {
-                out.push(make("radius.nesting", CORNERS[i], el, `${f2(want)}px (parent ${f2(parent[i].px)}px, inset ${f2(a)}px)`, fmtCorner(k)))
-              } else derived.add(want)
+              const want = k.px + a
+              if (k.pct !== null || !near(parent[i].px, want, 0.5)) {
+                out.push(make("radius.nesting", CORNERS[i], anc, `${f2(want)}px (child ${f2(k.px)}px, inset ${f2(a)}px)`, fmtCorner(parent[i])))
+              } else {
+                acceptCurve(anc, want)
+                acceptCurve(el, k.px)
+              }
             }
             break
           }
         }
-        const bad = ks.filter((k) => !(isFull(k) || (k.pct === null && (inList(k.px, o.radii) || near(k.px, 0) || [...derived].some(v => near(v, k.px, 0.5))))))
+      }
+      for (const el of els) {
+        const ks = corners(el)
+        const approved = [...(derived.get(el) ?? [])]
+        const bad = ks.filter(k => !isFull(k) && !(k.pct === null && (inList(k.px, o.radii) || near(k.px, 0) || approved.some(v => near(v, k.px, 0.5)))))
         if (bad.length) out.push(make("radius.tier", "border-radius", el, `${o.radii.join(" | ")}px, full or concentric`, ks.map(fmtCorner).join(" ")))
       }
 

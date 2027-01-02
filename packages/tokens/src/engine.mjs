@@ -76,20 +76,19 @@ export const fontSources = (name) => (STATIC_FONT_WEIGHTS[name] ? STATIC_FONT_WE
  */
 export const fontImports = (name) => [`@aleeforoughi/feather-tokens/fonts/${fontSlug(name)}.css`]
 
-/**
- * Radius tiers per brand shape (docs/visual-system.md section 7). Every set obeys nesting: xs <= control <= card <=
- * dialog, with "full" (a pill) only as a control radius. A brand's shape picks one set and can never produce another.
- */
-/** Radius hierarchy per shape (section 7). The control (button) radius is the base; each enclosing level adds one
- * `step`: a card holding controls is control + step, a card holding a card one step more, and a dialog sits at least
- * a step above what it holds. Curves inside curves are therefore always tighter, and an item inset by one step in a
- * list is exactly concentric. `card` and `dialog` are the values with nothing rounded nested inside. */
-export const RADIUS_TIERS = {
+/** Historical /1–3 output is stable. The live foundation also guards legacy
+ * themes so their sharp or pill presets cannot change control geometry. */
+const LEGACY_RADIUS_TIERS = {
   sharp: { xs: "0px", control: "0px", card: "0px", dialog: "0px", step: "0px" },
   soft: { xs: "0.25rem", control: "0.5rem", card: "0.75rem", dialog: "1rem", step: "0.25rem" },
   rounded: { xs: "0.25rem", control: "0.5rem", card: "0.75rem", dialog: "1rem", step: "0.25rem" },
   pill: { xs: "0.25rem", control: "9999px", card: "0.75rem", dialog: "1rem", step: "0.25rem" },
 }
+/** The shape names remain valid on /4. Physical corner sizes stay constant
+ * when text scales. The foundation expands a shell to fit its contents. */
+export const RADIUS_TIERS = Object.fromEntries(Object.keys(LEGACY_RADIUS_TIERS).map(shape => [
+  shape, { xs: "4px", control: "8px", card: "0.75rem", dialog: "1rem", step: "4px" },
+]))
 /** The radius primitives (section 2): 0, 4 (small marks: badges, checkboxes, key caps), 8 (atoms), 12 (their container), 16 (a container of containers) and full. */
 export const RADIUS_PRIMITIVES = { 0: "0px", 4: "0.25rem", 8: "0.5rem", 12: "0.75rem", 16: "1rem", full: "9999px" }
 /** The card radius of each shape (the radius a surface gets): what `--radius` aliases. */
@@ -365,7 +364,7 @@ function colorValue(v, prop) {
   return HEX.test(v) ? `${prop}: ${expand(v)}` : null
 }
 
-function componentRules(components, problems) {
+function componentRules(components, problems, v4) {
   const rules = []
   // "slot" themes every variant of a component; "slot.variant" (e.g. "button.outline") themes one variant
   // and wins over the slot's own tokens (more specific selector, emitted after).
@@ -382,7 +381,9 @@ function componentRules(components, problems) {
       const make = COMPONENT_PROPS[prop]
       const decl = make ? make(value) : null
       if (!decl) problems.push(`components.${key}.${prop} = ${JSON.stringify(value)} is not an allowed component token`)
-      else decls.push(`  ${decl};`)
+      else if (v4 && prop === "radius" && ["button", "input", "textarea", "select-trigger"].includes(slot)) {
+        decls.push("  border-radius: var(--radius-control);")
+      } else decls.push(`  ${decl};`)
     }
     const selector = variant ? `[data-slot="${slot}"][data-variant="${variant}"]` : `[data-slot="${slot}"]`
     if (decls.length > 0) rules.push(`${selector} {\n${decls.join("\n")}\n}`)
@@ -495,7 +496,7 @@ export function buildTheme(input) {
       } else problems.push("Invalid dimension " + name)
     }
   }
-  const rules = componentRules(tokens.components, problems)
+  const rules = componentRules(tokens.components, problems, v4)
   if (problems.length > 0) return { ok: false, problems }
   const familyStack = (name) => (typeof name === "string" ? `"${fontFamilyName(name)}", ${fallback(name)}` : "sans-serif")
 
@@ -593,7 +594,7 @@ export function buildTheme(input) {
 
   const shadows = ELEVATION[elevation]
   const { durations } = tuned
-  const tiers = RADIUS_TIERS[shape]
+  const tiers = (v4 ? RADIUS_TIERS : LEGACY_RADIUS_TIERS)[shape]
   const semanticDensity = DENSITY[density]
   const densityTable = v4 ? DENSITIES : LEGACY_DENSITIES
   const shades = Object.fromEntries(Object.entries(SHADES).map(([name, pct]) => [`--shade-${name}`, oklabMix(text, bg, pct)]))

@@ -184,13 +184,13 @@ const px = (value: string) => (value.endsWith("rem") ? Number.parseFloat(value) 
 
 describe("the brand axes", () => {
   it("defaults the shape to rounded", () => {
-    const vars = declarations(build({ ...paper(), shape: undefined }).css)
+    const vars = declarations(build({ ...paper(), schema: "feather-tokens/4", focus: "primary", shape: undefined }).css)
     expect(vars["--radius-control"]).toBe(RADIUS_TIERS.rounded.control)
     expect(vars["--radius-card"]).toBe("0.75rem")
   })
 
   it.each(Object.keys(RADIUS_TIERS))("shape %s writes its radius tiers", (shape) => {
-    const vars = declarations(theme({ shape }).css)
+    const vars = declarations(theme({ schema: "feather-tokens/4", focus: "primary", shape }).css)
     const tiers = RADIUS_TIERS[shape as keyof typeof RADIUS_TIERS]
     expect(vars["--radius-xs"]).toBe(tiers.xs)
     expect(vars["--radius-control"]).toBe(tiers.control)
@@ -200,12 +200,18 @@ describe("the brand axes", () => {
   })
 
   it("lists the exact tier values of section 7", () => {
-    expect(RADIUS_TIERS).toEqual({
-      sharp: { xs: "0px", control: "0px", card: "0px", dialog: "0px", step: "0px" },
-      soft: { xs: "0.25rem", control: "0.5rem", card: "0.75rem", dialog: "1rem", step: "0.25rem" },
-      rounded: { xs: "0.25rem", control: "0.5rem", card: "0.75rem", dialog: "1rem", step: "0.25rem" },
-      pill: { xs: "0.25rem", control: "9999px", card: "0.75rem", dialog: "1rem", step: "0.25rem" },
-    })
+    expect(Object.keys(RADIUS_TIERS)).toEqual(["sharp", "soft", "rounded", "pill"])
+    for (const tiers of Object.values(RADIUS_TIERS)) {
+      expect(tiers).toEqual({ xs: "4px", control: "8px", card: "0.75rem", dialog: "1rem", step: "4px" })
+    }
+  })
+
+  it.each(["button", "input", "textarea", "select-trigger"])("%s keeps an 8px radius even with a variant override", slot => {
+    const result = theme({ schema: "feather-tokens/4", focus: "primary", components: { [slot]: { radius: "full" }, [slot + ".quiet"]: { radius: "0" } } })
+    expect(declarations(result.css)["--radius-control"]).toBe("8px")
+    for (const suffix of ["", '[data-variant="quiet"]']) {
+      expect(result.css).toContain(`[data-slot="${slot}"]${suffix} {\n  border-radius: var(--radius-control);`)
+    }
   })
 
   it("keeps the unit at 4px for every density", () => {
@@ -302,17 +308,13 @@ describe("the brand axes", () => {
 const paperBuilt = () => build(paper())
 
 describe("radius nesting", () => {
-  it.each(Object.entries(RADIUS_TIERS))("%s: the control is the base, and each enclosing level is one step larger", (shape, tiers) => {
+  it.each(Object.entries(RADIUS_TIERS))("%s uses a 4px floor, fixed controls and standalone card and dialog tiers", (_, tiers) => {
     const [xs, control, card, dialog, step] = [tiers.xs, tiers.control, tiers.card, tiers.dialog, tiers.step].map(px)
-    expect(xs).toBeLessThanOrEqual(control)
-    // A card holding controls is one step above them (pill controls are full by meaning, so its cards start at 16).
-    if (shape !== "pill") expect(card).toBe(control + step)
-    // A dialog is one step above a card, so it holds one with a tighter curve.
+    expect(xs).toBe(4)
+    expect(control).toBe(8)
+    expect(step).toBe(4)
+    expect(card).toBe(control + step)
     expect(dialog).toBe(card + step)
-    // A step is 4px (none in the sharp shape): an item inset 4px in a list is exactly concentric with it.
-    expect(step).toBe(shape === "sharp" ? 0 : 4)
-    // Full radius belongs to the control tier of the pill shape alone.
-    for (const [tier, value] of Object.entries(tiers)) expect(px(value) < 9999 || (tier === "control" && shape === "pill")).toBe(true)
   })
 
   it("accepts a component radius that is a tier or a primitive, and nothing else", () => {

@@ -8,8 +8,7 @@ No Figma file, design export or Figma integration is required. Never hard-code a
 Every UI control starts as a reusable, themeable Feather component documented in Storybook.
 Add missing controls and variants to neutral Feather first. Apply brand tokens on the theme branch,
 then use those components and generated tokens in the product. Product-local copies and hard-coded
-visual overrides are forbidden. At every corner, match both adjacent gaps and derive the nested
-radius from the parent and the actual gap. Follow [AGENTS.md](AGENTS.md) and the
+visual overrides are forbidden. Rounded corners have a 4px minimum. Buttons and inputs always use 8px. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius. Follow [AGENTS.md](AGENTS.md) and the
 [delivery contract](docs/ui-delivery.md) before changing UI.
 
 Feather is becoming the first liquid design system: semantics in, the right experience out. Read
@@ -67,8 +66,8 @@ section 12.
   `packages/tokens/mindset/craxive-mindset.json`, then run `pnpm --filter @aleeforoughi/feather-tokens mindset`.
 - Every visual value comes from `docs/visual-system.md`: spacing steps, density utilities (`h-control`, `p-card`…),
   `type-*` roles, `text-fg-*`/`border-line-*`/`bg-surface-*` emphasis, radius tiers, `shadow-1|2|3`, 1px borders,
-  `motion-*` roles, `Icon` for glyphs, 48px hit areas. Everything is on the 0.5rem grid (even steps only), corners are
-  4/8/12/16px by layer, sides are start and end, and each focusable part names its focus mode. An arbitrary value needs an entry in
+  `motion-*` roles, `Icon` for glyphs, 48px hit areas. Everything is on the 0.5rem grid (even steps only), rounded corners start at
+  4px and controls stay at 8px. Fit containers around the actual inset. Use start and end and name each focus mode. An arbitrary value needs an entry in
   `packages/react/optical-exceptions.json`. `pnpm hygiene` and the rendered audit (`pnpm test:audit`, in CI)
   enforce it. Normalize, never redesign.
 - Components read semantic tokens only, never raw colors. Every visible part has a `data-slot`, and every
