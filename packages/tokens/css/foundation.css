@@ -858,7 +858,7 @@
   padding: min(var(--inset-content-y), var(--inset-content-x));
 }
 @utility inset-header {
-  padding: min(var(--inset-content-y), var(--inset-content-x));
+  padding: min(var(--inset-header-top), var(--inset-header-bottom), var(--inset-header-x));
 }
 @utility inset-action {
   padding: min(var(--inset-action-y), var(--inset-action-x));
@@ -904,7 +904,7 @@
 :where(.px-container, .py-container) { --frame-inset: min(var(--pad-y), var(--pad-x)); }
 :where(.px-control, .py-control) { --frame-inset: min(var(--control-py), var(--control-px)); }
 :where(.inset-content) { --frame-inset: min(var(--inset-content-y), var(--inset-content-x)); }
-:where(.inset-header) { --frame-inset: min(var(--inset-content-y), var(--inset-content-x)); }
+:where(.inset-header) { --frame-inset: min(var(--inset-header-top), var(--inset-header-bottom), var(--inset-header-x)); }
 :where(.inset-action) { --frame-inset: min(var(--inset-action-y), var(--inset-action-x)); }
 :where(.inset-display) { --frame-inset: var(--inset-display); }
 :where(.inset-utility) { --frame-inset: min(var(--inset-utility-y), var(--inset-utility-x)); }
@@ -955,7 +955,7 @@
   --frame-content-pad: min(var(--inset-content-y), var(--inset-content-x));
   --frame-action-pad: min(var(--inset-action-y), var(--inset-action-x));
   --frame-tool-pad: min(var(--inset-utility-y), var(--inset-utility-x));
-  --frame-head-pad: min(var(--inset-content-y), var(--inset-content-x));
+  --frame-head-pad: min(var(--inset-header-top), var(--inset-header-bottom), var(--inset-header-x));
   /* One region around a component. A region on the shell itself is already
      included in --frame-inset. */
   &:where(:has(> .inset-header)) { --frame-region: var(--frame-head-pad); }
