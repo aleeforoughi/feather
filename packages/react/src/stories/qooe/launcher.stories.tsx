@@ -44,11 +44,12 @@ function LauncherExamples() {
       <Button
         data-feather-example=""
         data-qookie-launcher="menu"
-        variant="outline"
-        actionIcon={CircleHelp}
+        variant="ghost"
+        size="icon"
+        aria-label="Open Qookie"
         {...props}
       >
-        <span data-qookie-caption="">Here to help!</span>
+        <CircleHelp aria-hidden="true" />
       </Button>
       <p id="qookie-example" className="type-body" role="status">
         {open ? "How can I help?" : "Qookie is closed."}

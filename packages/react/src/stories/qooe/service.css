@@ -63,7 +63,6 @@ html:root:root .product-page.home h1 {
 }
 .product-page.home h1 span {
   display: inline;
-  background-color: var(--foreground);
   background-image: var(--primary-ink);
   -webkit-background-clip: text;
   background-clip: text;

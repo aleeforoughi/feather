@@ -2208,6 +2208,11 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   :where(:root, :host) {
     --q-logo: clamp(1.15625rem, 1.54vw, 1.4375rem);
     --q-logo-ratio: .8;
+    /* Standalone Storybook themes use semantic palette aliases. The
+       Qooe theme supplies its own holographic stops at the brand layer. */
+    --q-status-generating-1: var(--accent);
+    --q-status-working-1: var(--info);
+    --q-status-success-2: var(--success);
     --q-logo-mobile: 1.375rem;
     --q-logo-small: 1.25rem;
     --site-logo: var(--q-logo);
@@ -2725,13 +2730,35 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   outline-offset: calc(-1 * var(--feather-stroke-secondary));
 }
 
+/* Pair the tinted surface with the same palette's foreground. Keep the
+   responsive contrast ring independent of the underlying photograph. */
+@layer base {
+  :root, .light, [data-theme="light"] { color-scheme: light; }
+  .dark, [data-theme="dark"] { color-scheme: dark; }
+}
+:root, :host, .light, .dark, [data-theme] {
+  --feather-glass-surface: var(--surface-overlay, var(--background, Canvas));
+  --feather-glass-ink: var(--text-primary, var(--foreground, CanvasText));
+  --feather-glass-tint: color-mix(in srgb, var(--feather-glass-surface) 88%, transparent);
+  --feather-glass-veil: color-mix(in srgb, var(--background, Canvas) 50%, transparent);
+}
+:is([data-slot="dialog-overlay"], [data-slot="sheet-overlay"], [data-feather-veil]) {
+  background-color: var(--feather-glass-veil);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root, :host, .light, .dark, [data-theme] {
+    --feather-glass-tint: var(--feather-glass-surface);
+    --feather-glass-veil: var(--background, Canvas);
+  }
+}
+
 /* The cursor is an interaction overlay, not a control. Two fixed opposing
    edges keep it visible while the tone inside them moves between surfaces. */
 :root, :host {
   --feather-guide-light: #fff;
   --feather-guide-dark: #111114;
-  --feather-guide-glass: color-mix(in srgb, var(--feather-guide-dark) 40%, transparent);
-  --feather-guide-luminance: 70%;
+  --feather-guide-glass: var(--feather-glass-tint);
+  --feather-guide-luminance: 100%;
   --feather-guide-blur: calc(4 * var(--feather-grid));
   --feather-navigation-glass: blur(var(--feather-guide-blur)) saturate(170%);
   --feather-guide-filter: var(--feather-navigation-glass);
@@ -2756,6 +2783,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 }
 [data-feather-hint][hidden], [data-feather-ring][hidden] { display: none !important; }
 [data-feather-hint] {
+  --feather-guide-glass: var(--feather-glass-tint);
   inset: auto;
   margin: max(var(--feather-guide-offset), var(--feather-safe-top), var(--feather-safe-right), var(--feather-safe-left), var(--feather-safe-bottom));
   padding: var(--feather-grid) calc(1.5 * var(--feather-grid));
@@ -2764,8 +2792,8 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   gap: var(--feather-atom-gap-regular);
   border: 0;
   border-radius: var(--feather-control-radius);
-  color: var(--feather-guide-light);
-  background: var(--feather-guide-dark);
+  color: var(--feather-glass-ink);
+  background: var(--feather-glass-surface);
   isolation: isolate;
   font-family: var(--brand-font-body, system-ui, sans-serif);
   font-size: var(--feather-type-label);
@@ -2855,7 +2883,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 [data-motion="reduced"] [data-feather-hint] [data-feather-gesture] > path,
 [data-motion="reduced"] [data-feather-hint][data-leaving] { animation: none; }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  [data-feather-hint] { background: var(--feather-guide-dark); }
+  [data-feather-hint] { background: var(--feather-glass-surface); }
   [data-feather-hint]::before { content: none; }
   [data-qookie-launcher]::after {
     inset: 0;
@@ -2974,21 +3002,21 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   --q-help-inset: var(--feather-grid);
   --q-help-dock: calc(7 * var(--feather-grid));
   --q-help-radius: calc(var(--feather-control-radius) + var(--q-help-inset));
-  --q-help-hole: var(--feather-guide-dark);
-  --q-help-mark: var(--feather-guide-light);
+  --q-help-hole: var(--feather-glass-surface);
+  --q-help-mark: var(--feather-glass-ink);
   --q-help-label-inset: var(--feather-atom-gap-wide);
   --q-help-weight: var(--strong-weight, 500);
-  --q-help-luminance: 55%;
   --q-help-cycle: calc(6 * var(--feather-guide-beat));
-  /* A short sweep of the Qooe spectrum, lifted for small text on glass. */
-  --q-help-lilac: #ded8ff;
-  --q-help-ice: #cef5ff;
-  --q-help-mint: #d3ffed;
+  /* Draw the small caption from the active palette. Anchor each stop to
+     primary text so it remains legible above a translucent surface. */
+  --q-help-lilac: color-mix(in srgb, var(--q-help-mark) 65%, var(--q-status-generating-1, var(--primary)));
+  --q-help-ice: color-mix(in srgb, var(--q-help-mark) 65%, var(--q-status-working-1, var(--primary)));
+  --q-help-mint: color-mix(in srgb, var(--q-help-mark) 65%, var(--q-status-success-2, var(--primary)));
   --q-help-ink: linear-gradient(105deg, var(--q-help-lilac), var(--q-help-ice), var(--q-help-mint), var(--q-help-lilac));
 }
 :where([data-qookie-launcher]) {
   --q-help-compact: var(--control-height, var(--feather-space-12));
-  --feather-guide-luminance: var(--q-help-luminance);
+  --feather-guide-glass: var(--feather-glass-tint);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3019,20 +3047,9 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   background-color: var(--q-help-hole);
   border-radius: var(--feather-control-radius);
 }
-html:root body button[data-qookie-launcher="menu"] {
-  /* The launcher uses glass, so reserve no phantom border in its label inset. */
-  --frame-stroke: var(--feather-zero);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--feather-grid);
-  inline-size: 100%;
-  min-block-size: var(--q-help-compact);
-  padding: var(--q-help-inset) var(--feather-edge-gap);
-  margin-block-start: auto;
-  border-radius: var(--feather-control-radius);
-}
+html:root body button[data-qookie-launcher="menu"],
 html:root body button[data-qookie-launcher="mobile"] {
+  --frame-stroke: var(--feather-zero);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3047,6 +3064,30 @@ html:root body button[data-qookie-launcher="mobile"] {
   border-radius: var(--feather-control-radius);
   --feather-guide-softness: var(--feather-atom-gap-regular);
   --feather-guide-falloff: var(--feather-guide-softness);
+}
+html:root body button[data-qookie-launcher="menu"] {
+  margin-block-start: auto;
+  margin-inline: auto;
+  justify-self: center;
+  align-self: center;
+  max-inline-size: var(--q-help-compact);
+}
+[data-qookie-portrait] {
+  pointer-events: none;
+  position: absolute;
+  inset: var(--feather-atom-gap-tight);
+  overflow: hidden;
+  border-radius: var(--feather-control-radius);
+  background: var(--surface-subtle);
+}
+html:root body button[data-qookie-launcher="menu"]:has([data-qookie-portrait]) > svg {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  color: var(--q-help-mark);
+  background-color: var(--q-help-hole);
+  border-radius: var(--feather-control-radius);
 }
 /* On a React button ::after belongs to the glass. Keep the extra
    tap area independent of the mask, including at tight density. */

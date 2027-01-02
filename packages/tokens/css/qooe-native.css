@@ -2,8 +2,8 @@
 :root, :host {
   --feather-grid-unit: 0.5rem;
   --feather-text-scale: 100%;
-  --q-media-base: #050506;
-  --q-media-ink: #fff;
+  --q-media-base: var(--surface-base);
+  --q-media-ink: var(--text-primary);
 }
 :is(html:root body, :host) :is(button, [role="button"], [data-slot="button"], .btn,
   input:not([type="range"], [type="radio"], [type="checkbox"], [type="hidden"]), textarea, select,

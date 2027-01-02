@@ -34,9 +34,46 @@
   --feather-edge-gap: var(--page-edge, var(--feather-gap-group));
   margin-inline: 0;
 }
-/* In light mode only the photo hero still has an inverse surface. */
-:root.light .home:not(.product-page) qooe-bar:not([data-stuck]) {
-  --q-secondary-hover-ink: var(--text-inverse);
+/* Keep the sign-in control legible over the first frame of every reel. */
+html:root:root body.home qooe-bar .q-in.btn {
+  background-color: var(--feather-glass-tint);
+  color: var(--feather-glass-ink);
+  -webkit-backdrop-filter: var(--feather-navigation-glass);
+  backdrop-filter: var(--feather-navigation-glass);
+}
+/* Light mode changes the surfaces and ink over the film, never the film. */
+:root.light .home {
+  --hero-surface: var(--background);
+  --hero-ink: var(--text-primary);
+}
+:root.light .home .hero-copy h1 span {
+  background-image: var(--primary-ink);
+}
+:root.light .home .scenes::after {
+  --title-scrim: color-mix(in srgb, var(--hero-surface) 90%, transparent);
+}
+:root.light .home qooe-bar,
+:root.light .home .watch {
+  --q-secondary-hover-ink: var(--text-primary);
+}
+:root.light .home qooe-bar::before,
+:root.light .home dialog::backdrop,
+:root.light .home .play {
+  -webkit-backdrop-filter: var(--feather-navigation-glass);
+  backdrop-filter: var(--feather-navigation-glass);
+}
+:root.light .home dialog::backdrop,
+:root.light .home .play {
+  background-color: var(--overlay-fill);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root.light .home qooe-bar::before,
+  :root.light .home dialog::backdrop,
+  :root.light .home .play {
+    background-color: var(--hero-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 .home qooe-bar .q-panel {
   --q-secondary-hover-ink: var(--text-primary);
