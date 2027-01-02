@@ -21,9 +21,9 @@
 }
 .home .collection {
   --feather-flow-gap: clamp(
-    calc(2 * var(--feather-grid)),
+    var(--feather-atom-gap-wide),
     1.5vw,
-    calc(4 * var(--feather-grid))
+    var(--feather-gap-panel)
   );
   --feather-item-min: max(
     calc(23 * var(--feather-grid)),
@@ -31,7 +31,7 @@
   );
 }
 .home .services[data-feather-safe] {
-  --feather-edge-gap: var(--page-edge, calc(3 * var(--feather-grid)));
+  --feather-edge-gap: var(--page-edge, var(--feather-gap-group));
   margin-inline: 0;
 }
 /* In light mode only the photo hero still has an inverse surface. */
@@ -47,12 +47,12 @@
       calc(17 * var(--feather-grid)),
       (100% - var(--feather-flow-gap)) / 2
     );
-    row-gap: calc(4 * var(--feather-grid));
+    row-gap: var(--feather-gap-panel);
   }
 }
 @media (max-width: 45rem) {
   .home .collection {
-    row-gap: calc(3 * var(--feather-grid));
+    row-gap: var(--feather-gap-group);
   }
   .home .scenes::after {
     background: linear-gradient(

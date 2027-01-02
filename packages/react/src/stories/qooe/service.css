@@ -1,6 +1,6 @@
 /* Qooe service introduction. The shared bar and controls use the Qooe theme. */
 .product-page.home {
-  --site-gutter: max(calc(3 * var(--feather-grid)), 6vw);
+  --site-gutter: max(var(--feather-gap-group), 6vw);
   --site-edge: var(--site-gutter);
   --hero-ink: var(--foreground);
   font-family: var(--brand-font-body);
@@ -26,20 +26,20 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(
-    calc(4 * var(--feather-grid)),
+    var(--feather-gap-panel),
     6vw,
-    calc(12 * var(--feather-grid))
+    var(--feather-gap-chapter)
   );
   padding-block-end: clamp(
-    calc(4 * var(--feather-grid)),
+    var(--feather-gap-panel),
     6vw,
-    calc(12 * var(--feather-grid))
+    var(--feather-gap-chapter)
   );
 }
 .product-copy {
   display: grid;
   justify-items: start;
-  gap: calc(3 * var(--feather-grid));
+  gap: var(--feather-gap-group);
 }
 .product-copy .product-name {
   color: var(--text-secondary);
@@ -103,19 +103,19 @@ html:root:root body.product-page.home h1 {
 .product-guide {
   border-block-start: var(--feather-stroke-secondary) solid var(--border);
   padding-block-start: clamp(
-    calc(4 * var(--feather-grid)),
+    var(--feather-gap-panel),
     6vw,
-    calc(12 * var(--feather-grid))
+    var(--feather-gap-chapter)
   );
   display: grid;
-  gap: calc(5 * var(--feather-grid));
+  gap: var(--feather-gap-region);
 }
 .product-guide ol {
   --feather-item-min: calc(24 * var(--feather-grid));
   --feather-flow-gap: clamp(
-    calc(3 * var(--feather-grid)),
+    var(--feather-gap-group),
     4vw,
-    calc(5 * var(--feather-grid))
+    var(--feather-gap-region)
   );
   list-style: none;
   padding: 0;
@@ -124,7 +124,7 @@ html:root:root body.product-page.home h1 {
 .product-guide li {
   display: grid;
   align-content: start;
-  gap: calc(2 * var(--feather-grid));
+  gap: var(--feather-atom-gap-wide);
   counter-increment: instruction;
 }
 .product-guide li::before {
@@ -152,7 +152,7 @@ html:root:root body.product-page.home h1 {
     --feather-item-min: 100%;
   }
   .product-copy {
-    gap: calc(2 * var(--feather-grid));
+    gap: var(--feather-atom-gap-wide);
   }
   .product-media {
     inline-size: min(100%, calc(60 * var(--feather-grid)));
@@ -163,7 +163,7 @@ html:root:root body.product-page.home h1 {
 }
 @media (max-width: 23rem) {
   .product-page.home {
-    --site-gutter: calc(2 * var(--feather-grid));
+    --site-gutter: var(--feather-atom-gap-wide);
   }
 }
 @media (forced-colors: active) {
