@@ -394,8 +394,10 @@ test("safe spacing, first-line alignment and source order survive resizing and e
     await page.setViewportSize({ width, height: 840 })
     await page.evaluate(large => document.documentElement.style.setProperty("--feather-text-scale", large ? "200%" : "100%"), width < 700)
     const row = page.locator("[data-feather-row]")
-    if (width < 400 || width > 1000) await expect(row).toHaveAttribute("data-feather-lines", width < 400 ? "many" : "one")
-    else await expect(row).toHaveAttribute("data-feather-lines", /^(one|many)$/)
+    // A resize can still expose the previous frame's line count until
+    // ResizeObserver and the row reader have both run. Assert the new state.
+    await expect(row).toHaveAttribute("data-feather-lines", width < 400 ? "many" : "one")
+    await page.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))))
     const state = await row.evaluate(el => {
       const box = el.parentElement!.getBoundingClientRect()
       const face = el.getBoundingClientRect()
