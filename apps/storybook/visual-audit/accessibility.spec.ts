@@ -314,6 +314,8 @@ test("desktop scroll guidance fades once and returns to a normal pointer", async
   await expect(hint).toHaveText("Scroll")
   await expect(ring).toHaveAttribute("data-intent", "scroll")
   await expect(hint).toHaveCSS("border-top-width", "0px")
+  await page.evaluate(() => window.dispatchEvent(new Event("load")))
+  await expect(hint).toBeVisible()
   await page.mouse.wheel(0, 100)
   await expect(ring).toHaveAttribute("data-intent", "rest")
   await expect(hint).toBeHidden()
@@ -339,7 +341,15 @@ test.describe("touch and keyboard alternatives", () => {
     const hand = hint.locator('[data-feather-gesture="swipe"] path').last()
     await expect(hand).toHaveCSS("animation-iteration-count", "3")
     await expect(hand).toHaveCSS("animation-timing-function", "ease-in-out")
-    expect(await hint.evaluate(el => getComputedStyle(el).backdropFilter)).toContain("blur(")
+    const glass = await hint.evaluate(el => {
+      const layer = getComputedStyle(el, "::before")
+      return { blur: layer.backdropFilter, mask: layer.maskImage, edge: parseFloat(layer.left),
+        text: getComputedStyle(el).filter, icon: getComputedStyle(el.querySelector("svg")!).filter }
+    })
+    expect(glass.blur).toContain("blur(")
+    expect(glass.mask.match(/linear-gradient/g)).toHaveLength(2)
+    expect(glass.edge).toBeLessThan(0)
+    expect([glass.text, glass.icon]).toEqual(["none", "none"])
     const exit = await page.evaluate(() => {
       const node = document.querySelector("[data-feather-hint]")!
       document.dispatchEvent(new Event("scroll"))
