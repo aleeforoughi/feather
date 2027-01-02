@@ -70,6 +70,8 @@ const violating: Case[] = [
   { name: "radius.control: pill buttons cannot override the fixed curve", body: '<div class="row"><button class="btn" style="border-radius:9999px">Save</button></div>', theme: pill, only: ["radius.control"], fires: ["radius.control"] },
   { name: "radius.control: a 4px input is still wrong", body: '<div class="row"><input class="btn fld" style="border-radius:4px"></div>', only: ["radius.control"], fires: ["radius.control"] },
   { name: "radius.nesting: even a valid 8px control requires the parent to grow", body: '<div class="row"><div class="rounded-card" style="background:#fff;border-radius:12px;padding:16px"><button class="btn" style="width:64px">Play</button></div></div>', only: ["radius.nesting"], fires: ["radius.nesting"] },
+  { name: "radius.nesting: a transparent header still needs the parent curve", body: '<div class="row"><div class="rounded-card" style="border-radius:16px;width:200px"><div class="rounded-t-card" style="border-radius:12px 12px 0 0;height:64px">Title</div><div style="height:48px">Body</div></div></div>', only: ["radius.nesting"], fires: ["radius.nesting"] },
+  { name: "radius.nesting: a straight internal seam may not curve around a button", body: '<div class="row"><div class="rounded-b-card" style="background:#eee;padding:8px;border-radius:8px 8px 16px 16px"><button class="btn">Cancel</button></div></div>', only: ["radius.nesting"], fires: ["radius.nesting"] },
   { name: "radius.nesting: a single wrong bottom corner among three correct ones", body: '<div class="row"><div style="background:#fff;border-radius:12px;padding:8px;width:200px"><div style="background:#eee;border-radius:4px 4px 8px 4px;height:40px"></div></div></div>', theme: rounded, only: ["radius.nesting"], fires: ["radius.nesting"] },
   { name: "radius.nesting: a grandchild must use its direct parent", body: '<div class="row"><div style="background:#fff;border-radius:16px;padding:8px;width:200px"><div style="background:#eee;border-radius:8px;padding:8px"><div style="background:#ddd;border-radius:8px;height:40px"></div></div></div></div>', theme: rounded, only: ["radius.nesting"], fires: ["radius.nesting"] },
   { name: "radius.nesting: a 12px card inside a 12px card (no step between the curves)", body: '<div class="row"><div style="border:1px solid #767676;border-radius:12px;padding:24px;width:240px"><div style="border:1px solid #767676;border-radius:12px;padding:24px">Inner</div></div></div>', theme: rounded, only: ["radius.nesting"], fires: ["radius.nesting"] },
@@ -128,6 +130,7 @@ const violating: Case[] = [
 
 const clean: Case[] = [
   { name: "clean: a 13px parent hugs a fixed button and its 4px gap plus border", body: '<div class="row"><div class="rounded-card" style="display:flex;border:1px solid #222;border-radius:13px;padding:4px"><button class="btn" style="width:64px">Play</button></div></div>' },
+  { name: "clean: transparent header and a square inner seam between two bands", body: '<div class="row"><div class="rounded-card" style="border-radius:24px;width:240px"><div class="rounded-t-card" style="border-radius:24px 24px 0 0;height:64px">Title</div><div class="rounded-b-card" style="display:flex;background:#eee;padding:16px;border-radius:0 0 24px 24px"><button class="btn">Cancel</button></div></div></div>' },
   { name: "clean: a header and content both own a complete perimeter", body: '<div class="row"><div style="padding:0;width:400px;border:1px solid #767676"><div data-region="header" style="padding:24px">Title</div><div data-region="content" style="padding:24px">Body</div></div></div>' },
   { name: "clean: a dialog with header, content and action regions owning their insets", body: '<div class="row"><div style="padding:0;width:400px;border:1px solid #767676"><div data-region="header" style="padding:24px">Title</div><div data-region="content" style="padding:24px">Body</div><div data-region="action" data-boundary style="padding:24px;display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-slot="button">Cancel</button><button class="btn" data-slot="button">Save</button></div></div></div>' },
   { name: "clean: 20px, 12px and 4px across three layers", body: '<div class="row" dir="rtl"><div style="background:#fff;border-radius:20px;padding:8px;width:280px"><div style="background:#eee;border-radius:12px;padding:8px"><div style="background:#ddd;border-radius:4px;height:48px"></div></div></div></div>', theme: rounded },
@@ -174,13 +177,23 @@ test("Feather CSS keeps each nested frame concentric across density, direction a
   const foundation = readFileSync(path.join(REPO, "packages/tokens/css/foundation.css"), "utf8")
     .replace(/^@import .*$/gm, "") // Font files have no bearing on these frame measurements.
   const compiler = await compile(tailwind + "\n" + foundation)
-  const css = compiler.build(["rounded-card", "rounded-control", "rounded-xs", "p-1", "p-2", "p-4", "border", "inset-content", "inset-action", "px-control", "h-control", "label-centred"])
+  const css = compiler.build(["rounded-card", "rounded-control", "rounded-xs", "p-1", "p-2", "p-4", "border", "inset-content", "inset-action", "inset-header", "border-t", "relative", "absolute", "inset-0", "px-control", "h-control", "label-centred"])
   await page.setContent(`<!doctype html><style>${css}</style>
     <main>
       <div class="rounded-card p-2" id="top">
         <div class="rounded-card p-1 border"><div class="rounded-control p-1">
           <div class="rounded-xs">Finish</div>
         </div></div>
+      </div>
+      <div id="attention" class="relative rounded-card border inset-content">
+        <div class="absolute inset-0 rounded-card" aria-hidden="true"></div>
+        <div><button class="rounded-control">Approve</button></div>
+      </div>
+      <div id="card" class="rounded-card border">
+        <div class="rounded-t-card inset-header" data-region="header">Title</div>
+        <div class="rounded-b-card inset-action border-t" data-region="action" data-boundary>
+          <button class="rounded-control">View details</button>
+        </div>
       </div>
       <div class="rounded-card p-4" id="direct"><input class="rounded-control" data-slot="input"></div>
       <div class="rounded-card border" id="experience">
@@ -209,12 +222,17 @@ test("Feather CSS keeps each nested frame concentric across density, direction a
         }
         return {
           radii: frames.map(el => getComputedStyle(el).borderRadius),
+          bands: [...document.querySelectorAll("#attention, #attention .absolute, #card, #card > div")].map(el => getComputedStyle(el).borderRadius),
+          divider: getComputedStyle(document.querySelector("#card .border-t")!, "::before").borderTopWidth,
+          footer: gaps("#card .border-t"),
           button: gaps("button.h-control"), badge: gaps("span"), badgeHeight: document.querySelector("span")!.getBoundingClientRect().height,
         }
       })
       const inset = gap * 2 + 1
       expect(actual, `${dir}, ${density}`).toEqual({
         radii: ["21px", "13px", "8px", "4px", "24px", "8px", `${8 + 2 * inset}px`, `${8 + inset}px`, "8px", "8px", "8px"],
+        bands: [`${8 + inset}px`, `${7 + inset}px`, `${8 + inset}px`, `${7 + inset}px ${7 + inset}px 0px 0px`, `0px 0px ${7 + inset}px ${7 + inset}px`],
+        divider: "1px", footer: Array(4).fill(inset - 1),
         button: [gap, gap, gap, gap], badge: [4, 4, 4, 4], badgeHeight: 24,
       })
     }

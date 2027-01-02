@@ -920,6 +920,11 @@
   --frame-inset: max(0px, (var(--control-height) - var(--line-label)) / 2 - var(--frame-stroke));
   padding: var(--frame-inset);
 }
+/* Equal padding already centers the line and icon. The optical correction
+   for asymmetric, wrapping labels would displace these icons a second time. */
+:where([data-slot="badge"], .h-control.px-control.label-centred:not(.control-wrap)) > svg {
+  inset-block-start: 0;
+}
 [data-slot="badge"] {
   --frame-inset: calc(var(--spacing, 0.25rem) - 1px);
   padding: var(--frame-inset);
@@ -966,7 +971,7 @@
   &:where(:has(.rounded-control, [data-slot="button"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"])) {
     --frame-child-radius: var(--feather-control-radius);
   }
-  &:where(:has(.rounded-card, .rounded-dialog, [data-feather-frame])) {
+  &:where(:has(.rounded-card:not(.absolute.inset-0), .rounded-dialog:not(.absolute.inset-0), [data-feather-frame])) {
     --frame-child-radius: max(var(--feather-min-radius), var(--radius-card));
   }
   &:where(:has(.rounded-dialog)) { --frame-child-radius: max(var(--feather-min-radius), var(--radius-dialog)); }
@@ -999,7 +1004,7 @@
   --feather-room-a: max(var(--feather-min-radius), var(--feather-curve) - var(--frame-inset) - var(--frame-stroke));
   border-radius: var(--feather-curve);
 }
-:where(.rounded-card, .rounded-dialog, [data-feather-frame]):where(:has(.rounded-xs, .rounded-inset, [data-slot="badge"], .rounded-card, .rounded-dialog, [data-feather-frame], .rounded-control, [data-slot="button"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"])) {
+:where(.rounded-card, .rounded-dialog, [data-feather-frame]):where(:has(.rounded-xs, .rounded-inset, [data-slot="badge"], .rounded-card:not(.absolute.inset-0), .rounded-dialog:not(.absolute.inset-0), [data-feather-frame], .rounded-control, [data-slot="button"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"])) {
   --frame-outer: max(var(--feather-min-radius), var(--frame-child-radius) + var(--frame-inset) + var(--frame-stroke) + var(--frame-region));
 }
 /* Padded groups relay the same inset across otherwise transparent wrappers. */
@@ -1025,6 +1030,29 @@
 :is(.rounded-control, [data-slot="button"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
   --feather-curve: var(--feather-control-radius);
   border-radius: var(--feather-curve);
+}
+/* An absolute inset-0 ring follows the inner border of the entire frame.
+   It occupies none of the padded content area and contributes no layout. */
+:where(.rounded-card, .rounded-dialog, [data-feather-frame]):not(:where(.absolute.inset-0)) {
+  --feather-inner-edge: max(var(--feather-min-radius), var(--feather-curve) - var(--frame-stroke));
+}
+:where(.rounded-card, .rounded-dialog, [data-feather-frame]) > :where(.rounded-card, .rounded-dialog).absolute.inset-0 {
+  border-radius: var(--feather-inner-edge);
+}
+/* A divider lies on the boundary rather than consuming an extra pixel of
+   the action region. The complete perimeter is available for its content. */
+:where([data-region][data-boundary].border-t) {
+  position: relative;
+  border-block-start-width: 0;
+}
+:where([data-region][data-boundary].border-t)::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset-inline: 0;
+  inset-block-start: 0;
+  border-block-start: 1px solid;
+  border-block-start-color: inherit;
 }
 /* Body bands meet the parent's inner border. Their opposite corners are
    square at the interior seam. */
@@ -2174,4 +2202,5 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   --media-grip: var(--gap-label);
   --media-target: max(3rem, var(--control-height));
   --media-edge: calc(var(--spacing) * .5);
+  --media-selection-stroke: 1px;
 }

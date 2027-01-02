@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import fs from "node:fs"
 import { buildTheme } from "../src/engine.mjs"
+import { LATEST_SCHEMA, migrateTokens } from "../src/index.mjs"
 import { VISUAL_RULES, directionProblems, gridProblems, interactionProblems, hardCodedProblems, nameProblems, scanSource } from "../../../scripts/feather-hygiene.mjs"
 
 // Gate 1 of the visual system (docs/visual-system.md section 12): every static rule catches a probe, and leaves the
@@ -98,9 +99,9 @@ describe("scanSource: the rules", () => {
   })
 
   it("holds tokens to the grid, the corner scale and kebab-case", () => {
-    expect(gridProblems("x.css", ":root { --control-height: 3rem; --radius-xs: 0.25rem; --radius-card: 0.75rem; --gap: 1rem; }")).toEqual([])
+    expect(gridProblems("x.css", ":root { --control-height: 3rem; --radius-xs: 4px; --radius-card: 0.75rem; --gap: 1rem; }")).toEqual([])
     expect(gridProblems("x.css", ":root { --radius-xs: 4px; --radius-control: 8px; }")).toEqual([])
-    for (const css of ["--radius-xs: 3px", "--radius-control: 7px", "--control-height: 2.75rem", "--gap: 12px", "--radius-card: 0.625rem", "--text-sm--line-height: 1.25rem", "--myToken: 1", "padding: 20px", "line-height: 1.25rem"])
+    for (const css of ["--radius-xs: 3px", "--radius-card: 0px", "--radius-control: 4px", "--radius-control: 7px", "--radius-control: 0.75rem", "--radius-control: 9999px", "--control-height: 2.75rem", "--gap: 12px", "--radius-card: 0.625rem", "--text-sm--line-height: 1.25rem", "--myToken: 1", "padding: 20px", "line-height: 1.25rem"])
       expect(gridProblems("x.css", `:root { ${css}; }`), css).toHaveLength(1)
   })
 
@@ -109,7 +110,12 @@ describe("scanSource: the rules", () => {
     const known = new Set(["--spacing", ...(fs.readFileSync(new URL("../css/foundation.css", import.meta.url), "utf8").match(/--[\w-]+(?=[:,])/g) ?? [])])
     for (const file of fs.readdirSync(dir)) {
       const { tokens } = JSON.parse(fs.readFileSync(new URL(file, dir), "utf8"))
-      const built = buildTheme(tokens)
+      // Keep the original /2 compatibility fixtures byte-stable. Check
+      // every brand against the current schema used for new components.
+      const current = migrateTokens(tokens, { to: LATEST_SCHEMA })
+      expect(current.ok, file).toBe(true)
+      if (!current.ok) continue
+      const built = buildTheme(current.tokens)
       // Only custom stops explicitly provided by this theme can introduce status tokens.
       const allowed = new Set(known)
       // The engine validates component dimension names, units and bounds. Only declared roles may add variables.

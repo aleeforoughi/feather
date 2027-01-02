@@ -105,7 +105,7 @@ export function MediaClip({
         onClick={onSelect}
         {...pointer("move")}
         className={cn(
-          "absolute inset-0 button-motion overflow-hidden text-start focus-control focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+          "absolute inset-0 button-motion overflow-hidden rounded-control text-start focus-control focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
           onDragStart &&
             !disabled &&
             "cursor-grab touch-none active:cursor-grabbing"
@@ -114,7 +114,7 @@ export function MediaClip({
         <span
           data-slot="media-clip-strip"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-control"
         >
           {children}
         </span>
@@ -122,7 +122,7 @@ export function MediaClip({
           <span
             aria-hidden="true"
             data-slot="media-clip-caption"
-            className="pointer-events-none absolute inset-x-2 bottom-2 truncate rounded-xs bg-surface-base/90 px-2 type-caption text-fg-primary"
+            className="pointer-events-none absolute inset-x-(--radius-xs) bottom-(--radius-xs) truncate rounded-xs bg-surface-base/90 p-2 type-caption text-fg-primary"
           >
             {caption}
           </span>
@@ -157,6 +157,7 @@ export function MediaClip({
                 aria-hidden="true"
                 className={cn(
                   "pointer-events-none w-2",
+                  edge === "start" ? "rounded-s-control" : "rounded-e-control",
                   selected && "bg-primary"
                 )}
               />

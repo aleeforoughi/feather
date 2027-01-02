@@ -651,7 +651,10 @@ export function install(c: Consts): void {
         const ks = corners(el)
         const style = cs(el)
         const frame = el.matches("[data-feather-frame], .rounded-card, .rounded-dialog, .rounded-control, .rounded-inset")
-        const surface = frame || isSurface(el) || el.tagName === "IMG"
+        // A transparent edge band still owns the exposed corner at the
+        // enclosing shell, even if this theme paints no fill on the band.
+        const band = el.matches(".rounded-t-card, .rounded-t-dialog, .rounded-b-card, .rounded-b-dialog")
+        const surface = frame || band || isSurface(el) || el.tagName === "IMG"
         const fixedControl = isControl(el) || el.matches("textarea, .rounded-control")
         if (fixedControl && ks.some(k => k.pct !== null || !near(k.px, 8, 0.01))) {
           out.push(make("radius.control", "border-radius", el, "8px", ks.map(fmtCorner).join(" ")))
@@ -690,6 +693,15 @@ export function install(c: Consts): void {
               if (!atEdge && (a > Math.max(edge[i], parent[i].px) + 0.5 || b > Math.max(edge[j], parent[i].px) + 0.5)) continue
               if (!near(a, b, 0.5)) {
                 out.push(make("corners.gap", CORNERS[i], el, `equal gaps to ${slotOf(anc)}`, `${f2(a)}px / ${f2(b)}px`))
+                continue
+              }
+              // Where two regions join, the inside seam is straight. Check
+              // the measured gaps above and verify the seam stays square.
+              // Concentric curves belong only to the exposed outer edge.
+              const inside = i < 2 ? ".rounded-b-card, .rounded-b-dialog" : ".rounded-t-card, .rounded-t-dialog"
+              if (anc.matches(inside)) {
+                if (parent[i].px !== 0 || parent[i].pct !== null)
+                  out.push(make("radius.nesting", CORNERS[i], anc, "0px at the interior seam", fmtCorner(parent[i])))
                 continue
               }
               const want = k.px + a
