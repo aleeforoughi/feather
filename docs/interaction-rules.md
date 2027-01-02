@@ -24,6 +24,17 @@ At most one visible action is emphasized. An open dialog owns the interaction. W
 
 ## Adjustable measurements
 
+**Spacing between atoms is mandatory.** Keep a positive gap between separate atoms, buttons and inputs. Use `data-feather-atom-gap` on a flex or grid group. The choices are `tight`, `regular`, `relaxed` and `wide`, respectively half, one, one and a half and two grid units. At the default scale these equal 0.25rem, 0.5rem, 0.75rem and 1rem. Never use a zero gap or a negative margin to join controls. Wrap or reflow when space is limited. Keep hit areas and card insets intact.
+
+| Role | CSS variable | Use |
+| --- | --- | --- |
+| Tight | `--feather-atom-gap-tight` | Related items in a compact toolbar |
+| Regular | `--feather-atom-gap-regular` | Icons and text, adjacent buttons |
+| Relaxed | `--feather-atom-gap-relaxed` | A field beside its action |
+| Wide | `--feather-atom-gap-wide` | More separation between distinct controls |
+
+The regular gap is the default. Use the same roles on either axis, with every density and shape including Sharp. Change the grid once at the root or in a `data-feather-grid` scope. See **Foundations → Accessible reflow → Spacing between controls** in Storybook. Verify each pair at enlarged text sizes and phone widths.
+
 Override --feather-text-scale on the root as a percentage of the reader's browser preference. --feather-grid-unit is the independent layout step. Default to 100% and 0.5rem. Qooe inherits both. A browser default of 16 gives an eight-unit grid. Never force a root length. Use rem for every authored length and token, including atom sizes, radii, type, stroke, margins, padding and breakpoints. Compose layout in grid steps. Fractional optical roles use the tokens below. Relative layout fractions can fill available space. Keep measured media coordinates separate from authored design tokens.
 
 | Role | Default |
