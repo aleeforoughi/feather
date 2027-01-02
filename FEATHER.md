@@ -1,5 +1,10 @@
 # What belongs in Feather
 
+## Less is more
+
+**Non-negotiable on every branch.** Use the shortest safe path to the person's goal. Adapt complexity to the task and the person's preferences. Allow one emphasized primary action at a time, with an enabled neutral version for every other primary. All screens, layouts, components and atoms inherit Feather's adjustable rem tokens, 0.5rem grid and 100% root default. No fixed pixel dimensions or local UI overrides. Use the same card curve across siblings and the same minimum radius for badges, choice controls, slider handles and progress. [Read the semantic rules](docs/interaction-rules.md) before making UI changes.
+
+
 ## Mandatory UI workflow
 
 **Non-negotiable for every agent and product.** Feather code and Storybook are the source of truth.
@@ -8,7 +13,7 @@ No Figma file, design export or Figma integration is required. Never hard-code a
 Every UI control starts as a reusable, themeable Feather component documented in Storybook.
 Add missing controls and variants to neutral Feather first. Apply brand tokens on the theme branch,
 then use those components and generated tokens in the product. Product-local copies and hard-coded
-visual overrides are forbidden. Rounded corners have a 4px minimum. Buttons and inputs always use 8px. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius. Follow [AGENTS.md](AGENTS.md) and the
+visual overrides are forbidden. Regular corners start at 0.25rem. Buttons and inputs use 0.5rem. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius. Follow [AGENTS.md](AGENTS.md) and the
 [delivery contract](docs/ui-delivery.md) before changing UI.
 
 Feather is a design system that products install as packages and reshape with their brand's tokens, never by

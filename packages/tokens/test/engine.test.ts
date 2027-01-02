@@ -186,7 +186,7 @@ describe("the brand axes", () => {
   it("defaults the shape to rounded", () => {
     const vars = declarations(build({ ...paper(), schema: "feather-tokens/4", focus: "primary", shape: undefined }).css)
     expect(vars["--radius-control"]).toBe(RADIUS_TIERS.rounded.control)
-    expect(vars["--radius-card"]).toBe("0.75rem")
+    expect(vars["--radius-card"]).toBe("1.5rem")
   })
 
   it.each(Object.keys(RADIUS_TIERS))("shape %s writes its radius tiers", (shape) => {
@@ -202,13 +202,13 @@ describe("the brand axes", () => {
   it("lists the exact tier values of section 7", () => {
     expect(Object.keys(RADIUS_TIERS)).toEqual(["sharp", "soft", "rounded", "pill"])
     for (const tiers of Object.values(RADIUS_TIERS)) {
-      expect(tiers).toEqual({ xs: "4px", control: "8px", card: "0.75rem", dialog: "1rem", step: "4px" })
+      expect(tiers).toEqual({ xs: "0.25rem", control: "0.5rem", card: "1.5rem", dialog: "1rem", step: "0.25rem" })
     }
   })
 
   it.each(["button", "input", "textarea", "select-trigger"])("%s keeps an 8px radius even with a variant override", slot => {
     const result = theme({ schema: "feather-tokens/4", focus: "primary", components: { [slot]: { radius: "full" }, [slot + ".quiet"]: { radius: "0" } } })
-    expect(declarations(result.css)["--radius-control"]).toBe("8px")
+    expect(declarations(result.css)["--radius-control"]).toBe("0.5rem")
     for (const suffix of ["", '[data-variant="quiet"]']) {
       expect(result.css).toContain(`[data-slot="${slot}"]${suffix} {\n  border-radius: var(--radius-control);`)
     }
@@ -231,7 +231,7 @@ describe("the brand axes", () => {
     const row = (name: string) => (["tight", "default", "spacious"] as const).map((d) => px(DENSITIES[d][name]))
     const pair = (a: string, b: string) => (["tight", "default", "spacious"] as const).map((d) => [px(DENSITIES[d][a]), px(DENSITIES[d][b])])
     expect(row("--control-height")).toEqual([40, 48, 56])
-    expect(row("--icon-slot")).toEqual([16, 24, 24])
+    expect(row("--icon-slot")).toEqual([16, 16, 16])
     for (const role of ["content", "action", "utility"]) {
       expect(row(`--inset-${role}-x`)).toEqual(row(`--inset-${role}-y`))
     }
@@ -313,8 +313,8 @@ describe("radius nesting", () => {
     expect(xs).toBe(4)
     expect(control).toBe(8)
     expect(step).toBe(4)
-    expect(card).toBe(control + step)
-    expect(dialog).toBe(card + step)
+    expect(card).toBe(control + 4 * step)
+    expect(dialog).toBe(control + 2 * step)
   })
 
   it("accepts a component radius that is a tier or a primitive, and nothing else", () => {

@@ -23,7 +23,7 @@
   --font-weight-bold: var(--strong-weight, 700);
     /* Selection indicators (the active tab line, a selected rail): 2px, the weight of the focus ring
        (docs/visual-system.md section 8). Only indicators use it; borders stay 1px. */
-    --spacing-indicator: 2px;
+    --spacing-indicator: 0.125rem;
     --font-heading: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "Outfit Variable", sans-serif));
     --font-sans: var(--script-face,) var(--brand-font-body, "Outfit Variable", sans-serif);
     /* Code, data and anything set in font-mono: always JetBrains Mono, whatever the brand's text font. */
@@ -260,7 +260,7 @@
     --ease-standard: cubic-bezier(0.45, 0, 0.35, 1);
     --text-lift: 0.032em;
     --display-weight: var(--strong-weight);
-    --overlay-blur: 16px;
+    --overlay-blur: 1rem;
     --overlay-fill: color-mix(in oklab, var(--popover) 85%, transparent);
     --shade-50: #efefef;
     --shade-100: #e8e8e8;
@@ -357,7 +357,7 @@
     --ease-standard: cubic-bezier(0.45, 0, 0.35, 1);
     --text-lift: 0.032em;
     --display-weight: var(--strong-weight);
-    --overlay-blur: 16px;
+    --overlay-blur: 1rem;
     --overlay-fill: color-mix(in oklab, var(--popover) 85%, transparent);
     --shade-50: #121212;
     --shade-100: #171717;
@@ -420,13 +420,13 @@
     --fill-x: 0;
     --fill-y: 0;
     --opacity-disabled: 0.5;
-    --elevation-1: 0 1px 2px rgb(0 0 0 / 0.06);
-    --elevation-2: 0 4px 12px rgb(0 0 0 / 0.08);
-    --elevation-3: 0 12px 32px rgb(0 0 0 / 0.12);
+    --elevation-1: 0 0.0625rem 0.125rem rgb(0 0 0 / 0.06);
+    --elevation-2: 0 0.25rem 0.75rem rgb(0 0 0 / 0.08);
+    --elevation-3: 0 0.75rem 2rem rgb(0 0 0 / 0.12);
     --control-height: 3rem;
     --control-px: 0.5rem;
     --control-py: 0.5rem;
-    --icon-slot: 1.5rem;
+    --icon-slot: 1rem;
     --pad-x: 1rem;
     --pad-y: 1rem;
     --card-pad: 1.5rem;
@@ -506,8 +506,8 @@
     /* How far the brand font's capitals sit under the middle of their line: measured from the font, written by the theme. */
     --text-lift: 0em;
     /* Focus (section 8): one line, a soft glow around fields and surfaces, and how long both take to ease in and out. */
-    --ring-width: 2px;
-    --ring-offset: 2px;
+    --ring-width: 0.125rem;
+    --ring-offset: 0.125rem;
     --focus-duration: var(--duration-medium);
     --focus-glow-blur: 1rem;
     --focus-glow-spread: 0.25rem;
@@ -525,7 +525,7 @@
     --duration-hover-out: 280ms;
     --stagger-word: 40ms;
     --stagger-block: 100ms;
-    --distance-reveal: 32px;
+    --distance-reveal: 2rem;
     --scale-media: 1.03;
     --spring-bounce: 0.1;
     --sequence-cap: 1200ms;
@@ -544,13 +544,13 @@
     --surface-kind: flat;
     --expression-shadow: var(--elevation-2);
     --expression-edge: transparent;
-    --overlay-blur: 0px;
+    --overlay-blur: 0rem;
     --overlay-fill: var(--popover);
     --grain-opacity: 0;
-    --ring-width: 2px;
-    --ring-offset: 2px;
+    --ring-width: 0.125rem;
+    --ring-offset: 0.125rem;
     /* The padding between a container and the rounded thing inside it (rounded-concentric). */
-    --concentric-pad: 0px;
+    --concentric-pad: 0rem;
     /* Layout grid (section 11): mobile first. */
     --layout-columns: 4;
     --layout-gutter: 1rem;
@@ -616,7 +616,7 @@
     --control-height: 3rem;
     --control-px: 0.5rem;
     --control-py: 0.5rem;
-    --icon-slot: 1.5rem;
+    --icon-slot: 1rem;
     --pad-x: 1rem;
     --pad-y: 1rem;
     --card-pad: 1.5rem;
@@ -641,7 +641,7 @@
     --control-height: 3.5rem;
     --control-px: 1rem;
     --control-py: 1rem;
-    --icon-slot: 1.5rem;
+    --icon-slot: 1rem;
     --pad-x: 1.5rem;
     --pad-y: 1.5rem;
     --card-pad: 2rem;
@@ -662,21 +662,21 @@
     --gap-label: 0.5rem;
     --gap-field: 2rem;
   }
-  @media (min-width: 640px) {
+  @media (min-width: 40rem) {
     :root {
       --layout-columns: 8;
       --layout-gutter: 1.5rem;
       --layout-margin: 1.5rem;
     }
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 64rem) {
     :root {
       --layout-columns: 12;
       --layout-margin: 2rem;
       --layout-max: 90rem;
     }
   }
-  @media (min-width: 1440px) {
+  @media (min-width: 90rem) {
     :root {
       --layout-margin: 3rem;
     }
@@ -841,9 +841,7 @@
 /* Corner geometry (sections 3a and 7). One outer curve, then subtract the
    full inset at each layer, including the stroke. Regions own their padding. */
 :root {
-  --feather-control-radius: 8px;
-  --feather-min-radius: 4px;
-  --radius-card: 0.75rem;
+  --radius-card: 1.5rem;
   --radius-dialog: 1rem;
   --radius-step: 0.25rem;
 }
@@ -878,23 +876,23 @@
 @property --frame-radius {
   syntax: "<length>";
   inherits: false;
-  initial-value: 0px;
+  initial-value: 0;
 }
 @property --frame-inset {
   syntax: "<length>";
   inherits: false;
-  initial-value: 0px;
+  initial-value: 0;
 }
 @property --frame-stroke {
   syntax: "<length>";
   inherits: false;
-  initial-value: 0px;
+  initial-value: 0;
 }
 :where(.rounded-card, [data-feather-frame]) { --frame-radius: var(--radius-card); }
 :where(.rounded-dialog) { --frame-radius: var(--radius-dialog); }
 :where(.rounded-control) { --frame-radius: var(--feather-control-radius); }
 :where(.rounded-inset) { --frame-radius: min(var(--radius-xs), var(--radius-control)); }
-:where(.border) { --frame-stroke: 1px; }
+:where(.border) { --frame-stroke: 0.0625rem; }
 :where(.p-1) { --frame-inset: var(--spacing); }
 :where(.p-2) { --frame-inset: calc(2 * var(--spacing)); }
 :where(.p-3) { --frame-inset: calc(3 * var(--spacing)); }
@@ -914,10 +912,9 @@
   padding: var(--frame-inset);
   border-width: var(--frame-stroke);
 }
-/* The text line sits centrally inside the fixed frame. Giving the inline
-   inset the same free space preserves all three control heights. */
+/* Center the line vertically. Labeled actions add one grid step on either side. */
 :where(.h-control.px-control.label-centred:not(.control-wrap)) {
-  --frame-inset: max(0px, (var(--control-height) - var(--line-label)) / 2 - var(--frame-stroke));
+  --frame-inset: max(0rem, (var(--control-height) - var(--line-label)) / 2 - var(--frame-stroke));
   padding: var(--frame-inset);
 }
 /* Equal padding already centers the line and icon. The optical correction
@@ -926,7 +923,7 @@
   inset-block-start: 0;
 }
 [data-slot="badge"] {
-  --frame-inset: calc(var(--spacing, 0.25rem) - 1px);
+  --frame-inset: calc(var(--spacing, 0.25rem) - 0.0625rem);
   padding: var(--frame-inset);
   min-block-size: calc(var(--line-caption) + 2 * var(--spacing, 0.25rem));
 }
@@ -937,22 +934,22 @@
 @property --frame-child-radius {
   syntax: "<length>";
   inherits: false;
-  initial-value: 0px;
+  initial-value: 0;
 }
 @property --frame-region {
   syntax: "<length>";
   inherits: false;
-  initial-value: 0px;
+  initial-value: 0;
 }
 @property --frame-inner-pad {
   syntax: "<length>";
   inherits: false;
-  initial-value: 0px;
+  initial-value: 0;
 }
 @property --frame-inner-border {
   syntax: "<length>";
   inherits: false;
-  initial-value: 0px;
+  initial-value: 0;
 }
 :where(.rounded-card, .rounded-dialog, [data-feather-frame]) {
   --frame-content-pad: min(var(--inset-content-y), var(--inset-content-x));
@@ -978,7 +975,7 @@
 
   /* A card inside another surface can itself frame controls. Count the
      inner card's own padding and stroke once, independent of the outer one. */
-  &:where(:has(:is(.rounded-card, .rounded-dialog, [data-feather-frame]).border)) { --frame-inner-border: 1px; }
+  &:where(:has(:is(.rounded-card, .rounded-dialog, [data-feather-frame]).border)) { --frame-inner-border: 0.0625rem; }
   &:where(:has(:is(.rounded-card, .rounded-dialog, [data-feather-frame]) .rounded-control)) {
     --frame-child-radius: calc(var(--feather-control-radius) + var(--frame-inner-pad) + var(--frame-inner-border));
   }
@@ -1051,7 +1048,7 @@
   pointer-events: none;
   inset-inline: 0;
   inset-block-start: 0;
-  border-block-start: 1px solid;
+  border-block-start: 0.0625rem solid;
   border-block-start-color: inherit;
 }
 /* Body bands meet the parent's inner border. Their opposite corners are
@@ -1135,7 +1132,7 @@
 @utility type-heading-1 {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "Outfit Variable", sans-serif));
   --fit-s: min(1, var(--fit-span, 99) / var(--fit-of, var(--layout-columns)));
-  font-size: min(2.5rem, max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0px))) / (max(var(--fit-chars, 0), 0.01) * var(--display-advance))));
+  font-size: min(2.5rem, max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0rem))) / (max(var(--fit-chars, 0), 0.01) * var(--display-advance))));
   line-height: var(--line-heading-1);
   font-weight: var(--heading-weight, 700);
   letter-spacing: calc(-0.02em * var(--script-tracking));
@@ -1143,7 +1140,7 @@
 @utility type-heading-2 {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "Outfit Variable", sans-serif));
   --fit-s: min(1, var(--fit-span, 99) / var(--fit-of, var(--layout-columns)));
-  font-size: min(2rem, max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0px))) / (max(var(--fit-chars, 0), 0.01) * var(--display-advance))));
+  font-size: min(2rem, max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0rem))) / (max(var(--fit-chars, 0), 0.01) * var(--display-advance))));
   line-height: var(--line-heading-2);
   font-weight: var(--heading-weight, 600);
   letter-spacing: calc(-0.015em * var(--script-tracking));
@@ -1214,7 +1211,7 @@
   height: auto !important;
   min-height: var(--control-height);
   max-width: 100%;
-  --wrap-pad: calc(0.5rem - 1px);
+  --wrap-pad: calc(0.5rem - 0.0625rem);
   white-space: normal !important;
 }
 /* A tick box, a radio or a switch beside its words (section 9a): the mark is centred on the first line, however far the words wrap
@@ -1233,9 +1230,9 @@
    Where words wrap, what one side gains the other gives, so the control stays on the 8px grid. */
 @utility label-centred {
   --lift: var(--script-lift, var(--text-lift));
-  --lift-pad: var(--wrap-pad, 0px);
-  padding-block: calc(max(0px, var(--lift-pad) - var(--lift)) + max(0px, 0px - var(--lift) - var(--lift-pad)))
-    calc(max(0px, var(--lift-pad) + var(--lift)) + max(0px, var(--lift) - var(--lift-pad)));
+  --lift-pad: var(--wrap-pad, 0rem);
+  padding-block: calc(max(0rem, var(--lift-pad) - var(--lift)) + max(0rem, 0rem - var(--lift) - var(--lift-pad)))
+    calc(max(0rem, var(--lift-pad) + var(--lift)) + max(0rem, var(--lift) - var(--lift-pad)));
   & > svg {
     position: relative;
     inset-block-start: var(--lift);
@@ -1579,9 +1576,9 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 @utility type-display-xl {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "Outfit Variable", sans-serif));
   --fit-s: min(1, var(--fit-span, 99) / var(--fit-of, var(--layout-columns)));
-  font-size: min(var(--display-xl-size), max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0px))) / (max(var(--fit-chars, 0), var(--display-measure)) * var(--display-advance))));
+  font-size: min(var(--display-xl-size), max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0rem))) / (max(var(--fit-chars, 0), var(--display-measure)) * var(--display-advance))));
   line-height: max(var(--display-xl-leading), var(--script-display-leading));
-  letter-spacing: calc(min(var(--display-xl-tracking) + max(0px, var(--display-xl-size) - 1em) * var(--display-fit-tracking), max(var(--display-xl-tracking), 0px)) * var(--script-tracking));
+  letter-spacing: calc(min(var(--display-xl-tracking) + max(0rem, var(--display-xl-size) - 1em) * var(--display-fit-tracking), max(var(--display-xl-tracking), 0rem)) * var(--script-tracking));
   font-weight: var(--display-weight);
   text-wrap: var(--title-wrap);
   overflow-wrap: anywhere;
@@ -1590,9 +1587,9 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 @utility type-display-l {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "Outfit Variable", sans-serif));
   --fit-s: min(1, var(--fit-span, 99) / var(--fit-of, var(--layout-columns)));
-  font-size: min(var(--display-l-size), max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0px))) / (max(var(--fit-chars, 0), var(--display-measure)) * var(--display-advance))));
+  font-size: min(var(--display-l-size), max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0rem))) / (max(var(--fit-chars, 0), var(--display-measure)) * var(--display-advance))));
   line-height: max(var(--display-l-leading), var(--script-display-leading));
-  letter-spacing: calc(min(var(--display-l-tracking) + max(0px, var(--display-l-size) - 1em) * var(--display-fit-tracking), max(var(--display-l-tracking), 0px)) * var(--script-tracking));
+  letter-spacing: calc(min(var(--display-l-tracking) + max(0rem, var(--display-l-size) - 1em) * var(--display-fit-tracking), max(var(--display-l-tracking), 0rem)) * var(--script-tracking));
   font-weight: var(--display-weight);
   text-wrap: var(--title-wrap);
   overflow-wrap: anywhere;
@@ -1601,9 +1598,9 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 @utility type-display-m {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "Outfit Variable", sans-serif));
   --fit-s: min(1, var(--fit-span, 99) / var(--fit-of, var(--layout-columns)));
-  font-size: min(var(--display-m-size), max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0px))) / (max(var(--fit-chars, 0), var(--display-measure)) * var(--display-advance))));
+  font-size: min(var(--display-m-size), max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0rem))) / (max(var(--fit-chars, 0), var(--display-measure)) * var(--display-advance))));
   line-height: max(var(--display-m-leading), var(--script-display-leading));
-  letter-spacing: calc(min(var(--display-m-tracking) + max(0px, var(--display-m-size) - 1em) * var(--display-fit-tracking), max(var(--display-m-tracking), 0px)) * var(--script-tracking));
+  letter-spacing: calc(min(var(--display-m-tracking) + max(0rem, var(--display-m-size) - 1em) * var(--display-fit-tracking), max(var(--display-m-tracking), 0rem)) * var(--script-tracking));
   font-weight: var(--display-weight);
   text-wrap: var(--title-wrap);
   overflow-wrap: anywhere;
@@ -1612,9 +1609,9 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 @utility type-display-s {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "Outfit Variable", sans-serif));
   --fit-s: min(1, var(--fit-span, 99) / var(--fit-of, var(--layout-columns)));
-  font-size: min(var(--display-s-size), max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0px))) / (max(var(--fit-chars, 0), var(--display-measure)) * var(--display-advance))));
+  font-size: min(var(--display-s-size), max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0rem))) / (max(var(--fit-chars, 0), var(--display-measure)) * var(--display-advance))));
   line-height: max(var(--display-s-leading), var(--script-display-leading));
-  letter-spacing: calc(min(var(--display-s-tracking) + max(0px, var(--display-s-size) - 1em) * var(--display-fit-tracking), max(var(--display-s-tracking), 0px)) * var(--script-tracking));
+  letter-spacing: calc(min(var(--display-s-tracking) + max(0rem, var(--display-s-size) - 1em) * var(--display-fit-tracking), max(var(--display-s-tracking), 0rem)) * var(--script-tracking));
   font-weight: var(--display-weight);
   text-wrap: var(--title-wrap);
   overflow-wrap: anywhere;
@@ -1638,7 +1635,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
    moment), never on the columns: a custom property on a column would reach every element inside it and cost each of
    them its shared style. The fit gate (apps/showcase/e2e/fit.spec.ts) holds every variant to these at a phone, a tablet
    and a desktop width. */
-@media (min-width: 640px) {
+@media (min-width: 40rem) {
   .sm\:col-span-6[data-slot="display-title"],
     .sm\:col-span-6[data-slot="block-title"],
     .sm\:col-span-6[data-slot="statement-fill"],
@@ -1652,7 +1649,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
     --fit-span: 6;
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
   .md\:col-span-8[data-slot="display-title"],
     .md\:col-span-8[data-slot="block-title"],
     .md\:col-span-8[data-slot="statement-fill"],
@@ -1678,7 +1675,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
     --fit-span: 10;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .lg\:col-span-4[data-slot="display-title"],
     .lg\:col-span-4[data-slot="block-title"],
     .lg\:col-span-4[data-slot="statement-fill"],
@@ -1765,7 +1762,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   }
 }
 /* feather-expression's Split: its own 12 columns from 768px, whatever the page grid has there. */
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
   [data-slot="split-start"].md\:col-span-1 [data-slot="display-title"],
     [data-slot="split-start"].md\:col-span-1 [data-slot="block-title"],
     [data-slot="split-start"].md\:col-span-1 [data-slot="statement-fill"],
@@ -1924,13 +1921,13 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   }
 }
 /* Equal columns: a number in feather-expression's Grid, and a split hero's copy cropped to the edge. */
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
   [data-slot="grid"] > [data-slot="number"] > [data-slot="number-value"] {
     --fit-cols: 0.5;
     --fit-pad: 1rem;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   [data-slot="grid"][data-variant="3"] > [data-slot="number"] > [data-slot="number-value"] {
     --fit-cols: 0.3333;
     --fit-pad: 1.3333rem;
@@ -1961,7 +1958,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 [data-slot="hero-film-inset"] [data-slot="display-title"] {
   --fit-pad: calc(2 * var(--layout-margin));
 }
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .lg\:grid-cols-2 > [data-slot="hero-split-copy"] [data-slot="display-title"] {
     --fit-pad: 4.5rem;
   }
@@ -1970,7 +1967,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 .w-2xs[data-slot="timeline-item"] > [data-slot="timeline-when"] {
   --fit-box: 18rem;
 }
-@media (min-width: 640px) {
+@media (min-width: 40rem) {
   .sm\:w-xs[data-slot="timeline-item"] > [data-slot="timeline-when"] {
     --fit-box: 20rem;
   }
@@ -1981,11 +1978,11 @@ html[data-route-transition="circle"]::view-transition-new(root) {
    wins. */
 @layer components {
   [data-slot="hero-eyebrow"] + [data-slot="display-title"] {
-    margin-block-start: max(0px, (var(--display-overhang) * 1em - 1lh) / 2);
+    margin-block-start: max(0rem, (var(--display-overhang) * 1em - 1lh) / 2);
   }
   [data-slot="display-title"]:not(:last-child),
   [data-slot="statement-fill"]:not(:last-child) {
-    margin-block-end: max(0px, (var(--display-overhang) * 1em - 1lh) / 2);
+    margin-block-end: max(0rem, (var(--display-overhang) * 1em - 1lh) / 2);
   }
 }
 /* No word runs past its box in the copy that sits in a narrow cell beside a title or a figure (a number's label, a
@@ -2026,37 +2023,37 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 }
 @utility section-space-s {
   padding-block: 3rem;
-  @media (min-width: 640px) {
+  @media (min-width: 40rem) {
     padding-block: 3.5rem;
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 64rem) {
     padding-block: 4rem;
   }
 }
 @utility section-space-m {
   padding-block: 4rem;
-  @media (min-width: 640px) {
+  @media (min-width: 40rem) {
     padding-block: 5rem;
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 64rem) {
     padding-block: 6rem;
   }
 }
 @utility section-space-l {
   padding-block: 6rem;
-  @media (min-width: 640px) {
+  @media (min-width: 40rem) {
     padding-block: 7rem;
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 64rem) {
     padding-block: 8rem;
   }
 }
 @utility section-space-xl {
   padding-block: 8rem;
-  @media (min-width: 640px) {
+  @media (min-width: 40rem) {
     padding-block: 9rem;
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 64rem) {
     padding-block: 10rem;
   }
 }
@@ -2066,8 +2063,8 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 }
 /* One framing rule for media: a 1px edge at 10% of the text color, inset so it never adds to the box. */
 @utility media-edge {
-  outline: 1px solid color-mix(in oklab, var(--text-primary) 10%, transparent);
-  outline-offset: -1px;
+  outline: 0.0625rem solid color-mix(in oklab, var(--text-primary) 10%, transparent);
+  outline-offset: -0.0625rem;
 }
 /* Glass (surface axis): for overlays only. Without the glass surface the blur is 0 and the fill opaque. */
 @utility overlay-surface {
@@ -2105,8 +2102,8 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 /* The focus axis: a 2px ring, offset 2px, in the brand's focus color. It never changes the element's box. */
 @utility focus-ring {
   &:focus-visible {
-    outline: var(--ring-width, 2px) solid var(--ring-now, var(--ring));
-    outline-offset: var(--ring-offset, 2px);
+    outline: var(--ring-width, 0.125rem) solid var(--ring-now, var(--ring));
+    outline-offset: var(--ring-offset, 0.125rem);
   }
 }
 
@@ -2187,8 +2184,8 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   transition-timing-function: var(--ease-standard);
 }
 [data-sonner-toaster] [data-sonner-toast]:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
 }
 
 /* Neutral media defaults. Brand track height inherits from the active theme. */
@@ -2198,9 +2195,177 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 [data-slot="media-trim"] {
   --media-accent: var(--primary);
   --media-mark: var(--primary-foreground);
-  --media-bar-pitch: 4px;
+  --media-bar-pitch: 0.25rem;
   --media-grip: var(--gap-label);
   --media-target: max(3rem, var(--control-height));
   --media-edge: calc(var(--spacing) * .5);
-  --media-selection-stroke: 1px;
+  --media-selection-stroke: 0.0625rem;
+}
+
+/* Feather semantic geometry. Override the inputs on the root or theme scope.
+   Percentages preserve the reader's default text size. */
+:root, :host {
+  --feather-glow-height: 8rem;
+  --feather-grid-unit: 0.5rem;
+  --feather-text-scale: 100%;
+  --feather-grid: var(--feather-grid-unit);
+  --feather-root-scale: var(--feather-text-scale);
+  --feather-stroke-primary: 0.1875rem;
+  --feather-stroke-secondary: 0.09375rem;
+  --feather-icon-badge: 0.75rem;
+  --feather-icon-body: 1rem;
+  --feather-icon-title: 1.5rem;
+  --feather-icon-large: 2.5rem;
+  --feather-control-radius: var(--feather-grid);
+  --feather-min-radius: calc(var(--feather-grid) / 2);
+  --feather-card-radius: calc(var(--feather-control-radius) + var(--feather-card-gap));
+  --feather-card-gap: calc(2 * var(--feather-grid));
+  --feather-action-extra: var(--feather-grid);
+  --feather-glow-span: 28rem;
+}
+:root { font-size: var(--feather-root-scale); }
+:root:root:root, :host, [data-feather-grid] {
+  --spacing: calc(var(--feather-grid) / 2);
+}
+/* Circle caps the curvature of a control at half of its height. Its card
+   uses the actual control radius plus inset, never an unbounded pill value. */
+[data-feather-shape="sharp"] {
+  --feather-control-radius: 0rem;
+  --feather-min-radius: 0rem;
+  --feather-card-radius: 0rem;
+}
+[data-feather-shape="regular"] {
+  --feather-min-radius: 0.25rem;
+  --feather-control-radius: 0.5rem;
+  --feather-card-radius: calc(var(--feather-control-radius) + var(--feather-card-gap));
+}
+[data-feather-shape="curvy"] {
+  --feather-min-radius: 0.5rem;
+  --feather-control-radius: 1rem;
+  --feather-card-radius: calc(var(--feather-control-radius) + var(--feather-card-gap));
+}
+[data-feather-shape="circle"] {
+  --feather-min-radius: 0.5rem;
+  --feather-control-radius: 100rem;
+  --feather-card-radius: calc(var(--control-height, 3rem) / 2 + var(--feather-card-gap));
+}
+[data-feather-shape] {
+  --radius-xs: var(--feather-min-radius);
+  --radius-control: var(--feather-control-radius);
+  --radius-card: var(--feather-card-radius);
+}
+:is([data-slot="card"], [data-slot="attention-card"], [data-feather-card]) {
+  --feather-curve: var(--feather-card-radius);
+  border-radius: var(--feather-card-radius);
+}
+:is([data-slot="card"], [data-slot="attention-card"], [data-feather-card]).border {
+  --frame-stroke: var(--feather-stroke-secondary);
+  border-width: var(--frame-stroke);
+}
+:is([data-slot="attention-card"], [data-feather-card]:not([data-bleed])),
+[data-slot="card"] > [data-region] {
+  --frame-inset: calc(var(--feather-card-gap) - var(--feather-stroke-secondary));
+  padding: var(--frame-inset);
+}
+[data-slot="card"] > [data-region] {
+  --feather-curve: max(0rem, var(--feather-card-radius) - var(--feather-stroke-secondary));
+}
+:is([data-slot="button"], [data-slot="button-surface"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  border-radius: var(--feather-control-radius);
+}
+:is([data-slot="button"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]).border,
+[data-feather-border="secondary"] {
+  --frame-stroke: var(--feather-stroke-secondary);
+  border-width: var(--frame-stroke);
+}
+[data-feather-border="primary"] {
+  --frame-stroke: var(--feather-stroke-primary);
+  border-width: var(--frame-stroke);
+}
+:is([data-slot="button"], [data-slot="button-surface"])[data-variant="default"]:focus-visible {
+  outline-width: var(--feather-stroke-primary);
+}
+:is(button, [data-slot="button"]).h-control.px-control.label-centred:not(.control-wrap) {
+  padding-inline: calc(var(--frame-inset) + var(--feather-action-extra));
+}
+[data-feather-label] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--feather-grid);
+  padding-block: var(--feather-grid);
+  padding-inline: calc(var(--feather-grid) + var(--feather-action-extra));
+}
+:is([data-slot="badge"], [data-slot="checkbox"], [data-slot="checkbox-indicator"], [data-slot^="radio-group-"],
+    [data-slot="switch"], [data-slot="switch-thumb"], [data-slot="slider-thumb"], [data-slot="slider-track"],
+    [data-slot="progress"], [data-slot="progress-track"], [data-slot="progress-indicator"], [data-slot="media-handle"],
+    [data-slot="avatar"], [data-slot="avatar-fallback"], [data-slot="scroll-area-thumb"],
+    [role="checkbox"], [role="radio"], [role="progressbar"], [role="slider"], .rounded-full, progress) {
+  border-radius: var(--feather-min-radius);
+}
+input[type="range"]::-webkit-slider-thumb { border-radius: var(--feather-min-radius); }
+input[type="range"]::-moz-range-thumb { border-radius: var(--feather-min-radius); }
+progress::-webkit-progress-value { border-radius: var(--feather-min-radius); }
+progress::-webkit-progress-bar { border-radius: var(--feather-min-radius); }
+progress::-moz-progress-bar { border-radius: var(--feather-min-radius); }
+:is(svg.lucide, svg[data-slot="icon"], svg[data-icon-size], [data-feather-icon]) {
+  --glyph-box: var(--feather-icon-body);
+  --glyph-weight: var(--feather-stroke-secondary);
+}
+:is(h1,h2,h3,h4,[data-slot="card-title"],.type-title) svg:is(.lucide,[data-slot="icon"]),
+svg[data-icon-size="title"], [data-feather-icon][data-icon-size="title"] { --glyph-box: var(--feather-icon-title); }
+:is(svg,[data-feather-icon])[data-icon-size="large"] {
+  --glyph-box: var(--feather-icon-large);
+  --glyph-weight: var(--feather-stroke-primary);
+}
+:is(button, [data-slot="button"], [role="button"], .btn) :is(svg.lucide, svg[data-slot="icon"], svg[data-icon-size]) {
+  --glyph-box: var(--feather-icon-body);
+  --glyph-weight: var(--feather-stroke-secondary);
+}
+:is([data-slot="badge"], .badge) :is(svg.lucide, svg[data-slot="icon"], svg[data-icon-size]),
+svg[data-icon-size="badge"], [data-feather-icon][data-icon-size="badge"] {
+  --glyph-box: var(--feather-icon-badge);
+  --glyph-weight: var(--feather-stroke-secondary);
+}
+svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
+  width: var(--glyph-box);
+  height: var(--glyph-box);
+  flex-shrink: 0;
+}
+svg:is(.lucide, [data-slot="icon"], [data-icon-size]) :is(path, circle, line, ellipse, rect, polygon, polyline) {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--glyph-weight);
+}
+/* Small targets crop the same soft field. Text and glyphs stay sharp. */
+:is(.bg-primary, .bg-primary-ink, .text-primary-ink, [data-feather-fill]) {
+  background-size: max(145%, var(--feather-glow-span)) max(180%, var(--feather-glow-height));
+  background-position: calc(50% + var(--fill-x, 0) * 20%) calc(50% + var(--fill-y, 0) * 25%);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.bg-primary, .bg-primary-ink, .text-primary-ink, [data-feather-fill]) { background-position: center; }
+}
+
+/* A quiet action is still operable. Interpolate a coating over the original
+   gradient so switching focus never swaps an image or moves a label. */
+:root, :host {
+  --feather-quiet-fill: color-mix(in oklab, var(--text-primary, CanvasText) 10%, var(--surface-base, Canvas));
+  --feather-quiet-ink: var(--text-primary, CanvasText);
+  --feather-emphasis-time: var(--duration-medium, 280ms);
+}
+[data-feather-emphasis] {
+  --action-wash: transparent;
+  box-shadow: inset 0 0 0 100rem var(--action-wash);
+  transition-property: box-shadow, color, background-color, border-color, scale, transform, opacity;
+  transition-duration: var(--feather-emphasis-time);
+  transition-timing-function: var(--ease-standard, ease-in-out);
+}
+:is(html body, :host) [data-feather-emphasis="neutral"]:not([disabled], [aria-busy="true"]) {
+  --action-wash: var(--feather-quiet-fill);
+  color: var(--feather-quiet-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-feather-emphasis] { transition-duration: 0s; }
+}
+@media (forced-colors: active) {
+  [data-feather-emphasis="primary"] { outline: var(--feather-stroke-primary) solid Highlight; }
 }

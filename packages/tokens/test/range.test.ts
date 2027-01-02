@@ -70,15 +70,17 @@ describe("feather-tokens/4 is additive", () => {
     // Also account for the new radii and perimeter. Replace the known /3 axis
     // values with their expected /4 values, then compare every declaration.
     const before = unmatched(built(v3).css)
-      .replace(/--radius-(xs|step): [^;]+;/g, "--radius-$1: 4px;")
-      .replace(/--radius-control: [^;]+;/g, "--radius-control: 8px;")
-      .replace(/--radius-card: 0px;/g, "--radius-card: 0.75rem;")
+      .replace(/--radius-(xs|step): [^;]+;/g, "--radius-$1: 0.25rem;")
+      .replace(/--radius-control: [^;]+;/g, "--radius-control: 0.5rem;")
+      .replace(/--radius-card: [^;]+;/g, "--radius-card: 1.5rem;")
+      .replace(/--icon-slot: 1.5rem;/g, "--icon-slot: 1rem;")
       .replace(/--radius-dialog: 0px;/g, "--radius-dialog: 1rem;")
       .replace(/[^{}]+(?=\})/g, (block) => {
         const old = Object.fromEntries(Array.from(block.matchAll(/(--[a-z-]+): ([^;]+);/g), m => [m[1], m[2]]))
         return block.replace(/(--(?:control-px|pad-x|inset-(?:header-(?:x|top|bottom)|(?:action|utility|content)-x))): [^;]+;/g,
           (_, token: string) => `${token}: ${old[token.startsWith("--inset-header") ? "--inset-content-y" : token.slice(0, -1) + "y"]};`)
       })
+      .replace(/(?<![\w.])(-?(?:\d*\.)?\d+)px\b/g, (_, value) => String(Number(value) / 16) + "rem")
     const after = unmatched(built({ ...v3, schema: "feather-tokens/4" }).css)
     const added = after.split("\n").filter((line) => !before.split("\n").includes(line))
     expect(added.map((l) => l.trim().split(":")[0])).toEqual(NEW_VARS)

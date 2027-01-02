@@ -99,8 +99,8 @@ describe("scanSource: the rules", () => {
   })
 
   it("holds tokens to the grid, the corner scale and kebab-case", () => {
-    expect(gridProblems("x.css", ":root { --control-height: 3rem; --radius-xs: 4px; --radius-card: 0.75rem; --gap: 1rem; }")).toEqual([])
-    expect(gridProblems("x.css", ":root { --radius-xs: 4px; --radius-control: 8px; }")).toEqual([])
+    expect(gridProblems("x.css", ":root { --control-height: 3rem; --radius-xs: 0.25rem; --radius-card: 1.5rem; --gap: 1rem; }")).toEqual([])
+    expect(gridProblems("x.css", ":root { --radius-xs: 0.25rem; --radius-control: 0.5rem; }")).toEqual([])
     for (const css of ["--radius-xs: 3px", "--radius-card: 0px", "--radius-control: 4px", "--radius-control: 7px", "--radius-control: 0.75rem", "--radius-control: 9999px", "--control-height: 2.75rem", "--gap: 12px", "--radius-card: 0.625rem", "--text-sm--line-height: 1.25rem", "--myToken: 1", "padding: 20px", "line-height: 1.25rem"])
       expect(gridProblems("x.css", `:root { ${css}; }`), css).toHaveLength(1)
   })

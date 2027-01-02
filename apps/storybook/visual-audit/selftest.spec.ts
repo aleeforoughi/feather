@@ -233,16 +233,16 @@ test("Feather CSS keeps each nested frame concentric across density, direction a
         radii: ["21px", "13px", "8px", "4px", "24px", "8px", `${8 + 2 * inset}px`, `${8 + inset}px`, "8px", "8px", "8px"],
         bands: [`${8 + inset}px`, `${7 + inset}px`, `${8 + inset}px`, `${7 + inset}px ${7 + inset}px 0px 0px`, `0px 0px ${7 + inset}px ${7 + inset}px`],
         divider: "1px", footer: Array(4).fill(inset - 1),
-        button: [gap, gap, gap, gap], badge: [4, 4, 4, 4], badgeHeight: 24,
+        button: [gap, gap + 8, gap, gap + 8], badge: [4, 4, 4, 4], badgeHeight: 24,
       })
     }
   }
-  // Text and spacing respond to user preferences but a control stays 8 CSS px.
+  // Corners scale with the root font, including controls.
   for (const size of ["12px", "20px"]) {
     const radii = await page.evaluate(size => {
       document.documentElement.style.fontSize = size
       return [...document.querySelectorAll("#direct input, .rounded-xs, button.h-control")].map(el => getComputedStyle(el).borderRadius)
     }, size)
-    expect(radii).toEqual(["4px", "8px", "8px"])
+    expect(radii).toEqual([0.25, 0.5, 0.5].map(factor => String(factor * parseFloat(size)) + "px"))
   }
 })

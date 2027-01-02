@@ -1,5 +1,10 @@
 # The visual system (milestone V1: visual hygiene)
 
+## Less is more
+
+**Non-negotiable on every branch.** Use the shortest safe path to the person's goal. Adapt complexity to the task and the person's preferences. Allow one emphasized primary action at a time, with an enabled neutral version for every other primary. All screens, layouts, components and atoms inherit Feather's adjustable rem tokens, 0.5rem grid and 100% root default. No fixed pixel dimensions or local UI overrides. Use the same card curve across siblings and the same minimum radius for badges, choice controls, slider handles and progress. [Read the semantic rules](interaction-rules.md) before making UI changes.
+
+
 Every pixel, gap, radius, type size, border, shadow, duration and curve in Feather comes from a finite system. An
 arbitrary value is a defect unless it is a documented optical exception. This page is the law. Tokens implement
 it, components consume it, and three gates enforce it (§12).

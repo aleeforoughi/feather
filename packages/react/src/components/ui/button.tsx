@@ -1,6 +1,7 @@
+import type { ComponentProps } from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Loader2Icon } from "lucide-react"
+import { ArrowRightIcon, CheckIcon, Loader2Icon, Trash2Icon, XIcon, type LucideIcon } from "lucide-react"
 import { cn } from "../../lib/cn"
 import { FillLight } from "../../lib/fill-light"
 import { Icon } from "./icon"
@@ -73,6 +74,7 @@ function Button({
   variant = "default",
   size = "default",
   loading = false,
+  actionIcon,
   disabled,
   focusableWhenDisabled,
   children,
@@ -81,8 +83,16 @@ function Button({
   VariantProps<typeof buttonVariants> & {
     /** Work is under way: `aria-busy`, presses ignored, still focusable, the size kept, a spinner over the label. */
     loading?: boolean
+    /** Choose an action glyph for a translated or specialized label. */
+    actionIcon?: LucideIcon
   }) {
   const busy = loading && !disabled
+  const glyph = actionIcon ?? (typeof children === "string" && !size?.startsWith("icon")
+    ? variant === "destructive" ? Trash2Icon
+      : /^(cancel|dismiss|close)$/i.test(children.trim()) ? XIcon
+      : /^(save|confirm|approve|accept|done)/i.test(children.trim()) ? CheckIcon
+      : ArrowRightIcon
+    : null)
   return (
     <ButtonPrimitive
       data-slot="button"
@@ -96,6 +106,7 @@ function Button({
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     >
+      {glyph && <Icon icon={glyph} aria-hidden="true" />}
       {children}
       {(variant ?? "default") === "default" && <FillLight />}
       {busy && (
@@ -111,4 +122,10 @@ function Button({
   )
 }
 
-export { Button, buttonVariants }
+/** Native behavior for custom interaction regions such as a media thumbnail.
+ * Standalone labeled actions opt into the same insets via data-feather-label. */
+function ButtonSurface({ type = "button", ...props }: ComponentProps<"button">) {
+  return <button type={type} data-slot="button-surface" {...props} />
+}
+
+export { Button, ButtonSurface, buttonVariants }

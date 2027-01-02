@@ -34,7 +34,7 @@ A brand written before `/4` shows these roles from the house defaults.
 
 ## Radius
 
-Rounded corners have a 4px minimum. Buttons and inputs always use 8px. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius.
+Regular corners start at 0.25rem. Buttons and inputs use 0.5rem. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius.
 
 | Child | Padding | Border | Required outer corner |
 | --- | --- | --- | --- |
@@ -71,3 +71,7 @@ For the website layer: four steps between a 360px and a 1440px viewport. Resize 
 ## Durations
 
 <Unstyled><DurationTable /></Unstyled>
+
+## Less is more
+
+**Non-negotiable on every branch.** Use the shortest safe path to the person's goal. Adapt complexity to the task and the person's preferences. Allow one emphasized primary action at a time, with an enabled neutral version for every other primary. All screens, layouts, components and atoms inherit Feather's adjustable rem tokens, 0.5rem grid and 100% root default. No fixed pixel dimensions or local UI overrides. Use the same card curve across siblings and the same minimum radius for badges, choice controls, slider handles and progress. [Read the semantic rules](https://github.com/aleeforoughi/feather/blob/codex/balanced-corners/docs/interaction-rules.md) before making UI changes.

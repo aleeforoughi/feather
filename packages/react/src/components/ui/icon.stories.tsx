@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { CheckIcon, ChevronRightIcon, PlayIcon, SearchIcon, TriangleAlertIcon } from "lucide-react"
-import { Icon } from "./icon"
+import { Icon, FileIcon } from "./icon"
 
 const meta = {
   title: "Atoms/Icon",
@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Draws a lucide icon in a pixel-aligned square slot (16, 20, 24 or 32px, or the density's icon slot) and applies the optical registry, so asymmetric glyphs such as play, triangles and chevrons look centered. Icons in components render through Icon.",
+          "Draws a lucide icon in a pixel-aligned square slot (badge, body, title or large) and applies the optical registry, so asymmetric glyphs such as play, triangles and chevrons look centered. Icons in components render through Icon.",
       },
     },
   },
@@ -25,10 +25,10 @@ export const Default: Story = {}
 export const Sizes: Story = {
   render: () => (
     <div className="flex items-center gap-group text-fg-primary">
+      <Icon icon={SearchIcon} size={12} />
       <Icon icon={SearchIcon} size={16} />
-      <Icon icon={SearchIcon} size={32} />
       <Icon icon={SearchIcon} size={24} />
-      <Icon icon={SearchIcon} size={32} />
+      <Icon icon={SearchIcon} size={40} />
     </div>
   ),
 }
@@ -80,4 +80,14 @@ export const OpticalRegistry: Story = {
       </div>
     )
   },
+}
+
+/** Format labels stay readable if the icon is hidden. */
+export const FileFormats: Story = {
+  render: () => (
+    <div className="grid gap-element">
+      {["Demo.wav", "Scene.mov", "Cover.heic", "Script.pdf", "Archive.zip"].map(name =>
+        <span key={name} className="flex items-center gap-element"><FileIcon fileName={name} />{name}</span>)}
+    </div>
+  ),
 }

@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, PlayIcon, TriangleAlertIcon, TriangleIcon } from "lucide-react"
 import { describe, expect, it } from "vitest"
 import { OPTICAL, OPTICAL_BUDGET, iconName, opticalFor, opticalViewBox, withinBudget } from "../../lib/optical"
-import { Icon, type IconProps } from "./icon"
+import { Icon, fileKind, type IconProps } from "./icon"
 
 const html = (props: IconProps) => renderToStaticMarkup(React.createElement(Icon, props))
 const attr = (markup: string, name: string) => new RegExp(`${name}="([^"]*)"`).exec(markup)?.[1]
@@ -55,16 +55,15 @@ describe("the optical registry", () => {
 
 describe("Icon", () => {
   it("renders the slot size, with a slot and a variant", () => {
-    for (const size of [16, 24, 32] as const) {
+    for (const size of [12, 16, 24, 40] as const) {
       const out = html({ icon: CheckIcon, size })
-      expect(attr(out, "width")).toBe(String(size))
-      expect(attr(out, "height")).toBe(String(size))
+      expect(attr(out, "data-icon-size")).toBe(({ 12: "badge", 16: "body", 24: "title", 40: "large" })[size])
       expect(attr(out, "data-slot")).toBe("icon")
       expect(attr(out, "data-variant")).toBe(String(size))
     }
   })
 
-  it("follows the density's icon slot by default", () => {
+  it("uses the body icon slot by default", () => {
     const out = html({ icon: CheckIcon })
     expect(attr(out, "data-variant")).toBe("slot")
     expect(attr(out, "class")).toContain("size-icon-slot")
@@ -95,5 +94,17 @@ describe("Icon", () => {
   it("is hidden from assistive technology unless it is labelled", () => {
     expect(attr(html({ icon: CheckIcon }), "aria-hidden")).toBe("true")
     expect(attr(html({ icon: CheckIcon, "aria-label": "Done" }), "aria-hidden")).toBeUndefined()
+  })
+})
+
+describe("file types", () => {
+  it.each([
+    ["VOICE.M4A?version=2", "", "audio"], ["song", "audio/wav", "audio"],
+    ["image.HEIC", "", "image"], ["movie.mp4", "image/png", "image"],
+    ["film.webm", "application/octet-stream", "video"], ["caption.vtt", "", "text"],
+    ["archive.zip", "", "archive"], ["table.csv", "", "spreadsheet"],
+    ["font", "font/woff2", "font"], ["unknown", "", "file"],
+  ])("maps %s to its semantic file icon", (fileName, mimeType, expected) => {
+    expect(fileKind(fileName, mimeType)).toBe(expected)
   })
 })

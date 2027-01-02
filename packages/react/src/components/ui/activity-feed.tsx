@@ -66,7 +66,7 @@ function ActivityFeed({ className, children, followKey, emptyText = "Nothing yet
       </div>
       {!pinned && (
         <div data-slot="activity-feed-latest-anchor" className="absolute bottom-4 left-1/2 -translate-x-1/2">
-          <Button type="button" size="sm" data-slot="activity-feed-latest" onClick={() => setPinned(true)} className="rounded-full">
+          <Button type="button" size="sm" data-slot="activity-feed-latest" onClick={() => setPinned(true)} className="rounded-xs">
             <Icon icon={ArrowDownIcon} size={16} /> Latest
           </Button>
         </div>
@@ -148,8 +148,8 @@ function LiveDot({ live = false, tone = "good", className }: { live?: boolean; t
   const color = tone === "bad" ? "bg-destructive" : tone === "info" ? "bg-fg-secondary" : "bg-primary-ink"
   return (
     <span data-slot="live-dot" data-variant={tone} className={cn("relative flex size-2", className)} aria-hidden>
-      {live && <span data-slot="live-dot-ping" className={cn("motion-ping absolute inline-flex size-full rounded-full", color)} />}
-      <span data-slot="live-dot-core" className={cn("relative inline-flex size-2 rounded-full", color)} />
+      {live && <span data-slot="live-dot-ping" className={cn("motion-ping absolute inline-flex size-full rounded-xs", color)} />}
+      <span data-slot="live-dot-core" className={cn("relative inline-flex size-2 rounded-xs", color)} />
     </span>
   )
 }
@@ -160,7 +160,7 @@ function WorkingDots({ className }: { className?: string }) {
   return (
     <span data-slot="working-dots" className={cn("flex gap-2", className)} aria-hidden>
       {[0, 1, 2].map((i) => (
-        <motion.span key={i} data-slot="working-dot" className="size-2 rounded-full bg-primary-ink" animate={m.reduced ? {} : { opacity: [0.2, 1, 0.2] }} transition={{ duration: 1.6, ease: m.ease, repeat: Infinity, delay: i * 0.2 }} />
+        <motion.span key={i} data-slot="working-dot" className="size-2 rounded-xs bg-primary-ink" animate={m.reduced ? {} : { opacity: [0.2, 1, 0.2] }} transition={{ duration: 1.6, ease: m.ease, repeat: Infinity, delay: i * 0.2 }} />
       ))}
     </span>
   )
