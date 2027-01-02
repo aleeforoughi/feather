@@ -358,7 +358,7 @@ const TIP_SLOT = /<p\b[^>]*?data-slot="[\w-]*(?:hint|tip)"[^>]*?className="([^"]
 /** Tokens that hold a size, and the ones that hold a corner (sections 2 and 7). */
 const SIZE_TOKEN = /^--(?:control-(?:height|px|py)|icon-slot|pad-[xy]|card-pad|dialog-pad|gap(?:-\w+)?|group-gap|inset-[\w-]+|layout-(?:gutter|margin|max)|line-[a-z0-9-]+|text-\w+--line-height)$/
 const RADIUS_TOKEN = /^--radius-(?:xs|control|card|dialog)$/
-const CORNERS = new Set(["0px", "0", "0.25rem", "0.5rem", "0.75rem", "1rem", "9999px"])
+const CORNERS = new Set(["4px", "8px", "0px", "0", "0.25rem", "0.5rem", "0.75rem", "1rem", "9999px"])
 const onGrid = (value) => value === "0" || value === "0px" || (/^-?\d*\.?\d+rem$/.test(value) && Number.isInteger(parseFloat(value) * 2))
 
 /** The strict grid (section 2) in a stylesheet: sizes, gaps and line heights are rem in steps of 0.5rem; corners are 4, 8, 12 or 16px. */

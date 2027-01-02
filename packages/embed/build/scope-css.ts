@@ -108,7 +108,18 @@ function withinGlobalAtRule(rule: Rule): boolean {
 function scopeRules(root: postcss.Root, mode: Mode) {
   root.walkRules((rule) => {
     if (withinGlobalAtRule(rule)) return
-    rule.selector = scopeSelectorList(rule.selector, mode)
+    // Flattening removes the priority of unlayered :where() rules over utilities.
+    // Let the root supply one class of specificity so the later rule still wins
+    // against .rounded-card etc. Keep preflight and other layered resets weak.
+    let layered = false
+    for (let parent: Container | undefined = rule.parent; parent; parent = parent.parent as Container | undefined) {
+      if (parent.type === "atrule" && (parent as AtRule).name === "layer") {
+        layered = true
+        break
+      }
+    }
+    const promote = !layered && rule.selector.startsWith(":where(")
+    rule.selector = scopeSelectorList(rule.selector, promote ? { ...mode, within: mode.root } : mode)
   })
 }
 
@@ -120,9 +131,9 @@ function flattenLayers(root: postcss.Root) {
   }
   root.walkAtRules("layer", (at) => {
     if (at.parent !== root) return
-    if (at.nodes === undefined) at.params.split(",").forEach((n) => note(n.trim()))
+    at.params.split(",").forEach((n) => note(n.trim() || "anonymous"))
   })
-  const rank = (layer: string | undefined) => (layer === undefined ? order.length + 1 : (note(layer), order.indexOf(layer)))
+  const rank = (layer: string | undefined) => (layer === undefined ? order.length + 1 : order.indexOf(layer))
   const items: Array<{ layer: string | undefined; node: ChildNode; at: number }> = []
   let at = 0
   for (const node of [...root.nodes]) {

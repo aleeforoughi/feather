@@ -67,13 +67,18 @@ describe("feather-tokens/4 is additive", () => {
     // the font stacks (src/fallbacks.mjs). Without it, the theme is the /3 theme plus the new variables.
     // The shades move from the block of resets into the theme itself (test/mindset.test.ts), so both sides leave them out.
     const unmatched = (css: string) => css.replace(/, "[^"]+ Fallback"/g, "").replace(/^ {2}--shade-.*\n/gm, "")
-    // Also account for the perimeter change. Replace only the known /3 axis
+    // Also account for the new radii and perimeter. Replace the known /3 axis
     // values with their expected /4 values, then compare every declaration.
-    const before = unmatched(built(v3).css).replace(/[^{}]+(?=\})/g, (block) => {
-      const old = Object.fromEntries(Array.from(block.matchAll(/(--[a-z-]+): ([^;]+);/g), m => [m[1], m[2]]))
-      return block.replace(/(--(?:control-px|pad-x|inset-(?:header-(?:x|top|bottom)|(?:action|utility|content)-x))): [^;]+;/g,
-        (_, token: string) => `${token}: ${old[token.startsWith("--inset-header") ? "--inset-content-y" : token.slice(0, -1) + "y"]};`)
-    })
+    const before = unmatched(built(v3).css)
+      .replace(/--radius-(xs|step): [^;]+;/g, "--radius-$1: 4px;")
+      .replace(/--radius-control: [^;]+;/g, "--radius-control: 8px;")
+      .replace(/--radius-card: 0px;/g, "--radius-card: 0.75rem;")
+      .replace(/--radius-dialog: 0px;/g, "--radius-dialog: 1rem;")
+      .replace(/[^{}]+(?=\})/g, (block) => {
+        const old = Object.fromEntries(Array.from(block.matchAll(/(--[a-z-]+): ([^;]+);/g), m => [m[1], m[2]]))
+        return block.replace(/(--(?:control-px|pad-x|inset-(?:header-(?:x|top|bottom)|(?:action|utility|content)-x))): [^;]+;/g,
+          (_, token: string) => `${token}: ${old[token.startsWith("--inset-header") ? "--inset-content-y" : token.slice(0, -1) + "y"]};`)
+      })
     const after = unmatched(built({ ...v3, schema: "feather-tokens/4" }).css)
     const added = after.split("\n").filter((line) => !before.split("\n").includes(line))
     expect(added.map((l) => l.trim().split(":")[0])).toEqual(NEW_VARS)

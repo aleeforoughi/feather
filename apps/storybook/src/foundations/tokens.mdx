@@ -34,8 +34,14 @@ A brand written before `/4` shows these roles from the house defaults.
 
 ## Radius
 
-One shape per brand sets four tiers. A surface that holds a rounded child is one `--radius-step` rounder, so curves
-inside curves stay concentric.
+Rounded corners have a 4px minimum. Buttons and inputs always use 8px. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius.
+
+| Child | Padding | Border | Required outer corner |
+| --- | --- | --- | --- |
+| Small label, 4px | 8px | None | 12px |
+| Button, 8px | 4px | 1px | 13px |
+| Input, 8px | 8px | None | 16px |
+| Button, 8px | 16px | None | 24px |
 
 <Unstyled><RadiusScale /></Unstyled>
 

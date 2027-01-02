@@ -348,47 +348,26 @@ only then a shadow.
 
 ## 7. Concentric corners
 
-Choose the standalone shape from the brand. Feather's default card stays at 12px, regardless of how
-many layers it holds.
+**Every rounded surface has a 4px minimum. Every button and input has an 8px radius.**
+These values hold in all themes, densities, sizes and interaction states. They apply to the visible
+field shell when a borderless native input sits inside it. Status dots and circular artwork are
+geometric shapes. A flush seam inside one continuous surface has no exposed corner.
 
-| Standalone role | Token | Default |
+Start with the innermost control and work outward. At each occupied corner, match the two
+adjacent distances as described in §3a. Count padding, intervening space and the parent border once.
+Do not shrink the control to squeeze it into a smaller shell. Change the shell or the gap.
+
+| Role | Rule | Example |
 |---|---|---|
-| small mark, checkbox, key cap | `--radius-xs` | 4px |
-| button, field, menu item | `--radius-control` | 8px |
-| card, menu, chat box | `--radius-card` | 12px |
-| dialog, sheet | `--radius-dialog` | 16px |
+| Small rounded detail | At least 4px | A thumbnail inset 4px in a button has a 4px radius |
+| Button or input | Always 8px | Density changes the hit area and spacing |
+| Parent with a corner child | Child radius plus rendered edge distance | 8px + 4px padding + 1px border gives 13px |
+| Additional surrounding frame | Repeat with the new child | 13px + 8px gap gives 21px |
 
-The `sharp` shape uses square corners. `soft` and `rounded` use the table. `pill` uses fully rounded
-standalone controls. Avatars, dots, switch thumbs and other intentionally circular marks keep their shape.
-
-**At every occupied corner, use the remaining radius.** First check equal distances (§3a). Subtract the
-measured edge distance, including the parent border, from that corner's actual parent radius. Clamp at
-zero. Use the result as the starting radius for the next level.
-
-```text
-child radius = max(0px, parent radius − inset)
-12px card → 4px inset → 8px child → 4px inset → 4px child → 4px inset → square
-12px menu → 1px border + 8px padding → 3px menu item
-```
-
-A flush band follows the exposed corners and stays square at its interior seam. Controls away from
-a parent corner can keep their standalone shape. A larger inset never enlarges the outer shell.
-
-Feather's `rounded-card`, `rounded-dialog`, `rounded-control` and `rounded-inset` utilities apply
-the calculation automatically. A semantic region or padded group passes the remaining radius through
-to its children, including through unstyled wrappers. CSS style queries carry that value down the tree
-without runtime measurements. Browsers without style queries retain the standalone shape.
-
-For a custom view, use `data-feather-frame`. Its local inputs are `--frame-radius` (defaults to the card
-token), `--frame-inset` (padding), and `--frame-stroke` (border width). Use the matching Feather padding
-and border utilities or set these inputs from tokens on that view. A custom layout that moves a corner
-child with margins or transforms must still pass the rendered gap and radius checks.
-
-```html
-<section data-feather-frame class="border p-2">
-  <div class="rounded-control">…</div>
-</section>
-```
+A standalone surface uses its theme tier. When a container owns a corner, derive its radius from
+the content at that corner. Independently check all four corners, both directions and every density.
+For custom compositions use `data-feather-frame` with the measured inset, stroke and child radius
+mapped to Feather tokens. Validate the rendered result in Storybook.
 
 ## 8. Borders, focus and elevation
 
@@ -627,8 +606,8 @@ three densities, is rendered in the Playwright container and measured through co
   - `font-weight` is in {400, 500, 600, 700}.
   - `line-height` is a whole multiple of 8px.
 - **Corners.** `corners.gap` checks adjacent insets at all four corners. `radius.nesting` compares the
-  measured inset against the remaining parent radius. `radius.tier` checks standalone shapes and accepts
-  correctly derived radii such as 3px inside a bordered menu.
+  measured inset against the remaining parent radius. `radius.tier` checks minimum radii and fixed 8px controls.
+  A parent may have a calculated radius outside the standalone scale.
 - **Icons.** Icon boxes are 16, 24 or 32px.
 - **Whole pixels.** Borders, icons and control edges sit on whole pixels at DPR 1: no fractional x, y, width or
   height.
