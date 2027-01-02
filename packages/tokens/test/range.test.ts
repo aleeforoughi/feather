@@ -63,11 +63,18 @@ const brands = REFERENCES.map((n): [string, () => BrandTokens] => [n, () => {
 describe("feather-tokens/4 is additive", () => {
   it.each(["studio", "portrait", "seed"])("writes the %s theme as its /3 theme plus exactly the new variables", (name) => {
     const v3 = json("golden/v3-brands.json")[name]
-    // The one deliberate change in an existing line: /4 adds each foundation family's metric-matched fallback face to
+    // /4 adds each foundation family's metric-matched fallback face to
     // the font stacks (src/fallbacks.mjs). Without it, the theme is the /3 theme plus the new variables.
     // The shades move from the block of resets into the theme itself (test/mindset.test.ts), so both sides leave them out.
     const unmatched = (css: string) => css.replace(/, "[^"]+ Fallback"/g, "").replace(/^ {2}--shade-.*\n/gm, "")
-    const [before, after] = [unmatched(built(v3).css), unmatched(built({ ...v3, schema: "feather-tokens/4" }).css)]
+    // Also account for the perimeter change. Replace only the known /3 axis
+    // values with their expected /4 values, then compare every declaration.
+    const before = unmatched(built(v3).css).replace(/[^{}]+(?=\})/g, (block) => {
+      const old = Object.fromEntries(Array.from(block.matchAll(/(--[a-z-]+): ([^;]+);/g), m => [m[1], m[2]]))
+      return block.replace(/(--(?:control-px|pad-x|inset-(?:header-(?:x|top|bottom)|(?:action|utility|content)-x))): [^;]+;/g,
+        (_, token: string) => `${token}: ${old[token.startsWith("--inset-header") ? "--inset-content-y" : token.slice(0, -1) + "y"]};`)
+    })
+    const after = unmatched(built({ ...v3, schema: "feather-tokens/4" }).css)
     const added = after.split("\n").filter((line) => !before.split("\n").includes(line))
     expect(added.map((l) => l.trim().split(":")[0])).toEqual(NEW_VARS)
     // Remove the new lines and the theme is the /3 theme, byte for byte.

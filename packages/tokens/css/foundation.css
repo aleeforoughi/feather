@@ -424,24 +424,24 @@
     --elevation-2: 0 4px 12px rgb(0 0 0 / 0.08);
     --elevation-3: 0 12px 32px rgb(0 0 0 / 0.12);
     --control-height: 3rem;
-    --control-px: 1rem;
+    --control-px: 0.5rem;
     --control-py: 0.5rem;
     --icon-slot: 1.5rem;
-    --pad-x: 1.5rem;
+    --pad-x: 1rem;
     --pad-y: 1rem;
     --card-pad: 1.5rem;
     --dialog-pad: 2rem;
     --gap: 1rem;
     --group-gap: 2rem;
     --inset-content-y: 1.5rem;
-    --inset-content-x: 2rem;
+    --inset-content-x: 1.5rem;
     --inset-header-top: 1.5rem;
-    --inset-header-bottom: 1rem;
-    --inset-header-x: 2rem;
+    --inset-header-bottom: 1.5rem;
+    --inset-header-x: 1.5rem;
     --inset-action-y: 1.5rem;
-    --inset-action-x: 2rem;
+    --inset-action-x: 1.5rem;
     --inset-utility-y: 0.5rem;
-    --inset-utility-x: 1rem;
+    --inset-utility-x: 0.5rem;
     --inset-display: 2rem;
     --gap-action: 0.5rem;
     --gap-label: 0.5rem;
@@ -589,24 +589,24 @@
   }
   [data-density="tight"] {
     --control-height: 2.5rem;
-    --control-px: 1rem;
+    --control-px: 0.5rem;
     --control-py: 0.5rem;
     --icon-slot: 1rem;
-    --pad-x: 1rem;
+    --pad-x: 0.5rem;
     --pad-y: 0.5rem;
     --card-pad: 1rem;
     --dialog-pad: 1.5rem;
     --gap: 0.5rem;
     --group-gap: 1.5rem;
     --inset-content-y: 1rem;
-    --inset-content-x: 1.5rem;
-    --inset-header-top: 1.5rem;
-    --inset-header-bottom: 0.5rem;
-    --inset-header-x: 1.5rem;
+    --inset-content-x: 1rem;
+    --inset-header-top: 1rem;
+    --inset-header-bottom: 1rem;
+    --inset-header-x: 1rem;
     --inset-action-y: 1rem;
-    --inset-action-x: 1.5rem;
+    --inset-action-x: 1rem;
     --inset-utility-y: 0.5rem;
-    --inset-utility-x: 1rem;
+    --inset-utility-x: 0.5rem;
     --inset-display: 1.5rem;
     --gap-action: 0.5rem;
     --gap-label: 0.5rem;
@@ -614,24 +614,24 @@
   }
   [data-density="default"] {
     --control-height: 3rem;
-    --control-px: 1rem;
+    --control-px: 0.5rem;
     --control-py: 0.5rem;
     --icon-slot: 1.5rem;
-    --pad-x: 1.5rem;
+    --pad-x: 1rem;
     --pad-y: 1rem;
     --card-pad: 1.5rem;
     --dialog-pad: 2rem;
     --gap: 1rem;
     --group-gap: 2rem;
     --inset-content-y: 1.5rem;
-    --inset-content-x: 2rem;
+    --inset-content-x: 1.5rem;
     --inset-header-top: 1.5rem;
-    --inset-header-bottom: 1rem;
-    --inset-header-x: 2rem;
+    --inset-header-bottom: 1.5rem;
+    --inset-header-x: 1.5rem;
     --inset-action-y: 1.5rem;
-    --inset-action-x: 2rem;
+    --inset-action-x: 1.5rem;
     --inset-utility-y: 0.5rem;
-    --inset-utility-x: 1rem;
+    --inset-utility-x: 0.5rem;
     --inset-display: 2rem;
     --gap-action: 0.5rem;
     --gap-label: 0.5rem;
@@ -639,24 +639,24 @@
   }
   [data-density="spacious"] {
     --control-height: 3.5rem;
-    --control-px: 1.5rem;
+    --control-px: 1rem;
     --control-py: 1rem;
     --icon-slot: 1.5rem;
-    --pad-x: 2rem;
+    --pad-x: 1.5rem;
     --pad-y: 1.5rem;
     --card-pad: 2rem;
     --dialog-pad: 2.5rem;
     --gap: 1.5rem;
     --group-gap: 2.5rem;
     --inset-content-y: 2rem;
-    --inset-content-x: 2.5rem;
+    --inset-content-x: 2rem;
     --inset-header-top: 2rem;
-    --inset-header-bottom: 1.5rem;
-    --inset-header-x: 2.5rem;
+    --inset-header-bottom: 2rem;
+    --inset-header-x: 2rem;
     --inset-action-y: 2rem;
-    --inset-action-x: 2.5rem;
+    --inset-action-x: 2rem;
     --inset-utility-y: 1rem;
-    --inset-utility-x: 1.5rem;
+    --inset-utility-x: 1rem;
     --inset-display: 3rem;
     --gap-action: 1rem;
     --gap-label: 0.5rem;
@@ -777,13 +777,13 @@
   height: var(--icon-slot);
 }
 @utility px-control {
-  padding-inline: var(--control-px);
+  padding-inline: var(--control-py);
 }
 @utility py-control {
   padding-block: var(--control-py);
 }
 @utility px-container {
-  padding-inline: var(--pad-x);
+  padding-inline: var(--pad-y);
 }
 @utility py-container {
   padding-block: var(--pad-y);
@@ -836,67 +836,129 @@
 @utility press {
   scale: var(--press-scale);
 }
-/* Corners (docs/visual-system.md section 7) follow the layer: 4px for a small mark, 8px for a control, 12px for the
-   container of controls, 16px for a container of containers, which is the largest. A card finds out what it holds with
-   :has(), so curves inside curves are always tighter and no component needs to know where it sits. --surface-extra does
-   not inherit, so a card's own nesting never leaks into the cards inside it. */
+/* Corner geometry (sections 3a and 7). One outer curve, then subtract the
+   full inset at each layer, including the stroke. Regions own their padding. */
 :root {
   --radius-card: 0.75rem;
   --radius-dialog: 1rem;
   --radius-step: 0.25rem;
 }
-@property --surface-extra {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
 @utility rounded-card {
-  border-radius: min(calc(var(--radius-card) + var(--radius-step) * var(--surface-extra)), var(--radius-dialog));
+  border-radius: var(--radius-card);
 }
 @utility rounded-dialog {
   border-radius: var(--radius-dialog);
 }
-/* A small mark inside a control's curve but not flush with it (a tooltip's arrow, a key cap in a tooltip): 4px, one step
-   under the control, and square where the control is square. */
 @utility rounded-inset {
   border-radius: max(0px, min(var(--radius-xs), calc(var(--radius-control) - var(--radius-step))));
 }
-.rounded-card:has(.rounded-card) {
-  --surface-extra: 1;
-}
-
-/* Regions (docs/visual-system.md section 3a): each semantic region owns its inset, by role, scaled by density.
-   content and utility are axis insets (block and inline), action and display are perimeter insets (all sides equal),
-   header is directional (more above than below, so the heading attaches to what follows). A shell divided into
-   regions has no padding of its own. */
 @utility inset-content {
-  padding-block: var(--inset-content-y);
-  padding-inline: var(--inset-content-x);
+  padding: var(--inset-content-y);
 }
 @utility inset-header {
-  padding: var(--inset-header-top) var(--inset-header-x) var(--inset-header-bottom);
+  padding: var(--inset-content-y);
 }
 @utility inset-action {
-  padding-block: var(--inset-action-y);
-  padding-inline: var(--inset-action-x);
-}
-/* A header attaches to the content directly below it (section 3a): with no boundary between them, the content's top
-   inset collapses, so the header's smaller bottom inset alone sets the heading-to-body distance. A divider or surface
-   change between them is a boundary (data-boundary on the content), and both insets stay. */
-[data-region="header"] + [data-region="content"]:not([data-boundary]) {
-  padding-block-start: 0;
-}
-/* Actions attach the same way to the text or fields they act on, so the space above them is one inset, not two. */
-:is([data-region="header"], [data-region="content"]) + [data-region="action"]:not([data-boundary]) {
-  padding-block-start: 0;
+  padding: var(--inset-action-y);
 }
 @utility inset-utility {
-  padding-block: var(--inset-utility-y);
-  padding-inline: var(--inset-utility-x);
+  padding: var(--inset-utility-y);
 }
 @utility inset-display {
   padding: var(--inset-display);
 }
+
+/* A view opts in with data-feather-frame. It can set --frame-radius,
+   --frame-inset and --frame-stroke. Semantic utilities supply them automatically.
+   Frame inputs are local. Only the radius left for descendants is inherited. */
+@property --frame-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --frame-inset {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --frame-stroke {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+:where(.rounded-card, [data-feather-frame]) { --frame-radius: var(--radius-card); }
+:where(.rounded-dialog) { --frame-radius: var(--radius-dialog); }
+:where(.rounded-control) { --frame-radius: var(--radius-control); }
+:where(.rounded-inset) { --frame-radius: min(var(--radius-xs), var(--radius-control)); }
+:where(.border) { --frame-stroke: 1px; }
+:where(.p-1) { --frame-inset: var(--spacing); }
+:where(.p-2) { --frame-inset: calc(2 * var(--spacing)); }
+:where(.p-3) { --frame-inset: calc(3 * var(--spacing)); }
+:where(.p-4) { --frame-inset: calc(4 * var(--spacing)); }
+:where(.p-6) { --frame-inset: calc(6 * var(--spacing)); }
+:where(.p-8) { --frame-inset: calc(8 * var(--spacing)); }
+:where(.p-10) { --frame-inset: calc(10 * var(--spacing)); }
+:where(.p-12) { --frame-inset: calc(12 * var(--spacing)); }
+:where(.px-container, .py-container) { --frame-inset: var(--pad-y); }
+:where(.px-control, .py-control) { --frame-inset: var(--control-py); }
+:where(.inset-content, .inset-header) { --frame-inset: var(--inset-content-y); }
+:where(.inset-action) { --frame-inset: var(--inset-action-y); }
+:where(.inset-display) { --frame-inset: var(--inset-display); }
+:where(.inset-utility) { --frame-inset: var(--inset-utility-y); }
+[data-feather-frame] {
+  padding: var(--frame-inset);
+  border-width: var(--frame-stroke);
+}
+/* The text line sits centrally inside the fixed frame. Giving the inline
+   inset the same free space preserves all three control heights. */
+:where(.h-control.px-control.label-centred:not(.control-wrap)) {
+  --frame-inset: max(0px, (var(--control-height) - var(--line-label)) / 2 - var(--frame-stroke));
+  padding: var(--frame-inset);
+}
+[data-slot="badge"] {
+  --frame-inset: calc(var(--spacing, 0.25rem) - 1px);
+  padding: var(--frame-inset);
+  min-block-size: calc(var(--line-caption) + 2 * var(--spacing, 0.25rem));
+}
+
+/* Alternate inherited channels using the nearest ancestor's computed style.
+   This avoids a custom property cycle even at unbounded nesting depth. A
+   transparent semantic region consumes space without drawing a second shell.
+   The unlayered rule also applies in consumers using prebuilt theme CSS. */
+:where(.rounded-card, .rounded-dialog, .rounded-control, .rounded-inset, [data-feather-frame]) {
+  --feather-turn: a;
+  --feather-curve: var(--frame-radius);
+  --feather-room-a: max(0px, var(--feather-curve) - var(--frame-inset) - var(--frame-stroke));
+  border-radius: var(--feather-curve);
+}
+/* Padded groups relay the same inset across otherwise transparent wrappers. */
+@container style(--feather-turn: a) {
+  :where(.rounded-card, .rounded-dialog, .rounded-control, .rounded-inset, [data-feather-frame], [data-region], .p-1, .p-2, .p-3, .p-4, .p-6, .p-8, .p-10, .p-12, .px-container, .inset-utility, .inset-content, .inset-action, .inset-display, .inset-header, img) {
+    --feather-turn: b;
+    --feather-room-a: inherit;
+    --feather-curve: var(--feather-room-a);
+    --feather-room-b: max(0px, var(--feather-curve) - var(--frame-inset) - var(--frame-stroke));
+  }
+}
+@container style(--feather-turn: b) {
+  :where(.rounded-card, .rounded-dialog, .rounded-control, .rounded-inset, [data-feather-frame], [data-region], .p-1, .p-2, .p-3, .p-4, .p-6, .p-8, .p-10, .p-12, .px-container, .inset-utility, .inset-content, .inset-action, .inset-display, .inset-header, img) {
+    --feather-turn: a;
+    --feather-room-b: inherit;
+    --feather-curve: var(--feather-room-b);
+    --feather-room-a: max(0px, var(--feather-curve) - var(--frame-inset) - var(--frame-stroke));
+  }
+}
+/* Body bands meet the parent's inner border. Their opposite corners are
+   square at the interior seam. */
+:where(.rounded-card, .rounded-dialog, [data-feather-frame]) > :where(.rounded-t-card, .rounded-t-dialog, img:first-child) {
+  border-start-start-radius: var(--feather-curve);
+  border-start-end-radius: var(--feather-curve);
+}
+:where(.rounded-card, .rounded-dialog, [data-feather-frame]) > :where(.rounded-b-card, .rounded-b-dialog, img:last-child) {
+  border-end-start-radius: var(--feather-curve);
+  border-end-end-radius: var(--feather-curve);
+}
+
 @utility gap-action {
   gap: var(--gap-action);
 }

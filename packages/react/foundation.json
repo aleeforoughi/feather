@@ -239,6 +239,21 @@
       ]
     },
     {
+      "name": "audio-player",
+      "level": "molecule",
+      "file": "src/components/ui/audio-player.tsx",
+      "exports": [
+        "AudioPlayer"
+      ],
+      "slots": [
+        "media-player"
+      ],
+      "stories": [
+        "Default",
+        "Disabled"
+      ]
+    },
+    {
       "name": "avatar",
       "level": "atom",
       "file": "src/components/ui/avatar.tsx",
@@ -276,6 +291,7 @@
       ],
       "slots": [],
       "stories": [
+        "Attention",
         "Default",
         "Destructive",
         "Ghost",
@@ -816,6 +832,26 @@
       ]
     },
     {
+      "name": "media-clip",
+      "level": "molecule",
+      "file": "src/components/ui/media-clip.tsx",
+      "exports": [
+        "MediaClip"
+      ],
+      "slots": [
+        "media-clip",
+        "media-clip-body",
+        "media-clip-caption",
+        "media-clip-handle",
+        "media-clip-strip"
+      ],
+      "stories": [
+        "Default",
+        "Disabled",
+        "Selected"
+      ]
+    },
+    {
       "name": "media-gallery",
       "level": "molecule",
       "file": "src/components/ui/media-gallery.tsx",
@@ -838,6 +874,36 @@
       "stories": [
         "Default",
         "Empty"
+      ]
+    },
+    {
+      "name": "media-trim",
+      "level": "molecule",
+      "file": "src/components/ui/media-trim.tsx",
+      "exports": [
+        "MediaTrim",
+        "MediaWaveform"
+      ],
+      "slots": [
+        "media-empty",
+        "media-handle",
+        "media-ink",
+        "media-marker",
+        "media-muted",
+        "media-playhead",
+        "media-rail",
+        "media-section",
+        "media-selection",
+        "media-track",
+        "media-trim",
+        "media-waveform"
+      ],
+      "stories": [
+        "Audio",
+        "Disabled",
+        "Loading",
+        "Unavailable",
+        "Video"
       ]
     },
     {
