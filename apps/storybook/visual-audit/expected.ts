@@ -78,10 +78,10 @@ export const RADIUS_STEP: Record<string, number> = { sharp: 0, soft: 4, rounded:
 
 /** Region insets per density, in px (section 3a): [top, right, bottom, left]. */
 export const REGION_INSETS: Record<string, Record<string, [number, number, number, number]>> = {
-  content: { tight: [16, 24, 16, 24], default: [24, 32, 24, 32], spacious: [32, 40, 32, 40] },
-  header: { tight: [24, 24, 8, 24], default: [24, 32, 16, 32], spacious: [32, 40, 24, 40] },
-  action: { tight: [16, 24, 16, 24], default: [24, 32, 24, 32], spacious: [32, 40, 32, 40] },
-  utility: { tight: [8, 16, 8, 16], default: [8, 16, 8, 16], spacious: [16, 24, 16, 24] },
+  content: { tight: [16, 16, 16, 16], default: [24, 24, 24, 24], spacious: [32, 32, 32, 32] },
+  header: { tight: [16, 16, 16, 16], default: [24, 24, 24, 24], spacious: [32, 32, 32, 32] },
+  action: { tight: [16, 16, 16, 16], default: [24, 24, 24, 24], spacious: [32, 32, 32, 32] },
+  utility: { tight: [8, 8, 8, 8], default: [8, 8, 8, 8], spacious: [16, 16, 16, 16] },
   display: { tight: [24, 24, 24, 24], default: [32, 32, 32, 32], spacious: [48, 48, 48, 48] },
 }
 
@@ -227,7 +227,8 @@ export const RULES: Record<string, string> = {
   "regions.inset": "a data-region uses its role's inset for its density (section 3a)",
   "regions.shell": "a shell divided into regions has no padding of its own",
   "radius.tier": "border-radius is in the theme's tier set",
-  "radius.nesting": "flush child radius is at most its parent's",
+  "corners.gap": "each corner has equal adjacent gaps",
+  "radius.nesting": "each inner radius equals its parent radius less the inset, clamped to zero",
   "icons.size": "icon box is 16/20/24/32",
   "pixels.whole": "borders, icons and control frames sit on whole pixels",
   "motion.all": "no transition-property all on a running transition",

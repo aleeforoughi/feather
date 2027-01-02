@@ -39,9 +39,9 @@ values move onto the system.
 ## 1. Laws
 
 1. Use a token wherever one expresses the intent. Never use a raw number.
-2. Every measurement is in rem, in steps of **0.5rem** (8px at the 16px default): space, padding, margin, height, width,
-   icons and line heights. There is no half step. Text sizes are in rem and letter spacing in em; hairlines (1px
-   borders, the 2px focus line) are not spacing.
+2. Use the **0.5rem** grid (8px at the 16px default) for spacing, sizes, icons and line heights.
+   Split the available room equally around fixed labels and badges (§3). Nested radii follow the actual
+   inset (§7). Text sizes use rem, tracking uses em and borders and focus rings use px.
 3. Equal roles get equal geometry. Every control in a row shares one height, one border width and one radius
    tier.
 4. Hierarchy comes from emphasis (color and contrast), never from ad-hoc thickness, size or opacity.
@@ -99,9 +99,10 @@ semantic density:
 | brand density → | `compact` → **tight** | `comfortable` → **default** | `spacious` → **spacious** |
 |---|---|---|---|
 | control height | 40px | **48px** | 56px |
-| control padding (y × x) | 8 × 16 | 8 × 16 | 16 × 24 |
+| control padding tokens (all sides) | 8 | 8 | 16 |
+| fixed frame, edge to 24px label | 8 | 12 | 16 |
 | icon slot in a control | 16px | 24px | 24px |
-| container padding (y × x) | 8 × 16 | 16 × 24 | 24 × 32 |
+| container padding (all sides) | 8 | 16 | 24 |
 | element gap | 8px | 16px | 24px |
 | group gap | 16px | 24px | 32px |
 
@@ -120,7 +121,7 @@ How density is applied:
 
 The frame is:
 - height `--control-height`, `box-sizing: border-box`, with the border inside the height;
-- the same radius tier (`--radius-control`);
+- the same standalone radius tier (`--radius-control`), adjusted inside a frame (§7),
 - the same 1px border when a border exists;
 - the same icon slot, and the same 8px icon gap;
 - the same type role (`label` on buttons, `body` in fields);
@@ -135,7 +136,11 @@ A row `[Input][Select][Button]` is one continuous band. An icon-only control is 
 - `lg` → spacious;
 - `icon-xs`, `icon-sm`, `icon` and `icon-lg` → square frames of the same three heights.
 
-No fourth height exists.
+Fixed text controls using `h-control px-control label-centred` divide the difference between control
+height and label line height equally above and below the label. Match that distance on each side. For a
+48px control, 24px line and 1px border, this gives 11px padding plus the border on every edge.
+Badges use a 4px gap including their border. A 16px caption has a 24px minimum badge height. Longer
+labels and larger script metrics can grow without clipping.
 
 **Targets.** Every interactive element has a hit area of at least 48 × 48px.
 - A text-entry field (input, textarea, contenteditable) is its own target. It cannot carry an extended hit area,
@@ -145,8 +150,7 @@ No fourth height exists.
 - **A list item is a control row.** Select, dropdown-menu and navigation items are `min-h-control`: the control height
   of the density, growing only if the label wraps. A select's items use the trigger's type role (`type-body`), so
   the chosen value reads the same open and closed, and its list is at least as wide as the trigger and grows to fit its
-  longest option. The list insets its items by one step (8px), so item text lines up with the trigger's text at
-  default density, and the list's corner is one step larger than the items' (section 7).
+  longest option. The list insets its items by one step (8px). Include its border in the corner calculation (§7).
 - A control whose label wraps grows by its extra lines instead of clipping: its control height is then a minimum
   (`min-h-(--control-height)`), never a cap.
 - The nearest `data-density` governs. A plan's own density (set by the web manifestation from `plan.density`)
@@ -155,66 +159,40 @@ No fourth height exists.
   pin a height. A tight 40px control and a 16px
 checkbox reach it through an invisible extended hit area (`::after` inset), never by growing visually.
 
-## 3a. Regions: who owns the space
+## 3a. Equal gaps at every corner
 
-Spacing comes from the **role of each region**, never mechanically from the parent or the neighbours. A
-container divided into semantic regions has **no padding of its own**: the shell gives structure, and every
-region owns its inset.
+**This rule is mandatory in Feather and all themes.** For a child that occupies a corner, measure
+the two adjacent distances from the outer border of the parent to the outer border of the child.
 
-```text
-Dialog (shell: padding 0)
-├── header   inset-header    directional: 24 above, 16 below, 32 at the sides
-├── content  inset-content   axis: 24 block, 32 inline
-└── action   inset-action    axis: 24 block, 32 inline
-               └── buttons   gap-action 8
-                     └── a button keeps its own control padding
-```
+| Corner | Gaps that must match |
+|---|---|
+| Top left | top = left |
+| Top right | top = right |
+| Bottom right | bottom = right |
+| Bottom left | bottom = left |
 
-**Four kinds of spacing.** Never collapse them into one value:
+For a frame that surrounds its content, use the same inset on all sides. Check the four pairs again
+inside every card, view, action group, button and badge. A middle item in a row does not own the corners
+of the row. The rule applies in both directions and at every density. Never add a second inset to move
+one edge. Borders count toward the distance. Focus rings and shadows do not change the box.
 
-| kind | owned by | tokens |
-|---|---|---|
-| component padding | the component (a button, an input) | `px-control`, `py-control` |
-| region inset | the region, by role | `inset-content`, `inset-header`, `inset-action`, `inset-utility`, `inset-display` |
-| inter-element gap | the parent of siblings | `gap-action` (button↔button), `gap-label` (label↔input), `gap-element` (heading↔body), `gap-field` (field↔field), `gap-group` |
-| region separation | the boundary | a divider, a surface change or a strong space. It starts a new spacing context. |
+A surface with several regions has zero shell padding. Give each region its own full perimeter, including
+where it meets another region. A single-region surface carries its own `data-region` and inset utility.
+The values below are CSS padding in px at the default font size.
 
-**Region roles.** Mark each region with `data-region`; that tells the audit its pattern:
+| `data-region` | Utility | Tight | Default | Spacious |
+|---|---|---|---|---|
+| `header` | `inset-header` | 16 | 24 | 32 |
+| `content` | `inset-content` | 16 | 24 | 32 |
+| `action` | `inset-action` | 16 | 24 | 32 |
+| `utility` | `inset-utility` | 8 | 8 | 16 |
+| `display` | `inset-display` | 24 | 32 | 48 |
 
-| `data-region` | for | pattern | tight | default | spacious |
-|---|---|---|---|---|---|
-| `content` | body, forms, information, settings | **axis**: T = B, L = R, inline ≥ block | 16 / 24 | 24 / 32 | 32 / 40 |
-| `header` | a heading attached to what follows | **directional**: L = R, top > bottom | 24 · 24 · 8 | 24 · 32 · 16 | 32 · 40 · 24 |
-| `action` | footers, action bars, decisions | **axis**: the content's sides, so buttons start on the text's edge | 16 / 24 | 24 / 32 | 32 / 40 |
-| `utility` | toolbars, filters, metadata | **axis** | 8 / 16 | 8 / 16 | 16 / 24 |
-| `display` | empty states, presentation, centered panels | **perimeter** | 24 | 32 | 48 |
-
-Axis values are given as block / inline. Header values are top · sides · bottom. Gaps per density: action 8 · 8
-· 16, label 8 · 8 · 8, field 16 · 24 · 32, group 24 · 32 · 40, and heading↔body is the element gap (8 · 16 · 24).
-
-**Proximity.** Distance says what belongs together, so each level is at least twice the one inside it: a label, its field
-and its tip are 8 apart; the next field is 24 away; the next group of fields 32. A button that sends one field is 16 from
-it. The rendered audit fails when a field's own parts are not clearly closer than the next field (`spacing.proximity`).
-
-**Rules.**
-1. **Same role, same inset.** A dialog footer, a card's action area and a sheet footer all use `inset-action`.
-2. **One edge.** Every region of a surface starts and ends on the same line: a header's title, the body's text and the
-   footer's first button share it. A quiet button with no edge of its own is pulled out by its padding, so its words do.
-3. **Equivalent edges match.** A perimeter region has all four sides equal, and an axis region has
-   top = bottom and left = right. Only a header is directional, and its asymmetry ties it to the content below.
-4. **A header attaches to the content below it.** When content follows a header directly with no boundary,
-   the content's top inset collapses to 0, and the header's bottom inset (16 by default) alone sets the
-   heading-to-body distance. A divider or surface change between them is a boundary (`data-boundary` on the
-   content region), and both insets stay. Actions attach the same way to the text or fields they act on, unless a
-   divider or surface change (a card's or dialog's footer) sets them apart.
-5. **A single-region surface** (a card that is only content) puts the region on the surface itself
-   (`data-region="content"` with `inset-content`). A surface with several regions keeps padding 0.
-6. **Ownership nests.** The shell owns structure, a region its inset, a group its gap, and a control its padding.
-7. **Optical correction comes last**, inside the §9 budget, only after the structural spacing is right.
-
-`p-card` and `p-dialog` are retired: a surface's spacing is always a region's. The rendered audit checks every
-`data-region` against its pattern and density values, and checks that a shell holding regions has no padding.
-Static hygiene checks that each region uses its inset utility.
+Use `gap-action` between buttons, `gap-label` between a label and its field, `gap-element` between a
+heading and body, `gap-field` between fields and `gap-group` between groups. At default density the
+label, field and tip sit 8px apart, the next field is 24px away and the next group starts 32px away.
+The audit checks proximity, region ownership, shell padding and the four adjacent gaps independently.
+Retired utilities `p-card` and `p-dialog` must stay out of new components.
 
 ## 4. Typography roles
 
@@ -275,10 +253,9 @@ together. `Icon` turns the glyphs that point along the line (arrows, chevrons, r
 | heading 3, 2, 1, display | 32, 40, 48, 56 | 40, 56, 64, 80 | as Latin |
 | face | the brand's | Vazirmatn, then the brand's | the brand's |
 
-**Optical centre.** A font's own ascent and descent can hold its letters off the middle of the line. `text-lift.mjs`
-measures every font Feather ships; the theme writes the offset as `--text-lift` (in em, so it grows with the text), and
-`label-centred` takes it back on buttons, badges and fields without moving their icons. It moves padding from one side to the other and
-never adds any, so the control keeps its height on the grid. Most fonts need none.
+**Optical centre.** `text-lift.mjs` measures the offset of each font. The theme supplies `--text-lift`
+in em. Keep the fixed frame and badge padding equal. Where text wraps, `label-centred` can redistribute
+optical space within the line without changing overall control height.
 
 ## 5. Emphasis: one hierarchy for text, icons and borders
 
@@ -369,34 +346,49 @@ The surface tokens are:
 `--scrim` dims the page behind a dialog or sheet (`bg-scrim`). A component never invents its own gray. **Depth order:** surface tone first, then a border, then overlap, and
 only then a shadow.
 
-## 7. Radius and shape: a hierarchy
+## 7. Concentric corners
 
-A corner follows the layer, so a curve inside a curve is always tighter:
+Choose the standalone shape from the brand. Feather's default card stays at 12px, regardless of how
+many layers it holds.
 
-| layer | token | size |
+| Standalone role | Token | Default |
 |---|---|---|
-| a small mark: a checkbox, a key cap, a badge that is not a pill | `--radius-xs` | 0.25rem (4px) |
-| **primary**, a control: button, field, menu item | `--radius-control` | 0.5rem (8px) |
-| **secondary**, the container of controls: card, menu, chat box | `--radius-card` | 0.75rem (12px) |
-| **tertiary**, a container of containers: dialog, sheet, a card holding cards | `--radius-dialog` | 1rem (16px), the largest |
+| small mark, checkbox, key cap | `--radius-xs` | 4px |
+| button, field, menu item | `--radius-control` | 8px |
+| card, menu, chat box | `--radius-card` | 12px |
+| dialog, sheet | `--radius-dialog` | 16px |
 
-A brand's `shape` picks `sharp` (every corner 0), `soft` or `rounded` (the sizes above), or `pill` (controls full, the
-rest above). `soft` and `rounded` are now the same. Nothing else exists: any other corner fails `pnpm hygiene`.
+The `sharp` shape uses square corners. `soft` and `rounded` use the table. `pill` uses fully rounded
+standalone controls. Avatars, dots, switch thumbs and other intentionally circular marks keep their shape.
 
-- **It is automatic.** `rounded-card` and `rounded-dialog` compute their radius from their content (`:has()`),
-  so no component needs to know where it is placed. A card holding a card takes the dialog's corner, and none goes past it. The extra step lives in `--surface-extra`, a property that
-  does not inherit, so a container's nesting never leaks into the surfaces inside it. The tokens are
-  `--radius-xs`, `--radius-control`, `--radius-card`, `--radius-dialog` and `--radius-step`.
-- **Marks that sit inside a control's curve** (a tooltip's arrow, a key cap in a tooltip) use `rounded-inset`: 4px, and
-  square where the control is square.
-- **Flush children match.** A child flush with its container on two sides (a clipped image, a header band) takes
-  the container's corner, never a larger one.
-- **The audit checks it** (`radius.nesting`). A rounded surface inside a rounded surface must be at least one step
-  smaller, unless it is flush.
-- **Full radius** is a shape, not a level. Avatars, status dots, pill badges, switch tracks and thumbs, and the
-  `pill` shape's controls use it, and it is never a decorative default.
-- `rounded-sm`, `rounded-md`, `rounded-lg` and `rounded-xl` never appear in components; the semantic tiers replace
-  them.
+**At every occupied corner, use the remaining radius.** First check equal distances (§3a). Subtract the
+measured edge distance, including the parent border, from that corner's actual parent radius. Clamp at
+zero. Use the result as the starting radius for the next level.
+
+```text
+child radius = max(0px, parent radius − inset)
+12px card → 4px inset → 8px child → 4px inset → 4px child → 4px inset → square
+12px menu → 1px border + 8px padding → 3px menu item
+```
+
+A flush band follows the exposed corners and stays square at its interior seam. Controls away from
+a parent corner can keep their standalone shape. A larger inset never enlarges the outer shell.
+
+Feather's `rounded-card`, `rounded-dialog`, `rounded-control` and `rounded-inset` utilities apply
+the calculation automatically. A semantic region or padded group passes the remaining radius through
+to its children, including through unstyled wrappers. CSS style queries carry that value down the tree
+without runtime measurements. Browsers without style queries retain the standalone shape.
+
+For a custom view, use `data-feather-frame`. Its local inputs are `--frame-radius` (defaults to the card
+token), `--frame-inset` (padding), and `--frame-stroke` (border width). Use the matching Feather padding
+and border utilities or set these inputs from tokens on that view. A custom layout that moves a corner
+child with margins or transforms must still pass the rendered gap and radius checks.
+
+```html
+<section data-feather-frame class="border p-2">
+  <div class="rounded-control">…</div>
+</section>
+```
 
 ## 8. Borders, focus and elevation
 
@@ -634,7 +626,9 @@ three densities, is rendered in the Playwright container and measured through co
   - `font-size` is on the scale.
   - `font-weight` is in {400, 500, 600, 700}.
   - `line-height` is a whole multiple of 8px.
-- **Radius.** `border-radius` is in the theme's tier set. A flush-nested child's radius is at most its parent's.
+- **Corners.** `corners.gap` checks adjacent insets at all four corners. `radius.nesting` compares the
+  measured inset against the remaining parent radius. `radius.tier` checks standalone shapes and accepts
+  correctly derived radii such as 3px inside a bordered menu.
 - **Icons.** Icon boxes are 16, 24 or 32px.
 - **Whole pixels.** Borders, icons and control edges sit on whole pixels at DPR 1: no fractional x, y, width or
   height.

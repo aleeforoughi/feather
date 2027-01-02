@@ -241,7 +241,6 @@ export function install(c: Consts): void {
     })
   }
   const isFull = (k: Corner) => (k.pct !== null ? k.pct >= 50 : k.px >= 9999)
-  const maxRadius = (el: Element) => Math.max(...corners(el).map((k) => (isFull(k) ? 1e9 : k.pct !== null ? 0 : k.px)))
   const fmtCorner = (k: Corner) => (k.pct !== null ? `${f2(k.pct)}%` : k.px >= 9999 ? "full" : `${f2(k.px)}px`)
 
   // ---- icons --------------------------------------------------------------------------------------------------
@@ -597,6 +596,10 @@ export function install(c: Consts): void {
           if (!v || !Number.isFinite(v) || near(v / 8, Math.round(v / 8), 0.01)) continue
           // A border counts inside the space it bounds: 7px and a 1px border are 8.
           if (p.startsWith("padding") && near((v + px(s[`border${p.slice(7)}Width` as "borderTopWidth"])) / 8, Math.round((v + px(s[`border${p.slice(7)}Width` as "borderTopWidth"])) / 8), 0.01)) continue
+          // Inside a 24px badge or a fixed-height control, the gap is the
+          // space remaining around the line box, evenly split, border included.
+          if (p.startsWith("padding") && el.matches('[data-slot="badge"], .h-control.px-control.label-centred') &&
+              near(v + px(s[`border${p.slice(7)}Width` as "borderTopWidth"]), (r.height - px(s.lineHeight)) / 2, 0.5)) continue
           // What label-centred takes back of the font's own offset (section 4a), on the block axis: all of it on one side,
           // or, around words that wrap, moved from one side to the other, so the two together stay on the grid.
           if (p === "paddingTop" || p === "paddingBottom") {
@@ -621,11 +624,7 @@ export function install(c: Consts): void {
           out.push(make("regions.inset", "data-region", el, Object.keys(c.regionInsets).join(" | "), role))
           continue
         }
-        const base = table[densityOf(el, o).name] ?? table.default
-        // Content right after a header, with no boundary, attaches to it: its top inset is 0. Actions attach the same way (section 3a, rule 4).
-        const prev = el.previousElementSibling
-        const attached = ((role === "content" && prev?.getAttribute("data-region") === "header") || (role === "action" && ["header", "content"].includes(prev?.getAttribute("data-region") ?? ""))) && !el.hasAttribute("data-boundary")
-        const want: [number, number, number, number] = attached ? [0, base[1], base[2], base[3]] : base
+        const want = table[densityOf(el, o).name] ?? table.default
         const s = cs(el)
         const got = [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].map(px)
         if (!got.every((g, i) => near(g, want[i], 0.5))) out.push(make("regions.inset", "padding", el, `${role}: ${want.join(" ")}px (${densityOf(el, o).name})`, `${got.map(f2).join(" ")}px`))
@@ -638,31 +637,58 @@ export function install(c: Consts): void {
         if (pad.some((p) => p > 0.5)) out.push(make("regions.shell", "padding", el, "0 (a shell divided into regions; each region owns its inset)", `${pad.map(f2).join(" ")}px`))
       }
 
-      // 5. radius
+      // 5. A frame's four corners are independent. Compare the actual border
+      // boxes (including the stroke), not CSS declarations or the largest
+      // radius. A transparent layout wrapper never starts a new radius budget.
       for (const el of els) {
         const ks = corners(el)
-        const bad = ks.filter((k) => !(isFull(k) || near(k.px, 0) && k.pct === null || (k.pct === null && inList(k.px, o.radii))))
-        if (bad.length) out.push(make("radius.tier", "border-radius", el, `${o.radii.join(" | ")}px or full`, ks.map(fmtCorner).join(" ")))
-        // Radius hierarchy (section 7): a curve inside a curve is tighter. A flush child (touching its rounded parent on
-        // two sides, like a clipped image) may match the parent's corner; any other rounded surface inside a rounded
-        // surface is at least one step smaller. Full radius (pills, dots) is a shape, not a level, and is exempt.
-        const own = maxRadius(el)
-        if (own > 0 && own < 1e9 && isSurface(el)) {
+        const style = cs(el)
+        const derived = new Set<number>()
+        const frame = el.matches("[data-feather-frame], .rounded-card, .rounded-dialog, .rounded-control, .rounded-inset")
+        const surface = frame || isSurface(el) || el.tagName === "IMG"
+        if (el.matches('[data-slot="badge"], .h-control.px-control.label-centred, [data-feather-frame], [data-region]') ||
+            (surface && ks.some(k => k.px > 0 && !isFull(k)))) {
+          const padding = [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft].map(px)
+          for (const [i, value] of padding.entries()) {
+            const other = padding[(i + 3) % 4]
+            if (!near(value, other, 0.5)) out.push(make("corners.gap", CORNERS[i], el, "equal adjacent padding", `${f2(value)}px / ${f2(other)}px`))
+          }
+        }
+        if (surface && !ks.every(isFull)) {
           for (let anc = el.parentElement; anc && anc !== document.body; anc = anc.parentElement) {
-            const pr = maxRadius(anc)
-            if (pr <= 0 || !isSurface(anc)) continue
-            if (pr >= 1e9) break
-            const pb = padBox(anc)
-            const r = rect(el)
-            const touching = [near(r.left, pb.l, 0.5), near(r.right, pb.r, 0.5), near(r.top, pb.t, 0.5), near(r.bottom, pb.b, 0.5)].filter(Boolean).length
-            if (touching >= 2) {
-              if (own > pr + 0.01) out.push(make("radius.nesting", "border-radius", el, `<= parent ${f2(pr)}px (flush in ${slotOf(anc)})`, `${f2(own)}px`))
-            } else if (pr < own + o.radiusStep - 0.01 && !(near(pr, Math.max(...o.radii), 0.01) && own <= pr)) {
-              out.push(make("radius.nesting", "border-radius", el, `parent >= ${f2(own + o.radiusStep)}px (one step above ${f2(own)}px)`, `parent ${slotOf(anc)} is ${f2(pr)}px`))
+            const parent = corners(anc)
+            const shell = anc.matches("[data-feather-frame], .rounded-card, .rounded-control, .rounded-inset, .rounded-dialog")
+            if (!shell && !isSurface(anc)) continue
+            if (!shell && parent.every(k => k.px === 0) && !anc.parentElement?.closest(".rounded-card,.rounded-dialog,[data-feather-frame]") &&
+                !anc.style.borderRadius) break
+            const outer = rect(anc)
+            const inner = rect(el)
+            const distances = [inner.top - outer.top, outer.right - inner.right, outer.bottom - inner.bottom, inner.left - outer.left]
+            const s = cs(anc)
+            const edge = [px(s.paddingTop) + px(s.borderTopWidth), px(s.paddingRight) + px(s.borderRightWidth),
+              px(s.paddingBottom) + px(s.borderBottomWidth), px(s.paddingLeft) + px(s.borderLeftWidth)]
+            // Only the child occupying this corner participates. A sibling in
+            // the middle of a row or a floating control has no such obligation.
+            for (const [i, k] of ks.entries()) {
+              const j = (i + 3) % 4
+              const a = distances[i], b = distances[j]
+              if (isFull(parent[i]) || isFull(k) || a < -0.5 || b < -0.5) continue
+              const atEdge = a <= edge[i] + 0.5 && b <= edge[j] + 0.5
+              if (!atEdge && (a > Math.max(edge[i], parent[i].px) + 0.5 || b > Math.max(edge[j], parent[i].px) + 0.5)) continue
+              if (!near(a, b, 0.5)) {
+                out.push(make("corners.gap", CORNERS[i], el, `equal gaps to ${slotOf(anc)}`, `${f2(a)}px / ${f2(b)}px`))
+                continue
+              }
+              const want = Math.max(0, parent[i].px - a)
+              if (k.pct !== null || !near(k.px, want, 0.5)) {
+                out.push(make("radius.nesting", CORNERS[i], el, `${f2(want)}px (parent ${f2(parent[i].px)}px, inset ${f2(a)}px)`, fmtCorner(k)))
+              } else derived.add(want)
             }
             break
           }
         }
+        const bad = ks.filter((k) => !(isFull(k) || (k.pct === null && (inList(k.px, o.radii) || near(k.px, 0) || [...derived].some(v => near(v, k.px, 0.5))))))
+        if (bad.length) out.push(make("radius.tier", "border-radius", el, `${o.radii.join(" | ")}px, full or concentric`, ks.map(fmtCorner).join(" ")))
       }
 
       // 6. icons

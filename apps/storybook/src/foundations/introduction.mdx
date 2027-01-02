@@ -4,6 +4,14 @@ import { Meta } from "@storybook/addon-docs/blocks"
 
 # Feather
 
+**Non-negotiable for every agent and product.** Feather code and Storybook are the source of truth.
+No Figma file, design export or Figma integration is required. Never hard-code a component or a theme in an app.
+
+1. Find the component and state in Storybook. Add missing ones to neutral Feather with a public export, semantic tokens, tests and a story.
+2. Bring the neutral change into the product theme branch. For Qooe, map both modes on the `qooe` branch. Generate and verify the theme.
+3. Use the shared component and generated theme in the product. Keep service data, copy and actions in the product. A local visual substitute blocks release.
+4. Check equal gaps at each corner. Subtract the full inset, including the border, from the immediate parent radius. Stop at zero and repeat for every nested surface.
+
 Feather is a design system that products install as packages and reshape with their brand's tokens, never by editing
 its components. It covers three kinds of work: product UI, award-grade websites, and callers (any system that wants a
 person to decide something) that send meaning and get the right interface back.

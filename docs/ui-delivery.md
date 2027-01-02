@@ -1,5 +1,8 @@
 # Component delivery contract
 
+**Non-negotiable for every agent and product.** Feather code and Storybook are the source of truth.
+No Figma file, design export or Figma integration is required. Never hard-code a component or a theme in an app.
+
 | Owner | What changes here | Review evidence |
 | --- | --- | --- |
 | Feather core | Reusable behavior, accessibility, neutral styles and semantic slots | Exported component, unit tests and Storybook states |
