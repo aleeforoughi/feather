@@ -58,3 +58,25 @@ export const ResizeAndZoom: StoryObj<typeof meta> = {
     </main>
   ),
 }
+
+export const InputMethods: StoryObj<typeof meta> = {
+  render: () => (
+    <main data-feather-safe="" className="grid gap-4">
+      <section
+        data-feather-cursor="scroll"
+        data-feather-guide="Scroll to continue"
+        data-feather-guide-touch="Swipe up to continue"
+        className="min-h-dvh"
+      >
+        <h1 className="type-heading-2">See how the controls respond</h1>
+        <p className="type-body">Scroll or swipe up for the next section.</p>
+        <Button variant="outline" data-feather-tilt="" aria-pressed="false">
+          Tilt to move the light
+        </Button>
+      </section>
+      <p className="type-body">
+        Your browser controls sensor access. You can leave tilt off.
+      </p>
+    </main>
+  ),
+}

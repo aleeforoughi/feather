@@ -27,7 +27,7 @@ export default defineConfig({
     ...(process.env.CHROMIUM_PATH ? { launchOptions: { executablePath: process.env.CHROMIUM_PATH } } : {}),
   },
   projects: [
-    { name: "selftest", testMatch: "selftest.spec.ts", use: { ...devices["Desktop Chrome"], viewport, deviceScaleFactor: 1 } },
+    { name: "selftest", testMatch: ["selftest.spec.ts", "accessibility.spec.ts"], use: { ...devices["Desktop Chrome"], viewport, deviceScaleFactor: 1 } },
     { name: "audit", testMatch: "audit.spec.ts", use: { ...devices["Desktop Chrome"], viewport, deviceScaleFactor: 1 } },
   ],
   webServer: { command: `node ${path.join(app, "visual/serve.mjs")} ${dir} ${port}`, port, reuseExistingServer: false },

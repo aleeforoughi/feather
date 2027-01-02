@@ -21,7 +21,7 @@ export const WithLabel: Story = {
   render: (args) => (
     <Field className="w-72">
       <FieldLabel htmlFor="input-email">Email</FieldLabel>
-      <Input {...args} id="input-email" type="email" placeholder="you@example.com" />
+      <Input {...args} aria-label={undefined} id="input-email" type="email" placeholder="you@example.com" />
       <FieldDescription>We will never share your email.</FieldDescription>
     </Field>
   ),

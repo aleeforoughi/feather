@@ -1,3 +1,6 @@
+import { observeCursor } from "./cursor-guide"
+import { observeTilt } from "./tilt"
+import { observeGestures } from "./gestures"
 import { observeLayout } from "./adaptive-layout"
 import { followPrimary } from "./primary-action"
 import { observeTextRows } from "./text-rows"
@@ -17,6 +20,9 @@ function FeatherPortalProvider({ container, children }: { container: HTMLElement
   React.useEffect(() => followPrimary(container?.ownerDocument ?? document), [container])
   React.useEffect(() => observeTextRows(container?.ownerDocument ?? document), [container])
   React.useEffect(() => observeLayout(container?.ownerDocument ?? document), [container])
+  React.useEffect(() => observeGestures(container?.ownerDocument ?? document), [container])
+  React.useEffect(() => observeTilt(container?.ownerDocument ?? document), [container])
+  React.useEffect(() => observeCursor(container?.ownerDocument ?? document), [container])
   return <PortalContainerContext.Provider value={container}><FillLight />{children}</PortalContainerContext.Provider>
 }
 
