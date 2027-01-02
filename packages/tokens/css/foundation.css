@@ -2718,13 +2718,22 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   max-inline-size: min(32ch, 80vw);
   overflow-wrap: anywhere;
 }
+[data-qookie-launcher]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--q-help-hole);
+}
 /* The same glass as navigation, feathered on all four sides. Keep the
    full-strength tint behind the ink. Dim the blurred image before applying
    a light tint to preserve contrast on white without a heavy solid fill. */
 @supports ((mask-composite: intersect) or (-webkit-mask-composite: source-in)) and (background: color-mix(in srgb, black, transparent))
   and ((backdrop-filter: blur(1rem)) or (-webkit-backdrop-filter: blur(1rem))) {
   [data-feather-hint] { background: transparent; }
-  [data-feather-hint]::before {
+  [data-feather-hint]::before, [data-qookie-launcher]::after {
     content: "";
     position: absolute;
     pointer-events: none;
@@ -2792,6 +2801,15 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   [data-feather-hint] { background: var(--feather-guide-dark); }
   [data-feather-hint]::before { content: none; }
+  [data-qookie-launcher]::after {
+    inset: 0;
+    border-radius: inherit;
+    background: var(--q-help-hole);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 [data-feather-ring] {
   top: 0;
@@ -2882,10 +2900,18 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   --q-help-radius: calc(var(--feather-control-radius) + var(--q-help-inset));
   --q-help-hole: var(--feather-guide-dark);
   --q-help-mark: var(--feather-guide-light);
-  --q-help-edge: color-mix(in srgb, var(--q-help-mark) 34%, transparent);
-  --q-help-halo: color-mix(in srgb, var(--q-help-mark) 14%, transparent);
+  --q-help-label-inset: var(--feather-atom-gap-wide);
+  --q-help-weight: var(--strong-weight, 500);
+  --q-help-luminance: 55%;
+  --q-help-cycle: calc(6 * var(--feather-guide-beat));
+  /* A short sweep of the Qooe spectrum, lifted for small text on glass. */
+  --q-help-lilac: #ded8ff;
+  --q-help-ice: #cef5ff;
+  --q-help-mint: #d3ffed;
+  --q-help-ink: linear-gradient(105deg, var(--q-help-lilac), var(--q-help-ice), var(--q-help-mint), var(--q-help-lilac));
 }
 :where([data-qookie-launcher]) {
+  --feather-guide-luminance: var(--q-help-luminance);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2898,13 +2924,9 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   inline-size: max-content;
   padding: var(--q-help-inset);
   border-radius: var(--q-help-radius);
-  background: var(--surface-raised, Canvas);
-  color: var(--text-primary, CanvasText);
-  box-shadow: 0 0 var(--feather-guide-blur) var(--q-help-halo),
-    inset 0 0 0 var(--feather-ring-edge) var(--q-help-edge);
 }
-:where([data-qookie-caption]) {
-  padding-inline-start: var(--q-help-inset);
+[data-qookie-launcher="desktop"] [data-qookie-caption] {
+  padding-inline-start: var(--q-help-label-inset);
   font-size: var(--feather-type-label);
   line-height: var(--feather-reading-leading);
   white-space: nowrap;
@@ -2928,10 +2950,7 @@ html:root body button[data-qookie-launcher="menu"] {
   min-block-size: var(--q-help-compact);
   padding: var(--q-help-inset) var(--feather-edge-gap);
   margin-block-start: auto;
-  background-color: var(--surface-raised, Canvas);
-  color: var(--text-primary, CanvasText);
   border-radius: var(--feather-control-radius);
-  border: var(--feather-stroke-secondary) solid var(--border-secondary, currentColor);
 }
 html:root body button[data-qookie-launcher="mobile"] {
   display: inline-flex;
@@ -2946,10 +2965,56 @@ html:root body button[data-qookie-launcher="mobile"] {
   min-block-size: var(--q-help-compact);
   border: 0;
   border-radius: var(--feather-control-radius);
-  background: var(--q-help-hole);
+  --feather-guide-softness: var(--feather-atom-gap-regular);
+  --feather-guide-falloff: var(--feather-guide-softness);
+}
+/* Keep glass on a separate layer. The rig, text and hit box stay sharp. */
+[data-qookie-launcher="desktop"], html:root body button[data-qookie-launcher] {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
   color: var(--q-help-mark);
-  box-shadow: inset 0 0 0 var(--feather-ring-edge) var(--q-help-edge),
-    inset 0 0 var(--feather-guide-blur) var(--q-help-halo);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+[data-qookie-caption] {
+  position: relative;
+  font-weight: var(--q-help-weight);
+}
+@keyframes q-help-shimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    [data-qookie-caption] {
+      background-image: var(--q-help-ink);
+      background-size: 185% 100%;
+      background-position: 50% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-qookie-caption] {
+        animation: q-help-shimmer var(--q-help-cycle) ease-in-out infinite alternate;
+      }
+    }
+  }
+}
+[data-motion="reduced"] [data-qookie-caption],
+:host([data-motion="reduced"]) [data-qookie-caption] { animation: none; }
+[data-qookie-launcher="desktop"]:has([data-qookie-opening]:is(.point, [data-held], [aria-expanded="true"], :not([data-dock])[data-rig]))::after {
+  content: none;
+}
+@media (width < 48rem) {
+  :host [data-qookie-launcher="desktop"]::after { content: none; }
+}
+html:root body button[data-qookie-launcher]:focus-visible {
+  outline: var(--feather-stroke-primary) solid var(--q-help-mark);
+  outline-offset: var(--feather-ring-edge);
+  box-shadow: 0 0 0 calc(2 * var(--feather-stroke-primary)) var(--q-help-hole);
 }
 html:root body button[data-qookie-launcher="mobile"] svg {
   inline-size: var(--feather-icon-body);
@@ -2961,6 +3026,7 @@ html:root body button[data-qookie-launcher][hidden] { display: none !important; 
   html:root body button:is([data-qookie-launcher="menu"], [data-qookie-launcher="mobile"]):not([data-feather-example]) { display: none !important; }
 }
 @media (forced-colors: active) {
+  [data-qookie-launcher]::after { content: none; }
   html:root body button[data-qookie-launcher], [data-qookie-launcher="desktop"] {
     outline: var(--feather-stroke-secondary) solid ButtonText;
     box-shadow: none;

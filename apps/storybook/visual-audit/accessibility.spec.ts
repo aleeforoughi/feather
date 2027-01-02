@@ -559,3 +559,35 @@ test("spacing follows proximity inside narrow and wide containers", async ({ pag
   await page.locator("main").evaluate(el => el.style.inlineSize = "48rem")
   expect(await gaps()).toEqual([20, 24, 32, 40, 64, 96])
 })
+
+test("Qookie keeps the moving caption above the glass and preserves contrast preferences", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference", forcedColors: "none", contrast: "no-preference" })
+  await page.setContent(`<!doctype html><style>${await foundation()}</style>
+    <div data-qookie-launcher="desktop"><span data-qookie-caption>Here to help!</span><button data-qookie-opening data-dock>?</button></div>
+    <button data-feather-example data-qookie-launcher="menu"><span data-qookie-caption>Here to help!</span></button>
+    <button data-feather-example data-qookie-launcher="mobile">?</button>`)
+  const labels = page.locator("[data-qookie-caption]")
+  await expect(labels.first()).toHaveCSS("padding-inline-start", "16px")
+  for (const control of await page.locator("[data-qookie-launcher]").all()) {
+    await expect(control).toHaveCSS("border-top-width", "0px")
+    await expect(control).toHaveCSS("box-shadow", "none")
+    const layer = await control.evaluate(el => {
+      const s = getComputedStyle(el, "::after")
+      return [s.backdropFilter, s.maskImage, s.pointerEvents]
+    })
+    expect(layer[0]).toContain("blur(")
+    expect(layer[1].match(/linear-gradient/g)).toHaveLength(2)
+    expect(layer[2]).toBe("none")
+  }
+  for (const label of await labels.all()) {
+    await expect(label).toHaveCSS("font-weight", "500")
+    await expect(label).toHaveCSS("background-clip", "text")
+    await expect(label).toHaveCSS("animation-name", "q-help-shimmer")
+    await expect(label).toHaveCSS("animation-iteration-count", "infinite")
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await expect(labels.first()).toHaveCSS("animation-name", "none")
+  await page.emulateMedia({ forcedColors: "active" })
+  await expect(labels.last()).toHaveCSS("background-image", "none")
+  await expect(page.locator('[data-qookie-launcher="menu"]')).toHaveCSS("outline-style", "solid")
+})

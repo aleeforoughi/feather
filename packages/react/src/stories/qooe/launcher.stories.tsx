@@ -47,7 +47,7 @@ function LauncherExamples() {
         actionIcon={CircleHelp}
         {...props}
       >
-        Here to help!
+        <span data-qookie-caption="">Here to help!</span>
       </Button>
       <p id="qookie-example" className="type-body" role="status">
         {open ? "How can I help?" : "Qookie is closed."}
