@@ -528,3 +528,19 @@ test("safe spacing, first-line alignment and source order survive resizing and e
     }).toPass({ timeout: 3000, intervals: [50, 100, 250] })
   }
 })
+
+test("adjacent atoms keep four positive distances with a custom grid and larger type", async ({ page }) => {
+  const roles = ["tight", "regular", "relaxed", "wide", "0"]
+  const rows = roles.map(role =>
+    `<div style="display:flex" data-feather-atom-gap="${role}"><button>Back</button><input aria-label="Name" /></div>`
+  )
+  await page.setContent(`<!doctype html><style>${await foundation()}</style><main data-feather-grid>${rows.join("")}</main>`)
+  const distances = () => page.locator("main > div").evaluateAll(nodes => nodes.map(node =>
+    node.children[1].getBoundingClientRect().left - node.children[0].getBoundingClientRect().right
+  ))
+  expect(await distances()).toEqual([4, 8, 12, 16, 8])
+  await page.evaluate(() => document.documentElement.style.fontSize = "200%")
+  expect(await distances()).toEqual([8, 16, 24, 32, 16])
+  await page.locator("main").evaluate(el => el.style.setProperty("--feather-grid-unit", "0.375rem"))
+  expect(await distances()).toEqual([6, 12, 18, 24, 12])
+})

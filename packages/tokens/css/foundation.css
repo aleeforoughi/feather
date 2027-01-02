@@ -2262,6 +2262,25 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 :root:root:root, :host, [data-feather-grid] {
   --spacing: calc(var(--feather-grid) / 2);
 }
+/* Adjacent atoms use positive half steps. Page and section gaps keep
+   their own scale. A local grid recomputes all four values together. */
+[data-feather-grid] { --feather-grid: var(--feather-grid-unit); }
+:root, :host, [data-feather-grid] {
+  --feather-atom-gap-tight: calc(var(--feather-grid) / 2);
+  --feather-atom-gap-regular: var(--feather-grid);
+  --feather-atom-gap-relaxed: calc(1.5 * var(--feather-grid));
+  --feather-atom-gap-wide: calc(2 * var(--feather-grid));
+}
+:root, :host, [data-feather-grid], [data-density] {
+  --gap-label: var(--feather-atom-gap-regular);
+  --gap-action: var(--feather-atom-gap-regular);
+}
+[data-density="tight"] { --gap-label: var(--feather-atom-gap-tight); }
+[data-density="spacious"] { --gap-action: var(--feather-atom-gap-wide); }
+[data-feather-atom-gap] { gap: var(--feather-atom-gap-regular); }
+[data-feather-atom-gap="tight"] { gap: var(--feather-atom-gap-tight); }
+[data-feather-atom-gap="relaxed"] { gap: var(--feather-atom-gap-relaxed); }
+[data-feather-atom-gap="wide"] { gap: var(--feather-atom-gap-wide); }
 /* Circle caps the curvature of a control at half of its height. Its card
    uses the actual control radius plus inset, never an unbounded pill value. */
 [data-feather-shape="sharp"] {
@@ -2334,7 +2353,7 @@ html[data-route-transition="circle"]::view-transition-new(root) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--feather-grid);
+  gap: var(--feather-atom-gap-regular);
   padding-block: var(--feather-grid);
   padding-inline: calc(var(--feather-grid) + var(--feather-action-extra));
 }
@@ -2411,7 +2430,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 }
 :where([data-feather-row]) {
   display: flex;
-  gap: var(--feather-grid);
+  gap: var(--feather-atom-gap-regular);
   align-items: center;
   min-inline-size: 0;
 }
@@ -2629,7 +2648,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   padding: var(--feather-grid) calc(1.5 * var(--feather-grid));
   display: flex;
   align-items: center;
-  gap: var(--feather-grid);
+  gap: var(--feather-atom-gap-regular);
   border: 0;
   border-radius: var(--feather-control-radius);
   color: var(--feather-guide-light);

@@ -141,6 +141,8 @@ export function hygiene(root = ".", { v1 = process.env.FEATHER_HYGIENE_V1 !== "0
   for (const atom of atoms) {
     const file = at(`${UI}/${atom}.tsx`)
     const body = read(file)
+    if (/\bgap(?:-[xy])?-(?:0(?:\.5)?|\[0(?:px|rem)?\])(?=[\s"'`!}]|$)|\b(?:columnGap|rowGap|gap)\s*:\s*0(?=[,}\s])/.test(body))
+      problems.push(`${atom} has a zero or subminimum gap — use a positive Feather atom gap`)
     if (!exists(at(`${UI}/${atom}.stories.tsx`))) problems.push(`${atom} has no stories — it is undocumented and missing from every themed sheet`)
     const raw = [...body.matchAll(/#[0-9a-fA-F]{3,8}\b|\brgba?\(\s*\d/g)].map((m) => m[0])
     if (raw.length > 0) problems.push(`${atom} uses raw colors (${[...new Set(raw)].join(", ")}) — atoms read semantic tokens only, or themes cannot reach them`)

@@ -104,3 +104,7 @@ pnpm --filter @feather-apps/storybook exec playwright test -c visual-audit/playw
 | Delivery | Compare the imported release and generated assets in each consumer against the source revisions. Verify staging independently of a local build. |
 
 Record the goal, affected consumers, story names, semantic roles, revisions, device and theme matrix, test outcomes, unresolved issues and verification links. Identify simulated flows explicitly. Review visual differences before updating a baseline. A release report must distinguish verified results from unsupported devices, missing access and unfinished checks.
+
+## Atom spacing
+
+**Spacing between atoms is mandatory.** Keep a positive gap between separate atoms, buttons and inputs. Use `data-feather-atom-gap` on a flex or grid group. The choices are `tight`, `regular`, `relaxed` and `wide`, respectively half, one, one and a half and two grid units. At the default scale these equal 0.25rem, 0.5rem, 0.75rem and 1rem. Never use a zero gap or a negative margin to join controls. Wrap or reflow when space is limited. Keep hit areas and card insets intact.
