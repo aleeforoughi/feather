@@ -174,8 +174,19 @@ async function problems(page: Page): Promise<string[]> {
             const size = parseFloat(hs.fontSize)
             const probe = document.createElement("span")
             probe.textContent = text
-            probe.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${hs.font};letter-spacing:${hs.letterSpacing};text-transform:${hs.textTransform};font-feature-settings:${hs.fontFeatureSettings}`
+            // Non-default kerning makes Chromium serialize the computed
+            // font shorthand as "". Copy the longhands so a display word
+            // is never measured using the document's smaller body font.
+            probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap"
+            for (const property of [
+              "font-family", "font-size", "font-weight", "font-style", "font-stretch",
+              "font-kerning", "font-optical-sizing", "font-size-adjust", "font-variant",
+              "font-feature-settings", "font-variation-settings", "letter-spacing",
+              "text-transform", "text-rendering",
+            ]) probe.style.setProperty(property, hs.getPropertyValue(property))
+            probe.lang = holder.closest("[lang]")?.getAttribute("lang") || document.documentElement.lang
             document.body.appendChild(probe)
+            if (getComputedStyle(probe).fontSize !== hs.fontSize) out.push(`${tag}: invalid word measurement for "${text}"`)
             const natural = probe.getBoundingClientRect().width
             probe.remove()
             const room = title.clientWidth - parseFloat(getComputedStyle(title).paddingLeft) - parseFloat(getComputedStyle(title).paddingRight)
