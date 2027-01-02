@@ -92,6 +92,8 @@ python3 -m unittest discover -s tests
 
 ### Adaptive interfaces
 
+Start with actual service goals, the people using each feature and their expectations. Map optional feature IDs to reviewed masters and use `feather_sdk.spectrum.analyze(tasks, masters)` to derive starting orders. These suggestions never prescribe a visual layout. Each product composes its molecules, organisms and layouts from Feather atoms, semantic tokens and features. Neutral examples are optional. Document and test one themed master per purpose on the product branch in Storybook, then use it across all pages and services.
+
 Use `from feather_sdk.spectrum import Spectrum` on the server. Pass only optional tool IDs available at the current workflow step. Authenticate and check current consent on each request. Persist the returned scores per account in insertion order. On withdrawal delete the branch. The host, independently, enforces all required steps.
 
 ```python

@@ -2,7 +2,15 @@
 
 The only supported order is **neutral Feather → Qooe branch → generated app theme and shared components → service**.
 
-1. Check the neutral Storybook first. Implement a missing component, state or variant in Feather with tests and documentation. Merge neutral changes into this branch. Keep app logic in the app.
+## Choose the pattern by purpose
+
+**Every agent must treat Qooe as one product.** Begin with the feature, the user's goal and the level of help they expect. Use Feather atoms, semantic tokens and features to design the molecules, organisms and layouts that fit Qooe's workflows and user personas. Feather's neutral compositions are optional examples. Never prescribe them to another platform.
+
+The `qooe` branch owns, exports, tests and documents these shared product masters in Storybook. Reuse one themed master per purpose across all pages and services, including Qooe Chat. For example, Echo and Cut use the same pattern to select a time range. The file, labels and available actions can change. A narrow viewport or an expert's extra controls use supported variants. A genuinely different purpose, such as reviewing lyrics, can justify a different master.
+
+## Delivery checks
+
+1. Search the Qooe Storybook by purpose. Reuse or extend its master. If a required atom, shared control or capability is missing, implement it in neutral Feather with tests and a story first. Merge the neutral change into this branch. Document any new Qooe composition here with its states, semantic mappings, accessibility behavior and example workflows. Keep app logic in the app.
 2. Map the light and dark files in `packages/tokens/themes` together. Run both themes in Storybook, check all four corner gaps, motion preferences, direction and contrast. Run `pnpm --filter @aleeforoughi/feather-tokens test`. Never hand-edit an app's generated theme.
 3. Build the React package from the same revision. Pin the reviewed React and token artifacts together. Never embed a local copy of a control.
 4. Regenerate the chat template with the theme engine. Use `npm run brand` in consumers with a brand script. Use `node theme/build.mjs /path/to/feather --check` in 360 and Account after regenerating without the check flag. Tune consumes the generated 360 theme via `npm run theme`. Update the Qooe Chat manifest after reviewing shared changes and verify every service's declared differences.
@@ -26,7 +34,7 @@ The [Feather interaction rules](interaction-rules.md) apply to all products and 
 
 ## Product guidance
 
-Keep the profile on the server. Begin with the guided layout. Only adapt optional hints and feature priorities after explicit opt-in. The product defines the allowed steps, availability and mandatory confirmations. The current request overrides a saved preference. Offer an optional choice when the two conflict. Never learn off-product characteristics. No preference can grant a permission, authorize spending or submit a form. Allow withdrawal and clearing in Qooe Center.
+Map the service's real goals, required steps and optional features to `Task` entries and reviewed masters. Run `feather_sdk.spectrum.analyze` to propose an initial priority order and review the results in Storybook. Keep the profile on the server. Begin with the guided layout. Only adapt optional hints and feature priorities after explicit opt-in. The product defines the allowed steps, availability and mandatory confirmations. The current request overrides a saved preference. Offer an optional choice when the two conflict. Never learn off-product characteristics. No preference can grant a permission, authorize spending or submit a form. Allow withdrawal and clearing in Qooe Center.
 
 ## Type
 

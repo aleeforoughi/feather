@@ -10,10 +10,15 @@
 **Non-negotiable for every agent and product.** Feather code and Storybook are the source of truth.
 No Figma file, design export or Figma integration is required. Never hard-code a component or a theme in an app.
 
-Every UI control starts as a reusable, themeable Feather component documented in Storybook.
-Add missing controls and variants to neutral Feather first. Apply brand tokens on the theme branch,
-then use those components and generated tokens in the product. Product-local copies and hard-coded
-visual overrides are forbidden. Regular corners start at 0.25rem. Buttons and inputs use 0.5rem. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius. Follow [AGENTS.md](AGENTS.md) and the
+Add missing atoms, reusable controls and shared capabilities in neutral Feather first. Publish the neutral Storybook story, export and tests. Apply brand tokens and build the product's shared masters on its theme branch. Apps import the reviewed masters and generated tokens. Never copy a control or override its appearance in a screen.
+
+## Design for the product
+
+**Every agent must start with the product's goals and the needs of its users.** Use Feather's atoms, semantic tokens and features to compose molecules, organisms and layouts that fit those goals and user personas. Feather's own compositions are optional examples. Never recommend that another product stick to them.
+
+**One product, one shared pattern per purpose.** The product's design system branch owns, documents and tests its reusable compositions as themed Storybook masters. Reuse each master across all pages and services. Different products or genuinely different purposes may need different compositions. Screen size, language and user preferences use the same master's supported variants.
+
+Regular corners start at 0.25rem. Buttons and inputs use 0.5rem. Size each surrounding corner from the inside out by adding the equal edge gap, including the border, to the child radius. Follow [AGENTS.md](AGENTS.md) and the
 [delivery contract](docs/ui-delivery.md) before changing UI.
 
 <picture>
@@ -25,11 +30,13 @@ visual overrides are forbidden. Regular corners start at 0.25rem. Buttons and in
 necessary human interaction, shaped to this person, on this device, and the websites around it, from the same tokens:
 change the brand and everything restyles, with accessibility and reduced-motion paths built in.
 
+Before designing an adaptive layout, map the service goals and available features to reviewed masters. Use `feather_sdk.spectrum.analyze` to suggest an order for optional features, then review the result in Storybook. See [the product workflow](docs/ui-delivery.md).
+
 ## Three ways in
 
 | You are building | Start here |
 |---|---|
-| **Product UI**: an app, a dashboard, a tool | `@aleeforoughi/feather-react` and `@aleeforoughi/feather-tokens`: 28 atoms, 7 molecules and 10 organisms on Base UI and Tailwind CSS v4, styled only through tokens |
+| **Product UI**: an app, a dashboard, a tool | `@aleeforoughi/feather-react` and `@aleeforoughi/feather-tokens`: themed atoms, optional compositions and accessible interactions on Base UI and Tailwind CSS v4 |
 | **A website**: a studio, a portfolio, a launch | `@aleeforoughi/feather-page`: one `feather.page/1` JSON document and a brand file give a complete, themeable site, with the [Living Page](docs/living.md) layered on |
 | **A caller**: a service that decides what a person must do | The [Experience IR](docs/ir/README.md) and `feather-sdk` for Python, or `@aleeforoughi/feather-embed` for any page: send meaning, get the person's checked reply |
 
@@ -116,6 +123,6 @@ Proprietary; see [`LICENSE`](LICENSE).
 
 ## Qooe design system
 
-The `qooe` branch maps neutral Feather components to Qooe. Read the [Qooe delivery contract](docs/qooe-delivery.md) before changing a theme or consuming it in an app.
+The `qooe` branch owns the shared Qooe molecules, organisms and layouts composed from Feather atoms, tokens and features. It maps both themes, documents each master in Storybook and supplies one pattern per purpose to all Qooe pages and services. Read the [Qooe delivery contract](docs/qooe-delivery.md) before changing a theme or consuming it in an app.
 
 [Adaptive experiences](packages/python/README.md#adaptive-interfaces) use the server-side Spectrum module and the product's own templates. The Storybook guide is under Foundations. Keep workflow and access checks independent.
