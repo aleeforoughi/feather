@@ -561,6 +561,100 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 }
 @media print { [data-feather-hint] { display: none; } }
 
+/* Qookie. One launcher with three placements. Button geometry is shared
+   with the rest of Feather. The product adapter positions the live rig. */
+:root, :host {
+  --q-help-inset: var(--feather-grid);
+  --q-help-dock: calc(7 * var(--feather-grid));
+  --q-help-compact: calc(5 * var(--feather-grid));
+  --q-help-radius: calc(var(--feather-control-radius) + var(--q-help-inset));
+  --q-help-hole: var(--feather-guide-dark);
+  --q-help-mark: var(--feather-guide-light);
+  --q-help-edge: color-mix(in srgb, var(--q-help-mark) 34%, transparent);
+  --q-help-halo: color-mix(in srgb, var(--q-help-mark) 14%, transparent);
+}
+:where([data-qookie-launcher]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--feather-edge-gap);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+:where([data-qookie-launcher="desktop"]) {
+  pointer-events: auto;
+  inline-size: max-content;
+  padding: var(--q-help-inset);
+  border-radius: var(--q-help-radius);
+  background: var(--surface-raised, Canvas);
+  color: var(--text-primary, CanvasText);
+  box-shadow: 0 0 var(--feather-guide-blur) var(--q-help-halo),
+    inset 0 0 0 var(--feather-ring-edge) var(--q-help-edge);
+}
+:where([data-qookie-caption]) {
+  padding-inline-start: var(--q-help-inset);
+  font-size: var(--feather-type-label);
+  line-height: var(--feather-reading-leading);
+  white-space: nowrap;
+  user-select: none;
+}
+:where([data-qookie-opening]) {
+  display: grid;
+  place-items: center;
+  inline-size: var(--q-help-dock);
+  block-size: var(--q-help-dock);
+  color: var(--q-help-mark);
+  background-color: var(--q-help-hole);
+  border-radius: var(--feather-control-radius);
+}
+html:root body button[data-qookie-launcher="menu"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--feather-grid);
+  inline-size: 100%;
+  min-block-size: var(--q-help-compact);
+  padding: var(--q-help-inset) var(--feather-edge-gap);
+  margin-block-start: auto;
+  background-color: var(--surface-raised, Canvas);
+  color: var(--text-primary, CanvasText);
+  border-radius: var(--feather-control-radius);
+  border: var(--feather-stroke-secondary) solid var(--border-secondary, currentColor);
+}
+html:root body button[data-qookie-launcher="mobile"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  margin: 0;
+  inline-size: var(--q-help-compact);
+  block-size: var(--q-help-compact);
+  min-inline-size: var(--q-help-compact);
+  min-block-size: var(--q-help-compact);
+  border: 0;
+  border-radius: var(--feather-control-radius);
+  background: var(--q-help-hole);
+  color: var(--q-help-mark);
+  box-shadow: inset 0 0 0 var(--feather-ring-edge) var(--q-help-edge),
+    inset 0 0 var(--feather-guide-blur) var(--q-help-halo);
+}
+html:root body button[data-qookie-launcher="mobile"] svg {
+  inline-size: var(--feather-icon-body);
+  block-size: var(--feather-icon-body);
+}
+html:root body:not(:has(#qookie-assistant[data-ready])) button:is([data-qookie-launcher="mobile"],[data-qookie-launcher="menu"]):not([data-feather-example]),
+html:root body button[data-qookie-launcher][hidden] { display: none !important; }
+@media (width >= 48rem) {
+  html:root body button:is([data-qookie-launcher="menu"], [data-qookie-launcher="mobile"]):not([data-feather-example]) { display: none !important; }
+}
+@media (forced-colors: active) {
+  html:root body button[data-qookie-launcher], [data-qookie-launcher="desktop"] {
+    outline: var(--feather-stroke-secondary) solid ButtonText;
+    box-shadow: none;
+  }
+}
+
 /* Qooe opts into Feather's Regular preset at one browser-relative root unit. */
 :root, :host {
   --feather-grid-unit: 0.5rem;
