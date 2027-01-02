@@ -31,3 +31,7 @@ Before designing an adaptive experience, map real services and user goals to `Ta
 ## Qooe branch
 
 Treat Qooe as one product. This branch owns Qooe's shared molecules, organisms, layouts and both theme mappings. Before adding a pattern, search Storybook across all Qooe pages and services. Echo and Cut, for example, must use the same Qooe trim master for selecting a time range. Extend that shared master when another state is needed. Keep app code free of one-off components and styling. Every agent must follow [Qooe delivery](docs/qooe-delivery.md).
+
+### Required for every theme and branch
+
+[Accessibility and adaptive layout](docs/interaction-rules.md#non-negotiable-accessibility-and-layout-rules) are release requirements for every Feather consumer. Check screen-reader and keyboard operation, contrast, readable type, safe equal insets, balanced responsive space, continuous resizing and reduced motion. Build in Storybook from semantic roles. Fix failures in the shared component or product theme.

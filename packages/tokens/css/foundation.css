@@ -1123,82 +1123,82 @@
    roles use the brand's display font and its headingWeight when it sets one. */
 @utility type-display {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "Outfit Variable", sans-serif));
-  font-size: 3rem;
-  line-height: var(--line-display);
+  font-size: var(--feather-type-display);
+  line-height: var(--feather-heading-leading);
   font-weight: var(--heading-weight, 700);
-  letter-spacing: calc(-0.025em * var(--script-tracking));
+  letter-spacing: var(--feather-tracking);
   @apply text-metal;
 }
 @utility type-heading-1 {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "Outfit Variable", sans-serif));
   --fit-s: min(1, var(--fit-span, 99) / var(--fit-of, var(--layout-columns)));
-  font-size: min(2.5rem, max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0rem))) / (max(var(--fit-chars, 0), 0.01) * var(--display-advance))));
-  line-height: var(--line-heading-1);
+  font-size: min(var(--feather-type-heading-1), max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0rem))) / (max(var(--fit-chars, 0), 0.01) * var(--display-advance))));
+  line-height: var(--feather-heading-leading);
   font-weight: var(--heading-weight, 700);
-  letter-spacing: calc(-0.02em * var(--script-tracking));
+  letter-spacing: var(--feather-tracking);
 }
 @utility type-heading-2 {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "Outfit Variable", sans-serif));
   --fit-s: min(1, var(--fit-span, 99) / var(--fit-of, var(--layout-columns)));
-  font-size: min(2rem, max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0rem))) / (max(var(--fit-chars, 0), 0.01) * var(--display-advance))));
-  line-height: var(--line-heading-2);
+  font-size: min(var(--feather-type-heading-2), max(var(--display-fit-floor), (var(--fit-box, (min(100vw, var(--display-fit-max)) - 2 * var(--layout-margin)) * var(--fit-s) * var(--fit-cols, 1) - (1 - var(--fit-s)) * 3rem - var(--fit-pad, 0rem))) / (max(var(--fit-chars, 0), 0.01) * var(--display-advance))));
+  line-height: var(--feather-heading-leading);
   font-weight: var(--heading-weight, 600);
-  letter-spacing: calc(-0.015em * var(--script-tracking));
+  letter-spacing: var(--feather-tracking);
 }
 @utility type-heading-3 {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "Outfit Variable", sans-serif));
-  font-size: 1.5rem;
-  line-height: var(--line-heading-3);
+  font-size: var(--feather-type-heading-3);
+  line-height: var(--feather-heading-leading);
   font-weight: var(--heading-weight, 600);
-  letter-spacing: calc(-0.01em * var(--script-tracking));
+  letter-spacing: var(--feather-tracking);
 }
 @utility type-title {
   font-family: var(--script-face,) var(--brand-font-display, var(--brand-font-body, "Outfit Variable", sans-serif));
-  font-size: 1.25rem;
-  line-height: var(--line-title);
+  font-size: var(--feather-type-title);
+  line-height: var(--feather-heading-leading);
   font-weight: var(--heading-weight, 600);
-  letter-spacing: 0;
+  letter-spacing: var(--feather-tracking);
 }
 @utility type-body-lg {
-  font-size: 1.125rem;
-  line-height: var(--line-body-lg);
+  font-size: var(--feather-type-body-lg);
+  line-height: max(var(--line-body-lg), var(--feather-reading-leading));
   font-weight: 400;
   letter-spacing: 0;
 }
 @utility type-body {
-  font-size: 1rem;
-  line-height: var(--line-body);
+  font-size: var(--feather-type-body);
+  line-height: max(var(--line-body), var(--feather-reading-leading));
   font-weight: 400;
   letter-spacing: 0;
 }
 @utility type-body-sm {
-  font-size: 0.875rem;
-  line-height: var(--line-body-sm);
+  font-size: var(--feather-type-body-sm);
+  line-height: max(var(--line-body-sm), var(--feather-reading-leading));
   font-weight: 400;
   letter-spacing: 0;
 }
 @utility type-label {
-  font-size: 0.875rem;
+  font-size: var(--feather-type-label);
   line-height: var(--line-label);
   font-weight: var(--label-weight);
-  letter-spacing: calc(0.005em * var(--script-tracking));
+  letter-spacing: 0;
 }
 @utility type-caption {
-  font-size: 0.75rem;
+  font-size: var(--feather-type-caption);
   line-height: var(--line-caption);
   font-weight: 400;
-  letter-spacing: calc(0.005em * var(--script-tracking));
+  letter-spacing: 0;
 }
 /* A tip under a field or a control (section 9a): the smallest text there is, so it never competes with the label or the
    answer. Always with text-fg-tertiary. */
 @utility type-tip {
-  font-size: 0.75rem;
+  font-size: var(--feather-type-tip);
   line-height: var(--line-caption);
   font-weight: 400;
-  letter-spacing: calc(0.005em * var(--script-tracking));
+  letter-spacing: 0;
 }
 @utility type-caps {
-  font-size: 0.75rem;
+  font-size: var(--feather-type-caps);
   line-height: var(--line-caption);
   font-weight: var(--label-weight);
   letter-spacing: calc(0.06em * var(--script-tracking));
@@ -1211,7 +1211,7 @@
   height: auto !important;
   min-height: var(--control-height);
   max-width: 100%;
-  --wrap-pad: calc(0.5rem - 0.0625rem);
+  --wrap-pad: max(0rem, var(--feather-grid) - var(--feather-painted-stroke, var(--feather-stroke-secondary)));
   white-space: normal !important;
 }
 /* A tick box, a radio or a switch beside its words (section 9a): the mark is centred on the first line, however far the words wrap
@@ -1229,7 +1229,7 @@
    that centres a label takes the font's measured offset back, and leaves its icon, which is already centred, in place.
    Where words wrap, what one side gains the other gives, so the control stays on the 8px grid. */
 @utility label-centred {
-  --lift: var(--script-lift, var(--text-lift));
+  --lift: var(--feather-font-correction, var(--script-lift, var(--text-lift, 0em)));
   --lift-pad: var(--wrap-pad, 0rem);
   padding-block: calc(max(0rem, var(--lift-pad) - var(--lift)) + max(0rem, 0rem - var(--lift) - var(--lift-pad)))
     calc(max(0rem, var(--lift-pad) + var(--lift)) + max(0rem, var(--lift) - var(--lift-pad)));
@@ -2205,6 +2205,33 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 /* Feather semantic geometry. Override the inputs on the root or theme scope.
    Percentages preserve the reader's default text size. */
 :root, :host {
+  --feather-type-base: 1rem;
+  --feather-tracking-limit: -0.025em;
+  --feather-tracking: calc(clamp(var(--feather-tracking-limit), (var(--feather-type-base) - 1em) * .06, 0em) * var(--script-tracking, 1));
+  --feather-heading-leading: max(var(--script-display-leading, 0) * 1em, clamp(1.15em, .8em + .55 * var(--feather-type-base), 1.4em));
+  --feather-reading-leading: 1.5em;
+  --feather-measure: 65ch;
+  --feather-icon-frame: calc(2 * var(--feather-grid));
+  --feather-edge-gap: calc(2 * var(--feather-grid));
+  --feather-item-min: calc(32 * var(--feather-grid));
+  --feather-flow-gap: calc(2 * var(--feather-grid));
+  --feather-reflow-time: 195ms;
+  --feather-safe-top: env(safe-area-inset-top, 0rem);
+  --feather-safe-bottom: env(safe-area-inset-bottom, 0rem);
+  --feather-safe-left: env(safe-area-inset-left, 0rem);
+  --feather-safe-right: env(safe-area-inset-right, 0rem);
+  --feather-type-display: calc(var(--feather-type-base) * 3);
+  --feather-type-heading-1: calc(var(--feather-type-base) * 2.5);
+  --feather-type-heading-2: calc(var(--feather-type-base) * 2);
+  --feather-type-heading-3: calc(var(--feather-type-base) * 1.5);
+  --feather-type-title: calc(var(--feather-type-base) * 1.25);
+  --feather-type-body-lg: calc(var(--feather-type-base) * 1.125);
+  --feather-type-body: calc(var(--feather-type-base) * 1);
+  --feather-type-body-sm: calc(var(--feather-type-base) * 0.875);
+  --feather-type-label: calc(var(--feather-type-base) * 0.875);
+  --feather-type-caption: calc(var(--feather-type-base) * 0.75);
+  --feather-type-tip: calc(var(--feather-type-base) * 0.75);
+  --feather-type-caps: calc(var(--feather-type-base) * 0.75);
   --feather-glow-height: 8rem;
   --feather-grid-unit: 0.5rem;
   --feather-text-scale: 100%;
@@ -2256,25 +2283,32 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 }
 :is([data-slot="card"], [data-slot="attention-card"], [data-feather-card]) {
   --feather-curve: var(--feather-card-radius);
+  --feather-frame-border: 0rem;
   border-radius: var(--feather-card-radius);
 }
 :is([data-slot="card"], [data-slot="attention-card"], [data-feather-card]).border {
+  --feather-frame-border: var(--feather-painted-stroke, var(--feather-stroke-secondary));
   --frame-stroke: var(--feather-stroke-secondary);
   border-width: var(--frame-stroke);
 }
 :is([data-slot="attention-card"], [data-feather-card]:not([data-bleed])),
 [data-slot="card"] > [data-region] {
-  --frame-inset: calc(var(--feather-card-gap) - var(--feather-stroke-secondary));
+  /* Leave the inner tangent on the same centre as the outer curve.
+     A square label needs at least r * (1 - 1/sqrt(2)) clear at a corner. */
+  --feather-clearance: max(var(--feather-card-gap), .293 * var(--feather-card-radius),
+    var(--feather-card-radius) - var(--feather-inner-radius, var(--feather-control-radius)));
+  --frame-inset: max(0rem, var(--feather-clearance) - var(--feather-frame-border, 0rem));
   padding: var(--frame-inset);
 }
 [data-slot="card"] > [data-region] {
-  --feather-curve: max(0rem, var(--feather-card-radius) - var(--feather-stroke-secondary));
+  --feather-curve: max(0rem, var(--feather-card-radius) - var(--feather-frame-border, 0rem));
 }
 :is([data-slot="button"], [data-slot="button-surface"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
   border-radius: var(--feather-control-radius);
 }
 :is([data-slot="button"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]).border,
 [data-feather-border="secondary"] {
+  --feather-frame-border: var(--feather-painted-stroke, var(--feather-stroke-secondary));
   --frame-stroke: var(--feather-stroke-secondary);
   border-width: var(--frame-stroke);
 }
@@ -2336,6 +2370,89 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) :is(path, circle, line, el
   vector-effect: non-scaling-stroke;
   stroke-width: var(--glyph-weight);
 }
+/* Readability is shared by native elements and framework adapters. The
+   browser shapes whole runs, preserving joining, selection and speech. */
+:root, :host {
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+:where(button, input, select, textarea) {
+  font-optical-sizing: inherit;
+  text-rendering: inherit;
+}
+svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+:where([data-feather-card], [data-slot="card"], [data-slot="button"], [data-slot="input"]).border {
+  background-clip: padding-box;
+}
+:where(h1,h2,h3,h4,h5,h6,[role="heading"],.type-title,figcaption,blockquote,
+  [data-feather-label-text],.control-wrap,p):not(:where([data-user-content] *,[contenteditable] *,pre *,code *,.truncate)) {
+  text-wrap-style: balance;
+  overflow-wrap: anywhere;
+}
+:where(article > p,[data-feather-prose] > p,.text-prose):not(:where([data-user-content] *,[contenteditable] *)) {
+  max-inline-size: min(100%, var(--feather-measure));
+  text-wrap-style: pretty;
+  line-height: var(--feather-reading-leading);
+}
+:where([data-feather-row]) {
+  display: flex;
+  gap: var(--feather-grid);
+  align-items: center;
+  min-inline-size: 0;
+}
+:where([data-feather-label-text]) { min-inline-size: 0; }
+:is([data-feather-lines="one"],.h-control.label-centred:not(.control-wrap),[data-feather-label]):not(textarea) {
+  --line-label: max(1em, var(--feather-icon-frame));
+  line-height: var(--line-label);
+}
+[data-feather-lines="many"] {
+  line-height: max(var(--feather-reading-leading), var(--feather-icon-frame));
+  align-items: flex-start;
+  white-space: normal;
+}
+[data-feather-lines="many"] > :is(svg, [data-feather-icon-frame]) {
+  flex-shrink: 0;
+  line-height: inherit;
+  margin-block-start: max(0rem, (1lh - var(--glyph-box, var(--feather-icon-frame))) / 2);
+}
+[data-feather-row]:not(.label-centred) > [data-feather-label-text] {
+  --row-lift: var(--feather-font-correction, var(--script-lift, var(--text-lift, 0em)));
+  margin-block: calc(-1 * var(--row-lift)) var(--row-lift);
+}
+/* Reserve one physical safe zone all around. Only the viewport shell owns
+   it. Nested cards spend their own curvature allowance exactly once. */
+:is([data-feather-safe],[data-slot="dialog-content"]) {
+  --feather-safe-max: max(var(--feather-safe-top), var(--feather-safe-right), var(--feather-safe-bottom), var(--feather-safe-left));
+  --feather-window-inset: calc(var(--feather-safe-max) + var(--feather-edge-gap));
+}
+[data-feather-safe] {
+  box-sizing: border-box;
+  padding: max(var(--feather-window-inset), var(--frame-inset, 0rem), var(--feather-safe-radius, 0rem) * .293);
+}
+[data-slot="dialog-content"] {
+  inset: var(--feather-window-inset);
+  max-block-size: max(0rem, 100dvh - 2 * var(--feather-window-inset));
+}
+/* Non-dense packing keeps keyboard and speech order. Grid fills the row
+   when there are fewer items than tracks. Fill mode also grows a short
+   final row. Use for comparable peers, never a fixed list of tiny actions. */
+[data-feather-flow]:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--feather-item-min)), 1fr));
+  gap: var(--feather-flow-gap);
+  align-items: stretch;
+}
+[data-feather-flow="fill"]:not([hidden]) { display: flex; flex-wrap: wrap; }
+[data-feather-flow] > * { min-inline-size: 0; overflow-wrap: anywhere; }
+[data-feather-flow="fill"] > * { flex: 1 1 min(100%, var(--feather-item-min)); }
+
 /* Small targets crop the same soft field. Text and glyphs stay sharp. */
 :is(.bg-primary, .bg-primary-ink, .text-primary-ink, [data-feather-fill]) {
   background-size: max(145%, var(--feather-glow-span)) max(180%, var(--feather-glow-height));

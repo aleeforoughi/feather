@@ -126,3 +126,7 @@ Proprietary; see [`LICENSE`](LICENSE).
 The `qooe` branch owns the shared Qooe molecules, organisms and layouts composed from Feather atoms, tokens and features. It maps both themes, documents each master in Storybook and supplies one pattern per purpose to all Qooe pages and services. Read the [Qooe delivery contract](docs/qooe-delivery.md) before changing a theme or consuming it in an app.
 
 [Adaptive experiences](packages/python/README.md#adaptive-interfaces) use the server-side Spectrum module and the product's own templates. The Storybook guide is under Foundations. Keep workflow and access checks independent.
+
+### Required for every theme and branch
+
+[Accessibility and adaptive layout](docs/interaction-rules.md#non-negotiable-accessibility-and-layout-rules) are release requirements for every Feather consumer. Check screen-reader and keyboard operation, contrast, readable type, safe equal insets, balanced responsive space, continuous resizing and reduced motion. Build in Storybook from semantic roles. Fix failures in the shared component or product theme.

@@ -1,4 +1,6 @@
+import { observeLayout } from "./adaptive-layout"
 import { followPrimary } from "./primary-action"
+import { observeTextRows } from "./text-rows"
 import { FillLight } from "./fill-light"
 import * as React from "react"
 import { directionOf, localeAttributes } from "@aleeforoughi/feather-direction"
@@ -13,6 +15,8 @@ const PortalContainerContext = React.createContext<HTMLElement | null | undefine
  */
 function FeatherPortalProvider({ container, children }: { container: HTMLElement | null | undefined; children: React.ReactNode }) {
   React.useEffect(() => followPrimary(container?.ownerDocument ?? document), [container])
+  React.useEffect(() => observeTextRows(container?.ownerDocument ?? document), [container])
+  React.useEffect(() => observeLayout(container?.ownerDocument ?? document), [container])
   return <PortalContainerContext.Provider value={container}><FillLight />{children}</PortalContainerContext.Provider>
 }
 
