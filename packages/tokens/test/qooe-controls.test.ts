@@ -30,10 +30,10 @@ describe("Qooe derives both themes from the same controls", () => {
       const output = buildTheme(theme.tokens as BrandTokens)
       expect(output.ok).toBe(true)
       if (!output.ok) continue
-      expect(output.css).toContain("--radius-control: 8px;")
-      expect(output.css).toContain("--radius-xs: 4px;")
+      expect(output.css).toContain("--radius-control: 0.5rem;")
+      expect(output.css).toContain("--radius-xs: 0.25rem;")
       expect(theme.tokens.dimensions["q-badge-inset"]).toEqual(theme.tokens.dimensions["q-widget-inset"])
-      expect(theme.tokens.components["badge.attention"].radius).toBe("control")
+      expect(theme.tokens.components["badge.attention"].radius).toBe("xs")
     }
   })
   it("uses identical geometry and neutral component slots in both modes", () => {

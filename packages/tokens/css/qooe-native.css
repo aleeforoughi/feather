@@ -1,0 +1,62 @@
+/* Qooe opts into Feather's Regular preset at one browser-relative root unit. */
+:root, :host {
+  --feather-grid-unit: 0.5rem;
+  --feather-text-scale: 100%;
+  --q-media-base: #050506;
+  --q-media-ink: #fff;
+}
+:is(html:root body, :host) :is(button, [role="button"], [data-slot="button"], .btn,
+  input:not([type="range"], [type="radio"], [type="checkbox"], [type="hidden"]), textarea, select,
+  [data-slot="input"], [data-slot="select-trigger"]):not(:where([data-user-content] *)) {
+  border-radius: var(--radius-control);
+}
+:is(html:root body, :host) :is([data-feather-card], [data-slot="card"], .whoush-widget.rounded-card, .q-preview-tile.rounded-card) {
+  border-radius: var(--feather-card-radius);
+}
+:is(html:root body, :host) :is([data-slot="badge"], .badge, .q-answer-badge, [role="checkbox"], [role="radio"],
+  [role="slider"], [role="progressbar"], [data-slot="progress-indicator"], input[type="checkbox"], input[type="radio"], progress,
+  [data-slot="media-handle"], [data-slot="switch"], [data-slot="switch-thumb"], [data-slot="avatar"]) {
+  border-radius: var(--radius-xs);
+}
+:is(html:root body, :host) :is(.btn, button, [role="button"]) svg:not([role="img"], [data-artwork], [data-chart], .q-logo *) {
+  inline-size: var(--feather-icon-body);
+  block-size: var(--feather-icon-body);
+}
+:is(html:root body, :host) :is(.btn,button,[role="button"]) svg:not([role="img"],[data-artwork],[data-chart],.q-logo *) :is(path,rect,line,polyline,circle,polygon,ellipse) {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--feather-stroke-secondary);
+}
+:is(html:root body, :host) :is(.badge,[data-slot="badge"]) svg {
+  inline-size: var(--feather-icon-badge);
+  block-size: var(--feather-icon-badge);
+}
+:is(html:root body, :host) [data-feather-icon]:not([hidden], [data-feather-icon-only], :has(svg)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--feather-grid);
+  padding-block: var(--feather-grid);
+  padding-inline: calc(2 * var(--feather-grid));
+}
+:is(html:root body, :host) [data-feather-icon]:not(:has(svg))::before {
+  content: "";
+  display: inline-block;
+  width: var(--glyph-box);
+  height: var(--glyph-box);
+  flex: none;
+  vertical-align: middle;
+  background: currentColor;
+  mask: var(--feather-mask) center / contain no-repeat;
+  pointer-events: none;
+}
+:is(html:root body, :host) :is(.btn.primary,button.primary,.btn-primary,[data-feather-primary],.bg-primary,.bg-primary-ink,.text-primary-ink) {
+  background-size: max(145%, var(--feather-glow-span)) max(180%, var(--feather-glow-height));
+  background-position: calc(50% + var(--fill-x, 0) * 20%) calc(50% + var(--fill-y, 0) * 25%);
+}
+:is(html:root body, :host) [data-feather-emphasis="neutral"]:not([disabled], [aria-busy="true"]) {
+  color: var(--feather-quiet-ink);
+  box-shadow: inset 0 0 0 var(--feather-wash-spread) var(--feather-quiet-fill);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(html:root body, :host) [data-feather-emphasis] { transition-duration: var(--feather-motion-rest); }
+}

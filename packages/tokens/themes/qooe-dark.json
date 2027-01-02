@@ -92,7 +92,7 @@
         "radius": "control"
       },
       "badge.attention": {
-        "radius": "control"
+        "radius": "xs"
       },
       "media-rail": {
         "radius": "control",
@@ -164,8 +164,8 @@
         "value": 0.25
       },
       "q-frame-border": {
-        "unit": "px",
-        "value": 1
+        "unit": "rem",
+        "value": 0.09375
       },
       "media-track-height": {
         "unit": "rem",
