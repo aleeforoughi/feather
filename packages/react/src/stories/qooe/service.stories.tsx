@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import layout from "./service.html?raw"
 import "./service.css"
+import "./showcase.css"
 
 export default {
   title: "Qooe/Service introduction",
@@ -35,9 +36,39 @@ export const Introduction: StoryObj = {
       dangerouslySetInnerHTML={{
         __html: layout.replace(
           /\{\{(\w+)\}\}/g,
-          (_, name: string) => example[name] ?? "",
+          (_, name: string) => example[name] ?? ""
         ),
       }}
     />
+  ),
+}
+
+/** Public service tiles reflow as equal peers, maintaining reading order. */
+export const ServiceGrid: StoryObj = {
+  render: () => (
+    <div className="home">
+      <section
+        className="services"
+        aria-label="Explore services"
+        data-feather-safe=""
+      >
+        <div className="collection" data-feather-flow="">
+          {[
+            "One",
+            "Avatar",
+            "Film",
+            "Echo",
+            "Tune",
+            "Design",
+            "360",
+            "Qookie",
+          ].map((name) => (
+            <article key={name} data-feather-card="">
+              <h2>{name === "Qookie" ? name : `Qooe ${name}`}</h2>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
   ),
 }

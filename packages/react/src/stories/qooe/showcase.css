@@ -1,0 +1,67 @@
+/* Qooe public showcase. The moving image stays visible on the right.
+   Keep a stable surface behind the title, scene names and header controls. */
+.home .scenes::after {
+  --title-scrim: color-mix(in srgb, var(--hero-surface) 78%, transparent);
+  --bar-scrim: color-mix(in srgb, var(--hero-surface) 76%, transparent);
+  content: "";
+  background:
+    linear-gradient(
+      90deg,
+      var(--title-scrim) 0 min(56%, max(29rem, 51vw)),
+      transparent 74%
+    ),
+    linear-gradient(
+      180deg,
+      var(--bar-scrim) 0 var(--site-bar),
+      transparent 29%,
+      transparent 63%,
+      var(--bar-scrim) 88%,
+      var(--hero-surface) 100%
+    );
+}
+.home .collection {
+  --feather-flow-gap: clamp(
+    calc(2 * var(--feather-grid)),
+    1.5vw,
+    calc(4 * var(--feather-grid))
+  );
+  --feather-item-min: max(
+    calc(23 * var(--feather-grid)),
+    (100% - 3 * var(--feather-flow-gap)) / 4
+  );
+}
+.home .services[data-feather-safe] {
+  --feather-edge-gap: var(--page-edge, calc(3 * var(--feather-grid)));
+  margin-inline: 0;
+}
+/* In light mode only the photo hero still has an inverse surface. */
+:root.light .home:not(.product-page) qooe-bar:not([data-stuck]) {
+  --q-secondary-hover-ink: var(--text-inverse);
+}
+.home qooe-bar .q-panel {
+  --q-secondary-hover-ink: var(--text-primary);
+}
+@media (max-width: 64rem) {
+  .home .collection {
+    --feather-item-min: max(
+      calc(17 * var(--feather-grid)),
+      (100% - var(--feather-flow-gap)) / 2
+    );
+    row-gap: calc(4 * var(--feather-grid));
+  }
+}
+@media (max-width: 45rem) {
+  .home .collection {
+    row-gap: calc(3 * var(--feather-grid));
+  }
+  .home .scenes::after {
+    background: linear-gradient(
+      180deg,
+      var(--bar-scrim),
+      transparent 24%,
+      transparent 29%,
+      var(--title-scrim) 45%,
+      var(--hero-surface) 77%
+    );
+  }
+}

@@ -52,14 +52,14 @@ html:root:root:root, html:root:root:root:is(.dark,.light,[data-theme]), .dark.da
   --font-sans: var(--brand-font-body);
   --q-title-tracking: -.025em;
 }
-html:root body {font-family:var(--brand-font-body);font-size:1rem;font-weight:400}
+html:root body {font-family:var(--brand-font-body);font-size:var(--feather-type-base,1rem);font-weight:400}
 html:root body :is(button,input,textarea,select,.type-body,.type-body-sm,.type-caption,.type-label):not([data-user-content],[data-user-content] *) {font-family:var(--brand-font-body)}
 html:root body :is(h1,h2,h3,h4,h5,h6,[role="heading"],.type-title,.type-headline,.font-heading,[class^="type-heading-"],[class*=" type-heading-"],[class^="type-display-"],[class*=" type-display-"],.qooe-display-metal):not([data-user-content],[data-user-content] *) {
   font-family:var(--brand-font-display);
   font-weight:var(--heading-weight);
-  letter-spacing:var(--q-title-tracking);
+  letter-spacing:clamp(var(--q-title-tracking), (var(--feather-type-base, 1rem) - 1em) * .06, 0em);
   text-transform:none;
   text-shadow:none;
   -webkit-text-stroke-width:0;
 }
-html:root body :is(:lang(fa),:lang(ar),:lang(ur)) {--q-title-tracking:normal}
+html:root body :is(:lang(fa),:lang(ar),:lang(ur)) {--q-title-tracking:0em}

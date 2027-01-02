@@ -14,19 +14,16 @@
   margin-block-start: calc(var(--q-badge-inset) - var(--q-widget-inset));
   margin-inline-end: calc(var(--q-badge-inset) - var(--q-widget-inset));
   border-radius: var(--radius-xs);
+  height: auto;
+  padding-block: var(--q-badge-padding-y);
+  padding-inline: var(--feather-grid);
 }
-@media (width >= 40rem) {
-  .whoush-widget .q-answer-badge {
-    height: auto;
-    padding-block: var(--q-badge-padding-y);
-  }
-}
-@media (width < 40rem) {
-  .whoush-widget .q-answer-badge {
-    border-radius: var(--radius-xs);
-    min-block-size: 0;
-    padding: 0;
-  }
+
+/* Asset tiles and paired time fields can share a line on a phone.
+   At large text sizes retain the reading order and expand each to a row. */
+[data-feather-flow][data-q-density="compact"] {
+  --feather-item-min: calc(16 * var(--feather-grid));
+  --feather-flow-gap: var(--feather-grid);
 }
 
 .q-chat-composer.rounded-control {
@@ -43,7 +40,7 @@
 
 .q-chat-attachment.rounded-card {
   --frame-stroke: var(--q-frame-border);
-  --frame-inset: calc(var(--feather-card-gap) - var(--frame-stroke));
+  --frame-inset: calc(max(var(--feather-card-gap), var(--feather-card-radius) - var(--radius-control)) - var(--feather-painted-stroke, var(--frame-stroke)));
   padding: var(--frame-inset);
   border-radius: var(--feather-card-radius);
   border-width: var(--frame-stroke);

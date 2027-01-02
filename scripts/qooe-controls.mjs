@@ -1,5 +1,6 @@
 /** Generate the native adapter from the same semantic CSS and Lucide catalog as React. */
 import { stripTypeScriptTypes } from "node:module"
+import { opticalFor, opticalViewBox } from "../packages/react/src/lib/optical.ts"
 import fs from "node:fs"
 import { createRequire } from "node:module"
 import { fileURLToPath } from "node:url"
@@ -18,9 +19,10 @@ const masks = names.map(name => {
   const key = aliases[name] ?? name.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase())
   const Glyph = lucide[key]
   if (!Glyph) throw new Error("Unknown glyph " + name)
-  const svg = renderToStaticMarkup(createElement(Glyph, { size: 16, absoluteStrokeWidth: true, strokeWidth: 1.5 }))
+  const viewBox = opticalViewBox(opticalFor(name, 16))
+  const svg = renderToStaticMarkup(createElement(Glyph, { size: 16, viewBox, absoluteStrokeWidth: true, strokeWidth: 1.5 }))
   const body = svg.slice(svg.indexOf(">") + 1, svg.lastIndexOf("</svg>"))
-  symbols.push(`<symbol id="${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">${body}</symbol>`)
+  symbols.push(`<symbol id="${name}" viewBox="${viewBox}" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">${body}</symbol>`)
   const url = encodeURIComponent(svg.replace(/ (width|height|class)="[^"]*"/g,"")).replace(/'/g, "%27")
   return `[data-feather-icon="${name}"] { --feather-mask: url("data:image/svg+xml,${url}"); }`
 })
@@ -28,7 +30,12 @@ const sprite = '<svg xmlns="http://www.w3.org/2000/svg">\n' + symbols.join("\n")
 const output = '/* Generated from Feather by scripts/qooe-controls.mjs. */\n/* Feather semantic geometry.' + roles.replace(":root:root:root, :host, [data-feather-grid]", "[data-feather-grid]") + "\n" + read("qooe-native.css") + "\n" + masks.join("\n") + "\n"
 const primary = fs.readFileSync(new URL("../packages/react/src/lib/primary-action.ts", import.meta.url), "utf8")
 const effects = fs.readFileSync(new URL("./qooe-light.js", import.meta.url), "utf8").trimEnd()
-const runtime = effects + "\n;(() => {\n  if (window.qooePrimary) return\n" +
+const observers = [["text-rows", "observeTextRows"], ["adaptive-layout", "observeLayout"], ["gestures", "observeGestures"], ["tilt","observeTilt"], ["cursor-guide","observeCursor"]].map(([file, init]) => {
+  const source = fs.readFileSync(new URL("../packages/react/src/lib/" + file + ".ts", import.meta.url), "utf8")
+  const code = stripTypeScriptTypes(source).replace(/ +$/gm, "").replace("export function " + init, "function " + init)
+  return "\n;(() => {\n" + code + "\n  " + init + "(document)\n})()\n"
+}).join("")
+const runtime = effects + observers + "\n;(() => {\n  if (window.qooePrimary) return\n" +
   stripTypeScriptTypes(primary).replace(/ +$/gm, "").replace("export function followPrimary", "function followPrimary") +
   "  window.qooePrimary = followPrimary(document)\n})()\n"
 for (const [name, content] of [["qooe-controls.css", output], ["qooe-icons.svg", sprite], ["qooe-fill.js", runtime]]) {

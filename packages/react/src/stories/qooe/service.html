@@ -1,5 +1,5 @@
-<main id="main">
-  <section class="product-intro" aria-labelledby="headline">
+<main id="main" data-feather-safe>
+  <section class="product-intro" data-feather-cursor="scroll" data-feather-guide="Scroll to continue" data-feather-guide-touch="Swipe up to continue" aria-labelledby="headline">
     <div class="product-copy">
       <p class="product-name">{{name}}</p>
       <h1 id="headline">{{headline}}<br /><span>{{accent}}</span></h1>
@@ -47,7 +47,7 @@
   </section>
   <section id="how" class="product-guide" aria-labelledby="guide-title">
     <h2 id="guide-title">{{guide}}</h2>
-    <ol>
+    <ol data-feather-flow>
       <li>
         <h3>{{title1}}</h3>
         <p>{{detail1}}</p>

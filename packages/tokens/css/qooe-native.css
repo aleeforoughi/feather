@@ -60,3 +60,34 @@
 @media (prefers-reduced-motion: reduce) {
   :is(html:root body, :host) [data-feather-emphasis] { transition-duration: var(--feather-motion-rest); }
 }
+
+/* Keep mobile text roles shared by every Qooe surface. */
+@media (width < 48rem) {
+  :root, :host {
+    --feather-type-title: calc(1.375 * var(--feather-type-base));
+    --feather-type-body-lg: calc(1.1875 * var(--feather-type-base));
+    --feather-type-body: calc(1.0625 * var(--feather-type-base));
+    --feather-type-body-sm: var(--feather-type-base);
+    --feather-type-label: var(--feather-type-base);
+    --feather-type-caption: calc(.875 * var(--feather-type-base));
+    --feather-type-caps: var(--feather-type-caption);
+  }
+  .type-title { font-size: var(--feather-type-title); line-height: var(--feather-heading-leading); }
+  .type-body-lg { font-size: var(--feather-type-body-lg); }
+  .type-body { font-size: var(--feather-type-body); }
+  .type-body-sm { font-size: var(--feather-type-body-sm); }
+  .type-label { font-size: var(--feather-type-label); }
+  .type-caption, .type-caps { font-size: var(--feather-type-caption); line-height: var(--feather-reading-leading); }
+}
+
+/* Tilt is an explicit device-local enhancement. */
+button[data-feather-tilt] { white-space: normal; block-size: auto; min-block-size: var(--control-height); }
+button[data-feather-tilt][aria-pressed="true"] {
+  color: var(--text-primary);
+  border-color: var(--border-primary);
+  background-color: var(--surface-selected);
+}
+button[data-feather-tilt][data-feather-tilt-state="unsupported"] { display: none; }
+@media (prefers-reduced-motion: reduce), (pointer: fine) and (hover: hover) {
+  button[data-feather-tilt] { display: none; }
+}

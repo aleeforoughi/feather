@@ -2,6 +2,33 @@
 /* Feather semantic geometry. Override the inputs on the root or theme scope.
    Percentages preserve the reader's default text size. */
 :root, :host {
+  --feather-type-base: 1rem;
+  --feather-tracking-limit: -0.025em;
+  --feather-tracking: calc(clamp(var(--feather-tracking-limit), (var(--feather-type-base) - 1em) * .06, 0em) * var(--script-tracking, 1));
+  --feather-heading-leading: max(var(--script-display-leading, 0) * 1em, clamp(1.15em, .8em + .55 * var(--feather-type-base), 1.4em));
+  --feather-reading-leading: 1.5em;
+  --feather-measure: 65ch;
+  --feather-icon-frame: calc(2 * var(--feather-grid));
+  --feather-edge-gap: calc(2 * var(--feather-grid));
+  --feather-item-min: calc(32 * var(--feather-grid));
+  --feather-flow-gap: calc(2 * var(--feather-grid));
+  --feather-reflow-time: 195ms;
+  --feather-safe-top: env(safe-area-inset-top, 0rem);
+  --feather-safe-bottom: env(safe-area-inset-bottom, 0rem);
+  --feather-safe-left: env(safe-area-inset-left, 0rem);
+  --feather-safe-right: env(safe-area-inset-right, 0rem);
+  --feather-type-display: calc(var(--feather-type-base) * 3);
+  --feather-type-heading-1: calc(var(--feather-type-base) * 2.5);
+  --feather-type-heading-2: calc(var(--feather-type-base) * 2);
+  --feather-type-heading-3: calc(var(--feather-type-base) * 1.5);
+  --feather-type-title: calc(var(--feather-type-base) * 1.25);
+  --feather-type-body-lg: calc(var(--feather-type-base) * 1.125);
+  --feather-type-body: calc(var(--feather-type-base) * 1);
+  --feather-type-body-sm: calc(var(--feather-type-base) * 0.875);
+  --feather-type-label: calc(var(--feather-type-base) * 0.875);
+  --feather-type-caption: calc(var(--feather-type-base) * 0.75);
+  --feather-type-tip: calc(var(--feather-type-base) * 0.75);
+  --feather-type-caps: calc(var(--feather-type-base) * 0.75);
   --feather-glow-height: 8rem;
   --feather-grid-unit: 0.5rem;
   --feather-text-scale: 100%;
@@ -53,25 +80,32 @@
 }
 :is([data-slot="card"], [data-slot="attention-card"], [data-feather-card]) {
   --feather-curve: var(--feather-card-radius);
+  --feather-frame-border: 0rem;
   border-radius: var(--feather-card-radius);
 }
 :is([data-slot="card"], [data-slot="attention-card"], [data-feather-card]).border {
+  --feather-frame-border: var(--feather-painted-stroke, var(--feather-stroke-secondary));
   --frame-stroke: var(--feather-stroke-secondary);
   border-width: var(--frame-stroke);
 }
 :is([data-slot="attention-card"], [data-feather-card]:not([data-bleed])),
 [data-slot="card"] > [data-region] {
-  --frame-inset: calc(var(--feather-card-gap) - var(--feather-stroke-secondary));
+  /* Leave the inner tangent on the same centre as the outer curve.
+     A square label needs at least r * (1 - 1/sqrt(2)) clear at a corner. */
+  --feather-clearance: max(var(--feather-card-gap), .293 * var(--feather-card-radius),
+    var(--feather-card-radius) - var(--feather-inner-radius, var(--feather-control-radius)));
+  --frame-inset: max(0rem, var(--feather-clearance) - var(--feather-frame-border, 0rem));
   padding: var(--frame-inset);
 }
 [data-slot="card"] > [data-region] {
-  --feather-curve: max(0rem, var(--feather-card-radius) - var(--feather-stroke-secondary));
+  --feather-curve: max(0rem, var(--feather-card-radius) - var(--feather-frame-border, 0rem));
 }
 :is([data-slot="button"], [data-slot="button-surface"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
   border-radius: var(--feather-control-radius);
 }
 :is([data-slot="button"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]).border,
 [data-feather-border="secondary"] {
+  --feather-frame-border: var(--feather-painted-stroke, var(--feather-stroke-secondary));
   --frame-stroke: var(--feather-stroke-secondary);
   border-width: var(--frame-stroke);
 }
@@ -133,6 +167,92 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) :is(path, circle, line, el
   vector-effect: non-scaling-stroke;
   stroke-width: var(--glyph-weight);
 }
+/* Readability is shared by native elements and framework adapters. The
+   browser shapes whole runs, preserving joining, selection and speech. */
+:root, :host {
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+:where(button, input, select, textarea) {
+  font-optical-sizing: inherit;
+  text-rendering: inherit;
+}
+svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+:where([data-feather-card], [data-slot="card"], [data-slot="button"], [data-slot="input"]).border {
+  background-clip: padding-box;
+}
+:where(h1,h2,h3,h4,h5,h6,[role="heading"],.type-title,figcaption,blockquote,
+  [data-feather-label-text],.control-wrap,p):not(:where([data-user-content] *,[contenteditable] *,pre *,code *,.truncate)) {
+  text-wrap-style: balance;
+  overflow-wrap: anywhere;
+}
+:where(article > p,[data-feather-prose] > p,.text-prose):not(:where([data-user-content] *,[contenteditable] *)) {
+  max-inline-size: min(100%, var(--feather-measure));
+  text-wrap-style: pretty;
+  line-height: var(--feather-reading-leading);
+}
+:where([data-feather-row]) {
+  display: flex;
+  gap: var(--feather-grid);
+  align-items: center;
+  min-inline-size: 0;
+}
+:where([data-feather-label-text]) { min-inline-size: 0; }
+:is([data-feather-lines="one"],.h-control.label-centred:not(.control-wrap),[data-feather-label]):not(textarea) {
+  --line-label: max(1em, var(--feather-icon-frame));
+  line-height: var(--line-label);
+}
+[data-feather-lines="many"] {
+  line-height: max(var(--feather-reading-leading), var(--feather-icon-frame));
+  align-items: flex-start;
+  white-space: normal;
+}
+[data-feather-lines="many"] > :is(svg, [data-feather-icon-frame]) {
+  flex-shrink: 0;
+  line-height: inherit;
+  margin-block-start: max(0rem, (1lh - var(--glyph-box, var(--feather-icon-frame))) / 2);
+}
+[data-feather-row]:not(.label-centred) > [data-feather-label-text] {
+  --row-lift: var(--feather-font-correction, var(--script-lift, var(--text-lift, 0em)));
+  margin-block: calc(-1 * var(--row-lift)) var(--row-lift);
+}
+/* Reserve one physical safe zone all around. Only the viewport shell owns
+   it. Nested cards spend their own curvature allowance exactly once. */
+:is([data-feather-safe],[data-slot="dialog-content"]) {
+  --feather-safe-max: max(var(--feather-safe-top), var(--feather-safe-right), var(--feather-safe-bottom), var(--feather-safe-left));
+  --feather-window-inset: calc(var(--feather-safe-max) + var(--feather-edge-gap));
+}
+[data-feather-safe] {
+  box-sizing: border-box;
+  padding: max(var(--feather-window-inset), var(--frame-inset, 0rem), var(--feather-safe-radius, 0rem) * .293);
+}
+[data-slot="dialog-content"] > [data-region] { min-inline-size: 0; }
+[data-slot="dialog-content"] {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+  inset: var(--feather-window-inset);
+  max-block-size: max(0rem, 100dvh - 2 * var(--feather-window-inset));
+}
+/* Non-dense packing keeps keyboard and speech order. Grid fills the row
+   when there are fewer items than tracks. Fill mode also grows a short
+   final row. Use for comparable peers, never a fixed list of tiny actions. */
+[data-feather-flow]:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--feather-item-min)), 1fr));
+  gap: var(--feather-flow-gap);
+  align-items: stretch;
+}
+[data-feather-flow="fill"]:not([hidden]) { display: flex; flex-wrap: wrap; }
+[data-feather-flow] > * { min-inline-size: 0; overflow-wrap: anywhere; }
+[data-feather-flow="fill"] > * { flex: 1 1 min(100%, var(--feather-item-min)); }
+
 /* Small targets crop the same soft field. Text and glyphs stay sharp. */
 :is(.bg-primary, .bg-primary-ink, .text-primary-ink, [data-feather-fill]) {
   background-size: max(145%, var(--feather-glow-span)) max(180%, var(--feather-glow-height));
@@ -170,6 +290,209 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) :is(path, circle, line, el
 @media (forced-colors: active) {
   [data-feather-emphasis="primary"] { outline: var(--feather-stroke-primary) solid Highlight; }
 }
+
+/* A divider may be quiet. An active control needs an identifiable edge on
+   the page, a card and a tinted field. Leave invalid and selected cues intact. */
+:is(
+  [data-slot="button"][data-variant="secondary"], [data-slot="button"][data-variant="outline"],
+  [data-slot="button-surface"][data-variant="secondary"], [data-slot="button-surface"][data-variant="outline"],
+  [data-feather-emphasis="neutral"], .btn.secondary,
+  [data-slot="select-trigger"], [data-slot="input"], [data-slot="combobox-input"], [data-slot="textarea"],
+  [data-slot="checkbox"], [data-slot="radio-group-item"],
+  :where(input, select, textarea).border-line-primary
+):not(:disabled, [data-disabled], [aria-disabled="true"], [aria-invalid="true"], [data-invalid], [data-checked], [aria-checked="true"], [aria-pressed="true"]) {
+  border-color: color-mix(in oklab, var(--border-primary) 80%, var(--text-primary));
+}
+:is(input, textarea):not(:disabled, [aria-disabled="true"])::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+[data-slot="select-trigger"][data-placeholder]:not([data-disabled]),
+:is(.bg-surface-subtle, .bg-surface-hover, .bg-surface-selected, .bg-muted, .bg-secondary) .text-fg-tertiary,
+:is(.bg-surface-subtle, .bg-surface-hover, .bg-surface-selected, .bg-muted, .bg-secondary).text-fg-tertiary {
+  color: var(--text-secondary);
+}
+
+/* Increased contrast changes paint only. Reuse the focus outline on the
+   element that owns it so grouped fields keep their single focus indicator. */
+@media (prefers-contrast: more) {
+  :is(html, :host) :is(.text-fg-tertiary, .text-fg-secondary, .text-muted-foreground),
+  [data-slot="select-trigger"][data-placeholder]:not([data-disabled]),
+  :is(input, textarea):not(:disabled, [aria-disabled="true"])::placeholder {
+    color: var(--text-primary);
+  }
+  :is(html, :host) :is([data-slot="button"], [data-slot="button-surface"], [data-feather-emphasis], [data-slot="select-trigger"],
+      input, textarea, select, [data-slot="checkbox"], [data-slot="radio-group-item"]):not(:disabled, [data-disabled], [aria-disabled="true"], [aria-invalid="true"], [data-invalid]) {
+    border-color: var(--text-primary);
+  }
+  :focus-visible { outline-width: max(var(--ring-width), 0.1875rem); }
+}
+@media (forced-colors: active) {
+  /* A system colour, rather than a shadow or transparent outline, marks focus. */
+  [data-feather-emphasis]:not(:focus-visible) { outline-style: none; }
+  :is(button, input, textarea, select, [data-feather-emphasis], [role="checkbox"], [role="radio"], [role="switch"]):not(:disabled, [data-disabled], [aria-disabled="true"]) {
+    border-color: ButtonText;
+  }
+  :is(a, button, input, textarea, select, summary, [tabindex], [role]):focus-visible {
+    outline-color: Highlight;
+    outline-width: max(var(--ring-width), 0.1875rem);
+  }
+  .text-primary-ink {
+    background-image: none;
+    color: CanvasText;
+    -webkit-text-fill-color: currentColor;
+  }
+  [data-slot="switch"] {
+    forced-color-adjust: none;
+    background: Canvas;
+    box-shadow: inset 0 0 0 var(--ring-width) ButtonText;
+  }
+  [data-slot="switch-thumb"] {
+    background: ButtonText;
+    box-shadow: none;
+  }
+}
+
+/* A pointer-tracked gradient moves even when transition-duration is zero. */
+:is([data-motion="reduced"], [data-motion="reduced"] *):is(.bg-primary, .bg-primary-ink, .text-primary-ink, [data-feather-fill], [data-feather-primary]) {
+  background-position: center !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.bg-primary, .bg-primary-ink, .text-primary-ink, [data-feather-fill], [data-feather-primary]) {
+    background-position: center !important;
+  }
+}
+
+/* Actions stay discoverable without hover. Only the secondary preview is
+   optional. Finger movement can always turn into a native scroll. */
+[data-feather-hold] { touch-action: auto; }
+[data-feather-hold] [data-feather-peek] { visibility: hidden; }
+[data-feather-hold]:is(:focus-within, [data-feather-held]) [data-feather-peek] { visibility: visible; }
+@media (any-hover: hover) {
+  [data-feather-hold]:hover [data-feather-peek] { visibility: visible; }
+}
+[data-feather-hold][data-feather-held] :is([data-feather-options], [aria-haspopup="menu"]) {
+  background-color: var(--surface-hover);
+  color: var(--text-primary);
+}
+[data-feather-hold][data-feather-held="ready"] [data-feather-options] {
+  outline: var(--feather-stroke-secondary) solid currentColor;
+  outline-offset: calc(-1 * var(--feather-stroke-secondary));
+}
+
+/* The cursor is an interaction overlay, not a control. Two fixed opposing
+   edges keep it visible while the tone inside them moves between surfaces. */
+:root, :host {
+  --feather-guide-light: #fff;
+  --feather-guide-dark: #111114;
+  --feather-guide-layer: 2147483646;
+  --feather-guide-time: 145ms;
+  --feather-guide-ease: cubic-bezier(.22,.7,.25,1);
+  --feather-guide-offset: calc(2 * var(--feather-grid));
+  --feather-ring-size: calc(2 * var(--feather-grid));
+  --feather-ring-edge: calc(var(--feather-grid) / 8);
+}
+[data-feather-hint], [data-feather-ring] {
+  position: fixed;
+  z-index: var(--feather-guide-layer);
+  pointer-events: none;
+  user-select: none;
+  box-sizing: border-box;
+}
+[data-feather-hint][hidden], [data-feather-ring][hidden] { display: none !important; }
+[data-feather-hint] {
+  inset: auto;
+  margin: max(var(--feather-guide-offset), var(--feather-safe-top), var(--feather-safe-right), var(--feather-safe-left), var(--feather-safe-bottom));
+  padding: var(--feather-grid) calc(1.5 * var(--feather-grid));
+  border: var(--feather-ring-edge) solid var(--feather-guide-light);
+  border-radius: var(--feather-min-radius);
+  color: var(--feather-guide-light);
+  background: var(--feather-guide-dark);
+  font-family: var(--brand-font-body, system-ui, sans-serif);
+  font-size: var(--feather-type-label);
+  line-height: var(--feather-reading-leading);
+  text-wrap-style: balance;
+  max-inline-size: min(32ch, 80vw);
+  overflow-wrap: anywhere;
+}
+[data-feather-ring] {
+  top: 0;
+  left: 0;
+  width: var(--feather-ring-size);
+  height: var(--feather-ring-size);
+  --ring-tone: var(--feather-guide-light);
+  --ring-fill: transparent;
+}
+[data-feather-ring][data-surface="light"] { --ring-tone: var(--feather-guide-dark); }
+[data-feather-ring]::before, [data-feather-ring]::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  transition-property: color, background-color, border-color, width, height, border-radius, scale, rotate;
+  transition-duration: var(--feather-guide-time);
+  transition-timing-function: var(--feather-guide-ease);
+}
+[data-feather-ring]::before {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: var(--feather-stroke-secondary) solid var(--ring-tone);
+  background: var(--ring-fill);
+  box-shadow: 0 0 0 var(--feather-ring-edge) var(--feather-guide-light),
+              0 0 0 calc(2 * var(--feather-ring-edge)) var(--feather-guide-dark);
+}
+[data-feather-ring][data-intent="action"]::before { width: 125%; height: 125%; }
+[data-feather-ring][data-intent="action"]::after {
+  width: 25%; height: 25%; background: var(--ring-tone); border-radius: 50%;
+}
+[data-feather-ring][data-intent="scroll"]::before {
+  height: 155%;
+  border-radius: 50% / 33%;
+  background: var(--feather-guide-dark);
+}
+[data-feather-ring][data-intent="scroll"]::after {
+  width: var(--feather-stroke-primary);
+  height: 35%;
+  border-radius: var(--feather-min-radius);
+  background: var(--feather-guide-light);
+  animation: feather-wheel 1.35s ease-in-out infinite;
+}
+@keyframes feather-wheel {
+  0%, 100% { translate: -50% -120%; }
+  50% { translate: -50% 20%; }
+}
+[data-feather-ring][data-intent="drag"]::before {
+  width: 150%; height: 80%; border-radius: var(--feather-min-radius);
+}
+[data-feather-ring][data-intent="drag"]::after {
+  width: 45%; height: 45%;
+  border-inline: var(--feather-stroke-secondary) solid var(--ring-tone);
+}
+[data-feather-ring][data-intent="zoom"]::after {
+  width: 55%; height: var(--feather-stroke-primary);
+  background: var(--ring-tone); transform-origin: left; rotate: 45deg;
+  translate: 35% 30%; box-shadow: 0 0 0 var(--feather-ring-edge) var(--feather-guide-dark);
+}
+[data-feather-ring][data-pressed]::before {
+  scale: .72;
+  background: var(--ring-tone);
+}
+[data-feather-ring][data-pressed]::after { scale: 0; }
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-feather-point] { cursor: none !important; }
+}
+@media (prefers-contrast: more), (forced-colors: active), (prefers-reduced-motion: reduce), print {
+  [data-feather-ring] { display: none; }
+  [data-feather-point] { cursor: revert !important; }
+  [data-feather-ring]::after { animation: none; }
+}
+@media (forced-colors: active) {
+  [data-feather-hint] { background: Canvas; color: CanvasText; border-color: CanvasText; }
+}
+@media print { [data-feather-hint] { display: none; } }
 
 /* Qooe opts into Feather's Regular preset at one browser-relative root unit. */
 :root, :host {
@@ -234,6 +557,37 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) :is(path, circle, line, el
   :is(html:root body, :host) [data-feather-emphasis] { transition-duration: var(--feather-motion-rest); }
 }
 
+/* Keep mobile text roles shared by every Qooe surface. */
+@media (width < 48rem) {
+  :root, :host {
+    --feather-type-title: calc(1.375 * var(--feather-type-base));
+    --feather-type-body-lg: calc(1.1875 * var(--feather-type-base));
+    --feather-type-body: calc(1.0625 * var(--feather-type-base));
+    --feather-type-body-sm: var(--feather-type-base);
+    --feather-type-label: var(--feather-type-base);
+    --feather-type-caption: calc(.875 * var(--feather-type-base));
+    --feather-type-caps: var(--feather-type-caption);
+  }
+  .type-title { font-size: var(--feather-type-title); line-height: var(--feather-heading-leading); }
+  .type-body-lg { font-size: var(--feather-type-body-lg); }
+  .type-body { font-size: var(--feather-type-body); }
+  .type-body-sm { font-size: var(--feather-type-body-sm); }
+  .type-label { font-size: var(--feather-type-label); }
+  .type-caption, .type-caps { font-size: var(--feather-type-caption); line-height: var(--feather-reading-leading); }
+}
+
+/* Tilt is an explicit device-local enhancement. */
+button[data-feather-tilt] { white-space: normal; block-size: auto; min-block-size: var(--control-height); }
+button[data-feather-tilt][aria-pressed="true"] {
+  color: var(--text-primary);
+  border-color: var(--border-primary);
+  background-color: var(--surface-selected);
+}
+button[data-feather-tilt][data-feather-tilt-state="unsupported"] { display: none; }
+@media (prefers-reduced-motion: reduce), (pointer: fine) and (hover: hover) {
+  button[data-feather-tilt] { display: none; }
+}
+
 [data-feather-icon="arrow-right"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M5%2012h14%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m12%205%207%207-7%207%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
 [data-feather-icon="arrow-left"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m12%2019-7-7%207-7%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M19%2012H5%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
 [data-feather-icon="arrow-up"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m5%2012%207-7%207%207%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M12%2019V5%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
@@ -256,7 +610,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) :is(path, circle, line, el
 [data-feather-icon="save"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M15.2%203a2%202%200%200%201%201.4.6l3.8%203.8a2%202%200%200%201%20.6%201.4V19a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2z%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M17%2021v-7a1%201%200%200%200-1-1H8a1%201%200%200%200-1%201v7%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M7%203v4a1%201%200%200%200%201%201h7%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
 [data-feather-icon="upload"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M12%203v12%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m17%208-5-5-5%205%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
 [data-feather-icon="download"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M12%2015V3%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M21%2015v4a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-4%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m7%2010%205%205%205-5%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
-[data-feather-icon="play"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M5%205a2%202%200%200%201%203.008-1.728l11.997%206.998a2%202%200%200%201%20.003%203.458l-12%207A2%202%200%200%201%205%2019z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
+[data-feather-icon="play"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-0.0192%200.4615%2023.0769%2023.0769%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M5%205a2%202%200%200%201%203.008-1.728l11.997%206.998a2%202%200%200%201%20.003%203.458l-12%207A2%202%200%200%201%205%2019z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
 [data-feather-icon="pause"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20rx%3D%221%22%3E%3C%2Frect%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20rx%3D%221%22%3E%3C%2Frect%3E%3C%2Fsvg%3E"); }
 [data-feather-icon="square"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20rx%3D%222%22%3E%3C%2Frect%3E%3C%2Fsvg%3E"); }
 [data-feather-icon="heart"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%209.5a5.5%205.5%200%200%201%209.591-3.676.56.56%200%200%200%20.818%200A5.49%205.49%200%200%201%2022%209.5c0%202.29-1.5%204-3%205.5l-5.492%205.313a2%202%200%200%201-3%20.019L5%2015c-1.5-1.5-3-3.2-3-5.5%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
@@ -314,10 +668,10 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) :is(path, circle, line, el
 [data-feather-icon="sun"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%3E%3C%2Fcircle%3E%3Cpath%20d%3D%22M12%202v2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M12%2020v2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m4.93%204.93%201.41%201.41%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m17.66%2017.66%201.41%201.41%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M2%2012h2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M20%2012h2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m6.34%2017.66-1.41%201.41%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m19.07%204.93-1.41%201.41%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
 [data-feather-icon="moon"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M20.985%2012.486a9%209%200%201%201-9.473-9.472c.405-.022.617.46.402.803a6%206%200%200%200%208.268%208.268c.344-.215.825-.004.803.401%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
 [data-feather-icon="external-link"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M15%203h6v6%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M10%2014%2021%203%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M18%2013v6a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2V8a2%202%200%200%201%202-2h6%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
-[data-feather-icon="chevron-down"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
-[data-feather-icon="chevron-up"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m18%2015-6-6-6%206%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
-[data-feather-icon="chevron-left"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m15%2018-6-6%206-6%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
-[data-feather-icon="chevron-right"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m9%2018%206-6-6-6%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
+[data-feather-icon="chevron-down"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%20-0.5%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
+[data-feather-icon="chevron-up"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200.5%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m18%2015-6-6-6%206%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
+[data-feather-icon="chevron-left"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220.5%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m15%2018-6-6%206-6%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
+[data-feather-icon="chevron-right"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-0.5%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m9%2018%206-6-6-6%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
 [data-feather-icon="ban"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%3E%3C%2Fcircle%3E%3Cpath%20d%3D%22M4.929%204.929%2019.07%2019.071%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
 [data-feather-icon="flag"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M4%2022V4a1%201%200%200%201%20.4-.8A6%206%200%200%201%208%202c3%200%205%202%207.333%202q2%200%203.067-.8A1%201%200%200%201%2020%204v10a1%201%200%200%201-.4.8A6%206%200%200%201%2016%2016c-3%200-5-2-8-2a6%206%200%200%200-4%201.528%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
 [data-feather-icon="bot"] { --feather-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M12%208V4H8%22%3E%3C%2Fpath%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20rx%3D%222%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M2%2014h2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M20%2014h2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M15%2013v2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M9%2013v2%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
