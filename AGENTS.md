@@ -21,3 +21,5 @@ See [the UI delivery contract](docs/ui-delivery.md) for the checks and ownership
 ## Qooe branch
 
 This branch is the Qooe theme source. Bring component behavior and geometry forward from neutral Feather before mapping both Qooe themes. Keep the theme independent of any product. Every app, including Qooe Cut, uses the same component contracts. No local styling exceptions. See [Qooe delivery](docs/qooe-delivery.md).
+
+Before designing an adaptive experience, map real services and user goals to Task entries and Feather masters. Run feather_sdk.spectrum.analyze and review its starting layouts in Storybook. Block missing masters and keep every mandatory step outside personalizable slots. See docs/interaction-rules.md.

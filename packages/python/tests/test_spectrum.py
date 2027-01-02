@@ -25,3 +25,14 @@ class TestSpectrum(TestCase):
         self.assertEqual(s.project(branch, ["b"], allowed=True, template="unknown").leading, ("b",))
         with self.assertRaises(ValueError):
             Spectrum({}, threshold=1)
+
+    def test_analyze_capabilities_before_designing_starters(self):
+        from feather_sdk.spectrum import Task, analyze
+        tasks = [Task("shop", "Find a size", "compare", ("sizes", "photos"), ("checkout",)),
+                 Task("catalog", "Compare colors", "compare", ("photos", "colors"))]
+        self.assertEqual(analyze(tasks, dict.fromkeys(("photos","sizes","colors"), "Select")),
+                         {"compare": ("photos", "sizes", "colors")})
+        with self.assertRaises(ValueError):
+            analyze(tasks, {"photos": "Select"})
+        with self.assertRaises(ValueError):
+            analyze([Task("shop", "Buy", "review", ("pay",), ("pay",))], {"pay": "Button"})

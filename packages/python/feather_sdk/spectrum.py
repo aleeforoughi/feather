@@ -47,3 +47,34 @@ class Spectrum:
         order = tuple(dict.fromkeys(k for k in (*chosen, *learned, *starter, *base) if k in base))
         count = min(len(base), max(0, limit))
         return Surface(order[:count], order[count:])
+
+
+@dataclass(frozen=True)
+class Task:
+    """Reviewed service inventory. Each option must exist in the design system."""
+    service: str
+    goal: str
+    surface: str
+    needs: tuple[str, ...]
+    required: tuple[str, ...] = ()
+
+
+def analyze(tasks: Sequence[Task], masters: Mapping[str, str]) -> dict[str, tuple[str, ...]]:
+    """Derive starting layouts from service goals. Reject unknown or protected slots.
+
+    Each goal contributes its ordered optional needs to a reusable starter. Repeated
+    needs across services lead, then their position in each workflow breaks ties.
+    Required steps remain the host's responsibility, outside personalization.
+    """
+    scores: dict[str, dict[str, int]] = {}
+    for task in tasks:
+        if not all((task.service, task.goal, task.surface, task.needs)):
+            raise ValueError("Every task needs a service, goal, starting layout and optional features")
+        if set(task.needs).intersection(task.required):
+            raise ValueError("Required steps cannot be personalized")
+        counts = scores.setdefault(task.surface, {})
+        for feature in dict.fromkeys(task.needs):
+            if not masters.get(feature):
+                raise ValueError("Missing component master for " + feature)
+            counts[feature] = counts.get(feature, 0) + 1
+    return {name: tuple(sorted(counts, key=counts.__getitem__, reverse=True)) for name, counts in scores.items()}
