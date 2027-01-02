@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ArrowRight, Check, FileAudio, Languages, Music } from "lucide-react"
-import { Button } from "./button"
-import { Icon } from "./icon"
-import { Input } from "./input"
+import { Button } from "../components/ui/button"
+import { Icon } from "../components/ui/icon"
+import { Input } from "../components/ui/input"
 
 const meta = {
   title: "Foundations/Accessible reflow",
