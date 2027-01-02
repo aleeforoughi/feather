@@ -44,8 +44,11 @@ function Demo(props: AudioPlayerProps) {
   const [selection, setSelection] = useState(props.selection)
   useEffect(() => {
     const sample = fixture()
-    setClip(sample)
-    return () => URL.revokeObjectURL(sample.src)
+    const ready = window.setTimeout(() => setClip(sample), 0)
+    return () => {
+      window.clearTimeout(ready)
+      URL.revokeObjectURL(sample.src)
+    }
   }, [])
   return clip ? (
     <AudioPlayer

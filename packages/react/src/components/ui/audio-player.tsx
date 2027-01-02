@@ -39,21 +39,14 @@ export function AudioPlayer({
   const [playing, setPlaying] = useState(false),
     [loading, setLoading] = useState(false),
     [failed, setFailed] = useState(false)
-  const update = setPosition
-  const stop = (el: HTMLAudioElement) => {
-    el.pause()
-    setPlaying(false)
-    setLoading(false)
-    el.currentTime = start
-    update(start)
-  }
   useEffect(() => {
     const el = audio.current
     if (!el) return
-    setPosition(start)
     // Coalesce seeks while the handles move. Playing still starts immediately at the edited offset.
     const seekTimer = window.setTimeout(() => {
-      if (el.paused && el.readyState >= 1) el.currentTime = start
+      if (!el.paused) return
+      if (el.readyState >= 1) el.currentTime = start
+      setPosition(start)
     }, 100)
     // timeupdate alone can be a quarter second late. Keep a stop timer as well as foreground frame checks.
     let frame = 0,
@@ -64,7 +57,11 @@ export function AudioPlayer({
     }
     const finish = () => {
       halt()
-      stop(el)
+      el.pause()
+      setPlaying(false)
+      setLoading(false)
+      el.currentTime = start
+      setPosition(start)
     }
     const frameTick = () => {
       if (el.currentTime >= end) {
@@ -72,7 +69,7 @@ export function AudioPlayer({
         return
       }
       if (el.paused) return
-      update(el.currentTime)
+      setPosition(el.currentTime)
       frame = requestAnimationFrame(frameTick)
     }
     const tick = () => {
@@ -81,7 +78,7 @@ export function AudioPlayer({
         finish()
         return
       }
-      update(el.currentTime)
+      setPosition(el.currentTime)
       if (!el.paused) {
         window.clearTimeout(timer)
         timer = window.setTimeout(
@@ -174,7 +171,7 @@ export function AudioPlayer({
           setFailed(true)
         }}
       />
-      <div className="flex items-center gap-3">
+      <div data-slot="media-transport" className="flex items-center gap-action">
         <Button
           type="button"
           size="icon"
@@ -198,9 +195,12 @@ export function AudioPlayer({
             aria-hidden="true"
           />
         </Button>
-        <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-1 type-body-sm text-fg-secondary tabular-nums">
+        <div
+          data-slot="media-time"
+          className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-label type-body-sm text-fg-secondary tabular-nums"
+        >
           <bdi>
-            <span className="text-fg-primary">
+            <span data-slot="media-current" className="text-fg-primary">
               {formatTime(Math.max(start, Math.min(end, position)))}
             </span>{" "}
             / {formatTime(total, true)}
@@ -226,11 +226,15 @@ export function AudioPlayer({
           const el = audio.current
           if (!el) return
           el.currentTime = t
-          update(t)
+          setPosition(t)
         }}
       />
       {failed && (
-        <p role="status" className="type-body-sm text-fg-secondary">
+        <p
+          data-slot="media-error"
+          role="status"
+          className="type-body-sm text-fg-secondary"
+        >
           {labels?.error ?? "Preview unavailable. Tap retry to listen again."}
         </p>
       )}

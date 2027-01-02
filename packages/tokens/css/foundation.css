@@ -776,17 +776,19 @@
   width: var(--icon-slot);
   height: var(--icon-slot);
 }
+/* Use one perimeter even with older themes whose two axes differed.
+   The smaller value preserves room for the label at a fixed height. */
 @utility px-control {
-  padding-inline: var(--control-py);
+  padding-inline: min(var(--control-py), var(--control-px));
 }
 @utility py-control {
-  padding-block: var(--control-py);
+  padding-block: min(var(--control-py), var(--control-px));
 }
 @utility px-container {
-  padding-inline: var(--pad-y);
+  padding-inline: min(var(--pad-y), var(--pad-x));
 }
 @utility py-container {
-  padding-block: var(--pad-y);
+  padding-block: min(var(--pad-y), var(--pad-x));
 }
 @utility p-card {
   padding: var(--card-pad);
@@ -853,16 +855,16 @@
   border-radius: max(0px, min(var(--radius-xs), calc(var(--radius-control) - var(--radius-step))));
 }
 @utility inset-content {
-  padding: var(--inset-content-y);
+  padding: min(var(--inset-content-y), var(--inset-content-x));
 }
 @utility inset-header {
-  padding: var(--inset-content-y);
+  padding: min(var(--inset-header-top), var(--inset-header-bottom), var(--inset-header-x));
 }
 @utility inset-action {
-  padding: var(--inset-action-y);
+  padding: min(var(--inset-action-y), var(--inset-action-x));
 }
 @utility inset-utility {
-  padding: var(--inset-utility-y);
+  padding: min(var(--inset-utility-y), var(--inset-utility-x));
 }
 @utility inset-display {
   padding: var(--inset-display);
@@ -899,12 +901,13 @@
 :where(.p-8) { --frame-inset: calc(8 * var(--spacing)); }
 :where(.p-10) { --frame-inset: calc(10 * var(--spacing)); }
 :where(.p-12) { --frame-inset: calc(12 * var(--spacing)); }
-:where(.px-container, .py-container) { --frame-inset: var(--pad-y); }
-:where(.px-control, .py-control) { --frame-inset: var(--control-py); }
-:where(.inset-content, .inset-header) { --frame-inset: var(--inset-content-y); }
-:where(.inset-action) { --frame-inset: var(--inset-action-y); }
+:where(.px-container, .py-container) { --frame-inset: min(var(--pad-y), var(--pad-x)); }
+:where(.px-control, .py-control) { --frame-inset: min(var(--control-py), var(--control-px)); }
+:where(.inset-content) { --frame-inset: min(var(--inset-content-y), var(--inset-content-x)); }
+:where(.inset-header) { --frame-inset: min(var(--inset-header-top), var(--inset-header-bottom), var(--inset-header-x)); }
+:where(.inset-action) { --frame-inset: min(var(--inset-action-y), var(--inset-action-x)); }
 :where(.inset-display) { --frame-inset: var(--inset-display); }
-:where(.inset-utility) { --frame-inset: var(--inset-utility-y); }
+:where(.inset-utility) { --frame-inset: min(var(--inset-utility-y), var(--inset-utility-x)); }
 [data-feather-frame] {
   padding: var(--frame-inset);
   border-width: var(--frame-stroke);
@@ -2083,4 +2086,17 @@ html[data-route-transition="circle"]::view-transition-new(root) {
 [data-sonner-toaster] [data-sonner-toast]:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+/* Neutral media defaults. Brand track height inherits from the active theme. */
+:root {
+  --media-track-height: calc(var(--control-height) + 2 * var(--gap-label));
+}
+[data-slot="media-trim"] {
+  --media-accent: var(--primary);
+  --media-mark: var(--primary-foreground);
+  --media-bar-pitch: 4px;
+  --media-grip: var(--gap-label);
+  --media-target: max(3rem, var(--control-height));
+  --media-edge: calc(var(--spacing) * .5);
 }

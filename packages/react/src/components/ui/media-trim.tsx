@@ -154,8 +154,8 @@ export function MediaTrim(props: MediaTrimProps) {
   ))
     return null
   const { start: a, end: b } = selection
-  const left = percent(a, duration),
-    right = percent(duration - b, duration)
+  const startOffset = percent(a, duration),
+    endOffset = percent(duration - b, duration)
   const bounds = { duration, minimum, maximum, step }
   const time = (x: number) => {
     const r = track.current!.getBoundingClientRect()
@@ -279,8 +279,8 @@ export function MediaTrim(props: MediaTrimProps) {
               key={i}
               title={s.label}
               style={{
-                left: percent(s.start, duration),
-                right: percent(duration - s.end, duration),
+                insetInlineStart: percent(s.start, duration),
+                insetInlineEnd: percent(duration - s.end, duration),
                 opacity: 0.12 + 0.4 * (s.energy ?? 0.3),
               }}
             />
@@ -292,7 +292,9 @@ export function MediaTrim(props: MediaTrimProps) {
               </span>
               <span
                 data-slot="media-ink"
-                style={{ clipPath: "inset(0 " + right + " 0 " + left + ")" }}
+                style={{
+                  clipPath: "inset(0 " + endOffset + " 0 " + startOffset + ")",
+                }}
               >
                 <MediaWaveform peaks={peaks} />
               </span>
@@ -312,14 +314,21 @@ export function MediaTrim(props: MediaTrimProps) {
               <span
                 {...slider("move")}
                 data-slot="media-selection"
-                style={{ left, right }}
+                style={{
+                  insetInlineStart: startOffset,
+                  insetInlineEnd: endOffset,
+                }}
               />
               {(["start", "end"] as const).map((side) => (
                 <span
                   key={side}
                   {...slider(side)}
                   data-slot="media-handle"
-                  style={side === "start" ? { left } : { right }}
+                  style={
+                    side === "start"
+                      ? { insetInlineStart: startOffset }
+                      : { insetInlineEnd: endOffset }
+                  }
                 >
                   <span />
                 </span>
@@ -331,18 +340,19 @@ export function MediaTrim(props: MediaTrimProps) {
               key={i}
               aria-hidden="true"
               data-slot="media-marker"
-              style={{ left: percent(t, duration) }}
+              style={{ insetInlineStart: percent(t, duration) }}
             />
           ))}
           <span
             aria-hidden="true"
             data-slot="media-playhead"
-            style={{ left: percent(position, duration) }}
+            style={{ insetInlineStart: percent(position, duration) }}
           />
         </div>
       </div>
       <input
         type="range"
+        data-slot="media-seek"
         aria-label={labels?.seek ?? "Preview position"}
         aria-valuetext={formatTime(position)}
         min={a}
@@ -351,10 +361,14 @@ export function MediaTrim(props: MediaTrimProps) {
         value={Math.max(a, Math.min(b, position))}
         onChange={(e) => seek(e.currentTarget.valueAsNumber)}
         disabled={disabled}
-        className="sr-only focus-visible:not-sr-only focus-visible:w-full"
+        className="sr-only focus-control focus-visible:not-sr-only focus-visible:w-full"
       />
       {onChange && (
-        <p id={hint} className="type-caption text-fg-secondary">
+        <p
+          data-slot="media-hint"
+          id={hint}
+          className="type-tip text-fg-tertiary"
+        >
           {labels?.hint ??
             "Drag the ends to trim. Slide the middle to move it."}
         </p>

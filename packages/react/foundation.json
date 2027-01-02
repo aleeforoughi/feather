@@ -246,7 +246,11 @@
         "AudioPlayer"
       ],
       "slots": [
-        "media-player"
+        "media-current",
+        "media-error",
+        "media-player",
+        "media-time",
+        "media-transport"
       ],
       "stories": [
         "Default",
@@ -842,7 +846,9 @@
         "media-clip",
         "media-clip-body",
         "media-clip-caption",
+        "media-clip-grip",
         "media-clip-handle",
+        "media-clip-ring",
         "media-clip-strip"
       ],
       "stories": [
@@ -887,12 +893,14 @@
       "slots": [
         "media-empty",
         "media-handle",
+        "media-hint",
         "media-ink",
         "media-marker",
         "media-muted",
         "media-playhead",
         "media-rail",
         "media-section",
+        "media-seek",
         "media-selection",
         "media-track",
         "media-trim",

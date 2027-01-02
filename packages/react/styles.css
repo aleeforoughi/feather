@@ -69,12 +69,6 @@
 
 /* Media trim. All dimensions, colors and shapes come from the host theme. */
 [data-slot="media-trim"] {
-  --media-accent: var(--primary);
-  --media-mark: var(--primary-foreground);
-  --media-bar-pitch: 4px;
-  --media-grip: var(--gap-label);
-  --media-target: max(3rem, var(--control-height));
-  --media-edge: calc(var(--spacing) * .5);
   display: grid;
   gap: var(--gap-label);
   min-inline-size: 0;
@@ -86,7 +80,7 @@
 }
 [data-slot="media-track"] {
   position: relative;
-  block-size: var(--media-track-height, calc(var(--control-height) + 2 * var(--gap-label)));
+  block-size: var(--media-track-height);
   touch-action: pan-y;
   user-select: none;
   cursor: pointer;
@@ -125,7 +119,7 @@
   position: absolute;
   inset-block: 0;
   width: calc(2 * var(--media-grip));
-  left: calc(50% - var(--media-grip));
+  inset-inline-start: calc(50% - var(--media-grip));
   background: var(--primary-fill, var(--media-accent));
 }
 [data-handle="start"] > span { border-radius: var(--radius-control) 0 0 var(--radius-control); }
