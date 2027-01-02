@@ -2266,10 +2266,32 @@ html[data-route-transition="circle"]::view-transition-new(root) {
    their own scale. A local grid recomputes all four values together. */
 [data-feather-grid] { --feather-grid: var(--feather-grid-unit); }
 :root, :host, [data-feather-grid] {
-  --feather-atom-gap-tight: calc(var(--feather-grid) / 2);
-  --feather-atom-gap-regular: var(--feather-grid);
-  --feather-atom-gap-relaxed: calc(1.5 * var(--feather-grid));
-  --feather-atom-gap-wide: calc(2 * var(--feather-grid));
+  /* Numbered steps count half grid units. Every semantic role resolves
+     in this grid scope, including nested products and large-text modes. */
+  --feather-space-1: calc(0.5 * var(--feather-grid));
+  --feather-space-2: calc(1 * var(--feather-grid));
+  --feather-space-3: calc(1.5 * var(--feather-grid));
+  --feather-space-4: calc(2 * var(--feather-grid));
+  --feather-space-5: calc(2.5 * var(--feather-grid));
+  --feather-space-6: calc(3 * var(--feather-grid));
+  --feather-space-8: calc(4 * var(--feather-grid));
+  --feather-space-10: calc(5 * var(--feather-grid));
+  --feather-space-12: calc(6 * var(--feather-grid));
+  --feather-space-14: calc(7 * var(--feather-grid));
+  --feather-space-16: calc(8 * var(--feather-grid));
+  --feather-space-20: calc(10 * var(--feather-grid));
+  --feather-space-24: calc(12 * var(--feather-grid));
+  --feather-space-32: calc(16 * var(--feather-grid));
+  --feather-atom-gap-tight: var(--feather-space-1);
+  --feather-atom-gap-regular: var(--feather-space-2);
+  --feather-atom-gap-relaxed: var(--feather-space-3);
+  --feather-atom-gap-wide: var(--feather-space-4);
+  --feather-gap-cluster: var(--feather-space-5);
+  --feather-gap-group: var(--feather-space-6);
+  --feather-gap-panel: var(--feather-space-8);
+  --feather-gap-region: var(--feather-space-10);
+  --feather-gap-section: var(--feather-space-16);
+  --feather-gap-chapter: var(--feather-space-24);
 }
 :root, :host, [data-feather-grid], [data-density] {
   --gap-label: var(--feather-atom-gap-regular);
@@ -2484,6 +2506,22 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 [data-feather-flow="fill"]:not([hidden]) { display: flex; flex-wrap: wrap; }
 [data-feather-flow] > * { min-inline-size: 0; overflow-wrap: anywhere; }
 [data-feather-flow="fill"] > * { flex: 1 1 min(100%, var(--feather-item-min)); }
+
+/* Group siblings by meaning. Respond to the space the component has,
+   even in a sidebar on a large screen. Leave explicit atom sizes alone. */
+[data-feather-balance] { container-type: inline-size; }
+[data-feather-proximity] { gap: var(--feather-gap-group); }
+[data-feather-proximity="cluster"] { gap: var(--feather-gap-cluster); }
+[data-feather-proximity="panel"] { gap: var(--feather-gap-panel); }
+[data-feather-proximity="region"] { gap: var(--feather-gap-region); }
+[data-feather-proximity="section"] { gap: var(--feather-gap-section); }
+[data-feather-proximity="chapter"] { gap: var(--feather-gap-chapter); }
+@container (inline-size < 32rem) {
+  [data-feather-proximity="panel"] { gap: var(--feather-gap-group); }
+  [data-feather-proximity="region"] { gap: var(--feather-gap-panel); }
+  [data-feather-proximity="section"] { gap: var(--feather-gap-region); }
+  [data-feather-proximity="chapter"] { gap: var(--feather-gap-section); }
+}
 
 /* Small targets crop the same soft field. Text and glyphs stay sharp. */
 :is(.bg-primary, .bg-primary-ink, .text-primary-ink, [data-feather-fill]) {

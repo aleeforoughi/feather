@@ -544,3 +544,18 @@ test("adjacent atoms keep four positive distances with a custom grid and larger 
   await page.locator("main").evaluate(el => el.style.setProperty("--feather-grid-unit", "0.375rem"))
   expect(await distances()).toEqual([6, 12, 18, 24, 12])
 })
+
+test("spacing follows proximity inside narrow and wide containers", async ({ page }) => {
+  const roles = ["cluster", "group", "panel", "region", "section", "chapter"]
+  await page.setContent(`<!doctype html><style>${await foundation()}</style>
+    <main data-feather-balance style="inline-size:48rem">${roles.map(role =>
+      `<div data-feather-proximity="${role}" style="display:grid"><div>A</div><div>B</div></div>`
+    ).join("")}</main>`)
+  const gaps = () => page.locator("main > div").evaluateAll(nodes =>
+    nodes.map(node => parseFloat(getComputedStyle(node).rowGap)))
+  expect(await gaps()).toEqual([20, 24, 32, 40, 64, 96])
+  await page.locator("main").evaluate(el => el.style.inlineSize = "20rem")
+  expect(await gaps()).toEqual([20, 24, 24, 32, 40, 64])
+  await page.locator("main").evaluate(el => el.style.inlineSize = "48rem")
+  expect(await gaps()).toEqual([20, 24, 32, 40, 64, 96])
+})

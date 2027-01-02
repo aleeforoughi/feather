@@ -163,18 +163,24 @@ export const InputMethods: StoryObj<typeof meta> = {
 export const AtomSpacing: StoryObj = {
   name: "Spacing between controls",
   render: () => (
-    <main className="grid gap-4 p-4">
-      <h1 className="type-heading-2">Spacing between controls</h1>
-      <p className="type-body">Choose a half step, one step, a step and a half or two steps. Keep separate controls apart even in a compact layout.</p>
-      {(["tight", "regular", "relaxed", "wide"] as const).map((gap, index) => (
-        <section key={gap} className="grid gap-2">
-          <h2 className="type-title">{["Tight", "Regular", "Relaxed", "Wide"][index]}</h2>
-          <div data-feather-atom-gap={gap} className="flex flex-wrap items-center">
-            <Input aria-label={gap + " project name"} className="min-w-0 flex-1" defaultValue="First take" />
-            <Button actionIcon={Check} variant="outline">Save</Button>
-          </div>
-        </section>
-      ))}
+    <main data-feather-balance="" className="p-4">
+        <div className="grid" data-feather-proximity="section">
+          <header className="grid" data-feather-atom-gap="regular">
+          <h1 className="type-heading-2">Spacing between controls</h1>
+        <p className="type-body">Choose a half step, one step, a step and a half or two steps. Keep separate controls apart even in a compact layout.</p>
+        </header>
+          <div className="grid" data-feather-proximity="panel">
+          {(["tight", "regular", "relaxed", "wide"] as const).map((gap, index) => (
+            <section key={gap} className="grid gap-2">
+              <h2 className="type-title">{["Tight", "Regular", "Relaxed", "Wide"][index]}</h2>
+              <div data-feather-atom-gap={gap} className="flex flex-wrap items-center">
+                <Input aria-label={gap + " project name"} className="min-w-0 flex-1" defaultValue="First take" />
+                <Button actionIcon={Check} variant="outline">Save</Button>
+              </div>
+            </section>
+          ))}
+      </div>
+      </div>
     </main>
   ),
 }
