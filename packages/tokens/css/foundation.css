@@ -2363,6 +2363,8 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) :is(path, circle, line, el
 }
 :is(html body, :host) [data-feather-emphasis="neutral"]:not([disabled], [aria-busy="true"]) {
   --action-wash: var(--feather-quiet-fill);
+  /* Keep the same contrast when a browser omits the decorative inset wash. */
+  background-color: var(--feather-quiet-fill);
   color: var(--feather-quiet-ink);
 }
 @media (prefers-reduced-motion: reduce) {
