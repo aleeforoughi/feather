@@ -48,7 +48,7 @@ Compose a file picker from the shared Insert menu. Match its options to the curr
 
 ## Service names
 
-Use the **Qooe / Service names** Storybook master. Keep the full product name in text, app menus, links, metadata and accessible labels. Use the full Qooe wordmark followed by the service descriptor in navigation. Where space is limited, replace only the wordmark with the Q symbol. Keep the descriptor in full, with its original capitalization. Never hide it, crop it, shorten it or scale it down to fit a particular service. Use the same `q-logo`, `q-logo-mobile`, `q-logo-small` and `q-logo-ratio` theme tokens for every product. Qookie stands alone and names the guide only.
+Use the **Qooe / Service names** Storybook master. Keep the full product name in text, app menus, links, metadata and accessible labels. Use the full Qooe wordmark followed by the service descriptor in navigation. Where space is limited, replace only the wordmark with the Q symbol. Keep the descriptor in full, with its original capitalization. Never hide it, crop it, shorten it or scale it down to fit a particular service. Use the same `q-logo`, `q-logo-mobile`, `q-logo-small` and `q-logo-ratio` theme tokens for every product. Use `--q-service-name`, `--q-service-leading` and `--q-service-gap` for the descriptor. These keep the text on a shared half-grid step while the wordmark scales independently. Qookie stands alone and names the guide only.
 
 Use this order for the public directory and the service menu. **Qooe One, Qooe Avatar, Qooe Film, Qooe Echo, Qooe Tune, Qooe Design, Qooe 360, Qookie**. The guide has no music video model. Internal engine and repository names stay out of product copy.
 

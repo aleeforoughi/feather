@@ -230,7 +230,7 @@ html:root:root .product-page.home h1 {
     }
   }
 }
-@media (max-width: 23rem) {
+@media (max-width: 26rem) {
   .product-page.home {
     --site-gutter: var(--feather-atom-gap-wide);
   }

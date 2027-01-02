@@ -797,6 +797,8 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   border-radius: var(--feather-control-radius);
 }
 html:root body button[data-qookie-launcher="menu"] {
+  /* The launcher uses glass, so reserve no phantom border in its label inset. */
+  --frame-stroke: var(--feather-zero);
   display: flex;
   align-items: center;
   justify-content: center;
