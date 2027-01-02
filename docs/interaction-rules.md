@@ -83,3 +83,33 @@ Use data-feather-hold with a visible data-feather-options menu trigger. Cancel a
 ### Cursor and mobile hints
 
 Mount observeCursor once in each document. FeatherPortalProvider handles this. The cursor follows the actual point, shrinks and fills on press, and has permanent light and dark edges beneath the animated tone. Reserve data-feather-cursor="scroll", "zoom" and "drag" for surfaces supporting those actions. Attach short localized data-feather-guide and data-feather-guide-touch hints only when helpful. Label the original control and expose equivalent instructions in the page. Hints are supplementary and never announced twice. Mark reserved UI with data-feather-reserve. Use data-feather-cursor="native" on a surface or document for native precision, custom system pointers or accessibility preferences. User preferences take priority.
+
+### Gesture guides
+
+Use a hint only when it helps a person discover an action the surface actually supports. Keep a matching visible control or equivalent instruction available to everyone. Keep the hint outside the tab order and accessibility tree, with pointer events off. Never intercept browser scrolling, zoom, selection or form entry.
+
+| Surface | Desktop | Phone |
+| --- | --- | --- |
+| Scrollable introduction | `data-feather-cursor="scroll"` with `data-feather-guide="Scroll to continue"` | `data-feather-guide-touch="Swipe to continue"` and the swipe gesture |
+| Zoomable image | `data-feather-cursor="zoom"` with a brief zoom instruction | Pinch gesture plus accessible zoom controls |
+| Movable selection | `data-feather-cursor="drag"` with a drag instruction | Drag gesture plus step controls or numeric entry |
+| Additional options | A labeled options button and the keyboard path | Hold gesture plus the visible options button |
+| Simple action | Button or link, with a hint only when necessary | Tap gesture when a hint adds value |
+
+Select a gesture with `data-feather-gesture`. Supported values are `swipe`, `pinch`, `drag`, `hold` and `tap`. The automatic mappings are scroll to swipe, zoom to pinch and drag to drag. A remaining host with `data-feather-hold` gets hold. The fallback is tap. A declared gesture overrides these mappings. The gesture describes a working capability. The component must implement that capability and its alternative.
+
+* Use the exact English scroll labels in the table. Translate their meaning without introducing a swipe direction. On desktop place the short label beside the cursor. On phones keep the animated, stroke-only hand beside the text. Keep text still and readable. Use the button corner token, no border, soft edges and a blurred backdrop. Provide sufficient contrast even without backdrop filtering.
+* Give the gesture three gentle pulses with smooth acceleration and settling. End the hint after the third pulse. Honor reduced motion with a still cue and avoid motion on dismissal. Respect forced colors and contrast preferences even when the decorative effects have to disappear.
+* Show the scroll introduction once per browser origin. Count the first successful placement only. If a keyboard, reserved content or an unsafe inset prevents placement, leave the opportunity available for a safe view. With storage unavailable, keep the memory in the current document. Never store a pointer path or sensor reading for this purpose.
+* Fade the hint as soon as the action happens. On desktop return the scroll symbol to the ordinary pointer. Moving across child elements, scrolling back or returning to the page must not revive a completed introduction. Keep the cursor aligned to its target through changes of shape, fill and contrast.
+* Check the guidance on an actual light control, a dark surface, a gradient action and a photograph. Preserve a stable contrasting edge on the pointer through the color transition. The label itself stays borderless. Give priority to a focused field, persistent navigation, dialogs and the composer. Suppress hints when there is no safe space.
+
+See the [integration example](adoption.md#connect-interaction-behavior) and [release checks](adoption.md#verify-the-release).
+
+## Measure balance in the rendered layout
+
+For a regular button with a 0.5rem radius and a 1rem edge gap, the surrounding card has a 1.5rem radius. The edge gap includes any painted border. Subtract the measured border from the internal padding if that gap is fixed. Never add it a second time. Match the two gaps at each exposed corner in both writing directions, including nested controls. All sibling cards in the same group share one card role. Use the minimum corner role on small marks, progress fills and handles. Keep a circular pointer independent of the shape policy for controls.
+
+Typography should respond to the actual font and available line width. Use the semantic type roles, compact tracking on larger headings and zero tracking on small copy. Preserve natural word spacing. Avoid justified text, arbitrary line breaks and shrinking type to force a fit. Test a long name and mixed-direction content after fonts have loaded. Measure a single-line control against its icon frame. In a multiline row, align the icon optically with the first line while preserving the reading line height. Correct recurring issues in the shared font or glyph calibration. Keep text, strokes and icons sharp throughout motion and on fractional display scales.
+
+Use the [adoption checklist](adoption.md#verify-the-release) when a theme or product changes these behaviors. Record any exception as an unresolved issue and correct it at the shared source.

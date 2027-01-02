@@ -1,5 +1,11 @@
 # Feather
 
+## Start here
+
+For a first integration, follow the [product adoption guide](docs/adoption.md). For an existing product, find its themed master in Storybook and check the [interaction rules](docs/interaction-rules.md) before editing. Agents must also read [AGENTS.md](AGENTS.md). Use the [copyable task prompts](docs/agent-prompts.md) to brief an agent on adoption, component work, audits, theming, personalization or accessibility.
+
+Open Storybook with `pnpm storybook` after [setting up the repository](docs/adoption.md#run-the-catalog). Start at **Foundations → Accessible reflow** to test resizing and input methods. For the one-time swipe and scroll cues, see [gesture guides](docs/interaction-rules.md#gesture-guides). The [verification checklist](docs/adoption.md#verify-the-release) covers the shared package, product theme and consumer.
+
 ## Less is more
 
 **Non-negotiable on every branch.** Use the shortest safe path to the person's goal. Adapt complexity to the task and the person's preferences. Allow one emphasized primary action at a time, with an enabled neutral version for every other primary. All screens, layouts, components and atoms inherit Feather's adjustable rem tokens, 0.5rem grid and 100% root default. No fixed pixel dimensions or local UI overrides. Use the same card curve across siblings and the same minimum radius for badges, choice controls, slider handles and progress. [Read the semantic rules](docs/interaction-rules.md) before making UI changes.
@@ -56,7 +62,7 @@ npx feather-brand                                                      # brand/t
 | [The Craxive Mindset](docs/mindset.md) | The design core every theme inherits: dials, limits and what each dial sets |
 | [The visual system](docs/visual-system.md) | Every value, with its reason, and the gates that enforce it |
 | [Changelog](CHANGELOG.md) | Release by release |
-| Storybook (`pnpm storybook`) | Every component in all seven reference brands, the Foundations pages, and a theme builder |
+| Storybook (`pnpm storybook`) | Every component in the available reference themes, the Foundations pages, and a theme builder |
 
 ## What it holds
 
@@ -101,9 +107,7 @@ local run only matches pixel for pixel inside `mcr.microsoft.com/playwright:v1.6
 
 ### Gates
 
-Every change passes CI: lint, types, unit tests, the package build, the hygiene gate, the Storybook build, axe
-on every story in both reference themes, visual regression of every story in both themes, and the playground's
-end-to-end tests. What earns a
+Run the CI gates for each change. These include lint, types, unit tests, package and Storybook builds, hygiene, axe across the reference matrix, rendered audits, visual regression and playground end-to-end tests. What earns a
 component its place, and how it is versioned, is in [`FEATHER.md`](FEATHER.md).
 
 ### Release
