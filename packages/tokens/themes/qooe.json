@@ -104,13 +104,13 @@
     "elevation": "flat",
     "components": {
       "badge": {
-        "radius": "control"
+        "radius": "xs"
       },
       "badge.attention": {
         "radius": "xs"
       },
       "media-rail": {
-        "radius": "control",
+        "radius": "xs",
         "background": "muted"
       },
       "media-selection": {

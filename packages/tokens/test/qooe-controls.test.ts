@@ -33,6 +33,7 @@ describe("Qooe derives both themes from the same controls", () => {
       expect(output.css).toContain("--radius-control: 0.5rem;")
       expect(output.css).toContain("--radius-xs: 0.25rem;")
       expect(theme.tokens.dimensions["q-badge-inset"]).toEqual(theme.tokens.dimensions["q-widget-inset"])
+      expect(theme.tokens.components["badge"].radius).toBe("xs")
       expect(theme.tokens.components["badge.attention"].radius).toBe("xs")
     }
   })
