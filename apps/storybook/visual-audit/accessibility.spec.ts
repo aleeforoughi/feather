@@ -197,3 +197,226 @@ test("tilt follows a trusted opt-in, rotates with the screen, and stops when hid
   await tilt.click()
   expect(await requests()).toBe(3)
 })
+
+const guideFixture = `
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    main { height: 100dvh; }
+    #near { display: block; padding: 1rem; }
+    footer { position: fixed; inset: auto 0 0; height: 5rem; }
+  </style>
+  <main data-feather-cursor="scroll" data-feather-guide="Scroll" data-feather-guide-touch="Swipe up">
+    <button id="near" data-feather-guide="Next action">Continue</button>
+    <div data-feather-hold>
+      <a href="#project" id="project">New project</a>
+      <span data-feather-peek>More details</span>
+      <button data-feather-options aria-haspopup="menu">Options</button>
+    </div>
+    <footer><input aria-label="Notes"></footer>
+  </main>`
+
+const guideCode = () => ["cursor-guide", "gestures"].map(file => stripTypeScriptTypes(
+  readFileSync(path.join(REPO, "packages/react/src/lib", file + ".ts"), "utf8")
+).replaceAll("export function ", "function ")).join("\n") + `
+  const stopCursor = observeCursor(document)
+  const stopGestures = observeGestures(document)
+  let opened = 0
+  document.querySelector('[data-feather-options]').onclick = () => document.body.dataset.opened = String(++opened)
+  window.releaseGuides = () => { stopGestures(); stopCursor() }
+`
+
+test("cursor stays at the hit point through press and release, preserving native input and contrast preferences", async ({ page }) => {
+  await page.setContent(`<!doctype html><style>${await foundation()}</style>${guideFixture}`)
+  await page.addScriptTag({ content: guideCode() })
+  const ring = page.locator("[data-feather-ring]")
+  const hint = page.locator("[data-feather-hint]")
+  const button = page.getByRole("button", { name: "Continue" })
+  await page.mouse.move(16, 16)
+  await expect(ring).toHaveAttribute("data-intent", "action")
+  await expect(ring).toHaveCSS("pointer-events", "none")
+  await expect(ring).toHaveAttribute("aria-hidden", "true")
+  await expect(hint).toHaveText("Next action")
+  await expect(button).toHaveCSS("cursor", "none")
+  const box = (await ring.boundingBox())!
+  expect([box.x + box.width / 2, box.y + box.height / 2]).toEqual([16, 16])
+  await page.mouse.down()
+  await expect(ring).toHaveAttribute("data-pressed", "")
+  await expect(hint).toBeHidden()
+  await page.mouse.up()
+  await expect(ring).not.toHaveAttribute("data-pressed")
+  await page.getByRole("textbox").hover()
+  await expect(ring).toBeHidden()
+  await page.mouse.move(200, 300)
+  await expect(ring).toHaveAttribute("data-intent", "scroll")
+  await expect(hint).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(hint).toBeHidden()
+  await expect(ring).toBeHidden()
+  await page.mouse.move(240, 280)
+  await expect(ring).toBeVisible()
+  await page.evaluate(() => {
+    const dialog = document.createElement("dialog")
+    dialog.innerHTML = "<button>Close</button>"
+    document.body.appendChild(dialog)
+    dialog.showModal()
+  })
+  await page.getByRole("button", { name: "Close" }).hover()
+  await expect(ring).toBeHidden()
+  await page.keyboard.press("Escape")
+  for (const media of [
+    { contrast: "more" },
+    { contrast: "no-preference", forcedColors: "active" },
+    { forcedColors: "none", reducedMotion: "reduce" },
+  ] as const) {
+    await page.emulateMedia(media)
+    await page.mouse.move(20, 16)
+    await expect(ring).toBeHidden()
+    await expect(button).not.toHaveCSS("cursor", "none")
+  }
+  await page.evaluate("releaseGuides()")
+  await expect(ring).toHaveCount(0)
+  await expect(hint).toHaveCount(0)
+})
+
+test.describe("touch and keyboard alternatives", () => {
+  test.use({ viewport: { width: 390, height: 720 }, isMobile: true, hasTouch: true })
+
+  test("touch hint avoids the composer, upcoming keyboard and reserved space", async ({ page }) => {
+    await page.setContent(`<!doctype html><style>${await foundation()}</style>${guideFixture}`)
+    await page.addScriptTag({ content: guideCode() })
+    const hint = page.locator("[data-feather-hint]")
+    await expect(hint).toBeVisible()
+    await expect(hint).toHaveText("Swipe up")
+    const box = (await hint.boundingBox())!
+    const footer = (await page.locator("footer").boundingBox())!
+    expect(box.y + box.height).toBeLessThanOrEqual(footer.y)
+    expect(box.x).toBeGreaterThan(0)
+    expect(box.x + box.width).toBeLessThan(390)
+    await page.evaluate(() => {
+      document.querySelector("main")!.insertAdjacentHTML("beforeend",
+        '<nav inert style="position:fixed;inset:0"><a href="#more">More</a></nav>' +
+        '<nav style="visibility:hidden;position:fixed;inset:0"></nav>' +
+        '<div role="banner" style="position:fixed;inset:0 0 auto;height:84px"></div>' +
+        '<div data-feather-reserve style="position:fixed;inset:160px 0 0"></div>')
+      window.dispatchEvent(new Event("resize"))
+    })
+    await expect(hint).toBeVisible()
+    const free = (await hint.boundingBox())!
+    expect(free.y).toBeGreaterThanOrEqual(84)
+    expect(free.y + free.height).toBeLessThanOrEqual(160)
+    await page.getByRole("textbox").focus()
+    await expect(hint).toBeHidden({ timeout: 500 })
+    await page.setViewportSize({ width: 390, height: 340 })
+    await expect(hint).toBeHidden()
+    await page.evaluate(() => {
+      document.querySelector("input")!.blur()
+      document.querySelector("main")!.setAttribute("data-feather-reserve", "")
+      window.dispatchEvent(new Event("resize"))
+    })
+    await expect(hint).toBeHidden()
+  })
+
+  test("tap follows the link, hold previews then opens on release, movement and scroll cancel", async ({ page }) => {
+    await page.setContent(`<!doctype html><style>${await foundation()}</style>${guideFixture}`)
+    await page.addScriptTag({ content: guideCode() })
+    const link = page.getByRole("link")
+    const row = page.locator("[data-feather-hold]")
+    const peek = page.locator("[data-feather-peek]")
+    const options = page.getByRole("button", { name: "Options" })
+    const body = page.locator("body")
+    await link.tap()
+    await expect(page).toHaveURL(/#project$/)
+    await expect(body).not.toHaveAttribute("data-opened")
+    await expect(page.locator("[data-feather-ring]")).toBeHidden()
+    await link.blur()
+    await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") })
+    await page.clock.pauseAt(new Date("2026-01-01T00:00:10Z"))
+    const touch = (event: string, x = 12) => link.dispatchEvent(event, {
+      pointerId: 1, pointerType: "touch", isPrimary: true, clientX: x, clientY: 64,
+    })
+    await touch("pointerdown")
+    await page.clock.runFor(180)
+    await expect(row).toHaveAttribute("data-feather-held", "peek")
+    await expect(peek).toBeVisible()
+    await touch("pointerup")
+    await expect(peek).toBeHidden()
+    await expect(body).not.toHaveAttribute("data-opened")
+    for (const cancel of ["pointermove", "pointercancel", "scroll"]) {
+      await touch("pointerdown")
+      await page.clock.runFor(200)
+      await touch(cancel, 64)
+      await page.clock.runFor(300)
+      await touch("pointerup")
+      await expect(row).not.toHaveAttribute("data-feather-held")
+      await expect(body).not.toHaveAttribute("data-opened")
+    }
+    await options.evaluate(el => el.setAttribute("hidden", ""))
+    await touch("pointerdown")
+    await page.clock.runFor(425)
+    await expect(row).not.toHaveAttribute("data-feather-held")
+    await touch("pointerup")
+    await expect(body).not.toHaveAttribute("data-opened")
+    await page.locator("[data-feather-options]").evaluate(el => el.removeAttribute("hidden"))
+    await touch("pointerdown")
+    await page.clock.runFor(425)
+    await expect(row).toHaveAttribute("data-feather-held", "ready")
+    await expect(body).not.toHaveAttribute("data-opened")
+    await touch("pointerup")
+    await expect(body).toHaveAttribute("data-opened", "1")
+    await expect(options).toBeFocused()
+    await link.focus()
+    await page.keyboard.press("Shift+F10")
+    await expect(body).toHaveAttribute("data-opened", "2")
+    await link.focus()
+    await page.keyboard.press("ContextMenu")
+    await expect(body).toHaveAttribute("data-opened", "3")
+    await expect(options).toBeFocused()
+    await page.evaluate("releaseGuides()")
+  })
+})
+
+test("safe spacing, first-line alignment and source order survive resizing and enlarged text", async ({ page }) => {
+  await page.setContent(`<!doctype html><style>${await foundation()}</style>
+    <main data-feather-safe style="--feather-safe-left:1rem">
+      <section data-feather-flow="fill">
+        <article data-feather-card class="border" style="border-style:solid">
+          <div data-feather-row><svg data-slot="icon" aria-hidden="true"></svg><span data-feather-label-text>Review the selected scene</span></div>
+        </article>
+        <article data-feather-card dir="rtl" lang="fa">زمان شروع را انتخاب کنید</article>
+      </section>
+    </main>`)
+  const observers = ["text-rows", "adaptive-layout"].map(file => stripTypeScriptTypes(
+    readFileSync(path.join(REPO, "packages/react/src/lib", file + ".ts"), "utf8")
+  ).replaceAll("export function ", "function ")).join("\n")
+  await page.addScriptTag({ content: observers + "\nobserveTextRows(document);observeLayout(document)" })
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  for (const width of [1040, 320, 690, 375, 1280]) {
+    await page.setViewportSize({ width, height: 840 })
+    await page.evaluate(large => document.documentElement.style.setProperty("--feather-text-scale", large ? "200%" : "100%"), width < 700)
+    const row = page.locator("[data-feather-row]")
+    if (width < 400 || width > 1000) await expect(row).toHaveAttribute("data-feather-lines", width < 400 ? "many" : "one")
+    else await expect(row).toHaveAttribute("data-feather-lines", /^(one|many)$/)
+    const state = await row.evaluate(el => {
+      const box = el.parentElement!.getBoundingClientRect()
+      const face = el.getBoundingClientRect()
+      const icon = el.firstElementChild!.getBoundingClientRect()
+      const label = el.lastElementChild!.getBoundingClientRect()
+      const size = parseFloat(getComputedStyle(document.documentElement).fontSize)
+      const outer = getComputedStyle(document.querySelector("main")!)
+      return {
+        overflow: document.documentElement.scrollWidth > innerWidth,
+        // Account for the measured font lift. Compare the icon to the
+        // first line frame, including its optical correction.
+        centre: icon.top + icon.height / 2 - label.top + parseFloat(getComputedStyle(el.lastElementChild!).marginBlockStart) - parseFloat(getComputedStyle(el).lineHeight) / 2,
+        inner: [face.left - box.left, box.right - face.right, face.top - box.top].map(v => v / size),
+        edges: [outer.paddingTop, outer.paddingRight, outer.paddingBottom, outer.paddingLeft].map(v => parseFloat(v) / size),
+        moves: document.getAnimations().filter(a => Number(a.effect?.getComputedTiming().activeDuration ?? 0) > 0.01).length,
+      }
+    })
+    expect(state.overflow).toBe(false)
+    expect(state.moves).toBe(0)
+    expect(Math.abs(state.centre)).toBeLessThan(1)
+    for (const gap of state.inner) expect(gap).toBeCloseTo(1, 2)
+    expect(state.edges).toEqual([2,2,2,2])
+  }
+})

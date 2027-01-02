@@ -40,8 +40,13 @@ function installCursor(doc: Document) {
     node.setAttribute("aria-hidden", "true")
     node.hidden = true
   }
+  const editing =
+    "input,textarea,select,option,[contenteditable]:not([contenteditable=false]),[role=textbox],[role=combobox],[role=searchbox]"
+  const popup =
+    "dialog[open],[popover],[role=dialog],[role=alertdialog],[role=menu],[role=listbox]"
   const native =
-    "input,textarea,select,option,[contenteditable]:not([contenteditable=false]),[draggable=true],video,audio,iframe,canvas,object,embed,dialog[open],[popover],[data-feather-cursor=native],[role=textbox],[role=slider],pre,code"
+    editing + "," + popup +
+    ",[draggable=true],video,audio,iframe,canvas,object,embed,[data-feather-cursor=native],[role=slider],pre,code"
   const action =
     "button,a[href],summary,[role=button],[role=link],[role=menuitem],[role=tab]"
   let owner: Element | null = null,
@@ -112,23 +117,31 @@ function installCursor(doc: Document) {
     // Prefer unoccupied space near the bottom. Fall back to the top.
     // Don't cover text, sticky actions, focused controls or the keyboard.
     const a = (left + right - w) / 2
+    const box = host.getBoundingClientRect()
+    if (a < box.left || a + w > box.right) return clearHint()
+    const obstacles = Array.from(
+      doc.querySelectorAll(
+        [action, editing, popup, "header,footer,nav,h1,h2,h3,p,[role=banner],[data-composer],[data-feather-reserve]"].join(",")
+      )
+    ).filter(item => {
+      if (item.closest("[hidden],[inert]")) return false
+      if (item.checkVisibility)
+        return item.checkVisibility({ visibilityProperty: true, opacityProperty: true })
+      const style = win.getComputedStyle(item)
+      return style.visibility === "visible" && style.opacity !== "0"
+    }).map(item => item.getBoundingClientRect())
     for (const b of [
       bottom - gap - h,
       bottom - 4 * gap - h,
       bottom - 7 * gap - h,
       top + gap,
       top + 4 * gap,
+      top + 6 * gap,
+      top + 7 * gap,
     ]) {
       if (b < top + gap || b + h > bottom - gap) continue
-      const box = host.getBoundingClientRect()
       if (b < box.top || b + h > box.bottom) continue
-      const occupied = Array.from(
-        doc.querySelectorAll(
-          action +
-            ",input,textarea,select,header,footer,nav,h1,h2,h3,p,[role=dialog],[data-composer],[data-feather-reserve]"
-        )
-      ).some((item) => {
-        const r = item.getBoundingClientRect()
+      const occupied = obstacles.some((r) => {
         return (
           r.width &&
           r.height &&
@@ -151,9 +164,9 @@ function installCursor(doc: Document) {
       usingMouse ||
       !touch.matches ||
       !allowed() ||
-      doc.activeElement?.matches("input,textarea,[contenteditable]")
+      doc.activeElement?.closest(editing + "," + popup)
     )
-      return
+      return clearHint()
     const host = doc.querySelector<HTMLElement>("[data-feather-guide-touch]")
     if (host && !win!.scrollY && !seen.has(host)) place(host, true)
   }
@@ -270,6 +283,14 @@ function installCursor(doc: Document) {
     () => ring.removeAttribute("data-pressed"),
     opts
   )
+  // Programmatic focus and keyboard navigation can raise the software keyboard
+  // before visualViewport emits a resize, or even without a viewport change.
+  doc.addEventListener("focusin", (e) => {
+    if (e.target instanceof win.Element && e.target.closest(native)) reset()
+  }, opts)
+  doc.addEventListener("beforetoggle", (e) => {
+    if (e.target instanceof win.Element && e.target.matches("dialog,[popover]")) reset()
+  }, opts)
   root.addEventListener("pointerleave", reset, opts)
   doc.addEventListener(
     "scroll",

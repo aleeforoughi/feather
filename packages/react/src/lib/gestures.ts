@@ -32,7 +32,12 @@ function installGestures(doc: Document) {
   const options = { capture: true, passive: true, signal: scope.signal }
   const row = "[data-feather-hold]"
   const menu =
-    "button[data-feather-options][aria-haspopup]:not(:disabled,[aria-disabled=true])"
+    'button[data-feather-options]:is([aria-haspopup="menu"],[aria-haspopup="true"]):not(:disabled,[aria-disabled=true])'
+  const optionsButton = (target: Element) => {
+    const button = target.querySelector<HTMLButtonElement>(menu)
+    if (!button || button.closest(row) !== target || button.closest("[hidden],[inert]")) return null
+    return button.getClientRects().length && win.getComputedStyle(button).visibility === "visible" ? button : null
+  }
   let active: {
     id: number
     x: number
@@ -68,6 +73,7 @@ function installGestures(doc: Document) {
       const target = e.target.closest<HTMLElement>(row)
       if (
         !target ||
+        !optionsButton(target) ||
         e.target.closest(
           "button, input, textarea, select, [contenteditable], [role=slider], [draggable=true]"
         )
@@ -88,10 +94,11 @@ function installGestures(doc: Document) {
         160
       )
       ready = win.setTimeout(() => {
-        if (!target.isConnected || !target.querySelector(menu)) return
+        if (!target.isConnected || !optionsButton(target)) return
         target.setAttribute("data-feather-held", "ready")
         if (
           target.hasAttribute("data-feather-haptic") &&
+          !target.closest('[data-motion="reduced"]') &&
           !win.matchMedia("(prefers-reduced-motion: reduce)").matches
         )
           win.navigator.vibrate?.(10)
@@ -117,11 +124,12 @@ function installGestures(doc: Document) {
     (e) => {
       if (!active || e.pointerId !== active.id) return clear()
       const { target } = active
-      const button = target.querySelector<HTMLButtonElement>(menu)
+      const button = optionsButton(target)
       const show =
         button &&
         target.dataset.featherHeld === "ready" &&
         target.isConnected &&
+        !doc.getSelection()?.toString() &&
         Math.hypot(e.clientX - active.x, e.clientY - active.y) <=
           active.tolerance
       clear()
@@ -141,7 +149,7 @@ function installGestures(doc: Document) {
     "contextmenu",
     (e) => {
       if (
-        active?.target.querySelector(menu) &&
+        active && optionsButton(active.target) &&
         e.target instanceof win.Node &&
         active.target.contains(e.target) &&
         !doc.getSelection()?.toString()
@@ -179,9 +187,8 @@ function installGestures(doc: Document) {
       )
         return
       if (e.target.closest("input, textarea, select, [contenteditable]")) return
-      const button = e.target
-        .closest(row)
-        ?.querySelector<HTMLButtonElement>(menu)
+      const target = e.target.closest(row)
+      const button = target && optionsButton(target)
       if (button) {
         e.preventDefault()
         open(button)
