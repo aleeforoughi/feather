@@ -406,6 +406,8 @@ test("h: reduced motion is respected, nothing is stored and no listener outlives
   await mount(page, "slot-a", NEWS)
   const motion = await computed(page, '#slot-a [data-slot="explore-more-trigger"]', ["transition-duration", "animation-duration"])
   expect(motion["transition-duration"]).toBe("1e-05s")
+  await expect(page.locator("[data-feather-ring], [data-feather-hint]")).toHaveCount(0)
+  expect(await page.evaluate(() => document.documentElement.style.getPropertyValue("--feather-painted-stroke"))).toBe("")
   await page.locator('#slot-a [data-slot="explore-more-trigger"]').click()
   await expect(page.locator('[data-slot="explore-more-menu"]')).toBeVisible()
   expect((await computed(page, '[data-slot="explore-more-menu"]', ["transition-duration"]))["transition-duration"]).toBe("1e-05s")

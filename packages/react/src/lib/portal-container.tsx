@@ -17,13 +17,26 @@ const PortalContainerContext = React.createContext<HTMLElement | null | undefine
  * not own passes its own element, so the popups stay inside the styles it scoped.
  */
 function FeatherPortalProvider({ container, children }: { container: HTMLElement | null | undefined; children: React.ReactNode }) {
-  React.useEffect(() => followPrimary(container?.ownerDocument ?? document), [container])
-  React.useEffect(() => observeTextRows(container?.ownerDocument ?? document), [container])
-  React.useEffect(() => observeLayout(container?.ownerDocument ?? document), [container])
-  React.useEffect(() => observeGestures(container?.ownerDocument ?? document), [container])
-  React.useEffect(() => observeTilt(container?.ownerDocument ?? document), [container])
-  React.useEffect(() => observeCursor(container?.ownerDocument ?? document), [container])
-  return <PortalContainerContext.Provider value={container}><FillLight />{children}</PortalContainerContext.Provider>
+  // A scoped embed owns only its root and popup container. The surrounding
+  // document (its pointer, storage, sensor permissions and other controls)
+  // belongs to the host. Only a page provider may install document effects.
+  const page = !container || container === container.ownerDocument.body
+  return (
+    <PortalContainerContext.Provider value={container}>
+      {page && <PageInteractions doc={container?.ownerDocument} />}
+      {children}
+    </PortalContainerContext.Provider>
+  )
+}
+
+function PageInteractions({ doc }: { doc?: Document }) {
+  React.useEffect(() => followPrimary(doc ?? document), [doc])
+  React.useEffect(() => observeTextRows(doc ?? document), [doc])
+  React.useEffect(() => observeLayout(doc ?? document), [doc])
+  React.useEffect(() => observeGestures(doc ?? document), [doc])
+  React.useEffect(() => observeTilt(doc ?? document), [doc])
+  React.useEffect(() => observeCursor(doc ?? document), [doc])
+  return <FillLight />
 }
 
 /** The portal container to pass as `container` to a Base UI Portal. `undefined` means the default. */
