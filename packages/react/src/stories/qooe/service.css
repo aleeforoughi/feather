@@ -1,0 +1,160 @@
+/* Qooe service introduction. The shared bar and controls use the Qooe theme. */
+.product-page.home {
+  --site-gutter: max(calc(3 * var(--feather-grid)), 6vw);
+  --site-edge: max(calc(3 * var(--feather-grid)), 6vw);
+  --hero-ink: var(--foreground);
+  font-family: var(--brand-font-body);
+  background: var(--background);
+  color: var(--foreground);
+}
+.product-page main {
+  margin-inline: auto;
+  width: min(
+    100% - 2 * max(calc(3 * var(--feather-grid)), 6vw),
+    calc(168 * var(--feather-grid))
+  );
+  overflow-wrap: anywhere;
+}
+.product-page main :is(h1, h2, h3, blockquote) {
+  font-family: var(--brand-font-display);
+  letter-spacing: -0.035em;
+  font-weight: var(--strong-weight);
+  text-wrap: balance;
+}
+.product-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(
+    calc(4 * var(--feather-grid)),
+    6vw,
+    calc(12 * var(--feather-grid))
+  );
+  padding-block: calc(4 * var(--feather-grid))
+    clamp(calc(4 * var(--feather-grid)), 6vw, calc(12 * var(--feather-grid)));
+}
+.product-copy {
+  display: grid;
+  justify-items: start;
+  gap: calc(3 * var(--feather-grid));
+}
+.product-copy .product-name {
+  color: var(--text-secondary);
+  font-weight: var(--strong-weight);
+}
+html:root:root body.product-page.home h1 {
+  font-size: clamp(2.5rem, 6.35vw, 7rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+.product-page.home h1 span {
+  display: inline;
+  background-image: var(--primary-ink);
+}
+.product-lead,
+.product-guide li p {
+  color: var(--text-secondary);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.product-lead {
+  max-inline-size: calc(54 * var(--feather-grid));
+  font-size: 1.125rem;
+}
+.product-note {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+.product-note:empty {
+  display: none;
+}
+.product-media {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  inline-size: min(100%, 58svh);
+  justify-self: center;
+  aspect-ratio: 4/5;
+  border-radius: var(--feather-card-radius);
+  background: var(--card);
+}
+.product-media :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-media video:not([data-ready]) {
+  visibility: hidden;
+}
+.product-media .sequence {
+  position: absolute;
+  inset-inline-end: var(--feather-card-gap);
+  inset-block-end: var(--feather-card-gap);
+}
+.product-page.home .sequence button {
+  background: var(--background);
+  color: var(--foreground);
+}
+.product-guide {
+  border-block-start: var(--feather-stroke-secondary) solid var(--border);
+  padding-block: clamp(
+    calc(4 * var(--feather-grid)),
+    6vw,
+    calc(12 * var(--feather-grid))
+  );
+  display: grid;
+  gap: calc(5 * var(--feather-grid));
+}
+.product-guide ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(5 * var(--feather-grid));
+  list-style: none;
+  padding: 0;
+  counter-reset: instruction;
+}
+.product-guide li {
+  display: grid;
+  align-content: start;
+  gap: calc(2 * var(--feather-grid));
+  counter-increment: instruction;
+}
+.product-guide li::before {
+  content: counter(instruction, decimal-leading-zero);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+.product-guide h3 {
+  font-size: 1.5rem;
+}
+.product-guide blockquote {
+  margin: 0;
+  max-width: 32ch;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.12;
+}
+.product-guide .detail-link {
+  justify-self: start;
+}
+@media (max-width: 49rem) {
+  .product-intro,
+  .product-guide ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product-copy {
+    gap: calc(2 * var(--feather-grid));
+  }
+  .product-media {
+    inline-size: min(100%, calc(60 * var(--feather-grid)));
+  }
+  html:root:root body.product-page.home h1 {
+    font-size: clamp(2rem, 11.25vw, 4.5rem);
+  }
+}
+@media (forced-colors: active) {
+  .product-page.home h1 span {
+    color: CanvasText;
+  }
+}

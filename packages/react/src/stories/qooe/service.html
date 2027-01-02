@@ -1,0 +1,70 @@
+<main id="main">
+  <section class="product-intro" aria-labelledby="headline">
+    <div class="product-copy">
+      <p class="product-name">{{name}}</p>
+      <h1 id="headline">{{headline}}<br /><span>{{accent}}</span></h1>
+      <p class="product-lead">{{lead}}</p>
+      <div class="actions">
+        <a class="btn primary" data-launch href="{{url}}"
+          ><span>{{action}}</span
+          ><svg data-slot="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+        ></a>
+      </div>
+      <p data-availability class="product-note" role="status"></p>
+    </div>
+    <figure class="product-media" data-feather-card data-bleed>
+      <img
+        src="{{poster}}"
+        width="640"
+        height="800"
+        fetchpriority="high"
+        alt="{{alt}}"
+      />
+      <video
+        muted
+        loop
+        playsinline
+        preload="none"
+        data-preview="{{movie}}"
+        aria-hidden="true"
+      ></video>
+      <div class="sequence">
+        <button
+          type="button"
+          data-feather-icon-only
+          aria-label="Play preview"
+          data-paused
+          hidden
+        >
+          <svg data-slot="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="pause" d="M9 6v12m6-12v12" />
+            <path class="resume" d="M8 5v14l11-7z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </figure>
+  </section>
+  <section id="how" class="product-guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">{{guide}}</h2>
+    <ol>
+      <li>
+        <h3>{{title1}}</h3>
+        <p>{{detail1}}</p>
+      </li>
+      <li>
+        <h3>{{title2}}</h3>
+        <p>{{detail2}}</p>
+      </li>
+      <li>
+        <h3>{{title3}}</h3>
+        <p>{{detail3}}</p>
+      </li>
+    </ol>
+    <blockquote>“{{example}}”</blockquote>
+    <a href="#headline" class="detail-link"
+      >{{back}}<svg data-slot="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20V4m-7 7 7-7 7 7" /></svg
+    ></a>
+  </section>
+</main>
