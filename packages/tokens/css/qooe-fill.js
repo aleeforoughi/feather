@@ -1126,9 +1126,11 @@ function installCursor(doc            ) {
     clearHint()
   }
   function mobileHint() {
+    // A late image load or resize must not clear a mouse hint shown
+    // before window.load. The one-time cue would be lost for this origin.
+    if (usingMouse) return
     if (
       !mounted ||
-      usingMouse ||
       !touch.matches ||
       doc.hidden ||
       doc.activeElement?.closest(editing + "," + popup)

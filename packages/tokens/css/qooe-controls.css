@@ -395,9 +395,10 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 :root, :host {
   --feather-guide-light: #fff;
   --feather-guide-dark: #111114;
-  --feather-guide-glass: color-mix(in srgb, var(--feather-guide-dark) 83%, transparent);
-  --feather-guide-blur: calc(2 * var(--feather-grid));
-  --feather-guide-softness: var(--feather-grid);
+  --feather-guide-glass: color-mix(in srgb, var(--feather-guide-dark) 64%, transparent);
+  --feather-guide-blur: calc(4 * var(--feather-grid));
+  --feather-guide-filter: var(--overlay-glass, blur(var(--feather-guide-blur)) saturate(170%));
+  --feather-guide-softness: calc(1.5 * var(--feather-grid));
   --feather-guide-beat: 1.35s;
   --feather-guide-pulses: 3;
   --feather-guide-layer: 2147483646;
@@ -426,16 +427,40 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   border-radius: var(--feather-control-radius);
   color: var(--feather-guide-light);
   background: var(--feather-guide-dark);
-  background: var(--feather-guide-glass);
-  box-shadow: 0 0 var(--feather-guide-softness) var(--feather-guide-glass);
-  -webkit-backdrop-filter: blur(var(--feather-guide-blur));
-  backdrop-filter: blur(var(--feather-guide-blur));
+  isolation: isolate;
   font-family: var(--brand-font-body, system-ui, sans-serif);
   font-size: var(--feather-type-label);
   line-height: var(--feather-reading-leading);
   text-wrap-style: balance;
   max-inline-size: min(32ch, 80vw);
   overflow-wrap: anywhere;
+}
+/* The same glass as navigation, feathered on all four sides. Keep the
+   full-strength tint behind the ink. Only the extra perimeter dissolves. */
+@supports ((mask-composite: intersect) or (-webkit-mask-composite: source-in)) and (background: color-mix(in srgb, black, transparent)) {
+  [data-feather-hint] { background: transparent; }
+  [data-feather-hint]::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    inset: calc(-1 * var(--feather-guide-softness));
+    border-radius: calc(var(--feather-control-radius) + var(--feather-guide-softness));
+    background: var(--feather-guide-glass);
+    -webkit-backdrop-filter: var(--feather-guide-filter);
+    backdrop-filter: var(--feather-guide-filter);
+    --fade: var(--feather-guide-softness);
+    --ramp: transparent, rgb(0 0 0 / 10%) calc(.2 * var(--fade)),
+      rgb(0 0 0 / 50%) calc(.5 * var(--fade)), rgb(0 0 0 / 90%) calc(.8 * var(--fade)),
+      black var(--fade), black calc(100% - var(--fade)),
+      rgb(0 0 0 / 90%) calc(100% - .8 * var(--fade)),
+      rgb(0 0 0 / 50%) calc(100% - .5 * var(--fade)),
+      rgb(0 0 0 / 10%) calc(100% - .2 * var(--fade)), transparent;
+    -webkit-mask-image: linear-gradient(to right, var(--ramp)), linear-gradient(to bottom, var(--ramp));
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, var(--ramp)), linear-gradient(to bottom, var(--ramp));
+    mask-composite: intersect;
+  }
 }
 /* An unfiltered foreground keeps instructions legible over images. */
 [data-feather-hint] > svg[data-feather-gesture] {
@@ -480,7 +505,8 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
 [data-motion="reduced"] [data-feather-hint] [data-feather-gesture] > path,
 [data-motion="reduced"] [data-feather-hint][data-leaving] { animation: none; }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  [data-feather-hint] { background: var(--feather-guide-dark); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+  [data-feather-hint] { background: var(--feather-guide-dark); }
+  [data-feather-hint]::before { content: none; }
 }
 [data-feather-ring] {
   top: 0;
@@ -557,6 +583,7 @@ svg:is(.lucide, [data-slot="icon"], [data-icon-size]) {
   [data-feather-ring]::after { animation: none; }
 }
 @media (forced-colors: active) {
+  [data-feather-hint]::before { content: none; }
   [data-feather-hint] { background: Canvas; color: CanvasText; border-color: CanvasText; }
 }
 @media print { [data-feather-hint] { display: none; } }
