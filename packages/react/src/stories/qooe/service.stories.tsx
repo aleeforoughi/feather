@@ -12,7 +12,7 @@ const example: Record<string, string> = {
   headline: "Your song.",
   accent: "In motion.",
   lead: "Turn your recording into a music video.",
-  action: "Explore Echo",
+  action: "Explore Qooe Echo",
   url: "#how",
   poster:
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath d='M0 2.5h1L1.5 1 2 4 2.5 2 3 2.5H4' stroke='gray' stroke-width='.03' fill='none'/%3E%3C/svg%3E",
@@ -25,7 +25,7 @@ const example: Record<string, string> = {
   title3: "Check the cut",
   detail3: "Listen as the scene changes.",
   example: "Bring the band in on the chorus.",
-  back: "Back to Echo",
+  back: "Back to Qooe Echo",
 }
 
 export const Introduction: StoryObj = {

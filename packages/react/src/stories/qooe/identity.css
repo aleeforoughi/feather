@@ -1,0 +1,57 @@
+/* Qooe service names. Keep this in sync with the identity story in Feather. */
+.q-logo {
+  --site-logo: var(--q-logo);
+  display: inline-flex;
+  align-items: baseline;
+  flex: none;
+  gap: calc(var(--site-logo) * 0.06);
+  color: var(--foreground);
+  font-family: var(--brand-font-display);
+  font-size: calc(var(--site-logo) / var(--q-logo-ratio));
+  font-weight: var(--strong-weight);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  text-transform: none;
+}
+.q-logo > svg {
+  flex: none;
+  block-size: var(--site-logo);
+  inline-size: auto;
+}
+.q-logo > span {
+  padding: 0 0.06em 0.22em 0;
+  margin-block-end: -0.22em;
+}
+@media (max-width: 47.99rem) {
+  .q-logo {
+    --site-logo: var(--q-logo-mobile);
+    gap: 0.25rem;
+  }
+}
+@media (max-width: 22rem) {
+  .q-logo {
+    --site-logo: var(--q-logo-small);
+  }
+}
+@media (forced-colors: active) {
+  .q-logo > span {
+    color: CanvasText;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+/* The tablet rail and the Progress panel use the same inset. */
+:root {
+  --q-rail-width: calc(17 * var(--feather-grid));
+}
+@media (min-width: 64rem) {
+  :root {
+    --q-rail-width: calc(32 * var(--feather-grid));
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .q-service-rail :is([data-slot="button"], a[aria-current], nav a) {
+    justify-content: center;
+  }
+}
